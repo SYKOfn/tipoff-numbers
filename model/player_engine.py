@@ -129,6 +129,22 @@ PPLAY_LIVE_KEY = {None: None, "probable": "Probable", "questionable": "Questiona
                   "doubtful": "Doubtful"}
 
 
+# Backlog 10 (research switch, default off; backtest/tickets.py REPLACE=1): an absent rotation player's minutes go
+# to teammates by measured replacement shares (model/replace.py, play-by-play lineups, walk-forward) instead of in
+# proportion to their usual minutes; the other stats follow the minutes through the per-minute rates.
+REPLACE = False
+
+
+def replace_minutes(pt, team, rows, absent, get, put):
+    """Move minutes between the present rows (REPLACE); get(r) -> (pid, minutes), put(r, factor) scales his stats."""
+    from . import replace as R
+    dl = R.deltas(pt, team, [get(r)[0] for r in rows], absent)
+    for r in rows:
+        pid, m = get(r)
+        if dl.get(pid) and m > 0:
+            put(r, max(0.0, m + dl[pid]) / m)
+
+
 def pplay_cal(status, seen):
     """The table's chance he plays; status None for unlisted (or Available), else Probable/Questionable/Doubtful."""
     row = PPLAY_TABLE.get(status, PPLAY_TABLE[None]) if status != "Out" else None
@@ -157,6 +173,9 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None)
         lst.append({"id": pid, "name": pt.p[pid]["name"], "proj": proj, "status": s if s in LOCK_LISTED else None,
                     "p_play": round(pplay_cal(s, seen) if PPLAY_CAL else max(0.05, seen) * LOCK_PLAY.get(s, 1.0), 3), "raw_min": proj["min"], "seen": seen,
                     "back3": pt.first3_back(pid, team)})
+    if REPLACE:
+        replace_minutes(pt, team, lst, absent, lambda r: (r["id"], r["proj"]["min"]),
+                        lambda r, f: r.__setitem__("proj", {kk: v * f for kk, v in r["proj"].items()}))
     k = team_minutes_scale(sum(r["proj"]["min"] * r["p_play"] for r in lst), hi=SCALE_HI)
     for r, kp in zip(lst, capped_factors([r["proj"]["min"] for r in lst], k)):
         r["proj"] = {kk: v * kp for kk, v in r["proj"].items()}
@@ -171,6 +190,9 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
     pt.use_mm = use_mm
     pt.opp_mode = opp_mode
     pt.pbp = rotation_pbp(getattr(c, "stints", None)) if P.ROT_PBP else {}
+    if REPLACE:
+        from . import replace as R
+        pt.rep = R.Tracker(getattr(c, "stints", None))
     byg = rows_by_game(players_df)
     rows_eff, logs = [], {}
     sq = defaultdict(float)
@@ -179,6 +201,9 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
     season_sum = defaultdict(lambda: [0.0, 0])
     for g in c.games.to_dict("records"):
         gid = str(g["game_id"])
+        if REPLACE:  # replacement shares from games before this day only
+            pt.rep.flush_before(g["day"])
+            pt.rep.add(gid, g["day"], g["home"], g["away"])
         rows = byg.get(gid)
         if not rows:
             pt.post_game(g, {})
@@ -280,6 +305,8 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
             pt.note_without(*u)
         for pid, a, p, o in done:
             pt.note_result(pid, a, p, o)
+    if REPLACE:
+        pt.rep.flush_before(None)
     pe = P.estimate_effects(rows_eff)
     if ev is not None:
         ev["rows_eff"] = rows_eff
@@ -411,6 +438,10 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                 row["p_play"] = round(pplay_cal(PPLAY_LIVE_KEY[rk], seen), 3)
             lst.append(row)
         # the team has 240 minutes: scale projections so expected minutes add up (tested: better on every stat)
+        if REPLACE and getattr(pt, "rep", None) is not None:
+            replace_minutes(pt, team, [r for r in lst if not r["out"]], {r["id"] for r in lst if r["out"]},
+                            lambda r: (r["id"], r["min"]),
+                            lambda r, f: r.update({st: r[st] * f for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta")}))
         k = team_minutes_scale(sum(r["min"] * r["p_play"] for r in lst if not r["out"]), hi=SCALE_HI)
         live = [r for r in lst if not r["out"]]
         caps = {i: float(r["news"]["min_cap"]) for i, r in enumerate(live) if (r.get("news") or {}).get("min_cap")}
