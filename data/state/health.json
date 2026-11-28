@@ -1,0 +1,10 @@
+{
+ "at": "2026-11-28T11:47+00:00",
+ "parts": {
+  "x posts": {
+   "runs": 1,
+   "since": "2026-11-28T11:47+00:00",
+   "error": "X refused the post: 403 HTTP Error 403: Forbidden"
+  }
+ }
+}
