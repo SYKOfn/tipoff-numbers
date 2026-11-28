@@ -92,6 +92,11 @@ def run(now=None, season=None):
         if _send("👋 Tip-Off Numbers is live.\nEvery NBA night: our model's win chances before tip-off, player projections, "
                  "injury updates, and an honest scorecard after the buzzer ✅❌\nTonight's first board drops soon. #NBA"):
             once.append("intro"); S["n"] += 1
+    if "record1" not in once and S["n"] < CAP:  # owner-approved one-off, 2026-11-28
+        if _send("How honest is our NBA model? This season so far:\n🔒 70%+ favourites won 44 of 58 (76%). We said 79%.\n"
+                 "📊 60-70% favourites won 28 of 41 (68%). We said 65%.\n🪙 Close calls (50-60%) won just 16 of 36. "
+                 "Close games are hard.\n#NBA"):
+            once.append("record1"); S["n"] += 1
     games = _games(day, season)
     if games and et.hour >= 10:
         fav = sorted(games, key=lambda g: -_fav(g[1])[1])
