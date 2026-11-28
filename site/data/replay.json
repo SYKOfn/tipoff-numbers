@@ -127,6 +127,10 @@
   [
    "p_play from a measured lock status x recent participation table (2c)",
    "judged 2023-27 flips +118 -133 (p 0.38), 2024-25 -8 and 2025-26 -7 tickets; pooled 9 seasons +380 -357 (p 0.42)"
+  ],
+  [
+   "who replaces whom: measured replacement shares from play-by-play lineups (backlog 10, REPLACE)",
+   "pre-registered, walk-forward, 9 seasons vs _n3: flips +545 -571 (p 0.45); 2022-23 -13, 2024-25 -12 tickets; landed/stated 1.005; rebound legs 0.981 vs 0.987"
   ]
  ],
  "kept": [
