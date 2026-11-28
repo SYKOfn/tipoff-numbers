@@ -118,6 +118,23 @@ PRE_HOOK = None  # research: called as PRE_HOOK(pt, g, ctx, exp_margin) before e
 LOCK_PLAY = {"Out": 0.002, "Doubtful": 0.039, "Questionable": 0.552, "Probable": 0.965}
 LOCK_MIN_RATIO = {"Questionable": 0.98}
 LOCK_LISTED = ("Doubtful", "Questionable", "Probable")  # live these carry an injury status (no prop legs)
+# Backlog 2c (research switch, default off): p_play from a measured table instead of recent participation x LOCK_PLAY.
+# Share of rotation players who played, by lock status x share of the team's last 5 games he played (0, <=0.4, <=0.8,
+# >0.8); fitted on 2019-20 to 2022-23 lock lists only (backtest/pplay_cal.py; n 109,000 unlisted, 2,148 Probable,
+# 5,324 Questionable, 685 Doubtful). Live statuses map by their report key; Available counts as unlisted.
+PPLAY_CAL = False
+PPLAY_TABLE = {None: [0.113, 0.55, 0.781, 0.964], "Probable": [0.782, 0.858, 0.906, 0.928],
+               "Questionable": [0.53, 0.486, 0.532, 0.493], "Doubtful": [0.083, 0.05, 0.043, 0.022]}
+PPLAY_LIVE_KEY = {None: None, "probable": "Probable", "questionable": "Questionable", "day-to-day": "Questionable",
+                  "doubtful": "Doubtful"}
+
+
+def pplay_cal(status, seen):
+    """The table's chance he plays; status None for unlisted (or Available), else Probable/Questionable/Doubtful."""
+    row = PPLAY_TABLE.get(status, PPLAY_TABLE[None]) if status != "Out" else None
+    if row is None:
+        return 0.0
+    return row[0 if seen <= 0 else 1 if seen <= 0.4 + 1e-9 else 2 if seen <= 0.8 + 1e-9 else 3]
 
 
 def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None):
@@ -138,7 +155,7 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None)
             continue
         seen = (sum(pid in s_ for s_ in recent) / len(recent)) if recent else 1.0
         lst.append({"id": pid, "name": pt.p[pid]["name"], "proj": proj, "status": s if s in LOCK_LISTED else None,
-                    "p_play": round(max(0.05, seen) * LOCK_PLAY.get(s, 1.0), 3), "raw_min": proj["min"], "seen": seen,
+                    "p_play": round(pplay_cal(s, seen) if PPLAY_CAL else max(0.05, seen) * LOCK_PLAY.get(s, 1.0), 3), "raw_min": proj["min"], "seen": seen,
                     "back3": pt.first3_back(pid, team)})
     k = team_minutes_scale(sum(r["proj"]["min"] * r["p_play"] for r in lst), hi=SCALE_HI)
     for r, kp in zip(lst, capped_factors([r["proj"]["min"] for r in lst], k)):
@@ -389,6 +406,9 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
             seen = (sum(pid in s_ for s_ in recent) / len(recent)) if recent else 1.0
             # chance he plays: recent participation (fringe players rarely do) x the injury report
             row["p_play"] = round(max(0.05, seen if pid not in five else 1.0) * (row["play"] if row["play"] is not None else 1.0), 3)
+            rk = (status or {}).get("report")
+            if PPLAY_CAL and pid not in five and rk in PPLAY_LIVE_KEY:  # backlog 2c switch (off live)
+                row["p_play"] = round(pplay_cal(PPLAY_LIVE_KEY[rk], seen), 3)
             lst.append(row)
         # the team has 240 minutes: scale projections so expected minutes add up (tested: better on every stat)
         k = team_minutes_scale(sum(r["min"] * r["p_play"] for r in lst if not r["out"]), hi=SCALE_HI)

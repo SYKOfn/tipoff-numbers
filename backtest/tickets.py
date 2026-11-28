@@ -43,6 +43,8 @@ def main(season, d0=None, d1=None, rules=("base",)):
     PE.MIN_CAL = os.environ.get("MIN_CAL") == "1"  # replay with the minutes calibration on
     if os.environ.get("ROT_PBP"):  # replay with the play-by-play rotation inputs on (1) or off (0)
         P.ROT_PBP = os.environ["ROT_PBP"] == "1"
+    if os.environ.get("PPLAY_CAL"):  # backlog 2c: p_play from the measured status x participation table (1) or not
+        PE.PPLAY_CAL = os.environ["PPLAY_CAL"] == "1"
     if os.environ.get("B2B_KEY"):  # replay with the key-player back-to-back input on (1) or off (0)
         P.B2B_KEY = os.environ["B2B_KEY"] == "1"
     for k_ in ("AFTER_BLOW", "LAST_FORM"):  # replay with these inputs on (1) or off (0)
