@@ -46,7 +46,7 @@ def test_drafts_cap_and_no_repeats(tmp_path, monkeypatch):
 def test_failed_live_post_is_retried_and_noted(tmp_path, monkeypatch):
     now = datetime(2026, 12, 2, 23, 0, tzinfo=timezone.utc)
     setup(tmp_path, monkeypatch, [game(1, now + timedelta(hours=3))])
-    monkeypatch.setattr(X, "_send", lambda text: (H.note("x posts", "401"), False)[1])
+    monkeypatch.setattr(X, "_send", lambda text, image=None: (H.note("x posts", "401"), False)[1])
     X.run(now)
     st = json.loads((tmp_path / "s.json").read_text())
     assert "intro" not in st.get("_once", []) and st["2026-12-02"]["n"] == 0  # nothing marked as posted

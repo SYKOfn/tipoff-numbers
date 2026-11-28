@@ -12,32 +12,60 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from .store import PRED, ROOT
+from .xcard import card
 
 ET = ZoneInfo("America/New_York")
 STATE = ROOT / "data" / "state" / "x_posts.json"
 DRAFTS = ROOT / "data" / "state" / "x_drafts.jsonl"
 CAP, NEWS_CAP, NIGHT_CAP = 16, 4, 3
 URL = "https://api.x.com/2/tweets"
+MEDIA = "https://api.x.com/2/media/upload"
 
 
 def _q(s):
     return urllib.parse.quote(str(s), safe="~-._")
 
 
-def _send(text):
+def _auth(k, url):
+    """OAuth 1.0a header for a POST whose body is JSON or multipart (body not signed)."""
+    o = {"oauth_consumer_key": k["X_API_KEY"], "oauth_nonce": uuid.uuid4().hex, "oauth_signature_method": "HMAC-SHA1",
+         "oauth_timestamp": str(int(time.time())), "oauth_token": k["X_ACCESS_TOKEN"], "oauth_version": "1.0"}
+    base = "&".join(["POST", _q(url), _q("&".join(f"{_q(a)}={_q(b)}" for a, b in sorted(o.items())))])
+    key = f"{_q(k['X_API_SECRET'])}&{_q(k['X_ACCESS_SECRET'])}"
+    o["oauth_signature"] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
+    return "OAuth " + ", ".join(f'{_q(a)}="{_q(b)}"' for a, b in sorted(o.items()))
+
+
+def _upload(k, png):
+    """The card to X's media upload; its media id, or None (the post then goes out as text only)."""
+    bd = uuid.uuid4().hex
+    body = (f"--{bd}\r\nContent-Disposition: form-data; name=\"media_category\"\r\n\r\ntweet_image\r\n"
+            f"--{bd}\r\nContent-Disposition: form-data; name=\"media\"; filename=\"card.png\"\r\n"
+            f"Content-Type: image/png\r\n\r\n").encode() + png + f"\r\n--{bd}--\r\n".encode()
+    req = urllib.request.Request(MEDIA, data=body, method="POST", headers={
+        "Authorization": _auth(k, MEDIA), "Content-Type": f"multipart/form-data; boundary={bd}"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            j = json.loads(r.read().decode())
+        return (j.get("data") or {}).get("id") or j.get("media_id_string")
+    except Exception as e:
+        from . import health
+        health.note("x images", f"X refused the image: {getattr(e, 'code', '')} {str(e)[:120]}")
+        return None
+
+
+def _send(text, image=None):
     k = {n: os.environ.get(n, "") for n in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")}
     if os.environ.get("X_POST_LIVE") != "1" or not all(k.values()):
         with open(DRAFTS, "a") as f:
-            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "text": text}) + "\n")
+            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "text": text, "image": bool(image)}) + "\n")
         return True
-    o = {"oauth_consumer_key": k["X_API_KEY"], "oauth_nonce": uuid.uuid4().hex, "oauth_signature_method": "HMAC-SHA1",
-         "oauth_timestamp": str(int(time.time())), "oauth_token": k["X_ACCESS_TOKEN"], "oauth_version": "1.0"}
-    base = "&".join(["POST", _q(URL), _q("&".join(f"{_q(a)}={_q(b)}" for a, b in sorted(o.items())))])
-    key = f"{_q(k['X_API_SECRET'])}&{_q(k['X_ACCESS_SECRET'])}"
-    o["oauth_signature"] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    auth = "OAuth " + ", ".join(f'{_q(a)}="{_q(b)}"' for a, b in sorted(o.items()))
-    req = urllib.request.Request(URL, data=json.dumps({"text": text}).encode(), method="POST",
-                                 headers={"Authorization": auth, "Content-Type": "application/json"})
+    body = {"text": text}
+    mid = _upload(k, image) if image else None
+    if mid:
+        body["media"] = {"media_ids": [str(mid)]}
+    req = urllib.request.Request(URL, data=json.dumps(body).encode(), method="POST",
+                                 headers={"Authorization": _auth(k, URL), "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             return r.status in (200, 201)
@@ -55,6 +83,15 @@ def _games(day, season):
         if p.get("day") == day:
             out.append((d, p))
     return sorted(out, key=lambda x: x[1].get("tip") or "")
+
+
+def _img(f):
+    """Render a card lazily (only for a post that is about to go out); never let a drawing error stop the post."""
+    try:
+        return f() if f else None
+    except Exception as e:
+        print("x card skipped:", e)
+        return None
 
 
 def pct(w):
@@ -78,12 +115,12 @@ def run(now=None, season=None):
     season = season or (et.year + 1 if et.month >= 9 else et.year)
     S = st.setdefault(day, {"n": 0, "keys": [], "snap": {}})
 
-    def post(key, text, cap_key=None, cap=None):
+    def post(key, text, cap_key=None, cap=None, img=None):
         if key in S["keys"] or S["n"] >= CAP or len(text) > 270:
             return
         if cap_key and sum(k.startswith(cap_key) for k in S["keys"]) >= cap:
             return
-        if _send(text):
+        if _send(text, _img(img)):
             S["keys"].append(key)
             S["n"] += 1
 
@@ -95,7 +132,9 @@ def run(now=None, season=None):
     if "record1" not in once and S["n"] < CAP:  # owner-approved one-off, 2026-11-28
         if _send("How honest is our NBA model? This season so far:\n🔒 70%+ favourites won 44 of 58 (76%). We said 79%.\n"
                  "📊 60-70% favourites won 28 of 41 (68%). We said 65%.\n🪙 Close calls (50-60%) won just 16 of 36. "
-                 "Close games are hard.\n#NBA"):
+                 "Close games are hard.\n#NBA", _img(lambda: card("How honest is our model?", "This season: what we said vs what happened",
+                 [("70%+ favourites", "won 76% · said 79%", 0.76, "mint"), ("60-70% favourites", "won 68% · said 65%", 0.68, "mint"),
+                  ("Close calls, 50-60%", "won 44% · said 55%", 0.44, "gold")]))):
             once.append("record1"); S["n"] += 1
     games = _games(day, season)
     if games and et.hour >= 10:
@@ -109,7 +148,9 @@ def run(now=None, season=None):
             if len(head + body + ln) > 255:
                 break
             body += ln
-        post("morning", head + body + "#NBA")
+        post("morning", head + body + "#NBA", img=lambda: card(f"{len(games)} NBA games tonight", "Our model's favourite and its chance to win",
+             [(f"{p['away']['abbr']} @ {p['home']['abbr']}", f"{_fav(p)[0]} {pct(_fav(p)[1])}", _fav(p)[1],
+               "gold" if _fav(p)[1] < 0.56 else "mint") for _, p in games]))
         if not S["snap"]:
             S["snap"] = {str(d["game_id"]): {n: x.get("pts") for n, x in _proj(p).items()} for d, p in games}
     for d, p in games:
@@ -128,7 +169,11 @@ def run(now=None, season=None):
             key_ = "\n".join(f"{b['name']}: {b.get(s, 0):.1f} {s}" for b, s in zip(best, ("pts", "reb", "ast")))
             post(f"pre:{gid}", f"{hook}: {p['away']['short']} @ {p['home']['short']} ({tip.astimezone(ET):%-I:%M %p} ET)\n"
                  f"Our model: {t} {pct(w)} to win, {p['away']['abbr']} {e.get('away_pts', 0):.0f}-{e.get('home_pts', 0):.0f} {p['home']['abbr']}\n"
-                 f"Projections:\n{key_}\n#NBA {tags}")
+                 f"Projections:\n{key_}\n#NBA {tags}", img=lambda: card(f"{p['away']['short']} @ {p['home']['short']}",
+                 f"{hook[2:]} · tip-off {tip.astimezone(ET):%-I:%M %p} ET",
+                 [(p["away"]["short"], pct(1 - (e.get("win_home") or 0.5)), 1 - (e.get("win_home") or 0.5), "mint" if t == p["away"]["abbr"] else "muted"),
+                  (p["home"]["short"], pct(e.get("win_home") or 0.5), e.get("win_home") or 0.5, "mint" if t == p["home"]["abbr"] else "muted")]
+                 + [(b["name"], f"{b.get(s_, 0):.1f} {s_}", None, "gold") for b, s_ in zip(best, ("pts", "reb", "ast"))]))
         snap = S["snap"].get(gid) or {}
         now_p = _proj(p)
         for name, pts in snap.items():
@@ -137,7 +182,9 @@ def run(now=None, season=None):
                                key=lambda r: r[2] - r[1])[:2]
                 mv = "\n".join(f"📈 {n}: {a:.1f} pts (was {b:.1f})" for n, a, b in moved if a - b >= 0.5)
                 post(f"news:{gid}:{name}", f"🚨 {name} is OUT tonight ({p['away']['abbr']} @ {p['home']['abbr']}).\n"
-                     + (f"Who picks up the slack, per our model:\n{mv}\n" if mv else "") + "#NBA", "news:", NEWS_CAP)
+                     + (f"Who picks up the slack, per our model:\n{mv}\n" if mv else "") + "#NBA", "news:", NEWS_CAP,
+                     img=lambda: card(f"{name} is out", f"{p['away']['short']} @ {p['home']['short']} · who picks up the slack",
+                     [(name, "OUT", None, "coral")] + [(n, f"{a:.1f} pts (was {b:.1f})", None, "mint") for n, a, b in moved]))
     # night: the previous ET day's finals, once all are in
     y = (et.date() - timedelta(days=1)).isoformat()
     yg = _games(y, season)
@@ -157,7 +204,9 @@ def run(now=None, season=None):
             head += f"Biggest upset: {_fav(p)[0]} lost at {pct(w)}.\n"
         chunks = [rows[i:i + 6] for i in range(0, len(rows), 6)][:NIGHT_CAP]
         for i, c in enumerate(chunks):
-            post(f"night:{y}:{i}", (head if i == 0 else "") + "\n".join(c) + ("\n#NBA" if i == len(chunks) - 1 else ""), "night:", NIGHT_CAP)
+            post(f"night:{y}:{i}", (head if i == 0 else "") + "\n".join(c) + ("\n#NBA" if i == len(chunks) - 1 else ""), "night:", NIGHT_CAP,
+                 img=lambda c=c: card(f"Our model went {hits}/{len(rows)}", "Last night's finals vs our favourite",
+                 [(x[2:].split(" (")[0], x.split("(")[1].rstrip(")"), None, "mint" if x.startswith("✅") else "coral") for x in c]))
     for k in [k for k in st if k[0].isdigit() and k < (et.date() - timedelta(days=3)).isoformat()]:
         st.pop(k)
     STATE.write_text(json.dumps(st))
