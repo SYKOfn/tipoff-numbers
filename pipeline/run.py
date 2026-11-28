@@ -20,7 +20,7 @@ from model import players as PM
 from model.features import Tracker
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
-from . import ladder
+from . import health, ladder
 from . import espn
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_games, load_players, load_stints, read_json, write_json)
 from .teams import TEAMS, info
@@ -111,7 +111,7 @@ def _vs_market(players, season):
         from .vsmarket import summary
         return summary(players, season)
     except Exception as e:  # never breaks the update
-        print("vs market skipped:", e)
+        health.note("vs market", e)
         return None
 
 def main(demo=False, now=None, collect_data=True):
@@ -333,7 +333,7 @@ def main(demo=False, now=None, collect_data=True):
         _day_of = dict(zip(c.games["game_id"].astype(str), c.games["day"].astype(str)))
         mu_prof = MU.profiles(players, _day_of, _cur_games, _ro, today)
     except Exception as e:  # the panel is optional; never let it break a run
-        print("matchup profiles skipped:", e)
+        health.note("matchup profiles", e)
         mu_prof = {}
     for g in sorted(upcoming, key=lambda x: (x["date"], x["game_id"])):
         gid = str(g["game_id"])
@@ -424,7 +424,7 @@ def main(demo=False, now=None, collect_data=True):
         try:
             payload["matchup"] = MU.compare(proj_players, mu_prof)
         except Exception as e:
-            print("matchup skipped:", gid, e)
+            health.note("matchup", f"{gid}: {e}")
         if gid in analyst:
             payload["analyst"] = analyst[gid]
         payload["odds"] = g.get("odds")
@@ -549,7 +549,7 @@ def main(demo=False, now=None, collect_data=True):
                     if r_.get("lines"):
                         sim_lines[str(pid_)] = {"n": out["sim"]["n"], **{k: v for k, v in r_["lines"].items()}}
         except Exception as e_:  # never let the panel block the site
-            print("sim panel skipped", gid, e_)
+            health.note("sim panel", f"{gid}: {e_}")
 
         if state == "in":
             out["live"] = {"home_pts": g.get("home_pts"), "away_pts": g.get("away_pts"), "detail": g.get("detail")}
@@ -927,7 +927,7 @@ def main(demo=False, now=None, collect_data=True):
         from . import share
         share.write(today_parlay, read_json(SITE / "teams.json", []))
     except Exception as e:
-        print("share previews skipped:", e)
+        health.note("share previews", e)
 
     # players: next-game projection per player, pages, index
     next_proj = {}
@@ -1088,4 +1088,6 @@ if __name__ == "__main__":
             from . import xpost
             xpost.run()
         except Exception as e:
-            print("x posts skipped:", e)
+            health.note("x posts", e)
+    if not a.demo:
+        health.save()

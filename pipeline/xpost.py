@@ -42,7 +42,8 @@ def _send(text):
         with urllib.request.urlopen(req, timeout=20) as r:
             return r.status in (200, 201)
     except Exception as e:  # never break the update
-        print("x post failed:", getattr(e, "code", ""), str(e)[:120])
+        from . import health
+        health.note("x posts", f"X refused the post: {getattr(e, 'code', '')} {str(e)[:120]}")
         return False
 
 

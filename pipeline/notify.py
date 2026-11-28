@@ -138,6 +138,12 @@ def main():
         todo.insert(0, ("hello", {"title": "Tip-Off Numbers notifications are on",
                                   "message": "You will get tonight's game tickets when they lock at 22:00, a warning if late news hits a locked leg, and each result as it settles.",
                                   "tags": ["white_check_mark"], "click": SITE}))
+    hf = ROOT / "data" / "state" / "health.json"  # a part failing 3 runs in a row: one alert per outage
+    for part, v in ((json.loads(hf.read_text()) if hf.exists() else {}).get("parts") or {}).items():
+        k = f"health-{part}-{v.get('since')}"
+        if v.get("runs", 0) >= 3 and k not in sent:
+            todo.append((k, {"title": f"Tip-Off Numbers: {part} is failing", "tags": ["warning"],
+                             "message": f"{v['runs']} updates in a row since {v.get('since')}. Last error: {v.get('error')}"}))
     for key, msg in todo:
         try:
             send(topic, msg)

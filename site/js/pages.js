@@ -562,6 +562,10 @@ function vsMarketHtml(v) {
 }
 async function accuracy() {
   const a = await get("accuracy.json");
+  let hp = {};  // which optional parts of the data update are failing (pipeline/health.py)
+  try { hp = ((await get("health.json")) || {}).parts || {}; } catch (e) { hp = {}; }
+  const hk = Object.keys(hp);
+  const healthLine = `<p class="sub small">${hk.length ? "⚠ Not working right now: " + hk.map(k => `${h(k)} (${hp[k].runs} updates in a row)`).join(", ") : "All data feeds working."}</p>`;
   setTitle("Track record");
   const bt = a.backtest;
   let verdict = "";
@@ -577,7 +581,7 @@ async function accuracy() {
     <div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small" style="margin-top:12px">Winners called</p>${duel(rowsFor(o), "hit", false)}</div>
     <div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small" style="margin-top:12px">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
     ${cal ? `<div class="panel"><h3>Calibration</h3><p class="sub small">When the favourite was given X%, how often did it win? Dots on the line = honest chances.</p>${calibSvg(cal)}</div>` : ""}</div></section>` : "";
-  app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1>
+  app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1>${healthLine}
     <p class="sublede">Every estimate is locked before the game and checked afterwards, against simpler methods, including the same model without its psychological layer.</p></div></section>
     <section class="rec-tiles">
       <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="v" style="font-size:30px;line-height:1.15">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
