@@ -524,7 +524,7 @@ async function liveGame(gid) {
   const j = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(gid)}`).then(r => r.json());
   const comp = j.header.competitions[0], st = comp.status.type;
   const side = k => comp.competitors.find(c => c.homeAway === k) || {};
-  const g = { state: st.state, final: st.completed, clock: st.shortDetail, players: {},
+  const g = { state: st.state, final: st.completed, clock: st.shortDetail, period: comp.status.period || 1, dclock: comp.status.displayClock || "12:00", players: {},
               home: { abbr: side("home").team.abbreviation, pts: +side("home").score || 0 }, away: { abbr: side("away").team.abbreviation, pts: +side("away").score || 0 } };
   for (const tm of (j.boxscore && j.boxscore.players) || []) for (const blk of tm.statistics || []) for (const a of blk.athletes || []) {
     const v = a.stats || [];

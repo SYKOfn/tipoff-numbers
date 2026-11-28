@@ -321,6 +321,43 @@ function linesList(lines, actual, label) {
   }).join("")}</ul>`;
 }
 
+// Live in-game projections: what each player has now + his projected rate x his share of the minutes left,
+// and the chance of reaching the next round number, from the same negative binomial as the pre-game lines.
+function nbAtLeast(k, m, d) {
+  if (k <= 0) return 1;
+  m = Math.max(m, 0.01); d = Math.max(d || 1.5, 1.02);
+  const r = m / (d - 1), q = 1 / d;
+  let pk = Math.pow(q, r), cdf = pk;
+  for (let i = 0; i < k - 1; i++) { pk *= (i + r) / (i + 1) * (1 - q); cdf += pk; }
+  return Math.max(0, 1 - cdf);
+}
+function livePanel(g, lg) {
+  const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
+  const el = lg.period <= 4 ? (lg.period - 1) * 12 + (12 - clk) : 48 + (5 - clk);
+  const left = lg.final ? 0 : lg.period <= 4 ? Math.max(0, 48 - el) / 48 : Math.max(0, 5 - (5 - clk)) / 48;
+  const all = [...((g.players || {}).away || []), ...((g.players || {}).home || [])].filter(p => !p.out && p.min > 8)
+    .sort((a, b) => b.pts - a.pts).slice(0, 10);
+  const rows = all.map(p => {
+    const c = lg.players[String(p.id)] || { pts: 0, reb: 0, ast: 0 }, rem = p.min * left;
+    const f = s => c[s] + (p[s] / Math.max(p.min, 1)) * rem;
+    const tgt = Math.max(5 * Math.ceil((c.pts + 1) / 5), 5 * Math.round(f("pts") / 5));
+    const pr = nbAtLeast(tgt - c.pts, (p.pts / Math.max(p.min, 1)) * rem, (p.disp || {}).pts);
+    return `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td><td class="n hl">${fx(f("pts"), 0)}</td><td class="n">${fx(f("reb"), 0)}</td><td class="n">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
+  }).join("");
+  return `<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then projected final from each player's rate and his share of the minutes left. Updates every 45 seconds.</p></div></div>
+    <div class="tscroll"><table><tr><th>Player</th><th class="n">Now (P-R-A)</th><th class="n">Pts</th><th class="n">Reb</th><th class="n">Ast</th><th class="n">Chance</th></tr>${rows}</table></div>`;
+}
+async function liveTickGame(g) {
+  const box = document.getElementById("livepj");
+  if (!box) return stopLive();
+  try {
+    const lg = await liveGame(String(g.id));
+    if (lg.state === "pre") return;
+    box.innerHTML = livePanel(g, lg);
+    if (lg.final) stopLive();
+  } catch (e) { /* the live feed is optional */ }
+}
+
 async function game(id) {
   const g = await get(`game/${id}.json`);
   const H = g.home.abbr, A = g.away.abbr;
@@ -408,6 +445,11 @@ async function game(id) {
     ${h2hSection(g)}
     ${g.made_at ? `<p class="sub small section">Estimate made ${ago(g.made_at)}.</p>` : ""}
   </div>`;
+  if (!res && (g.live || new Date(g.tip) <= new Date())) {  // in play: live projections every 45 seconds
+    app.querySelector(".gh").insertAdjacentHTML("afterend", `<div class="wrap"><section class="section" id="livepj"><p class="sub">Loading live projections…</p></section></div>`);
+    liveTickGame(g);
+    liveTimer = setInterval(() => liveTickGame(g), 45000);
+  }
 }
 
 function simSection(g) {
