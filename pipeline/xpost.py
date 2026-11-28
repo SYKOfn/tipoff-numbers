@@ -71,7 +71,12 @@ def _send(text, image=None):
             return r.status in (200, 201)
     except Exception as e:  # never break the update
         from . import health
-        health.note("x posts", f"X refused the post: {getattr(e, 'code', '')} {str(e)[:120]}")
+        body = ""
+        try:
+            body = e.read().decode()[:300]  # X says why in the reply body (e.g. client-not-enrolled, credits)
+        except Exception:
+            pass
+        health.note("x posts", f"X refused the post: {getattr(e, 'code', '')} {body or str(e)[:120]}")
         return False
 
 
