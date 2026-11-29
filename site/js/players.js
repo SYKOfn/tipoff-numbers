@@ -244,16 +244,13 @@ async function mind() {
   const counts = {};
   rows.forEach(r => counts[r.cat] = (counts[r.cat] || 0) + 1);
   const mx = Math.max(4, ...rows.map(r => Math.abs(r.score)));
-  app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Each team's momentum and state of mind right now, and the measured edge it carries into its next games.</p></div></section>
+  app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p></div></section>
   <div class="wrap">${demoBanner()}
     <div class="catsum">${["Hot", "Steady", "Cold", "Under pressure", "Coasting"].map(c => `<div style="border-left:4px solid ${CATCOL[c]}"><b>${counts[c] || 0}</b>${c}</div>`).join("")}</div>
-    <ul class="mindrank">${rows.map(r => {
+    <div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n">Mind edge, next games &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
       const w = Math.min(50, Math.abs(r.score) / mx * 50);
       const bar = r.score >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
-      return `<li style="--cc:${CATCOL[r.cat]}"><span class="rk">${r.rank}</span><span>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)} · ${catTag(r.cat)}</span></span>
-        <span><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">momentum ${sgn(r.score)}</span></span>
-        <ul class="why">${r.why.length ? r.why.map(x => `<li>${h(x)}</li>`).join("") : "<li>nothing unusual</li>"}</ul>
-        <span class="edge ${effCls(r.edge)}">${sgn(r.edge)}<small>mind edge, next games</small></span></li>`;
-    }).join("")}</ul>
-    <p class="note" style="margin-top:16px">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></div>`;
+      return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
+    }).join("")}</table></div>
+    <details class="howto" style="margin-top:16px"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
 }

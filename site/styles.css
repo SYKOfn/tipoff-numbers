@@ -1557,3 +1557,11 @@ body.gp, body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0
 .gp .drop a:hover, .gp .drop a:focus { background: #EAD9B8; }
 .gp .drop a[aria-selected="true"] { background: #EAD9B8; box-shadow: inset 3px 0 0 #1B140C; }
 .gp .skip, .skip:focus { background: #1B140C; color: #FFF8EC; }
+.rec-tiles { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .rec-tiles { grid-template-columns: 1fr 1fr; } }
+.mtable { width: 100%; border-collapse: collapse; }
+.mtable td, .mtable th { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.mtable th.n, .mtable td.n { text-align: right; }
+.gp .mtable td.n:first-child, .gp .mtable th:first-child { text-align: center; }
+.gp details.howto { background: #fffaf0; border: 0; border-left: 10px solid #1b1209; color: #1b1209; }
+.gp details.howto > summary { color: #1b1209; font-size: 18px; }
