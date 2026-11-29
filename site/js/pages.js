@@ -75,7 +75,7 @@ const now = Date.now();
 const inPlay = tonight.filter(c => c.home_pts == null && (c.live || Date.parse(c.tip) <= now));
 const nextTip = tonight.find(c => c.home_pts == null && Date.parse(c.tip) > now);
 const ghost = `<span class="lc-bar ghost"><i></i><i></i></span>`;
-const liveStrip = !inPlay.length ? `<section class="live-card idle" data-live><div class="lc-h"><span class="live-badge">LIVE</span><span>Live chances${nextTip ? ` from <b class="num">${tipTime(nextTip.tip)}</b>` : " at tip-off"}</span>${nextTip ? `<span class="lc-n">next tip <b class="num">${tipTime(nextTip.tip)}</b></span>` : ""}</div></section>` : `<section class="live-card${inPlay.length ? " on" : ""}" data-live><div class="lc-h"><span class="live-badge">LIVE</span><b class="num">${inPlay.length} game${inPlay.length === 1 ? "" : "s"} live</b>${!inPlay.length && nextTip ? `<span class="lc-n">next tip <b class="num">${tipTime(nextTip.tip)}</b></span>` : ""}</div>${inPlay.length ? inPlay.slice(0, 4).map(c => { const [a_, h_] = teamCols(c.away, c.home), pa_ = 1 - c.win_home; return `<a class="lc-g" href="#/game/${h(c.id)}"><span>${h(T(c.away).abbr)} <b class="num">${c.live && c.live.away_pts != null ? c.live.away_pts : ""}</b> at ${h(T(c.home).abbr)} <b class="num">${c.live && c.live.home_pts != null ? c.live.home_pts : ""}</b></span><span class="lc-bar"><i style="flex:${pa_};background:${a_}"></i><i style="flex:${c.win_home};background:${h_}"></i></span><span class="num lc-p" title="Chances before tip-off; open the game for live projections">${pct(pa_)}-${pct(c.win_home)} pre-game</span></a>`; }).join("") : `${ghost}<p class="lc-s">Live chances for every game appear here at tip-off.</p>`}</section>`;
+const liveStrip = !inPlay.length ? `<section class="live-card idle" data-live><div class="lc-h"><span class="live-badge">LIVE</span><span>Live chances${nextTip ? ` from <b class="num">${tipTime(nextTip.tip)}</b>` : " at tip-off"}</span>${nextTip ? `<span class="lc-n">next tip <b class="num">${tipTime(nextTip.tip)}</b></span>` : ""}</div></section>` : `<section class="live-card${inPlay.length ? " on" : ""}" data-live><div class="lc-h"><span class="live-badge">LIVE</span><b class="num">${inPlay.length} game${inPlay.length === 1 ? "" : "s"} live</b>${!inPlay.length && nextTip ? `<span class="lc-n">next tip <b class="num">${tipTime(nextTip.tip)}</b></span>` : ""}</div>${inPlay.length ? inPlay.slice(0, 4).map(c => { const [a_, h_] = teamCols(c.away, c.home), pa_ = 1 - c.win_home, lw = LIVEWP[c.id], lv = lw && lw.length ? lw[lw.length - 1][1] : null; if (lv != null) { pa_ = 1 - lv; c = { ...c, win_home: lv }; } return `<a class="lc-g" href="#/game/${h(c.id)}"><span>${h(T(c.away).abbr)} <b class="num">${c.live && c.live.away_pts != null ? c.live.away_pts : ""}</b> at ${h(T(c.home).abbr)} <b class="num">${c.live && c.live.home_pts != null ? c.live.home_pts : ""}</b></span><span class="lc-bar"><i style="flex:${pa_};background:${a_}"></i><i style="flex:${c.win_home};background:${h_}"></i></span><span class="num lc-p" title="Chances before tip-off; open the game for live projections">${pct(pa_)}-${pct(c.win_home)} ${lv != null ? "live" : "pre-game"}</span></a>`; }).join("") : `${ghost}<p class="lc-s">Live chances for every game appear here at tip-off.</p>`}</section>`;
 let w7 = "";
 { const rc = acc.recent || [], ld = rc.reduce((m, r) => r.day > m ? r.day : m, ""), cut = ld ? new Date(new Date(ld + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) w7 = ` · last 7 days <b class="num">${w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length}/${w.length}</b>`; }
@@ -262,7 +262,48 @@ let pk = Math.pow(q, r), cdf = pk;
 for (let i = 0; i < k - 1; i++) { pk *= (i + r) / (i + 1) * (1 - q); cdf += pk; }
 return Math.max(0, 1 - cdf);
 }
+const ORD = n => { const v = n % 100, sf = (v >= 11 && v <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"); return n === 1 ? "most" : n + sf + "-most"; };
+const POSW = { G: "guards", F: "forwards", C: "centres" };
+function ctxLine(c, opp) {
+if (!c || !(c.l5 || []).length) return "";
+return `<div class="ctx">last 5: <b class="num">${c.l5.join(" ")}</b>${c.szn != null ? ` · season <b class="num">${fx(c.szn, 1)}</b>` : ""}${c.vs && opp ? ` · vs ${h(opp)} <b class="num">${fx(c.vs[0], 0)}</b> (${c.vs[1]})` : ""}</div>`;
+}
+function dvpLine(p, opp) {
+const k = String(p.pos || "")[0], d = (T(opp).def_vs_pos || {})[k];
+if (!d || d.rank == null) return "";
+return `<div class="ctx">${h(opp)} allow the ${d.rank === 1 ? "most" : ORD(d.rank)} points to ${POSW[k]}</div>`;
+}
+function withoutNote(g) {
+const rows = [];
+for (const side of ["away", "home"]) for (const w of ((g.without || {})[side] || [])) {
+const m = (w.mates || []).slice(0, 3);
+if (m.length) rows.push(`Without <b>${h(w.out)}</b>: ${m.map((x, i) => `${h(x.name)} <b class="num">${fx(x.pts, 1)}</b>${i ? "" : " pts"} (${x.n}${i ? "" : " games"})`).join(", ")}`);
+}
+return rows.length ? `<div class="wo">${rows.map(r => `<p>${r}</p>`).join("")}</div>` : "";
+}
+function erf(x) { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
+const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
+console.assert(Math.abs(Phi(0) - 0.5) < 1e-6 && Math.abs(Phi(1.96) - 0.975) < 1e-3, "Phi check");
+const LIVEWP = {};
+function wpNow(m, lead, secs) { const r = secs / 2880; return r <= 0 ? (lead > 0 ? 1 : lead < 0 ? 0 : 0.5) : Phi((lead + m * r) / (18.2 * Math.sqrt(r))); }
+function wpRecord(g, lg) {
+const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), c = (mm || 0) * 60 + (ss || 0);
+const ot = lg.period > 4, secs = lg.final ? 0 : ot ? c : (4 - lg.period) * 720 + c, el = ot ? 2880 + 300 - c : lg.period * 720 - c;
+const p = wpNow((g.est || {}).margin || 0, lg.home.pts - lg.away.pts, secs), a = LIVEWP[g.id] = LIVEWP[g.id] || [];
+if (!a.length || a[a.length - 1][0] !== el) a.push([Math.max(0, el), p]);
+return p;
+}
+function wpChart(g) {
+const a = LIVEWP[g.id] || []; if (!a.length) return "";
+const W = 520, H = 120, mx = Math.max(2880, a[a.length - 1][0]), X = t => 8 + t / mx * (W - 16), Y = p => 8 + (1 - p) * (H - 16), last = a[a.length - 1][1];
+const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5;
+const pts = a.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
+return `<div class="wp"><div class="wp-n"><span class="num wp-big" style="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span></div>
+<svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg></div>`;
+}
 function livePanel(g, lg) {
+wpRecord(g, lg);
 const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
 const el = lg.period <= 4 ? (lg.period - 1) * 12 + (12 - clk) : 48 + (5 - clk);
 const left = lg.final ? 0 : lg.period <= 4 ? Math.max(0, 48 - el) / 48 : Math.max(0, 5 - (5 - clk)) / 48;
@@ -275,7 +316,7 @@ const tgt = Math.max(5 * Math.ceil((c.pts + 1) / 5), 5 * Math.round(f("pts") / 5
 const pr = nbAtLeast(tgt - c.pts, (p.pts / Math.max(p.min, 1)) * rem, (p.disp || {}).pts);
 return `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td><td class="n hl">${fx(f("pts"), 0)}</td><td class="n">${fx(f("reb"), 0)}</td><td class="n">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
 }).join("");
-return `<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then projected final from each player's rate and his share of the minutes left. Updates every 45 seconds.</p></div></div>
+return `${wpChart(g)}<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then projected final from each player's rate and his share of the minutes left. Updates every 45 seconds.</p></div></div>
 <div class="tscroll"><table><tr><th>Player</th><th class="n">Now (P-R-A)</th><th class="n">Pts</th><th class="n">Reb</th><th class="n">Ast</th><th class="n">Chance</th></tr>${rows}</table></div>`;
 }
 async function liveTickGame(g) {
@@ -291,10 +332,10 @@ if (lg.final) stopLive();
 const fold = (title, html) => html ? `<details class="howto"><summary>${title}</summary>${html.replace(/<h2[^>]*>.*?<\/h2>/s, "")}</details>` : "";
 function topPlayers(g) {
 const sec = (side, ab) => {
-const r = (g.players[side] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= 0.5)).sort((a, b) => b.pts - a.pts).slice(0, 3);
-return `<div class="panel"><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3><ul class="spots">${r.map(p => `<li><div class="sh"><span>${plink(p.id, p.name)}</span><span class="num"><span class="pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></span></div></li>`).join("")}</ul></div>`;
+const r = (g.players[side] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= 0.5)).sort((a, b) => b.pts - a.pts).slice(0, 3), opp = ab === g.home.abbr ? g.away.abbr : g.home.abbr;
+return `<div class="panel"><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3><ul class="spots">${r.map(p => `<li><div class="sh"><span>${plink(p.id, p.name)}</span><span class="num"><span class="pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></span></div>${ctxLine(p.ctx, opp)}${dvpLine(p, opp)}</li>`).join("")}</ul></div>`;
 };
-return g.players ? `<section class="section"><h2>Top projections <span class="sub">small figures: the likely range</span></h2><div class="grid2">${sec("away", g.away.abbr)}${sec("home", g.home.abbr)}</div></section>` : "";
+return g.players ? `<section class="section"><h2>Top projections <span class="sub">small figures: the likely range</span></h2><div class="grid2">${sec("away", g.away.abbr)}${sec("home", g.home.abbr)}</div>${withoutNote(g)}</section>` : "";
 }
 async function game(id) {
 const g = await get(`game/${id}.json`);
