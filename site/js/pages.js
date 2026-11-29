@@ -40,7 +40,7 @@ return `<a class="gm" href="#/game/${h(c.id)}" style="--ga:${teamInk(c.away)};--
 <div class="split"><span style="width:${pa * 100}%;background:${teamInk(c.away)}"></span><span style="width:${ph * 100}%;background:${teamInk(c.home)}"></span></div>
 ${c.story ? `<p class="story2">${h(c.story)}</p>` : (c.tags && c.tags.length ? `<p class="story2">${h(c.tags.map(t => t.label).join(" · "))}</p>` : "")}</a>`;
 }
-const tipTime = iso => (iso ? new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }) : "");
+const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${d.toLocaleDateString("en-GB", { weekday: "short" })} ${t}` : t; };
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
 async function home() {
 const [sch, acc, par, pl] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("parlay.json").catch(() => ({})), get("players.json").catch(() => [])]);
@@ -70,7 +70,10 @@ const liveStrip = inPlay.length ? `<a class="tn-live" data-live href="#/game/${h
 let w7 = "";
 { const rc = acc.recent || [], ld = rc.reduce((m, r) => r.day > m ? r.day : m, ""), cut = ld ? new Date(new Date(ld + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) w7 = ` · last 7 days <b class="num">${w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length}/${w.length}</b>`; }
-const rec = live ? `<a class="tn-rec" data-record href="#/accuracy">Our calls: <b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> (${pct(live.hit)}) this season${w7} → Track record</a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
+let calHtml = "";
+{ const cal = live && live.calibration || [], bk = [[0, .65], [.65, .8], [.8, 2]].map(([lo, hi]) => { const q = cal.filter(x => x.p >= lo && x.p < hi), n = q.reduce((m, x) => m + x.n, 0); return n ? { p: q.reduce((m, x) => m + x.p * x.n, 0) / n, w: q.reduce((m, x) => m + x.hit * x.n, 0) / n, n } : null; }).filter(Boolean);
+if (bk.length) calHtml = `<p class="rs-cal">${bk.map(b => `<span><i class="dot"></i>said <b class="num">${pct(b.p)}</b> → won <b class="num">${pct(b.w)}</b></span>`).join("")}</p>`; }
+const rec = live ? `<a class="tn-rec" data-record href="#/accuracy"><span class="rs-k">Our record, scored after the buzzer</span><span class="rs-v"><b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> <span>(${pct(live.hit)}) this season${w7}</span></span>${calHtml}<span class="rs-go">Track record →</span></a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
 const story = sl.length ? `<ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul>` : "";
 const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
 <h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p>${rec}</div><div class="side">${liveStrip}${story}</div></section>`;
@@ -83,8 +86,10 @@ const hw = c.home_pts > c.away_pts;
 return `<a class="row" href="#/game/${h(c.id)}">${mono(hw ? c.home : c.away, "sm")}<span class="grow"><b>${h(T(c.away).short)} ${c.away_pts}</b> <span class="muted">at</span> <b>${h(T(c.home).short)} ${c.home_pts}</b></span>
 <span class="muted">${c.kind === "frozen" ? "Estimate" : "Check"}</span><span class="val ${c.hit ? "ok-t" : "bad-t"}">${c.hit ? "✓" : "✗"}</span></a>`; }).join("")}</div></div>` : "";
 const ids = new Set(tonight.map(c => c.id));
-const top = (pl || []).filter(p => p.next_pts != null && ids.has(p.next_game)).sort((a, b) => b.next_pts - a.next_pts).slice(0, 8);
-const topHtml = top.length ? `<div><h2 style="font-size:28px;margin:0">Players to watch</h2><div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="val num">${fx(p.next_pts, 1)}</span><span class="muted">pts</span></a>`).join("")}</div></div>` : "";
+const top = [];
+tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"].forEach(sd => (g.players[sd] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= .5) && p.pts != null).forEach(p => top.push({ ...p, team: g[sd].abbr }))); });
+top.sort((a, b) => b.pts - a.pts); top.length = Math.min(top.length, 8);
+const topHtml = top.length ? `<div><h2 style="font-size:28px;margin:0">Players to watch <span class="sub">tonight's projections</span></h2><div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="num pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="num pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="num pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></a>`).join("")}</div></div>` : "";
 app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
 }
 /* ---------------------------------------------------------------- games */
@@ -345,7 +350,7 @@ ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_marg
 <details class="more"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span style="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
 <p class="sub small" style="margin-top:10px">Base ${fx(e.base.total, 0)} · rest, travel and injuries ${sgn(e.physical.total)} · mood and motivation ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></details></div></section>
 ${topPlayers(g)}
-<section class="section"><div class="panel"><h3>Why</h3><ul class="why">${g.reasoning.map(r => `<li>${h(r)}</li>`).join("")}</ul></div></section>
+<section class="section"><div class="panel"><h3>Why</h3><ul class="why">${g.reasoning.map(r => `<li>${h(r.replace(/, in a game of about \d+ points\./, ", before tonight's adjustments."))}</li>`).join("")}</ul></div></section>
 ${fold("Simulations: how tonight could play out", simSection(g))}
 ${gameBuilder(g)}
 <details class="howto"><summary>How the number was built: base, rest and travel, mood</summary><section class="section"><h2>How the number was built <span class="sub">points on the margin</span></h2><div class="panel">${buildRows(g)}
@@ -539,6 +544,7 @@ const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOStri
 if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length, miss = w.reduce((s_, r) => s_ + Math.abs(r.margin - (r.home_pts - r.away_pts)), 0) / w.length;
 wk7 = `<section class="rec-tiles" style="margin-top:10px"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
 app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
+${a.live && a.live.brier != null && a.live.brier_base != null ? `<p class="sublede" style="color:var(--text)"><b>How big is the edge?</b> Our win chances ${a.live.brier < a.live.brier_base ? "beat" : "do not beat"} plain season averages${a.live.brier < a.live.brier_base ? ", but only slightly" : ""}: Brier ${fx(a.live.brier, 3)} vs ${fx(a.live.brier_base, 3)} (lower is better).</p>` : ""}
 <p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
 <section class="rec-tiles">
 <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="v" style="font-size:30px;line-height:1.15">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
