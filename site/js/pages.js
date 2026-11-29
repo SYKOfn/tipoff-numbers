@@ -27,6 +27,20 @@ function tnLeg(l) {
     <p class="what">${h(legDesc(l))}</p>${l.story ? `<p class="why">${h(l.story)}</p>` : ""}${l.alert ? `<p class="alert">⚠ ${h(l.alert)}</p>` : ""}${l.swap ? `<p class="swap">Suggested swap: <b>${h(l.swap.desc)}</b> · ${h(l.swap.matchup || "")} · ${pct(l.swap.p)} chance · take at ${fx(l.swap.min_odds || 1.05 / l.swap.p, 2)}+</p>` : ""}</div>
     <div class="take"><p class="k">Take at</p><p class="v num">${fx(1.05 / p, 2)}+</p><p class="s num">${pct(p)} chance</p></div>${addBtn(l)}</li>`;
 }
+// the two team colours for a split; if they are too close, home uses its alternate
+function teamCols(A, H) {
+  const q = c => parseInt(c.slice(1), 16), x = T(A).color || "#555", y = T(H).color || "#555", a = q(x), b = q(y);
+  const d = Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255));
+  return [x, d < 120 ? (T(H).alt || "#006BB6") : y];
+}
+function gameStrip(c) {
+  const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph, [cA, cH] = teamCols(c.away, c.home);
+  const mid = done ? `<span class="gh-score num">${c.away_pts}<span>–</span>${c.home_pts}</span><span class="gh-sub">Final</span>`
+    : `<span class="gh-score num">${c.live ? "Live" : tipTime(c.tip)}</span>${c.live && c.live.home_pts != null ? `<span class="gh-sub">${c.live.away_pts}-${c.live.home_pts}</span>` : ""}`;
+  return `<a class="gm2" href="#/game/${h(c.id)}"><div class="gh-split"><div class="gs a" style="flex:${Math.max(pa, .3)};background:${cA};color:${monoText(cA)}"><b>${h(T(c.away).short)}</b><span class="gpc">${pct(pa)}</span></div>
+    <div class="gs b" style="flex:${Math.max(ph, .3)};background:${cH};color:${monoText(cH)}"><b>${h(T(c.home).short)}</b><span class="gpc">${pct(ph)}</span></div></div>
+    <div class="gh-bar"><div class="gh-mid">${mid}</div>${!done && c.total != null ? `<div class="proj">${h(T(c.margin >= 0 ? c.home : c.away).abbr)} by ${fx(Math.abs(c.margin), 0)} · total <b class="num">${fx(c.total, 0)}</b></div>` : ""}</div></a>`;
+}
 function gameCard(c) {
   const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph;
   const ln = Math.abs(c.margin) < 1 ? "Even" : `${T(c.margin >= 0 ? c.home : c.away).abbr} by ${fx(Math.abs(c.margin), 0)}`;
@@ -77,10 +91,8 @@ async function home() {
   const live = acc.live && acc.live.n ? acc.live : null;
 
   // hero
-  const heroTitle = locked ? "Tonight's picks<br>are in." : t && t.locked === false ? "Tonight's picks<br>are on the way." : "Tonight in<br>the NBA.";
-  const heroText = locked ? `Chosen once by the full model${t.locked_at ? ` at ${tipTime(t.locked_at)}` : ""}, three hours before the first tip-off, after the main injury news. Locked now: they will not change.`
-    : t && t.locked === false ? `The full model picks tonight's tickets once, at ${tipTime(t.lock_at)}, three hours before the first tip-off, when the main injury news is in. Until then, the games and prices below keep updating.`
-    : "Win chances, scores and player projections for every game, from team and player ratings, rest, travel, who is missing and a measured psychological layer.";
+  const heroTitle = "Tonight in<br>the NBA.";
+  const heroText = "Win chances, scores and player projections for every game, from team and player ratings, rest, travel, who is missing and a measured psychological layer.";
   const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}</p>
     <h1>${heroTitle}</h1><p class="sublede">${heroText}</p></div>
     <div class="tiles"><div class="tile"><p class="k">First tip-off</p><p class="v num">${first ? tipTime(first) : "–"}</p></div>
@@ -127,7 +139,7 @@ async function home() {
 
   // games
   const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"><div class="hd"><h2 id="gmh">Tonight's games</h2><a href="#/games">All games and estimates</a></div>
-      <div class="gm-grid">${tonight.map(gameCard).join("")}</div></section>` : "";
+      <div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
 
   // last night + players to watch
   const lastDay = sch.results.length ? sch.results[0].day : null;
@@ -140,7 +152,7 @@ async function home() {
   const top = (pl || []).filter(p => p.next_pts != null && ids.has(p.next_game)).sort((a, b) => b.next_pts - a.next_pts).slice(0, 8);
   const topHtml = top.length ? `<div><h2 style="font-size:28px;margin:0">Players to watch</h2><div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="val num">${fx(p.next_pts, 1)}</span><span class="muted">pts</span></a>`).join("")}</div></div>` : "";
 
-  app.innerHTML = `<div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div>`;
+  app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
   tickClocks();
   const vm = document.getElementById("vbmore");
   if (vm) vm.onclick = () => { document.getElementById("vbrest").hidden = false; vm.remove(); };
@@ -409,9 +421,8 @@ async function game(id) {
     : g.live ? `<div class="gh-score num">${g.live.away_pts ?? 0}<span>–</span>${g.live.home_pts ?? 0}</div><p class="gh-sub live">${h(g.live.detail || "Live")}</p>`
     : `<div class="gh-score num">${tipTime(g.tip)}</div><p class="gh-sub">${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(g.tip)) : day(g.day)}</p>`;
   const pa = 1 - e.win_home;
-  const dist = (x, y) => { const q = c => parseInt(c.slice(1), 16), a = q(x), b = q(y); return Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255)); };
-  const cA = T(A).color || "#555", cH = dist(cA, T(H).color || "#555") < 120 ? (T(H).alt || "#006BB6") : (T(H).color || "#555");
-  app.innerHTML = `<div class="gp"><section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
+  const [cA, cH] = teamCols(A, H);
+  app.innerHTML = `<div class="gp" style="--ca:${cA};--ch:${cH}"><section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
     <p class="gh-meta"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
     <div class="gh-split"><div class="gs a" style="flex:${pa};background:${cA};color:${monoText(cA)}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="gpc">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
       <div class="gs b" style="flex:${e.win_home};background:${cH};color:${monoText(cH)}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="gpc">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
