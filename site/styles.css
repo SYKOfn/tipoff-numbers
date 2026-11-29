@@ -10,3 +10,4 @@
 .rot{overflow-x:auto}.rot-r{display:flex;align-items:center;gap:8px}.rot-n{flex:0 0 150px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rot-g i{display:block}.rot-g{flex:1;display:grid;grid-template-columns:repeat(48,1fr);gap:1px;height:22px}.rot-g i.q{margin-left:3px}@media(max-width:600px){.rot-n{flex-basis:100px}}
 .ctx .num{display:inline;float:none}
 .hw-spot span{color:#4a3b28}
+.live-card.idle{padding:8px 14px;font-size:14px}

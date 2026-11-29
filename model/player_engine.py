@@ -406,7 +406,7 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                     else f"Without today's missing teammates he has scored {abs(v) * 10:.0f}% {'more' if v > 0 else 'less'} than projected (shrunk for sample size)." if k == "without"
                     else "Second night of a back-to-back." if k == "b2b" else "")
                 se = pe.get("pts", {}).get("se", {}).get(k)
-                label = ("Hot hand" if v > 0 else "Cold hand") if k == "hot" else P.FACTORS[k][1]
+                label = ("Hot streak" if v > 0 else "Cold streak") if k == "hot" else P.FACTORS[k][1]
                 spots.append({"key": k, "layer": P.FACTORS[k][0], "label": label, "text": txt,
                               "pct": round(100 * c * v, 1), "evidence": P.eff_mod.evidence(c, se) if se else "none"})
             if five:
