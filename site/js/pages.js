@@ -23,7 +23,8 @@ function gameStrip(c) {
 const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph, [cA, cH] = teamCols(c.away, c.home);
 const mid = done ? `<span class="gh-score num">${c.away_pts}<span>–</span>${c.home_pts}</span><span class="gh-sub">Final</span>`
 : `<span class="gh-score num">${c.live ? "Live" : tipTime(c.tip)}</span>${c.live && c.live.home_pts != null ? `<span class="gh-sub">${c.live.away_pts}-${c.live.home_pts}</span>` : ""}`;
-return `<a class="gm2" href="#/game/${h(c.id)}"><div class="gh-split"><div class="gs a" style="flex:${Math.max(pa, .3)};background:${cA};color:${monoText(cA)}"><b>${h(T(c.away).short)}</b><span class="gpc">${pct(pa)}</span></div>
+const isLive = !done && (c.live || Date.parse(c.tip) <= Date.now());
+return `<a class="gm2" href="#/game/${h(c.id)}">${isLive ? `<span class="live-badge">LIVE</span>` : ""}<div class="gh-split"><div class="gs a" style="flex:${Math.max(pa, .3)};background:${cA};color:${monoText(cA)}"><b>${h(T(c.away).short)}</b><span class="gpc">${pct(pa)}</span></div>
 <div class="gs b" style="flex:${Math.max(ph, .3)};background:${cH};color:${monoText(cH)}"><b>${h(T(c.home).short)}</b><span class="gpc">${pct(ph)}</span></div></div>
 <div class="gh-bar"><div class="gh-mid">${mid}</div>${!done && c.total != null ? `<div class="proj">${h(T(c.margin >= 0 ? c.home : c.away).abbr)} by ${fx(Math.abs(c.margin), 0)} · total <b class="num">${fx(c.total, 0)}</b></div>` : ""}</div></a>`;
 }
@@ -66,10 +67,13 @@ else { const ht = [...tonight].sort((x, y) => y.total - x.total)[0]; sl.push([ht
 const now = Date.now();
 const inPlay = tonight.filter(c => c.home_pts == null && (c.live || Date.parse(c.tip) <= now));
 const liveStrip = inPlay.length ? `<a class="tn-live" data-live href="#/game/${h(inPlay[0].id)}"><b>Live now</b> ${h(T(inPlay[0].away).short)} at ${h(T(inPlay[0].home).short)}${inPlay.length > 1 ? ` and ${inPlay.length - 1} more` : ""}: live projections</a>` : "";
-const rec = live ? `<a class="tn-rec" data-record href="#/accuracy">Our calls: <b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> this season</a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
+let w7 = "";
+{ const rc = acc.recent || [], ld = rc.reduce((m, r) => r.day > m ? r.day : m, ""), cut = ld ? new Date(new Date(ld + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
+if (w.length) w7 = ` · last 7 days <b class="num">${w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length}/${w.length}</b>`; }
+const rec = live ? `<a class="tn-rec" data-record href="#/accuracy">Our calls: <b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> (${pct(live.hit)}) this season${w7} → Track record</a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
 const story = sl.length ? `<ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul>` : "";
 const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
-<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p></div>${rec}${liveStrip}${story}</section>`;
+<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p>${rec}</div><div class="side">${liveStrip}${story}</div></section>`;
 const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"><div class="hd"><h2 id="gmh">Tonight's games</h2><a href="#/games">All games and estimates</a></div>
 <div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
 const lastDay = sch.results.length ? sch.results[0].day : null;
@@ -543,9 +547,9 @@ app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="t
 <div class="tile"><p class="k">Player points miss</p><p class="v num">${a.players && a.players.track ? fx(a.players.track.mae_pts, 2) : "–"}</p><p class="s">${a.players && a.players.track ? `vs ${fx(a.players.track.mae_pts_base, 2)} for season averages` : ""}</p></div>
 </section>${wk7}</div>
 <div class="wrap">${demoBanner()}
-<details class="howto" style="margin-bottom:14px" open><summary>Live record in detail: the number that counts</summary>
+<div style="margin-bottom:14px">
 ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estimates frozen at tip-off with only what was known before the game, never changed afterwards.${a.live.n < 150 ? ` With only ${a.live.n} games, luck dominates: any method, even plain averages, can look better or worse than it really is. Judge it after a few hundred games.` : ""}`, a.live.calibration) : `<section><h2>Live record: the number that counts</h2><p class="note">No frozen estimates have been scored yet. The record starts with the first games after the site went live (9 November 2026); nothing is ever added afterwards. Everything below is research: made after the fact and, for the player-based checks, knowing who actually played, so it runs a little better than live estimates can.</p></section>`}
-</details>
+</div>
 <details class="howto" style="margin-bottom:14px"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>

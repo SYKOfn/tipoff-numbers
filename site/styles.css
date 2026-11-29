@@ -1191,3 +1191,22 @@ a[href]:not([class]), a.pc-name, td a, li a, .sub a { display: inline-flex; alig
 .spots .num { display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: flex-end; }
 .pst { white-space: nowrap; }
 .pst .rg { margin-left: 4px; }
+
+/* --- review fixes */
+*, *::before, *::after { font-stretch: normal !important; font-synthesis: none; }
+.tn-hero h1 + .sub, .tn-hero h1 + p.sub { margin-top: 12px; }
+.tn-hero .lead .sub.small { margin: 12px 0 4px; }
+.gp details.howto { border: 1px solid rgba(27,18,9,.14) !important; border-radius: 14px !important; overflow: hidden; background: #FFFDF8; }
+.gp .hw-card, .gp .hw-deep { border-radius: 14px; overflow: hidden; border-left: 1px solid rgba(27,18,9,.14); }
+.gm2 { position: relative; }
+.live-badge { position: absolute; top: 8px; left: 8px; z-index: 2; background: #ff5a4f; color: #fff; font: 700 12px/1 "Oswald", sans-serif; letter-spacing: .1em; padding: 5px 8px; border-radius: 4px; }
+.tn-rec b { margin: 0 .25em; }
+@media (min-width: 901px) {
+ .tn-hero { flex-wrap: nowrap; align-items: flex-start; padding-top: 36px; padding-bottom: 20px !important; gap: 48px; }
+ .tn-hero .lead { flex: 1 1 50%; }
+ .tn-hero .side { flex: 1 1 50%; min-width: 0; padding-top: 18px; }
+ .tn-hero .sublede { margin-top: 12px; }
+ .tn-hero .side .tn-story a:first-child { border-top: 0; }
+}
+@media (max-width: 900px) { .tn-hero .side { width: 100%; } }
+.tn-rec { display: block !important; line-height: 1.45; padding: 10px 0; } .tn-rec b { margin: 0 .1em; }

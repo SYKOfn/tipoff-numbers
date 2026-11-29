@@ -33,7 +33,7 @@ const ids = new Set(LS.get("tipoff.pick." + slipDay(), []));
 document.querySelectorAll("[data-add]").forEach(b => { const on = ids.has(b.dataset.add); b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("on", on); b.title = on ? "In your ticket (tap to remove)" : "Add to your ticket"; });
 }
 const singleOnly = l => l && l.kind === "prop" && l.stat === "pra";
-const addBtn = (l, label = "") => singleOnly(l) ? `<span class="single-tag" title="Winamax only takes points + rebounds + assists as a bet on its own, never inside a combiné">single bet</span>` : `<button type="button" class="addleg" data-add="${h(l.id)}"${l._synthetic ? ` data-leg="${h(JSON.stringify(l))}"` : ""} aria-pressed="false" aria-label="Add ${h(legDesc(l))} to your ticket"><span class="plus">+</span><span class="tick">✓</span>${label}</button>`;
+const addBtn = () => "";
 function propLeg(pid, name, team, game, tip, opp, home, stat, line, over) {
 return { id: `x${pid}_${stat}_${line}`, _synthetic: true, game, kind: "prop", player: pid, player_name: name, team, stat, line, side: "over", p: over,
 fair: +(1 / over).toFixed(2), min_odds: +(1.05 / over).toFixed(2), tip, matchup: home ? `${opp} at ${team}` : `${team} at ${opp}` };
@@ -143,7 +143,7 @@ const tonight = firstDay ? list.filter(p => p.next_tip && !p.out && p.next_pts !
 const mode = location.hash.includes("/all") || !tonight.length ? "all" : "tonight";
 const teamsTonight = [...new Set(tonight.map(p => p.team))].sort((a, b) => T(a).short.localeCompare(T(b).short));
 app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">${mode === "tonight" ? `${tonight.length} players in tonight's games` : "Every player this season"}</p><h1>Players</h1>
-<p class="sublede">${mode === "tonight" ? "Tonight's projections and each player's likeliest overs. Tap + to add a line to your ticket." : "Per-game numbers, shooting efficiency, usage and the projection for each player's next game."}</p></div></section>
+<p class="sublede">${mode === "tonight" ? "Tonight's projections and each player's likeliest overs." : "Per-game numbers, shooting efficiency, usage and the projection for each player's next game."}</p></div></section>
 <nav class="daytabs" aria-label="View"><a href="#/players" aria-current="${mode === "tonight" ? "page" : "false"}">Tonight</a><a href="#/players/all" aria-current="${mode === "all" ? "page" : "false"}">All players</a></nav>
 <div id="pview" style="margin-top:24px"></div></div>`;
 if (mode === "all") { allPlayersTable(list); return; }

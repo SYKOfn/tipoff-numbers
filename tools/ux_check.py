@@ -9,7 +9,7 @@ BASE_BYTES = 303305  # raw JS+CSS bytes of site/js/*.js + styles.css
 BUDGET = int(BASE_BYTES * 0.8)
 
 TEXT = """() => {
-  const fams = {}, small = [];
+  const fams = {}, small = [], wide = new Set();
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; n = w.nextNode();) {
     if (!n.nodeValue.trim()) continue;
@@ -19,10 +19,12 @@ TEXT = """() => {
     if (e.closest('details:not([open])') && !e.closest('summary')) continue;
     const f = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
     fams[f] = (fams[f] || 0) + 1;
+    if (cs.fontStretch !== '100%' && cs.fontStretch !== 'normal') wide.add(cs.fontStretch);
     const s = parseFloat(cs.fontSize);
     if (s < 12) small.push(e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + s + 'px');
   }
-  return {fams, small: small.slice(0, 4), nsmall: small.length};
+  const loaded = [...document.fonts].filter(x => x.status === 'loaded').map(x => x.family.replace(/["']/g, ''));
+  return {fams, small: small.slice(0, 4), nsmall: small.length, wide: [...wide], loaded};
 }"""
 SECTIONS = """() => {
   // visible top-level blocks of the page: sections and open <details>, none inside a closed <details>
@@ -79,6 +81,10 @@ def main(argv):
                 fams = set(t["fams"])
                 if len(fams) > 2 or not fams <= {"Oswald", "Inter"}:
                     res["fonts"].append(f"{size} {h}: {sorted(fams)}")
+                if t["wide"]:
+                    res["fonts"].append(f"{size} {h}: font-stretch {t['wide']}")
+                if t["loaded"] and not {"Oswald", "Inter"} <= set(t["loaded"]):
+                    res["fonts"].append(f"{size} {h}: web fonts not loaded {t['loaded']}")
                 if t["nsmall"]:
                     res["min text"].append(f"{size} {h}: {t['nsmall']}x {t['small'][0]}")
                 if h.startswith("#/game"):
