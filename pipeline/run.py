@@ -120,6 +120,10 @@ def main(demo=False, now=None, collect_data=True):
     if not collect_data:
         pass
     elif demo:
+        # Nov 2026: a demo run in a working copy wrote its simulated league into the real history and it reached the
+        # live site. Demo runs belong in CI (a fresh checkout) or a throwaway clone only.
+        if not os.environ.get("CI") and os.environ.get("TIPOFF_DEMO_OK") != "1":
+            raise SystemExit("demo refused: it overwrites data/history. Run it in a throwaway clone with TIPOFF_DEMO_OK=1.")
         from . import demo as demo_mod
         print("demo:", demo_mod.generate(today))
     else:
