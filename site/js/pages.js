@@ -177,9 +177,15 @@ ${respRow("On a back-to-back", m.b2b, "second night")}${respRow("Revenge games",
 ${t.upcoming.length ? `<section class="section"><h2>Next games</h2><div class="cards">${t.upcoming.map(fcard).join("")}</div></section>` : ""}
 ${t.results.length ? `<section class="section"><h2>Recent results</h2><div class="cards">${t.results.map(fcard).join("")}</div></section>` : ""}
 ${teamExtras(t)}
+${rotChart(t)}
 <section class="section"><h2>Players <span class="sub">this season</span></h2>${teamPlayers(t)}</section>
 <section class="section grid2"><div><h2>Rotation share</h2>${roster}</div><div><h2 class="body">Injury list</h2><div class="panel">${inj}</div></div></section>
 </div>`;
+}
+function rotChart(t) {
+const r = t.rot; if (!r || !(r.players || []).length || !r.grid) return "";
+const col = readable(t.color);
+return `<section class="section"><h2>Who plays when <span class="sub">last ${r.games} games</span></h2><div class="rot"><div class="rot-in">${r.players.map((p, i) => `<div class="rot-r"><span class="rot-n">${h(p.name)} <b class="num">${fx(p.min, 0)}</b></span><span class="rot-g">${(r.grid[i] || []).map((v, k) => `<i style="background:${col};opacity:${(0.06 + 0.94 * Math.max(0, Math.min(1, v))).toFixed(2)}"${k && k % 12 === 0 ? ' class="q"' : ""}></i>`).join("")}</span></div>`).join("")}</div></div><p class="sub small">Each cell is one minute of the game; darker means he is on the floor more often. Lines mark the quarters.</p></section>`;
 }
 function teamPlayers(t) {
 const ps = (t.players || []).filter(p => p.gp > 0);
