@@ -718,7 +718,7 @@ def main(demo=False, now=None, collect_data=True):
                     g["odds"] = od
                 pre2.append((g, pay))
             full_menu = any((g.get("offers") or {}).get("offers") for g, _ in pre2)
-            bet_book = oddsapi.env("ODDS_API_BET_BOOK", "winamax_fr") if (oddsapi.key() and full_menu) else None
+            bet_book = oddsapi.env("ODDS_API_BET_BOOK", "") or None if (oddsapi.key() and full_menu) else None
             alt = oddsapi.alt_latest() if oddsapi.key() else {}  # the books' "X+" prices (ODDS_API_ALT=1)
             team_ = read_json(OVR / "ladder.json", {}) or {}  # the Ladder desk's choice for today, if any
             team_ = team_ if team_.get("day") == sday else None

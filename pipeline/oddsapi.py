@@ -150,7 +150,7 @@ def collect(upcoming, now=None):
     daily = max(daily, int((read_json(DATA / "settings.json", {}) or {}).get("odds_api_daily") or 0))
     # Up to 10 books cost the same credits. Extra books are price references only (owner, Nov 2026: where does each bet
     # pay best?): Betfair Exchange and Matchbook are exchanges near fair; the rest are EU books.
-    books = env("ODDS_API_BOOKS", "winamax_fr,pinnacle,betfair_ex_eu,matchbook,williamhill,unibet_eu,marathonbet,betsson,sport888")
+    books = env("ODDS_API_BOOKS", "pinnacle")  # predictions-only site (Nov 2026): Pinnacle is the only reference
     tips = sorted(datetime.fromisoformat(g["date"].replace("Z", "+00:00")) for g in upcoming if g.get("state") == "pre")
     soon = any(timedelta(0) <= t - now <= timedelta(minutes=75) for t in tips)
     last = datetime.fromisoformat(st["last_games"]) if st.get("last_games") else None
@@ -160,7 +160,7 @@ def collect(upcoming, now=None):
     if due and st["spent"] + 3 <= daily:
         data, used, remaining = _get("/odds", {"bookmakers": books, "markets": "h2h,spreads,totals", "oddsFormat": "decimal"})
         if isinstance(data, dict) and data.get("error") and books.count(",") > 1:  # an unknown book key: fall back
-            books = "winamax_fr,pinnacle"
+            books = "pinnacle"
             status["books"] = books
             data, used, remaining = _get("/odds", {"bookmakers": books, "markets": "h2h,spreads,totals", "oddsFormat": "decimal"})
         st["spent"] += used or 3
@@ -242,11 +242,11 @@ def collect(upcoming, now=None):
         cutoff = (now - timedelta(days=3)).isoformat()
         write_json(ALT_JSON, {k: v for k, v in alt.items() if v.get("at", "") >= cutoff})
     # the betting book's full menu (default Winamax): which markets it lists for each game, then every line it offers
-    book = env("ODDS_API_BET_BOOK", "winamax_fr")
+    book = env("ODDS_API_BET_BOOK", "")  # no betting book any more: its menu fetch (credits per game) is off
     offers = read_json(STATE / "book_offers.json", {}) or {}
     menus = st.setdefault("menus", {})
     taken = st.setdefault("offers_done", {})
-    for g in upcoming:
+    for g in (upcoming if book else []):
         gid = g["game_id"]
         if g.get("state") != "pre" or gid not in snap:
             continue
@@ -378,7 +378,7 @@ def attach(upcoming):
     for g in upcoming:
         if g["game_id"] in offers:
             g["offers"] = offers[g["game_id"]]
-    pref = [b.strip() for b in env("ODDS_API_BOOKS", "winamax_fr,pinnacle").split(",")]
+    pref = [b.strip() for b in env("ODDS_API_BOOKS", "pinnacle").split(",")]
     now = datetime.now(timezone.utc)
     for g in upcoming:
         s = snap.get(g["game_id"])
