@@ -20,6 +20,7 @@ from model import players as PM
 from model.features import Tracker
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
+from . import depth
 from . import health, ladder
 from . import espn
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_games, load_players, load_stints, read_json, write_json)
@@ -339,6 +340,13 @@ def main(demo=False, now=None, collect_data=True):
     except Exception as e:  # the panel is optional; never let it break a run
         health.note("matchup profiles", e)
         mu_prof = {}
+    try:  # content-depth lookups, once per run (pipeline/depth.py)
+        ep_d = player_pages.enrich(players, games)
+        ctx_idx = depth.ctx_index(ep_d, cur)
+        dvp = depth.def_vs_pos(ep_d, cur)
+    except Exception as e:
+        health.note("depth", e)
+        ep_d, ctx_idx, dvp = None, {}, {}
     for g in sorted(upcoming, key=lambda x: (x["date"], x["game_id"])):
         gid = str(g["game_id"])
         ahead = (date.fromisoformat(g["day"]) - today).days
@@ -425,6 +433,13 @@ def main(demo=False, now=None, collect_data=True):
         payload["style"] = {side: {"pace": c.style.pace_word(g[side])} for side in ("home", "away")}
         payload["made_at"] = now.isoformat()
         payload["players"] = proj_players
+        try:
+            for side, opp_ in (("home", g["away"]), ("away", g["home"])):
+                for x in proj_players.get(side, []):
+                    x["ctx"] = depth.player_ctx(ctx_idx, x["id"], opp_)
+            payload["without"] = {side: depth.without(ep_d, cur, g[side], ctx[side].get("missing_list")) for side in ("home", "away")}
+        except Exception as e:
+            health.note("depth ctx", f"{gid}: {e}")
         try:
             payload["matchup"] = MU.compare(proj_players, mu_prof)
         except Exception as e:
@@ -949,6 +964,13 @@ def main(demo=False, now=None, collect_data=True):
                                        "proj": {k: pl.get(k) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra")},
                                        "lines": pl.get("lines"), "spots": pl.get("spots", [])}
     pindex, ppages = player_pages.build(players, games, cur, plogs, next_proj, pt, notes, c.ctxs)
+    try:
+        acc_ = depth.accuracy(ep_d, str(PRED / str(cur) / "*.json"))
+        for pid, page in ppages.items():
+            page["ctx"] = depth.player_ctx(ctx_idx, pid, (next_proj.get(pid) or {}).get("opp"))
+            page["acc"] = acc_.get(str(pid))
+    except Exception as e:
+        health.note("depth pages", e)
     (SITE / "player").mkdir(parents=True, exist_ok=True)
     for pid, page in ppages.items():
         write_json(SITE / "player" / f"{pid}.json", page)
@@ -990,7 +1012,7 @@ def main(demo=False, now=None, collect_data=True):
         f = tr.side({"day": today.isoformat(), "season": cur, "stype": 2, "home": ab, "game_id": "x"}, ab, ab, True)
         team_list.append({"abbr": ab, "name": t["name"], "short": t["short"], "conf": t["conf"], "div": t["div"],
                           "color": t["color"], "alt": t["alt"], "logo": t["logo"], "record": f["record"],
-                          "seed": seed_of.get(ab), "net": r1(net[ab]), "net_rank": net_rank[ab]})
+                          "seed": seed_of.get(ab), "net": r1(net[ab]), "net_rank": net_rank[ab], "def_vs_pos": dvp.get(ab)})
         tp = team_page(ab, t, f, tr, c, cur, net, off, dfn, net_rank, off_rank, def_rank,
                        seed_of, cards_up, cards_res, injuries, players, eff_table)
         tp["advanced"] = adv.get(ab)
