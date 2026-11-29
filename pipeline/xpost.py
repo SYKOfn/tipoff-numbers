@@ -17,7 +17,7 @@ from .xcard import card, team_split
 ET = ZoneInfo("America/New_York")
 STATE = ROOT / "data" / "state" / "x_posts.json"
 DRAFTS = ROOT / "data" / "state" / "x_drafts.jsonl"
-PAGE = ROOT / "site" / "x"
+PAGE = ROOT / "site" / "data" / "x"  # inside the folder the GitHub update saves (site/x made every save fail)
 CAP, NEWS_CAP, NIGHT_CAP = 16, 4, 3
 URL = "https://api.x.com/2/tweets"
 MEDIA = "https://api.x.com/2/media/upload"
