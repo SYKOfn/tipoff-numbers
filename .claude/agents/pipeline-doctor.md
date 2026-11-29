@@ -12,7 +12,7 @@ You keep the Tip-Off Numbers pipeline running. Repo /Users/josehiguerasellitri/t
 
 ## Diagnose
 1. Which step failed (from the run's jobs API or the owner's email).
-2. `site/data/checks_failed.json` / `checks.json` for safety-check failures; reproduce locally with `/tmp/tipoff_venv/bin/python -m pipeline.checks`.
+2. `site/data/checks_failed.json` / `checks.json` for safety-check failures; reproduce locally with `/Users/josehiguerasellitri/.venvs/tipoff/bin/python -m pipeline.checks`.
 3. Feed changes: the readers in `pipeline/espn.py` and `pipeline/oddsapi.py` are tested against saved real replies in `tests/`; fetch one live reply and compare.
 4. Reproduce with `python -m pipeline.run --no-collect` (stored data only) or `--demo` in a clean clone.
 

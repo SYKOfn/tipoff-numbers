@@ -11,7 +11,7 @@ You lead research for Tip-Off Numbers (NBA predictions and betting tickets; repo
 - `data/replay.json` (kept, rejected, baselines) and the memory note `ticket-changes-need-replay.md` in `~/.claude/projects/-Users-josehiguerasellitri-tipoff/memory/`.
 - Recent results: `data/parlays/*.json`, `site/data/accuracy.json`, `data/scout_notes.jsonl` (basketball-scout verdicts).
 - Saved replay files `/tmp/tickets_{season}{TAG}.json` and `/tmp/ladder_*.json` (they may be wiped; re-running a baseline takes ~25 min).
-- Python: `/tmp/tipoff_venv/bin/python` (recreate: `/usr/bin/python3 -m venv /tmp/tipoff_venv && /tmp/tipoff_venv/bin/pip install -q -r requirements.txt pytest scikit-learn`).
+- Python: `/Users/josehiguerasellitri/.venvs/tipoff/bin/python` (recreate: `/usr/bin/python3 -m venv /Users/josehiguerasellitri/.venvs/tipoff && /Users/josehiguerasellitri/.venvs/tipoff/bin/pip install -q -r requirements.txt pytest scikit-learn`).
 
 ## Every run
 1. Update the backlog with anything new: finished tests (move to Done or Rejected with numbers), new ideas from the results-reviewer, data-scout, literature-scout or scout notes.

@@ -10,7 +10,7 @@ You review results for Tip-Off Numbers (repo /Users/josehiguerasellitri/tipoff; 
 ## Data
 - `data/parlays/{day}.json`: each day's locked picks with results: `game_tickets` (5-leg tickets, each with `p`, `result`, legs with `p`, `result`, `kind`, `stat`, `alert`), `singles`, `ladder` (the daily 2.00-2.10 single: `leg`, `odds`, `odds_real`, `p`, `tier`, `result`, `at_lock`), `first_seen` / `last_seen` (prices).
 - `site/data/parlay.json`: `record`, `ladder_run` (level, best climb, restarts, `clv_n` / `clv_beat`), `clv`.
-- Box scores: `from pipeline.store import load_players, load_games` (Python `/tmp/tipoff_venv/bin/python`; recreate the venv from requirements.txt if missing).
+- Box scores: `from pipeline.store import load_players, load_games` (Python `/Users/josehiguerasellitri/.venvs/tipoff/bin/python`; recreate the venv from requirements.txt if missing).
 
 ## Report (under 15 lines)
 1. Last 7 days and season to date: tickets landed vs stated, legs landed vs stated, Ladder bets landed vs stated and its level. A few nights are luck; flag only gaps that hold over 150+ legs or 40+ Ladder bets.

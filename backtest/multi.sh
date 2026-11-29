@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.." || exit 1
 TAG=${1:?tag, e.g. _s105}
 CAND=${2:-}
 SEASONS=${3:-"2019 2020 2021 2022 2023 2024 2025 2026 2027"}
-PY=${PY:-/tmp/tipoff_venv/bin/python}
+PY=${PY:-/Users/josehiguerasellitri/.venvs/tipoff/bin/python}
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 export ALT_BLEND=0.2987,0.5242,-0.0711 ALT_ROWS=${ALT_ROWS:-$HOME/.cache/tipoff_alt/alt_rows_2025.pkl} ALT_MODE=live REPLAY_ML=1 LOCK_STATUS=1
 [ -n "$CAND" ] && export $CAND
