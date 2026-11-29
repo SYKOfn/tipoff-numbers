@@ -22,6 +22,18 @@ PLAYER_STATS = ["min", "pts", "reb", "ast", "fgm", "fga", "tpm", "tpa", "ftm", "
 PLAYER_COLS = ["game_id", "team", "player_id", "name", "pos", "jersey", "starter", "dnp_reason"] + PLAYER_STATS
 
 
+def _hist_files(prefix):
+    """History files for a prefix, plain or gzipped (past seasons are stored as .csv.gz); gz wins if both exist."""
+    fs = {}
+    for f in sorted(HIST.glob(prefix + "_*.csv")) + sorted(HIST.glob(prefix + "_*.csv.gz")):
+        fs[f.name.split(".csv")[0]] = f
+    return [fs[k] for k in sorted(fs)]
+
+
+def _season_of(f):
+    return int(f.name.split(".csv")[0].rsplit("_", 1)[1])
+
+
 def _read(path, cols):
     if path.exists() and path.stat().st_size > 0:
         df = pd.read_csv(path, dtype={"game_id": str, "player_id": str})
@@ -35,7 +47,7 @@ def _read(path, cols):
 def load_games(min_season=None):
     """Live seasons from games.csv plus older seasons kept in games_archive_<season>.csv (written once by
     the history backfill and never touched by the regular runs). min_season: drop older seasons."""
-    parts = [_read(f, GAME_COLS) for f in sorted(HIST.glob("games_archive_*.csv"))] + [_read(HIST / "games.csv", GAME_COLS)]
+    parts = [_read(f, GAME_COLS) for f in _hist_files("games_archive")] + [_read(HIST / "games.csv", GAME_COLS)]
     parts = [x for x in parts if len(x)]
     df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=GAME_COLS)
     if len(df):
@@ -50,7 +62,7 @@ def load_games(min_season=None):
 
 
 def archived_seasons():
-    return {int(f.stem.rsplit("_", 1)[1]) for f in HIST.glob("games_archive_*.csv")}
+    return {_season_of(f) for f in _hist_files("games_archive")}
 
 
 def save_games(df):
@@ -74,8 +86,8 @@ STINT_COLS = ["game_id", "period", "start", "dur", "h_pts", "a_pts", "home_ids",
 
 def load_stints(min_season=None):
     parts = []
-    for f in sorted(HIST.glob("stints_*.csv")):
-        s_ = int(f.stem.rsplit("_", 1)[1])
+    for f in _hist_files("stints"):
+        s_ = _season_of(f)
         if min_season is None or s_ >= min_season:
             parts.append(pd.read_csv(f, dtype={"game_id": str, "home_ids": str, "away_ids": str}))
     parts = [x for x in parts if len(x)]
@@ -85,6 +97,8 @@ def load_stints(min_season=None):
 def save_stints(df, season):
     HIST.mkdir(parents=True, exist_ok=True)
     df = df.drop_duplicates(["game_id", "period", "start"], keep="last").sort_values(["game_id", "period", "start"])
+    if (HIST / f"stints_{season}.csv.gz").exists():
+        return  # archived past season: never changes
     df[STINT_COLS].to_csv(HIST / f"stints_{season}.csv", index=False)
 
 
@@ -110,7 +124,7 @@ def save_events(df, season):
 
 def load_players():
     """Player lines, one file per season (old seasons never change, so the repository stays small)."""
-    parts = [_read(f, PLAYER_COLS) for f in sorted(HIST.glob("players_*.csv"))]
+    parts = [_read(f, PLAYER_COLS) for f in _hist_files("players")]
     if (HIST / "players.csv").exists():  # older single-file layout
         parts.append(_read(HIST / "players.csv", PLAYER_COLS))
     parts = [p for p in parts if len(p)]
@@ -129,6 +143,8 @@ def save_players(df):
     for s, part in df.groupby(season):
         if int(s) <= 0:
             continue  # a line whose game is unknown is not stored
+        if (HIST / f"players_{s}.csv.gz").exists():
+            continue  # archived past season: never changes
         part[PLAYER_COLS].to_csv(HIST / f"players_{s}.csv", index=False)
     old = HIST / "players.csv"
     if old.exists():

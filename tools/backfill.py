@@ -68,6 +68,8 @@ def events_for(season, gids, t0):
 
 def full(season, t0):
     arch = HIST / f"games_archive_{season}.csv"
+    if not arch.exists() and arch.with_name(arch.name + ".gz").exists():
+        arch = arch.with_name(arch.name + ".gz")
     games = pd.read_csv(arch, dtype={"game_id": str}) if arch.exists() else pd.DataFrame(columns=GAME_COLS)
     if not len(games):
         rows = []
