@@ -108,7 +108,7 @@ def messages(day_file, sent, short=None, level=None):
     return out
 
 
-DISCLAIMER = "\nStatistical estimate, not advice; most bets lose. 18+ · jugarbien.es"
+DISCLAIMER = ""
 
 
 def send(topic, msg):
@@ -128,7 +128,7 @@ def main():
     work = dict(sent)
     pj = ROOT / "site" / "data" / "parlay.json"
     level = ((json.loads(pj.read_text()) if pj.exists() else {}).get("ladder_run") or {}).get("level")
-    todo = [m for f in files for m in messages(f, work, short, level)]
+    todo = []  # predictions-only site (Nov 2026): no ticket or Ladder messages, only the welcome and health alerts
     sent.update({k: v for k, v in work.items() if v == "in summary"})
     if not topic:
         print(f"notify: no NTFY_TOPIC set; {len(todo)} message(s) not sent")
@@ -136,7 +136,7 @@ def main():
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
     if "hello" not in sent:  # first message once the channel is set up, so you know it works
         todo.insert(0, ("hello", {"title": "Tip-Off Numbers notifications are on",
-                                  "message": "You will get tonight's game tickets when they lock at 22:00, a warning if late news hits a locked leg, and each result as it settles.",
+                                  "message": "This is your Tip-Off Numbers alarm. You will hear from it only when something breaks: a data update that fails, or data that goes stale before games.",
                                   "tags": ["white_check_mark"], "click": SITE}))
     hf = ROOT / "data" / "state" / "health.json"  # a part failing 3 runs in a row: one alert per outage
     for part, v in ((json.loads(hf.read_text()) if hf.exists() else {}).get("parts") or {}).items():
