@@ -1,0 +1,136 @@
+"""UX gate from the plan's "Definition of 10". Prints PASS/FAIL per item, exits 1 on any FAIL.
+Run: ~/.venvs/tipoff/bin/python tools/ux_check.py [--ci]"""
+import sys
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
+from site_check import SITE, SIZES, QUIET, serve, json, sync_playwright  # noqa: E402
+
+# JS+CSS bytes on home, measured 2026-11-29 at BUDGET_BASE; budget is 80% of it.
+BASE_BYTES = 303305  # raw JS+CSS bytes of site/js/*.js + styles.css
+BUDGET = int(BASE_BYTES * 0.8)
+
+TEXT = """() => {
+  const fams = {}, small = [];
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n; n = w.nextNode();) {
+    if (!n.nodeValue.trim()) continue;
+    const e = n.parentElement; if (!e || e.closest('script,style,noscript')) continue;
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (!r.width || !r.height || cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
+    if (e.closest('details:not([open])') && !e.closest('summary')) continue;
+    const f = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+    fams[f] = (fams[f] || 0) + 1;
+    const s = parseFloat(cs.fontSize);
+    if (s < 12) small.push(e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ')[0] : '') + ' ' + s + 'px');
+  }
+  return {fams, small: small.slice(0, 4), nsmall: small.length};
+}"""
+SECTIONS = """() => {
+  let c = document.querySelector('main') || document.getElementById('app');
+  while (c.children.length === 1 && c.firstElementChild.tagName !== 'DETAILS') c = c.firstElementChild;
+  const open = [...c.children].filter(e => !['SCRIPT','STYLE'].includes(e.tagName) && e.offsetHeight &&
+    !(e.tagName === 'DETAILS' && !e.open) && !e.closest('details:not([open])'));
+  return open.length;
+}"""
+TAPS = """() => {
+  const bad = [];
+  for (const e of document.querySelectorAll('a[href],button,[role=button],summary')) {
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (!r.width || !r.height || cs.visibility === 'hidden' || e.closest('details:not([open])') && e.tagName !== 'SUMMARY') continue;
+    if (e.tagName === 'A' && cs.display === 'inline' && e.closest('p,li,span:not(.pill)') && e.closest('p')) continue;
+    const m = Math.min(r.width, r.height);
+    if (m < 44) bad.push((e.tagName.toLowerCase() + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ')[0] : '')) + ' ' + Math.round(m) + 'px');
+  }
+  return bad;
+}"""
+FIRST = """() => {
+  const vh = 844, q = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 ? e : false; };
+  const st = document.querySelector('[data-storylines]');
+  const lines = st ? (st.querySelectorAll('li,p,[data-line]').length || st.innerText.split('\\n').filter(x => x.trim()).length) : 0;
+  const strip = document.querySelector('.game-strip,[data-game-strip],.gs,.strip');
+  return {st: !!st && !!q('[data-storylines]'), lines, strip: !!strip && !!q('.game-strip,[data-game-strip],.gs,.strip'), rec: !!q('[data-record]')};
+}"""
+
+
+def load(page, url, hsh):
+    page.goto(url + hsh)
+    page.wait_for_load_state("networkidle")
+    page.wait_for_function("() => document.querySelector('#app') && !document.querySelector('#app .sk') && document.querySelector('#app').children.length")
+    page.add_style_tag(content=QUIET)
+    page.wait_for_timeout(150)
+
+
+def main(argv):
+    sched = json.loads((SITE / "data" / "schedule.json").read_text())
+    gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
+    pages = ["#/", f"#/game/{gid}", "#/accuracy", "#/players"]
+    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "jargon"]}
+    httpd, url = serve()
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**({} if "--ci" in argv else {"channel": "chrome"}))
+        for size, opts in SIZES.items():
+            ctx = browser.new_context(service_workers="block", **opts)
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: m.type == "error" and "404" not in m.text and errs.append(m.text[:80]))
+            page.on("pageerror", lambda e: errs.append(str(e)[:80]))
+            for h in pages:
+                load(page, url, h)
+                t = page.evaluate(TEXT)
+                fams = set(t["fams"])
+                if len(fams) > 2 or not fams <= {"Oswald", "Inter"}:
+                    res["fonts"].append(f"{size} {h}: {sorted(fams)}")
+                if t["nsmall"]:
+                    res["min text"].append(f"{size} {h}: {t['nsmall']}x {t['small'][0]}")
+                if h.startswith("#/game"):
+                    n = page.evaluate(SECTIONS)
+                    if n > 5:
+                        res["sections"].append(f"{size}: {n} open")
+                if size == "phone":
+                    bad = page.evaluate(TAPS)
+                    if bad:
+                        res["tap targets"].append(f"{h} " + ", ".join(bad[:5]) + (f" (+{len(bad)-5})" if len(bad) > 5 else ""))
+                if h in ("#/", f"#/game/{gid}"):
+                    txt = page.evaluate("document.getElementById('app').innerText")
+                    if "psychological layer" in txt.lower():
+                        res["jargon"].append(f"{size} {h}: 'psychological layer'")
+                    miss = page.evaluate("[...document.querySelectorAll('[data-term]')].filter(e => !e.title).length")
+                    if miss:
+                        res["jargon"].append(f"{size} {h}: {miss} [data-term] without title")
+                if size == "phone" and h == "#/":
+                    f = page.evaluate(FIRST)
+                    if not f["st"] or f["lines"] != 3:
+                        res["first screen"].append(f"[data-storylines] {'missing' if not f['st'] else str(f['lines']) + ' lines'}")
+                    if not f["strip"]:
+                        res["first screen"].append("no game strip")
+                    if not f["rec"]:
+                        res["first screen"].append("[data-record] missing")
+            res["console"] += [f"{size}: {e}" for e in errs[:3]]
+            ctx.close()
+        # bytes on home (desktop, fresh context)
+        ctx = browser.new_context(service_workers="block", **SIZES["desktop"])
+        pg = ctx.new_page()
+        load(pg, url, "#/")
+        total = [pg.evaluate("performance.getEntriesByType('resource').filter(r => /\\.(js|css)(\\?|$)/.test(r.name) && r.name.startsWith(location.origin)).reduce((a, r) => a + r.decodedBodySize, 0)")]
+        res["bytes"] = [] if total[0] <= BUDGET else [f"{total[0]} > budget {BUDGET}"]
+        bytes_now = total[0]; ctx.close()
+        # FCP, phone, 4x CPU throttle
+        ctx = browser.new_context(service_workers="block", **SIZES["phone"])
+        pg = ctx.new_page()
+        cdp = ctx.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        pg.goto(url + "#/"); pg.wait_for_load_state("networkidle")
+        fcp = pg.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? -1")
+        if not 0 <= fcp <= 1500:
+            res["fcp"].append(f"{fcp:.0f}ms > 1500")
+        ctx.close(); browser.close()
+    httpd.shutdown()
+    names = {"fonts": "fonts", "min text": "min text >=12px", "sections": "game open sections <=5", "first screen": "phone first screen",
+             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "jargon": "jargon"}
+    fail = 0
+    for k, v in res.items():
+        fail += bool(v)
+        print(("FAIL " if v else "PASS ") + names[k] + (": " + "; ".join(v[:4]) if v else ""))
+    return 1 if fail else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
