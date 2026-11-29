@@ -25,11 +25,11 @@ TEXT = """() => {
   return {fams, small: small.slice(0, 4), nsmall: small.length};
 }"""
 SECTIONS = """() => {
-  let c = document.querySelector('main') || document.getElementById('app');
-  while (c.children.length === 1 && c.firstElementChild.tagName !== 'DETAILS') c = c.firstElementChild;
-  const open = [...c.children].filter(e => !['SCRIPT','STYLE'].includes(e.tagName) && e.offsetHeight &&
-    !(e.tagName === 'DETAILS' && !e.open) && !e.closest('details:not([open])'));
-  return open.length;
+  // visible top-level blocks of the page: sections and open <details>, none inside a closed <details>
+  const ok = e => e.offsetHeight && !e.closest('details:not([open])') && !e.parentElement.closest('section');
+  const secs = [...document.querySelectorAll('#app section')].filter(ok);
+  const dets = [...document.querySelectorAll('#app details[open]')].filter(e => ok(e) && !e.closest('section'));
+  return secs.length + dets.length;
 }"""
 TAPS = """() => {
   const bad = [];

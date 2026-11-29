@@ -299,7 +299,7 @@ return `<ul class="spots">${list.map(s => `<li><div class="sh"><b>${h(s.label)}<
 }
 function buildRows(g) {
 const e = g.est, H = T(g.home.abbr).abbr, A = T(g.away.abbr).abbr;
-const rows = [["Base ratings", "var(--base)", e.base.margin], ["Rest, travel, availability", "var(--body)", e.physical.margin], ["Psychological spots", "var(--mind)", e.mind.margin], ["Estimate", "var(--ink)", e.margin]];
+const rows = [["Base ratings", "var(--base)", e.base.margin], ["Rest, travel, availability", "var(--body)", e.physical.margin], ["Mood and motivation", "var(--mind)", e.mind.margin], ["Estimate", "var(--ink)", e.margin]];
 const scale = Math.max(8, ...rows.map(r => Math.abs(r[2] || 0)));
 return `<ul class="build">${rows.map(([lab, col, v]) => {
 const w = Math.min(50, Math.abs(v || 0) / scale * 50);
@@ -347,6 +347,14 @@ if (lg.state === "pre") return;
 box.innerHTML = livePanel(g, lg);
 if (lg.final) stopLive();
 } catch (e) { /* the live feed is optional */ }
+}
+const fold = (title, html) => html ? `<details class="howto"><summary>${title}</summary>${html.replace(/<h2[^>]*>.*?<\/h2>/s, "")}</details>` : "";
+function topPlayers(g) {
+const sec = (side, ab) => {
+const r = (g.players[side] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= 0.5)).sort((a, b) => b.pts - a.pts).slice(0, 3);
+return `<div class="panel"><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3><ul class="spots">${r.map(p => `<li><div class="sh"><span>${plink(p.id, p.name)}</span><span class="num"><span class="pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></span></div></li>`).join("")}</ul></div>`;
+};
+return g.players ? `<section class="section"><h2>Top projections <span class="sub">small figures: the likely range</span></h2><div class="grid2">${sec("away", g.away.abbr)}${sec("home", g.home.abbr)}</div></section>` : "";
 }
 async function game(id) {
 const g = await get(`game/${id}.json`);
@@ -401,36 +409,35 @@ const big = res ? `<div class="gh-score num">${res.away_pts}<span>–</span>${re
 const pa = 1 - e.win_home;
 const [cA, cH] = teamCols(A, H);
 app.innerHTML = `<div class="gp" style="--ca:${cA};--ch:${cH}"><section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
-<p class="gh-meta"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
 <div class="gh-split"><div class="gs a" style="flex:${pa};background:${cA};color:${monoText(cA)}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="gpc">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
 <div class="gs b" style="flex:${e.win_home};background:${cH};color:${monoText(cH)}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="gpc">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
 <div class="gh-bar"><div class="gh-mid">${big}</div>${e.away_pts != null && !res ? `<div class="proj">Projected <b class="num">${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</b></div>` : ""}</div>
+<p class="gh-meta small"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
 ${storyTxt ? `<p class="gh-story">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}
 </div></section>
 <div class="wrap">${demoBanner()}${scored}
-<section class="grid">
-<div class="panel"><h3>Score estimate</h3><div class="teampts"><div>${disc(A, "sm")}<b>${fx(e.away_pts, 0)}</b></div><div>${disc(H, "sm")}<b>${fx(e.home_pts, 0)}</b></div></div>
+<section class="section grid1"><div class="panel"><h3>Score estimate</h3><div class="teampts"><div>${disc(A, "sm")}<b>${fx(e.away_pts, 0)}</b></div><div>${disc(H, "sm")}<b>${fx(e.home_pts, 0)}</b></div></div>
 ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_margin)} points is one standard deviation).</p>
-<ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span style="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul></div>
-<div class="panel"><h3>Total points</h3><div class="stat-row"><span class="stat-big">${fx(e.total, 0)}</span><span class="range">80% range ${fx(e.total - 1.28 * e.sd_total, 0)}–${fx(e.total + 1.28 * e.sd_total, 0)}</span>${at != null ? `<span class="actual">actual ${at}</span>` : ""}</div>
-${linesList(e.total_lines, at, "Over")}
-<p class="sub small" style="margin-top:10px">Base ${fx(e.base.total, 0)} · physical ${sgn(e.physical.total)} · mind ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></div>
-<div class="panel"><h3>Why</h3><ul class="why">${g.reasoning.map(r => `<li>${h(r)}</li>`).join("")}</ul>${g.analyst ? `<p class="call"><b>Analyst view:</b> ${h(g.analyst.text || g.analyst.overall || "")}</p>` : ""}</div>
-</section>
-${simSection(g)}
+<div class="stat-row" style="margin-top:12px"><span class="sub">Total points</span><span class="stat-big">${fx(e.total, 0)}</span><span class="range" title="The middle 80% of simulated games land in this span.">likely ${fx(e.total - 1.28 * e.sd_total, 0)}–${fx(e.total + 1.28 * e.sd_total, 0)}</span>${at != null ? `<span class="actual">actual ${at}</span>` : ""}</div>
+<details class="more"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span style="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
+<p class="sub small" style="margin-top:10px">Base ${fx(e.base.total, 0)} · rest, travel and injuries ${sgn(e.physical.total)} · mood and motivation ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></details></div></section>
+${topPlayers(g)}
+<section class="section"><div class="panel"><h3>Why</h3><ul class="why">${g.reasoning.map(r => `<li>${h(r)}</li>`).join("")}</ul></div></section>
+${fold("Simulations: how tonight could play out", simSection(g))}
 ${gameBuilder(g)}
-<section class="section"><h2>How the number was built <span class="sub">points on the margin</span></h2><div class="panel">${buildRows(g)}
-<p class="sub small" style="margin-top:12px">Win chance with mood and motivation: <b>${pct(Math.max(e.win_home, 1 - e.win_home))}</b> ${h(T(e.win_home >= 0.5 ? H : A).abbr)} · without it: <b>${pct(e.win_home_nomind >= 0.5 ? e.win_home_nomind : 1 - e.win_home_nomind)}</b> ${h(T(e.win_home_nomind >= 0.5 ? H : A).abbr)} · plain averages: <b>${pct(Math.max(e.baseline.win_home, 1 - e.baseline.win_home))}</b> ${h(T(e.baseline.win_home >= 0.5 ? H : A).abbr)}</p></div></section>
-<section class="section"><h2 class="mind">The mental game <span class="sub">each team's psychological spots, sized by what they have been worth in past games</span></h2>
-<div class="panel mind grid2">${mindCol("away", A)}${mindCol("home", H)}</div></section>
-<section class="section"><h2 class="body">Body: rest, travel, availability</h2>${news}<div class="panel body grid2">${bodyCol("away", A)}${bodyCol("home", H)}</div></section>
-${matchupSection(g)}
-${playersSection(g)}
-${quartersSection(g, res)}
-${box ? `<section class="section"><h2>Box score</h2>${box}</section>` : ""}
-${tops ? `<section class="section">${tops}</section>` : ""}
-${others ? `<section class="section"><h2>Other numbers</h2><div class="grid">${others}</div></section>` : ""}
-${h2hSection(g)}
+<details class="howto"><summary>How the number was built: base, rest and travel, mood</summary><section class="section"><h2>How the number was built <span class="sub">points on the margin</span></h2><div class="panel">${buildRows(g)}
+<p class="sub small" style="margin-top:12px">Win chance with mood and motivation: <b>${pct(Math.max(e.win_home, 1 - e.win_home))}</b> ${h(T(e.win_home >= 0.5 ? H : A).abbr)} · without it: <b>${pct(e.win_home_nomind >= 0.5 ? e.win_home_nomind : 1 - e.win_home_nomind)}</b> ${h(T(e.win_home_nomind >= 0.5 ? H : A).abbr)} · plain averages: <b>${pct(Math.max(e.baseline.win_home, 1 - e.baseline.win_home))}</b> ${h(T(e.baseline.win_home >= 0.5 ? H : A).abbr)}</p></div></section></details>
+<details class="howto"><summary>Mood and motivation: each team's spots, sized by past worth</summary><section class="section">
+<div class="panel mind grid2">${mindCol("away", A)}${mindCol("home", H)}</div></section></details>
+<details class="howto"><summary>Rest, travel and availability</summary><section class="section">${news}<div class="panel body grid2">${bodyCol("away", A)}${bodyCol("home", H)}</div></section></details>
+${fold("Player matchups: likely starters paired by role", matchupSection(g))}
+${fold("Full player tables with ranges", playersSection(g))}
+${fold("Quarters and halves", quartersSection(g, res))}
+${box ? fold("Box score", box) : ""}
+${tops ? fold("Top scorers", tops) : ""}
+${others ? fold("Other numbers", `<div class="grid">${others}</div>`) : ""}
+${g.analyst ? `<details class="howto"><summary>Analyst view</summary><p class="call">${h(g.analyst.text || g.analyst.overall || "")}</p></details>` : ""}
+${fold("Head to head: recent meetings", h2hSection(g))}
 ${g.made_at ? `<p class="sub small section">Estimate made ${ago(g.made_at)}.</p>` : ""}
 </div></div>`;
 if (!res && (g.live || new Date(g.tip) <= new Date())) {  // in play: live projections every 45 seconds
@@ -471,7 +478,7 @@ return `<section class="section reveal"><h2>How tonight plays out <span class="s
 <div><p class="k">Within 5 points</p><p class="v num">${pct(S.close)}</p></div>
 <div><p class="k">Blowout (15+)</p><p class="v num">${pct(S.blowout_home + S.blowout_away)}</p></div>
 <div><p class="k">Overtime</p><p class="v num">${pct(S.ot)}</p></div>
-<div><p class="k">Total, 80% range</p><p class="v num">${fx(S.total[0], 0)}–${fx(S.total[2], 0)}</p></div>
+<div><p class="k" title="The middle 80% of simulated games land in this span.">Total, likely span</p><p class="v num">${fx(S.total[0], 0)}–${fx(S.total[2], 0)}</p></div>
 </div>
 <div class="sim-hist">${bars}</div>
 <p class="sub small">Final margins across the runs (left: ${h(T(A).short)} win, right: ${h(T(H).short)} win).</p>
