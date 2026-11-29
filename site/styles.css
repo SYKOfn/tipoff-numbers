@@ -1565,3 +1565,4 @@ body.gp, body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0
 .gp .mtable td.n:first-child, .gp .mtable th:first-child { text-align: center; }
 .gp details.howto { background: #fffaf0; border: 0; border-left: 10px solid #1b1209; color: #1b1209; }
 .gp details.howto > summary { color: #1b1209; font-size: 18px; }
+@media (max-width: 640px) { .mtable th:nth-child(4), .mtable td:nth-child(4), .mtable th:nth-child(5), .mtable td:nth-child(5) { display: none; } .mtable td, .mtable th { padding: 8px 6px; } }
