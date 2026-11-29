@@ -2,7 +2,6 @@
 Plain scripts loaded in order (index.html); they share one global scope, no build step. */
 "use strict";
 const app = document.getElementById("app");
-const BANNER = `<p class="banner">Statistical estimates, not advice. Basketball is noisy and the mind even more so — use your own judgement.</p>`;
 const EVID = { strong: "strong evidence", moderate: "moderate evidence", weak: "weak evidence", none: "no clear evidence" };
 const cache = {};
 let version = String(Date.now());
@@ -71,14 +70,6 @@ return META.mode === "demo"
 }
 function setTitle(t) { document.title = t ? `${t} · Tip-Off Numbers` : "Tip-Off Numbers"; }
 /* ---------------------------------------------------------------- pieces */
-function strip(winHome, home, away, dark = true) {
-const ph = winHome, pa = 1 - winHome;
-const hc = readable(T(home).color), ac = readable(T(away).color);
-return `<div class="strip grow">
-<div class="strip-bar"><span style="width:${pa * 100}%;background:${dark ? "#fff" : ac};opacity:${dark ? 0.55 + 0.45 * (pa > ph) : 1}"></span><span style="width:${ph * 100}%;background:${dark ? "#fff" : hc};opacity:${dark ? 0.55 + 0.45 * (ph >= pa) : 1}"></span></div>
-<div class="strip-legend"><div><div class="p">${pct(pa)}</div><div class="who">${h(T(away).short)} win</div></div>
-<div><div class="p">${pct(ph)}</div><div class="who">${h(T(home).short)} win</div></div></div></div>`;
-}
 function fcard(c) {
 const done = c.home_pts != null;
 const live = c.live;

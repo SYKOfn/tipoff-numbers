@@ -40,34 +40,17 @@ if (l.kind === "ml") return `${T(l.team).short} to win`;
 if (l.kind === "team_total") return `${T(l.team).short} ${l.side} ${fx(l.line)} team points`;
 return l.desc;
 }
-const matchTeams = l => l.matchup.split(" at ");
 const oddsOf = id => LS.get(`tipoff.odds.${id}`, null);
 /* tickets are shown by probability only: no bookmaker prices on ticket cards (owner's choice, Nov 2026). true brings them back. */
-const TICKET_PRICES = false;
 function verdict(p, odds) {
 if (!odds || odds <= 1) return { cls: "", txt: "type the Winamax odds" };
 const ev = p * odds - 1;
 return ev >= 0.02 ? { cls: "up", txt: `Take: ${sgn(ev * 100, 0)}% value` } : ev >= 0 ? { cls: "flat", txt: `Borderline: ${sgn(ev * 100, 1)}%` } : { cls: "down", txt: `Skip: ${sgn(ev * 100, 0)}% value` };
 }
-function oddsCell(l) {
-const o = oddsOf(l.id), v = verdict(effP(l), o);
-const line = l.dist && l.line != null ? `<input class="linein" type="number" inputmode="decimal" step="0.5" value="${lineOf(l)}" data-leg="${l.id}" title="Type the line Winamax shows" aria-label="Winamax line">` : "";
-return `<span class="oddsbox"><span class="ins">${line}<input class="oddsin" type="number" inputmode="decimal" step="0.01" min="1.01" placeholder="Winamax odds" value="${o ?? ""}" data-leg="${l.id}" aria-label="Winamax odds for ${h(legDesc(l))}"></span><span class="vd ${v.cls}" data-vd="${l.id}">${v.txt}</span></span>`;
-}
 function legIndex() {
 const t = PAR && PAR.today, m = {};
 if (t) [...(t.parlays || []).flatMap(p => p.legs), ...(t.game_tickets || []).flatMap(p => p.legs), ...(t.board || []), ...(t.singles || [])].forEach(l => { m[l.id] = l; });
 return m;
-}
-function legRow(l, i) {
-const res = l.result ? ` ${l.result}` : "";
-const bookName = b => ({ winamax_fr: "Winamax", pinnacle: "Pinnacle" }[b] || b);
-const mkt = l.price && !l.price_est ? `${bookName(l.book || "market")} ${fx(l.price, 2)}${l.edge != null ? ` (${sgn(l.edge * 100, 0)}% value)` : ""}` : (l.price_est ? `check line ${fx(l.line)}` : "no market price");
-const clv = l.clv ? ` · CLV ${l.clv.p != null ? sgn(l.clv.p * 100, 1) + " pts of chance" : sgn(l.clv.pts) + " pts of line"}` : "";
-return `<li class="${res.trim()}"><span class="no">${i + 1}</span>
-<span class="d"><span class="kind ${l.kind}">${KIND[l.kind] || l.kind}</span><b data-d="${l.id}">${h(legDesc(l))}</b><span class="mflag ${l.mind_flag}">${l.mind_flag === "with" ? "mind with it" : l.mind_flag === "against" ? "mind against" : "mind neutral"}</span>
-<span class="sub"><a href="#/game/${h(l.game)}">${h(T(matchTeams(l)[0]).short)} at ${h(T(matchTeams(l)[1]).short)}</a> · ${tip(l.tip)}<span class="tech"> · ${h(l.note || "")}${TICKET_PRICES ? ` · market: ${h(mkt)}${clv}` : ""}</span>${l.result ? ` · <b class="${l.result === "hit" ? "up" : l.result === "miss" ? "down" : ""}">${l.result}</b>` : ""}${l.story ? `<br><span class="story">${h(l.story)}</span>` : ""}${l.alert ? `<br><b class="down">⚠ ${h(l.alert)}</b>` : ""}${l.swap ? `<br>Suggested swap: <b>${h(l.swap.desc)}</b> (${h(l.swap.matchup || "")}, ${pct(l.swap.p)})` : ""}</span></span>
-<span class="cwrap">${TICKET_PRICES && l.wmx ? `<span class="c"><b>${fx(l.wmx, 2)}</b><span>Winamax ${l.wmx_real ? "odds" : "expected"} · value ${sgn(l.ev * 100, 0)}%</span></span>` : ""}<span class="c"><b data-p="${l.id}">${pct(effP(l))}</b><span>chance</span></span><span class="c"><b data-f="${l.id}">${fx(1 / effP(l), 2)}</b><span data-m="${l.id}">${TICKET_PRICES ? `fair · take ≥ ${fx(1.05 / effP(l), 2)}` : "fair odds"}</span></span></span>${TICKET_PRICES ? oddsCell(l) : ""}</li>`;
 }
 function jointOf(legs) {
 const lifts = (PAR && PAR.today && PAR.today.lifts) || {};
@@ -104,15 +87,6 @@ if (o >= worth) return `<span class="tk-v up"><b>Place</b> Winamax pays ${fx(o, 
 if (ev >= 0) return `<span class="tk-v flat"><b>Borderline</b> Winamax pays ${fx(o, 2)}: above the fair ${fx(1 / p, 2)} but below the ${fx(worth, 2)} with the safety margin. Too thin an edge to rely on.</span>`;
 return `<span class="tk-v down"><b>Skip</b> Winamax pays ${fx(o, 2)}, less than the ${fx(1 / p, 2)} this ticket is worth: the bookmaker's margin takes ${Math.round(-ev * 100)}% of your stake on average. Look for better odds or skip it.</span>`;
 }
-function tkBox(pr, idx) {
-if (pr.result) return "";
-const o = LS.get(tkKey(pr), null);
-return `<div class="tkbox"><label>Winamax combined odds <input class="tkodds" type="number" inputmode="decimal" step="0.01" min="1.01" placeholder="e.g. ${fx(1.1 / tkP(pr), 2)}" value="${o ?? ""}" data-tk="${idx}"></label><div class="tkv" data-tkv="${idx}">${tkVerdict(pr)}</div></div>`;
-}
-function ticketText(pr) {
-return `${pr.name} — Tip-Off Numbers\n` + (pr.story ? `${pr.story}\n` : "") + pr.legs.map((l, i) => `${i + 1}. ${legDesc(l)} (${T(matchTeams(l)[0]).abbr} @ ${T(matchTeams(l)[1]).abbr}) — ${pct(l.p)}${TICKET_PRICES ? `, take at ${fx(l.min_odds, 2)}+` : ""}${l.story ? `\n   ${l.story}` : ""}`).join("\n")
-+ `\nAll legs: ${pct(pr.p)} · fair combined odds ${fx(pr.fair, 2)}${TICKET_PRICES ? ` · worth it at ${fx(pr.min_odds, 2)}+` : ""}${TICKET_PRICES && pr.winamax_est ? ` · Winamax usually about ${fx(pr.winamax_est, 2)}` : ""}`;
-}
 const tkOf = (t, k) => t && (String(k)[0] === "g" ? (t.game_tickets || [])[+String(k).slice(1)] : (t.parlays || [])[+k]);
 /* a chance as a ring: the arc fills to the chance */
 function ring(p, size = 40, cls = "") {
@@ -120,46 +94,6 @@ const r = size / 2 - 3, c = 2 * Math.PI * r, v = Math.max(0, Math.min(1, p || 0)
 return `<svg class="ring ${cls}" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="ring-bg"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" class="ring-fg" stroke-dasharray="${(v * c).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`;
 }
 /* one leg of a game ticket: a single tight line, the details open on tap */
-function slipLeg(l, i) {
-const p = effP(l), mark = l.result === "hit" ? `<span class="sl-res up" aria-label="landed">✓</span>` : l.result === "miss" ? `<span class="sl-res down" aria-label="missed">✗</span>` : "";
-const odds = TICKET_PRICES && l.wmx ? `<b>${fx(l.wmx, 2)}</b><span>${l.wmx_real ? "Winamax" : "Winamax est."}</span>` : `<b data-f="${l.id}">${fx(1 / p, 2)}</b><span>fair</span>`;
-const team = l.team ? T(l.team).short : "";
-const mind = l.mind_flag === "with" ? `<span class="sl-tag with">mind with it</span>` : l.mind_flag === "against" ? `<span class="sl-tag against">mind against</span>` : "";
-return `<li class="sl ${l.result || ""}" data-lid="${l.id}" style="--i:${i}"><details><summary>
-<span class="sl-p">${ring(p, 42)}<b data-p="${l.id}">${pct(p)}</b></span>
-<span class="sl-d"><b data-d="${l.id}">${h(legDesc(l))}</b><span class="sl-m">${KIND[l.kind] || l.kind}${team ? ` · ${h(team)}` : ""}${mind}</span><span class="sl-live" data-live="${l.id}" hidden></span></span>
-<span class="sl-o">${odds}</span>${mark}<span class="sl-chev" aria-hidden="true"></span></summary>
-<div class="sl-x">
-<dl class="sl-nums"><div><dt>Chance</dt><dd data-p="${l.id}">${pct(p)}</dd></div><div><dt>Fair odds</dt><dd data-f="${l.id}">${fx(1 / p, 2)}</dd></div>${TICKET_PRICES ? `<div><dt>Take at</dt><dd data-m="${l.id}">fair · take ≥ ${fx(1.05 / p, 2)}</dd></div>` : ""}${TICKET_PRICES && l.wmx ? `<div><dt>Value at Winamax</dt><dd class="${l.ev >= 0 ? "up" : "down"}">${sgn(l.ev * 100, 0)}%</dd></div>` : ""}</dl>
-${l.note ? `<p class="sl-note">${h(l.note)}</p>` : ""}${l.story ? `<p class="story">${h(l.story)}</p>` : ""}${l.alert ? `<p class="down"><b>⚠ ${h(l.alert)}</b></p>` : ""}
-<p class="sl-game"><a href="#/game/${h(l.game)}">${h(T(matchTeams(l)[0]).short)} at ${h(T(matchTeams(l)[1]).short)}</a> · ${tip(l.tip)}</p>
-${TICKET_PRICES ? oddsCell(l) : ""}
-</div></details></li>`;
-}
-function gameTicket(pr, i) {
-const sc = pr.scenarios || {}, lab = { close: "Close game (6 pts or less)", normal: "Normal margin", blowout: "Blowout (15+)", home_wins: "Home team wins", away_wins: "Away team wins", overtime: "Overtime" };
-const rows = Object.entries(lab).filter(([k]) => sc[k]).map(([k, t]) => `<li><span>${t}</span><span class="bar"><span style="width:${Math.round(sc[k].lands * 100)}%"></span></span><b>${pct(sc[k].lands)}</b><span class="sub">${pct(sc[k].share)} of games</span></li>`).join("");
-const [aw, hm] = String(pr.name || "").split(" at ");
-const tipAt = pr.legs[0] && pr.legs[0].tip;
-const res = pr.result ? `<span class="slip-stamp ${pr.result === "hit" ? "up" : pr.result === "miss" ? "down" : ""}">${pr.result === "hit" ? "Landed" : pr.result === "miss" ? "Missed" : "Void · stake back"}</span>` : "";
-const today = PAR && PAR.today, draft = today && today.locked === false && today.game_tickets && today.game_tickets.includes(pr);
-const draftTag = draft ? `<span class="slip-draft">Draft · final at ${tipTime(today.lock_at)}</span>` : "";
-return `<article class="slip" data-tilt${pr.result ? "" : ` data-game="${h(pr.game)}" data-tip="${h(tipAt || "")}"`}>
-<header class="slip-head">
-<div class="slip-teams">${aw && hm ? `${disc(aw, "sm")}<span class="slip-at">at</span>${disc(hm, "sm")}` : ""}<div><h3>${aw && hm ? `${h(T(aw).short)} <i>at</i> ${h(T(hm).short)}` : h(pr.name)}</h3><p>${tipAt ? tip(tipAt) + " · " : ""}${pr.n_legs} legs<span class="long">, priced together on 20,000 simulated games</span></p></div></div>
-${draftTag}<span class="slip-live" role="status" aria-live="polite" hidden></span><div class="slip-chance">${ring(tkP(pr), 74, "big")}<div><b>${pct(tkP(pr))}</b><span>chance</span></div></div>${res}
-</header>
-<div class="perf" aria-hidden="true"></div>
-<ol class="slip-legs">${pr.legs.map(slipLeg).join("")}</ol>
-${rows ? `<details class="slip-sc"><summary>How it lands in each kind of game</summary><ul>${rows}</ul></details>` : ""}
-<div class="perf" aria-hidden="true"></div>
-<footer class="slip-foot">
-<div class="slip-figs"><div><span>Chance all ${pr.n_legs} land</span><b>${pct(tkP(pr))}</b></div><div><span>Fair odds</span><b>${fx(pr.fair, 2)}</b></div>${TICKET_PRICES ? `<div class="go"><span>Place at</span><b>${fx(pr.min_odds, 2)}+</b></div>` : ""}${TICKET_PRICES && pr.winamax_est ? `<div><span>Winamax usually</span><b>≈ ${fx(pr.winamax_est, 2)}</b></div>` : ""}</div>
-</footer>
-${draft ? `<div class="slip-bar slip-wait"><p>This ticket can still change until ${tipTime(today.lock_at)}, when the model picks the final legs with the latest injury news. Record and share it once it's locked.</p></div>` : `<div class="slip-bar"><span class="slip-bar-name">${aw && hm ? `${h(T(aw).short)} at ${h(T(hm).short)}` : h(pr.name)}</span>${TICKET_PRICES ? tkBox(pr, "g" + i) : ""}
-<div class="slip-acts"><button class="copybtn" data-copy="${h(ticketText(pr))}">Copy</button>${PAR && PAR.today && PAR.today.day && pr.game ? `<button class="copybtn" data-share="t/${h(PAR.today.day)}-${h(pr.game)}.html" data-title="${h(pr.name)}">Share</button>` : ""}<button class="copybtn primary" data-record="g${i}">Record as my bet</button></div></div>`}
-</article>`;
-}
 const BETS_KEY = "tipoff.bets";
 function recordBet(name, legs, p, combined) {
 const odds = legs.map(l => oddsOf(l.id));
@@ -168,29 +102,6 @@ const bets = LS.get(BETS_KEY, []);
 bets.unshift({ at: new Date().toISOString(), name, p, stake, odds: combined || (odds.every(Boolean) ? odds.reduce((a, b) => a * b, 1) : null),
 legs: legs.map((l, i) => ({ id: l.id, desc: legDesc(l), kind: l.kind, line: lineOf(l), side: l.side, team: l.team, game: l.game, p: effP(l), odds: odds[i] })) });
 LS.set(BETS_KEY, bets);
-}
-function tallyHist(hist) {
-const z = () => ({ n: 0, hits: 0, exp: 0, legs: 0, leg_hits: 0, leg_exp: 0 });
-const out = { game: z(), single: z() };
-(hist || []).forEach(d => {
-(d.game_tickets || []).filter(t => t.result === "hit" || t.result === "miss").forEach(t => {
-const a = out.game; a.n++; a.hits += t.result === "hit"; a.exp += t.p;
-t.legs.filter(l => l.result === "hit" || l.result === "miss").forEach(l => { a.legs++; a.leg_hits += l.result === "hit"; a.leg_exp += l.p; });
-});
-(d.singles || []).filter(l => l.result === "hit" || l.result === "miss").forEach(l => { const a = out.single; a.n++; a.hits += l.result === "hit"; a.exp += l.p; });
-});
-return out;
-}
-function recStrip(par) {
-const hist = (par && par.history) || [], last = hist.find(d => (d.game_tickets || []).some(t => t.result));
-const all = tallyHist(hist).game;
-if (!all.n) return "";
-const lt = last ? last.game_tickets.filter(t => t.result) : [];
-return `<section class="rec-strip" aria-label="Our record">
-${last ? `<div><span>${h(longDay(last.day))}</span><b>${lt.filter(t => t.result === "hit").length} of ${lt.length}</b><em>game tickets landed</em></div>` : ""}
-<div><span>All game tickets so far</span><b>${all.hits} of ${all.n}</b><em>landed · we said ${fx(all.exp, 1)}</em></div>
-<div><span>Legs</span><b>${pct(all.leg_hits / Math.max(all.legs, 1))}</b><em>landed · we said ${pct(all.leg_exp / Math.max(all.legs, 1))}</em></div>
-<a class="pill-btn" href="#/results">Every ticket, every result</a></section>`;
 }
 /* the replay of two past seasons: what the tickets would have done, and what they would have paid */
 let liveTimer = null;

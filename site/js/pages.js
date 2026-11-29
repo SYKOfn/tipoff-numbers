@@ -14,13 +14,6 @@ const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
 const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
 return lg ? `<span class="mono lg ${cls}" style="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
 : `<span class="mono ${cls}" style="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };
-function tnLeg(l) {
-const teams = matchTeams(l), p = effP(l);
-const badge = l.kind === "total" ? `<span class="mono" style="background:#2A2D3A">O/U</span>` : mono(l.team || teams[1]);
-return `<li class="tk-leg">${badge}<div class="body"><p class="meta">${h(KIND[l.kind] || l.kind)} · ${h(T(teams[0]).short)} at ${h(T(teams[1]).short)} · ${tipTime(l.tip)}</p>
-<p class="what">${h(legDesc(l))}</p>${l.story ? `<p class="why">${h(l.story)}</p>` : ""}${l.alert ? `<p class="alert">⚠ ${h(l.alert)}</p>` : ""}${l.swap ? `<p class="swap">Suggested swap: <b>${h(l.swap.desc)}</b> · ${h(l.swap.matchup || "")} · ${pct(l.swap.p)} chance · take at ${fx(l.swap.min_odds || 1.05 / l.swap.p, 2)}+</p>` : ""}</div>
-<div class="take"><p class="k">Take at</p><p class="v num">${fx(1.05 / p, 2)}+</p><p class="s num">${pct(p)} chance</p></div>${addBtn(l)}</li>`;
-}
 function teamCols(A, H) {
 const q = c => parseInt(c.slice(1), 16), x = T(A).color || "#555", y = T(H).color || "#555", a = q(x), b = q(y);
 const d = Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255));
@@ -48,27 +41,6 @@ ${c.story ? `<p class="story2">${h(c.story)}</p>` : (c.tags && c.tags.length ? `
 }
 const tipTime = iso => (iso ? new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }) : "");
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
-function dots(p, label = "nights like this") {
-const n = Math.max(0, Math.min(100, Math.round(p * 100)));
-return `<div class="dots" role="img" aria-label="Lands in ${n} of 100 ${label}"><div class="dg">${Array.from({ length: 100 }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div>
-<p class="dc">Lands on <b>${n} of 100</b> ${label}</p></div>`;
-}
-function twLeg(l) {
-const teams = matchTeams(l), p = effP(l);
-return `<li class="tw-leg${l.alert ? " warn" : ""}"><details><summary><span class="w"><b>${h(legDesc(l))}</b><span class="m">${h(T(teams[0]).short)} at ${h(T(teams[1]).short)} · ${tipTime(l.tip)}</span></span><span class="c num">${pct(p)}</span></summary>
-${l.story ? `<p class="why">${h(l.story)}</p>` : ""}${l.alert ? `<p class="alert">⚠ ${h(l.alert)}</p>` : ""}${l.swap ? `<p class="swap">Suggested swap: <b>${h(l.swap.desc)}</b> · ${h(l.swap.matchup || "")} · ${pct(l.swap.p)}</p>` : ""}
-<p class="m">Worth taking alone at ${fx(1.05 / p, 2)}+ · <a href="#/game/${h(l.game)}">game page</a></p></details></li>`;
-}
-function twCard(pr, i, main) {
-const head = `<div class="tw-hd"><div><p class="tw-tag">${main ? "Main pick" : pr.name === "The daily 6" ? "Six safe legs" : /^Long shot/.test(pr.name) ? "Long shot" : pr.name === "Same-game 3" ? "One game" : "Also tonight"}</p><h2>${h(pr.name)}</h2></div>
-<div class="tw-big"><b class="num">${fx(pr.min_odds, 2)}+</b><span>place at these odds or better</span>${pr.winamax_est ? `<span class="small sub">Winamax usually pays about ${fx(pr.winamax_est, 2)}</span>` : ""}</div></div>`;
-const body = `${dots(tkP(pr))}${tkBox(pr, i)}<ul class="tw-legs">${pr.legs.map(twLeg).join("")}</ul>
-${pr.story ? `<p class="tw-story">${h(pr.story)}</p>` : ""}
-<div class="tw-acts"><button type="button" class="pill-btn" data-copy="${h(ticketText(pr))}">Copy ticket</button><a class="pill-btn" href="#/parlay">Ticket details</a></div>`;
-const warn = pr.legs.some(l => l.alert) ? ` <span class="chip warn">⚠ late news</span>` : "";
-if (main) return `<article class="tw-card main">${head}${body}</article>`;
-return `<details class="tw-card"><summary>${head.replace("</h2>", `${warn}</h2>`)}<span class="tw-mini num">${Math.round(tkP(pr) * 100)} in 100 · ${pr.n_legs} legs</span></summary>${body}</details>`;
-}
 async function home() {
 const [sch, acc, par, pl] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("parlay.json").catch(() => ({})), get("players.json").catch(() => [])]);
 PAR = par;
@@ -76,8 +48,6 @@ setTitle("");
 const days = byDay(sch.upcoming);
 const d1 = [...days.keys()][0];
 const tonight = sch.upcoming.filter(c => c.day === d1).sort((a, b) => a.tip.localeCompare(b.tip));
-const t = par.today && par.today.day === d1 ? par.today : par.today;
-const locked = t && t.locked !== false && t.parlays && t.parlays.length;
 const first = tonight.length ? tonight[0].tip : null;
 const live = acc.live && acc.live.n ? acc.live : null;
 const gj = await Promise.all(tonight.map(c => get("game/" + c.id + ".json").catch(() => null)));
@@ -100,41 +70,6 @@ const rec = live ? `<a class="tn-rec" data-record href="#/accuracy">Our calls: <
 const story = sl.length ? `<ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul>` : "";
 const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
 <h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p></div>${rec}${liveStrip}${story}</section>`;
-let tickets = "";
-if (locked) {
-const hit = t.parlays.flatMap(pr => pr.legs.filter(l => l.alert).map(l => ({ pr: pr.name, l })));
-const seenA = new Set(), hitU = hit.filter(x => !seenA.has(x.l.id) && seenA.add(x.l.id));
-if (hitU.length) tickets += `<section class="late-banner" role="alert"><p class="eyebrow">Late news since the lock</p>
-<ul>${hitU.map(x => `<li><b>${h(legDesc(x.l))}</b> (${h(t.parlays.filter(pr => pr.legs.some(l => l.id === x.l.id)).map(pr => pr.name).join(", "))}): ${h(x.l.alert)}${x.l.swap ? `<br><span class="swapline">Suggested swap: <b>${h(x.l.swap.desc)}</b> · ${h(x.l.swap.matchup || "")} · ${pct(x.l.swap.p)}</span>` : ""}</li>`).join("")}</ul></section>`;
-let gt = "";
-if (t.game_tickets && t.game_tickets.length) gt = `<section class="tn-sec"><div class="hd"><div><h2>One ticket per game</h2><p class="sub2">Each game's three legs most likely to land together, from 20,000 simulations of the game. A combined bet: the book keeps a bigger cut, so it loses on average.</p></div><a class="pill-btn" href="#/parlay">All picks</a></div><div class="slips">${t.game_tickets.map(gameTicket).join("")}</div></section>`;
-tickets += gt + recStrip(par);
-if (t.singles && t.singles.length) tickets += `<section class="tn-sec"><div class="hd"><div><h2>Tonight's singles</h2><p class="sub2">Each bet on its own. Take one only at the "take ≥" odds or better.</p></div><a class="pill-btn" href="#/parlay">All picks</a></div><div class="ticket"><ul class="legs">${t.singles.map(legRow).join("")}</ul></div></section>`;
-tickets += BANNER;
-tickets += `<details class="tn-sec"><summary><b>Parlays</b> <span class="sub">set aside (they lose more on average)</span></summary><section class="tw" aria-label="Tonight's tickets">${t.parlays.map((pr, i) => twCard(pr, i, i === 0)).join("")}</section></details>`;
-} else if (t && t.locked === false) {
-tickets = `<section class="tk-row"><div class="tk-wait"><p class="eyebrow">Tonight's singles</p><h2>Chosen once, then locked</h2><p class="clock num" id="lockclock">${tipTime(t.lock_at)}</p><p class="lockin num" data-at="${h(t.lock_at)}"></p>
-<p class="sub2" style="color:var(--muted);max-width:620px;margin-top:16px">Three hours before the first tip-off, once the main injury reports are in, the full model picks one ticket per game and the night's singles, and explains each one in plain words. They never change after that.</p></div></section>` + recStrip(par);
-}
-const val = (t && t.value) || [];
-const boosts = t ? LS.get("tipoff.boost." + t.day, {}) : {};
-const anyVal = val.some(v => v.value);
-const vrow = v => {
-const key = v.game + v.side, odds = boosts[key] || v.price, e = v.fair_p == null ? null : odds * v.fair_p - 1;
-const w = e == null ? 0 : Math.min(50, Math.abs(e) * 400);
-return `<div class="vb-row ${v.value ? "val" : ""}"><span class="team"><span class="dotc" style="background:${teamInk(v.team)}"></span><b>${h(T(v.team).short)}</b><span class="sub">vs ${h(T(v.opp).short)}</span></span>
-<span class="r num" style="font-weight:600">${fx(v.price, 2)}</span><span class="r num sub">${v.fair_odds ? fx(v.fair_odds, 2) : "–"}</span>
-<span class="edgebar"><span class="tr"><span class="fl" style="${e != null && e >= 0 ? `left:50%;background:var(--accent)` : "right:50%;background:#5B5F70"};width:${w}%"></span></span><span class="n num ${e != null && e >= 0 ? "ok-t" : "sub"}" data-vedge="${key}">${e == null ? "–" : sgn(e * 100, 1) + "%"}</span></span>
-<span class="r num sub">${v.model_p == null ? "–" : pct(v.model_p)}</span>
-<input class="boostin" data-vid="${key}" data-fair="${v.fair_p ?? ""}" type="number" step="0.01" min="1.01" placeholder="Boost?" value="${boosts[key] || ""}" aria-label="Boosted Winamax odds for ${h(T(v.team).short)}"></div>`;
-};
-const valueSec = val.length ? `<section class="tn-sec" aria-labelledby="vbh"><div class="hd"><div><h2 id="vbh">Winamax vs Pinnacle</h2>
-<p class="sub2">When Winamax pays more than Pinnacle's fair price, the bet pays off in the long run. Got a boosted price? Type it in the last column.</p></div>
-<span class="chip ${anyVal ? "ok" : "warn"}">${anyVal ? `${val.filter(v => v.value).length} with value` : "No value right now"}</span></div>${anyVal ? "" : `<p class="sub2">Winamax pays less than Pinnacle's fair price on every winner right now. Prices move during the day.</p>`}
-${anyVal ? "" : `<details class="vb-fold"><summary>Show tonight's prices</summary>`}
-<div class="vb"><div class="vb-in"><div class="vb-row head"><span>Winner</span><span class="r">Winamax</span><span class="r">Pinnacle fair</span><span>Edge</span><span class="r">Our model</span><span class="r">Boosted odds</span></div>
-${val.slice(0, 6).map(vrow).join("")}<div id="vbrest" hidden>${val.slice(6).map(vrow).join("")}</div></div>
-${val.length > 6 ? `<button type="button" class="vb-more" id="vbmore">Show all ${val.length} winners</button>` : ""}</div>${anyVal ? "" : "</details>"}</section>` : "";
 const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"><div class="hd"><h2 id="gmh">Tonight's games</h2><a href="#/games">All games and estimates</a></div>
 <div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
 const lastDay = sch.results.length ? sch.results[0].day : null;
@@ -147,19 +82,6 @@ const ids = new Set(tonight.map(c => c.id));
 const top = (pl || []).filter(p => p.next_pts != null && ids.has(p.next_game)).sort((a, b) => b.next_pts - a.next_pts).slice(0, 8);
 const topHtml = top.length ? `<div><h2 style="font-size:28px;margin:0">Players to watch</h2><div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="val num">${fx(p.next_pts, 1)}</span><span class="muted">pts</span></a>`).join("")}</div></div>` : "";
 app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
-tickClocks();
-const vm = document.getElementById("vbmore");
-if (vm) vm.onclick = () => { document.getElementById("vbrest").hidden = false; vm.remove(); };
-app.oninput = e => {
-const bi = e.target.closest(".boostin[data-vid]");
-if (!bi || !t) return;
-const all = LS.get("tipoff.boost." + t.day, {}), v = parseFloat(bi.value), fair = parseFloat(bi.dataset.fair);
-if (v > 1) all[bi.dataset.vid] = v; else delete all[bi.dataset.vid];
-LS.set("tipoff.boost." + t.day, all);
-const row = val.find(x => x.game + x.side === bi.dataset.vid), cell = app.querySelector(`[data-vedge="${bi.dataset.vid}"]`);
-const ed = isNaN(fair) ? null : (v > 1 ? v : row.price) * fair - 1;
-if (cell) { cell.textContent = ed == null ? "–" : sgn(ed * 100, 1) + "%"; cell.className = "n num " + (ed != null && ed >= 0 ? "ok-t" : "sub"); }
-};
 }
 /* ---------------------------------------------------------------- games */
 const FILTERS = [["all", "All games", () => true], ["mind", "Strong mental edge", c => Math.abs(c.mind || 0) >= 0.75 || (c.tags || []).some(t => t.ev === "strong" || t.ev === "moderate"), "m"],
@@ -363,9 +285,6 @@ setTitle(`${T(A).short} at ${T(H).short}`);
 const e = g.est, res = g.result;
 const hc = readable(g.home.color), ac = readable(g.away.color);
 const kind = { estimate: "Estimate · updates until tip-off", frozen: "Estimate frozen at tip-off", check: "Model check · made after the fact, not in the track record" }[g.kind] || "";
-const center = res ? `<div class="score">${res.away_pts}–${res.home_pts}</div><div class="vs">Final${res.ot ? ` · ${res.ot > 1 ? res.ot : ""}OT` : ""}</div>`
-: g.live ? `<div class="score">${g.live.away_pts ?? 0}–${g.live.home_pts ?? 0}</div><div class="vs"><span class="live">${h(g.live.detail || "Live")}</span></div>`
-: `<div class="vs"><b>${tm(g.tip)}</b>${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(new Date(g.tip)) : day(g.day)}</div>`;
 const series = g.stype === 3 && g.home.series ? ` · series ${h(g.home.abbr)} ${h(g.home.series)}` : "";
 const sides = g.sides;
 const am = res ? res.home_pts - res.away_pts : null, at = res ? res.home_pts + res.away_pts : null;
@@ -551,13 +470,13 @@ return `<li><span>${m.season === g.season ? `<a href="#/game/${m.id}">${day(m.da
 /* ---------------------------------------------------------------- accuracy */
 function calibSvg(cal) {
 if (!cal || !cal.length) return "";
-const W = 310, H = 220, p = 38, x = v => p + (v - 0.5) / 0.5 * (W - 2 * p), y = v => H - p - (v - 0.3) / 0.7 * (H - 2 * p);
+const W = 310, H = 230, p = 42, x = v => p + (v - 0.5) / 0.5 * (W - 2 * p), y = v => H - p - (v - 0.3) / 0.7 * (H - 2 * p);
 return `<svg class="calib" viewBox="0 0 ${W} ${H}"><line x1="${x(.5)}" y1="${y(.5)}" x2="${x(1)}" y2="${y(1)}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
 ${cal.map(c => `<circle cx="${x(c.p)}" cy="${y(c.hit)}" r="${3 + Math.sqrt(c.n) / 2}" fill="var(--base)" opacity=".75"><title>${pct(c.p)} said, ${pct(c.hit)} happened (${c.n})</title></circle>`).join("")}
 <line x1="${p}" y1="${H - p}" x2="${W - p}" y2="${H - p}" stroke="var(--muted)"/><line x1="${p}" y1="${p}" x2="${p}" y2="${H - p}" stroke="var(--muted)"/>
-${[0.5, 0.6, 0.7, 0.8, 0.9, 1].map(v => `<text x="${x(v)}" y="${H - p + 14}" text-anchor="middle">${pct(v)}</text>`).join("")}
-${[0.4, 0.6, 0.8, 1].map(v => `<text x="${p - 4}" y="${y(v) + 4}" text-anchor="end">${pct(v)}</text>`).join("")}
-<text x="${W / 2}" y="${H - 2}" text-anchor="middle">favourite's estimated chance</text></svg>`;
+${[0.5, 0.75, 1].map(v => `<text class="ct" x="${x(v)}" y="${H - p + 17}" text-anchor="middle">${pct(v)}</text>`).join("")}
+${[0.5, 0.75, 1].map(v => `<text class="ct" x="${p - 5}" y="${y(v) + 5}" text-anchor="end">${pct(v)}</text>`).join("")}
+<text class="ct" x="${W / 2}" y="${H - 3}" text-anchor="middle">favourite's estimated chance</text></svg>`;
 }
 function duel(rows, key, lowerBetter, d = 3) {
 const vals = rows.map(r => r[1] && r[1][key]).filter(v => v != null);
@@ -610,14 +529,19 @@ const block = (title, o, n, note, cal) => o ? `<section class="section"><h2>${ti
 <div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small" style="margin-top:12px">Winners called</p>${duel(rowsFor(o), "hit", false)}</div>
 <div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small" style="margin-top:12px">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
 ${cal ? `<div class="panel"><h3>Calibration</h3><p class="sub small">When the favourite was given X%, how often did it win? Dots on the line = honest chances.</p>${calibSvg(cal)}</div>` : ""}</div></section>` : "";
-app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1>${healthLine}
+let wk7 = "";
+{ const rc = a.recent || [], last = rc.reduce((m, r) => r.day > m ? r.day : m, "");
+const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
+if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length, miss = w.reduce((s_, r) => s_ + Math.abs(r.margin - (r.home_pts - r.away_pts)), 0) / w.length;
+wk7 = `<section class="rec-tiles" style="margin-top:10px"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
+app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
 <p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
 <section class="rec-tiles">
 <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="v" style="font-size:30px;line-height:1.15">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
 <div class="tile"><p class="k">Score estimates · average miss</p><p class="v num">${a.checks && a.checks.mae_m != null ? fx(a.checks.mae_m, 1) + " pts" : "–"}</p><p class="s">${a.checks && a.checks.mae_m_base != null ? `vs ${fx(a.checks.mae_m_base, 1)} for plain averages` : "margin of the final score"}</p></div>
 <div class="tile"><p class="k">Favourites: said vs won</p><p class="v num">${a.checks && a.checks.calibration ? (() => { const c = a.checks.calibration.filter(x => x.n >= 10); const p_ = c.reduce((s_, x) => s_ + x.p * x.n, 0), h_ = c.reduce((s_, x) => s_ + x.hit * x.n, 0), n_ = c.reduce((s_, x) => s_ + x.n, 0); return n_ ? `${pct(p_ / n_)} → ${pct(h_ / n_)}` : "–"; })() : "–"}</p><p class="s">favourites' stated chance → how often they won</p></div>
 <div class="tile"><p class="k">Player points miss</p><p class="v num">${a.players && a.players.track ? fx(a.players.track.mae_pts, 2) : "–"}</p><p class="s">${a.players && a.players.track ? `vs ${fx(a.players.track.mae_pts_base, 2)} for season averages` : ""}</p></div>
-</section></div>
+</section>${wk7}</div>
 <div class="wrap">${demoBanner()}
 <details class="howto" style="margin-bottom:14px" open><summary>Live record in detail: the number that counts</summary>
 ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estimates frozen at tip-off with only what was known before the game, never changed afterwards.${a.live.n < 150 ? ` With only ${a.live.n} games, luck dominates: any method, even plain averages, can look better or worse than it really is. Judge it after a few hundred games.` : ""}`, a.live.calibration) : `<section><h2>Live record: the number that counts</h2><p class="note">No frozen estimates have been scored yet. The record starts with the first games after the site went live (9 November 2026); nothing is ever added afterwards. Everything below is research: made after the fact and, for the player-based checks, knowing who actually played, so it runs a little better than live estimates can.</p></section>`}
