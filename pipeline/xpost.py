@@ -17,6 +17,7 @@ from .xcard import card
 ET = ZoneInfo("America/New_York")
 STATE = ROOT / "data" / "state" / "x_posts.json"
 DRAFTS = ROOT / "data" / "state" / "x_drafts.jsonl"
+PAGE = ROOT / "site" / "x"
 CAP, NEWS_CAP, NIGHT_CAP = 16, 4, 3
 URL = "https://api.x.com/2/tweets"
 MEDIA = "https://api.x.com/2/media/upload"
@@ -57,8 +58,13 @@ def _upload(k, png):
 def _send(text, image=None):
     k = {n: os.environ.get(n, "") for n in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET")}
     if os.environ.get("X_POST_LIVE") != "1" or not all(k.values()):
+        img = None
+        if image:  # free mode: the card is saved for the "today's posts" page (site/x/)
+            PAGE.mkdir(parents=True, exist_ok=True)
+            img = hashlib.sha1(text.encode()).hexdigest()[:12] + ".png"
+            (PAGE / img).write_bytes(image)
         with open(DRAFTS, "a") as f:
-            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "text": text, "image": bool(image)}) + "\n")
+            f.write(json.dumps({"at": datetime.now(timezone.utc).isoformat(), "text": text, "img": img}) + "\n")
         return True
     body = {"text": text}
     mid = _upload(k, image) if image else None
@@ -215,3 +221,35 @@ def run(now=None, season=None):
     for k in [k for k in st if k[0].isdigit() and k < (et.date() - timedelta(days=3)).isoformat()]:
         st.pop(k)
     STATE.write_text(json.dumps(st))
+    _page(now)
+
+
+def _page(now):
+    """site/x/index.html: the last two days' posts with their cards, newest first, to copy into the X app by hand."""
+    if not DRAFTS.exists():
+        return
+    cut = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
+    rows = [json.loads(l) for l in DRAFTS.read_text().splitlines() if l.strip()]
+    rows = [r for r in rows if r["at"] >= cut][::-1]
+    DRAFTS.write_text("".join(json.dumps(r) + "\n" for r in rows[::-1]))  # keep the file small
+    PAGE.mkdir(parents=True, exist_ok=True)
+    keep = {r.get("img") for r in rows}
+    for f in PAGE.glob("*.png"):
+        if f.name not in keep:
+            f.unlink()
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    cards = "".join(
+        f'<article><p class="t">{esc(r["at"][:16].replace("T", " "))} UTC</p><pre>{esc(r["text"])}</pre>'
+        + (f'<img src="{r["img"]}" alt="" width="600"><a href="{r["img"]}" download>Download image</a>' if r.get("img") else "")
+        + f'<button data-t="{esc(r["text"])}">Copy text</button></article>' for r in rows)
+    (PAGE / "index.html").write_text(
+        '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="noindex"><title>Today\'s posts</title><style>body{background:#0a0b0e;color:#f4f5f7;'
+        'font:16px system-ui;max-width:640px;margin:auto;padding:16px}article{border:1px solid #262934;border-radius:14px;'
+        'padding:14px;margin:0 0 16px}pre{white-space:pre-wrap;font:inherit}img{max-width:100%;border-radius:10px;display:block;'
+        'margin:8px 0}.t{color:#a9adbb;font-size:13px;margin:0}button,a{background:#3df0a5;color:#0a0b0e;border:0;'
+        'border-radius:8px;padding:8px 12px;font:600 14px system-ui;margin:4px 8px 0 0;display:inline-block;text-decoration:none}'
+        '</style><h1>Today\'s posts</h1><p class="t">Copy the text, download the image, post from the X app. Newest first.</p>'
+        + (cards or "<p>No posts yet today.</p>")
+        + '<script>document.querySelectorAll("button").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.t)'
+        '.then(()=>b.textContent="Copied"))</script>')

@@ -17,6 +17,7 @@ def game(i, tip, win=0.7, result=None, out=()):
 def setup(tmp_path, monkeypatch, games):
     monkeypatch.setattr(X, "STATE", tmp_path / "s.json")
     monkeypatch.setattr(X, "DRAFTS", tmp_path / "d.jsonl")
+    monkeypatch.setattr(X, "PAGE", tmp_path / "x")
     monkeypatch.setattr(H, "FILE", tmp_path / "h.json")
     monkeypatch.setattr(H, "ROOT", tmp_path)
     (tmp_path / "site" / "data").mkdir(parents=True, exist_ok=True)
