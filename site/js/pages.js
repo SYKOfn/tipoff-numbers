@@ -80,12 +80,26 @@ const t = par.today && par.today.day === d1 ? par.today : par.today;
 const locked = t && t.locked !== false && t.parlays && t.parlays.length;
 const first = tonight.length ? tonight[0].tip : null;
 const live = acc.live && acc.live.n ? acc.live : null;
-const heroTitle = "Tonight in<br>the NBA.";
-const heroText = "Win chances, scores and player projections for every game, from team and player ratings, rest, travel, who is missing and measured mood and motivation.";
-const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}</p>
-<h1>${heroTitle}</h1><p class="sublede">${heroText}</p></div>
-<div class="tiles"><div class="tile"><p class="k">First tip-off</p><p class="v num">${first ? tipTime(first) : "–"}</p></div>
-<div class="tile"><p class="k">Live record</p>${live ? `<p class="v num">${Math.round(live.hit * live.n)}/${live.n}</p>` : `<p class="v sm">Starts with tonight's games</p>`}</div></div></section>`;
+const gj = await Promise.all(tonight.map(c => get("game/" + c.id + ".json").catch(() => null)));
+const nm = c => T(c.win_home >= .5 ? c.home : c.away).short;
+const fav = c => Math.max(c.win_home, 1 - c.win_home);
+const sl = [];
+if (tonight.length) {
+const cl = [...tonight].sort((x, y) => Math.abs(x.win_home - .5) - Math.abs(y.win_home - .5))[0], bf = [...tonight].sort((x, y) => fav(y) - fav(x))[0];
+sl.push([cl, `Closest game: ${T(cl.away).short} at ${T(cl.home).short}, ${pct(cl.win_home)} to ${pct(1 - cl.win_home)}.`]);
+sl.push([bf, `Biggest favourite: ${nm(bf)} at ${pct(fav(bf))} against ${T(bf.win_home >= .5 ? bf.away : bf.home).short}.`]);
+let mx = null;
+tonight.forEach((c, i) => { const g = gj[i]; if (g) ["home", "away"].forEach(sd => { const m = g[sd] && g[sd].missing; if (m != null && (!mx || m > mx.m)) mx = { c, m, ab: g[sd].abbr, l: (g[sd].missing_list || [])[0] }; }); });
+if (mx && mx.m > 0) sl.push([mx.c, `Most missing: ${T(mx.ab).short} lack ${pct(mx.m)} of their usual production${mx.l ? `, led by ${mx.l.name}` : ""}.`]);
+else { const ht = [...tonight].sort((x, y) => y.total - x.total)[0]; sl.push([ht, `Everyone is healthy tonight. Highest scoring: ${T(ht.away).short} at ${T(ht.home).short}, about ${fx(ht.total, 0)} points.`]); }
+}
+const now = Date.now();
+const inPlay = tonight.filter(c => c.home_pts == null && (c.live || Date.parse(c.tip) <= now));
+const liveStrip = inPlay.length ? `<a class="tn-live" data-live href="#/game/${h(inPlay[0].id)}"><b>Live now</b> ${h(T(inPlay[0].away).short)} at ${h(T(inPlay[0].home).short)}${inPlay.length > 1 ? ` and ${inPlay.length - 1} more` : ""}: live projections</a>` : "";
+const rec = live ? `<a class="tn-rec" data-record href="#/accuracy">Our calls: <b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> this season</a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
+const story = sl.length ? `<ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul>` : "";
+const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
+<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p></div>${rec}${liveStrip}${story}</section>`;
 let tickets = "";
 if (locked) {
 const hit = t.parlays.flatMap(pr => pr.legs.filter(l => l.alert).map(l => ({ pr: pr.name, l })));

@@ -46,8 +46,8 @@ FIRST = """() => {
   const vh = 844, q = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 ? e : false; };
   const st = document.querySelector('[data-storylines]');
   const lines = st ? (st.querySelectorAll('li,p,[data-line]').length || st.innerText.split('\\n').filter(x => x.trim()).length) : 0;
-  const strip = document.querySelector('.game-strip,[data-game-strip],.gs,.strip');
-  return {st: !!st && !!q('[data-storylines]'), lines, strip: !!strip && !!q('.game-strip,[data-game-strip],.gs,.strip'), rec: !!q('[data-record]')};
+  const strip = document.querySelector('.gm2');
+  return {st: !!st && !!q('[data-storylines]'), lines, strip: !!strip && !!q('.gm2'), rec: !!q('[data-record]')};
 }"""
 
 
