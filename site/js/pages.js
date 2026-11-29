@@ -704,14 +704,14 @@ async function about() {
   const spot = (name, what) => `<div class="hw-spot"><b>${name}</b><span>${what}</span></div>`;
   const proof = (big, label, note) => `<div class="hw-proof"><p class="v">${big}</p><p class="k">${label}</p><p class="s">${note}</p></div>`;
   app.innerHTML = `<div class="wrap tn">${demoBanner()}
-  <section class="tn-hero"><div class="lead"><p class="eyebrow">How it works</p><h1>From box scores<br>to tonight's picks.</h1>
+  <section class="tn-hero"><div class="lead"><p class="eyebrow">How it works</p><h1>From box scores<br>to tonight's chances.</h1>
     <p class="sublede">Every game goes through the same four steps. Everything that moves a number has been measured on past games, and the model only keeps an idea when it improves results on games it has never seen.</p></div></section>
 
   <section class="hw-steps" aria-label="The four steps">
-    ${step(1, "data", "Collect", "Every result and box score of the last six seasons, tonight's injury report, starting fives, referee crews, and Winamax and Pinnacle prices, refreshed up to every 15 minutes before tip-off.")}
+    ${step(1, "data", "Collect", "Every result and box score of the last six seasons, tonight's injury report, starting fives, referee crews, and Pinnacle prices, refreshed up to every 15 minutes before tip-off.")}
     ${step(2, "rate", "Rate", "How good each team is from its results, and how good the players who will actually play are, each rated alongside his teammates and opponents.")}
     ${step(3, "adjust", "Adjust", "Rest, travel, missing players, shooting luck and the psychological spots that have actually mattered in the past, each sized by the data.")}
-    ${step(4, "lock", "Decide", "Blend with Pinnacle's price, simulate every game thousands of times, then choose the day's tickets once, three hours before tip-off, and lock them.")}
+    ${step(4, "lock", "Decide", "Blend with Pinnacle's price, simulate every game thousands of times, then publish the chances and player projections.")}
   </section>
 
   <section class="tn-sec"><div class="hd"><div><h2>What goes into a game</h2><p class="sub2">Tap any card for the detail.</p></div></div>
@@ -746,12 +746,12 @@ async function about() {
       ${proof("20+", "ideas tested today", "about half were kept; play-style matchups, coaching and a second model type were left out")}
     </div></section>
 
-  <section class="tn-sec"><div class="hd"><div><h2>A day of tickets</h2><p class="sub2">The same rhythm every game day.</p></div></div>
+  <section class="tn-sec"><div class="hd"><div><h2>A game day</h2><p class="sub2">The same rhythm every game day.</p></div></div>
     <ol class="hw-time">
       <li><span class="dot"></span><b>All day</b><span>Estimates and prices update as news comes in.</span></li>
-      <li><span class="dot"></span><b>3 hours before tip-off</b><span>The full model picks the tickets once, explains each in plain words, and locks them.</span></li>
+      <li><span class="dot"></span><b>Every 15 minutes</b><span>Injury news, lineups and projections are refreshed until tip-off.</span></li>
       <li><span class="dot"></span><b>Tip-off</b><span>Every estimate is frozen and can never be changed afterwards.</span></li>
-      <li><span class="dot"></span><b>After the buzzer</b><span>Everything is scored: winners, tickets, legs, and how your prices compared with Pinnacle's closing price.</span></li>
+      <li><span class="dot"></span><b>After the buzzer</b><span>Everything is scored: winners, scores and every player projection, in public on the Track record page.</span></li>
     </ol></section>
 
   <section class="tn-sec duo2" style="align-items:start">
@@ -771,8 +771,8 @@ async function about() {
     <p><b>Margins and totals</b> are treated as normally distributed around the estimate with the spread of past misses (${a.sd_margin ?? "–"} points for margins, ${a.sd_total ?? "–"} for totals); the win chance is the share of that distribution on each side of zero.</p>
     <p><b>Factor sizes</b>: the ratings make an out-of-sample prediction for every past game (refit weekly on earlier games only); what they missed is regressed on all factors at once, with a penalty that pulls each towards zero unless the evidence is there. Each gets its size, its uncertainty and a label: strong, moderate, weak or no clear evidence. Current sizes are on the <a href="#/accuracy">Record</a> page.</p>
     <p><b>Players</b>: expected minutes (a minutes model fitted on earlier games, scaled so each team's minutes add up to 240) × per-minute production × the opponent, then the measured player effects (hot hand, matchup history, minutes and points without a key teammate, returns, back-to-backs). Over/under chances use a count distribution fitted to each stat.</p>
-    <p><b>Tickets</b>: every winner, handicap, total and player leg is checked; each game is simulated 20,000 times so legs from the same game are priced together; the Value 2 (main pick), Core 3, the daily 6 and three long shots are chosen once, three hours before the first tip-off. A leg only goes into a ticket when the projection, the season average and the last 5 games all agree it is likely, and no bet appears in two tickets. A leg's chance then weighs the three as past results say: the projection counts most, heavy-minute players land more often, and lines of 2 or more threes land less often than the raw count says.</p>
-    <p><b>Singles</b> (the main picks since November 2026): every winner, handicap, total and agreed player leg is valued at the odds Winamax is expected to pay: its real odds for winners; for handicaps and totals Pinnacle's fair odds times Winamax's measured discount (it pays 0.81 to 0.93 of the fair odds, less the longer the shot); for player legs a Winamax chance halfway between ours and the one from the player's season average. The five best positive values are listed. No real Winamax price for a player bet has ever been in our feed, so player bets are never listed as value: a single needs a price actually seen at the book. Take a single only at the \"take ≥\" odds or better.</p>
+    <!-- tickets and singles paragraphs removed: the site is predictions-only since Nov 2026 -->
+
     <p><b>Quarters, playoff chances, mind ranking</b>: the estimate split by each team's usual share per quarter; the rest of the season simulated 4,000 times with the play-in; and a description of each team's state next to its measured psychological edge.</p>
   </div></details>
   ${testedHtml(rp)}

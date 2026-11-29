@@ -1551,3 +1551,9 @@ body.gp, body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0
 .gp .thero h1, .gp .thero .meta, .gp .thero .meta *, .gp .thero p, .gp .thero b, .gp .thero .num { color: #1b1209; }
 .gp .rec-tiles .tile.big, .gp .tile.big { background: #fffaf0 !important; border-color: #1b1209; }
 .gp .tile.big .v, .gp .tile.big .k, .gp .tile.big .s { color: #1b1209; }
+.gp .drop { background: #FFF8EC; color: #1B140C; border-color: #C9B48F; }
+.gp .drop a { color: #1B140C; }
+.gp .drop .drop-h, .gp .drop .sub { color: #5A4A35; }
+.gp .drop a:hover, .gp .drop a:focus { background: #EAD9B8; }
+.gp .drop a[aria-selected="true"] { background: #EAD9B8; box-shadow: inset 3px 0 0 #1B140C; }
+.gp .skip, .skip:focus { background: #1B140C; color: #FFF8EC; }

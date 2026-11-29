@@ -153,7 +153,7 @@ async function route() {
   if (NAVIGATED) app.focus({ preventScroll: true });
   NAVIGATED = true;
   const ann = document.getElementById("announce");
-  if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.innerText.replace(/\s+/g, " ").trim() : document.title}, page loaded`; }
+  if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.textContent.replace(/\s+/g, " ").trim() : document.title}, page loaded`; }
 }
 
 /* ---------------------------------------------------------------- motion */

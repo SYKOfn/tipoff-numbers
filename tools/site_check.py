@@ -108,7 +108,7 @@ def keyboard(page, url):
         page.add_script_tag(url=AXE)
         res = page.evaluate("() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })")
         check(not [v for v in res["violations"] if v["impact"] in ("serious", "critical")], "accessibility problems with search results open: "
-              + ", ".join(v["id"] for v in res["violations"]))
+              + ", ".join(v["id"] + " (" + (v["nodes"][0]["target"][0] if v["nodes"] else "") + ")" for v in res["violations"]))
     except Exception:
         pass
     page.keyboard.press("Enter")
