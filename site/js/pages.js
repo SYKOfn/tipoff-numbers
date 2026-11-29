@@ -411,7 +411,7 @@ async function game(id) {
   const pa = 1 - e.win_home;
   const dist = (x, y) => { const q = c => parseInt(c.slice(1), 16), a = q(x), b = q(y); return Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255)); };
   const cA = T(A).color || "#555", cH = dist(cA, T(H).color || "#555") < 120 ? (T(H).alt || "#006BB6") : (T(H).color || "#555");
-  app.innerHTML = `<section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
+  app.innerHTML = `<div class="gp"><section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
     <p class="gh-meta"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
     <div class="gh-split"><div class="gs a" style="flex:${pa};background:${cA};color:${monoText(cA)}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="gpc">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
       <div class="gs b" style="flex:${e.win_home};background:${cH};color:${monoText(cH)}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="gpc">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
@@ -443,7 +443,7 @@ async function game(id) {
     ${others ? `<section class="section"><h2>Other numbers</h2><div class="grid">${others}</div></section>` : ""}
     ${h2hSection(g)}
     ${g.made_at ? `<p class="sub small section">Estimate made ${ago(g.made_at)}.</p>` : ""}
-  </div>`;
+  </div></div>`;
   if (!res && (g.live || new Date(g.tip) <= new Date())) {  // in play: live projections every 45 seconds
     app.querySelector(".gh").insertAdjacentHTML("afterend", `<div class="wrap"><section class="section" id="livepj"><p class="sub">Loading live projections…</p></section></div>`);
     liveTickGame(g);

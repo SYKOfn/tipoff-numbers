@@ -1434,3 +1434,48 @@ h2 .sub, h2 .sub2 { text-wrap: pretty; }
 .gh .gh-story { color: #1b1209; }
 .gh-split a, .gh-split .gpc, .gh-bar .gh-score, .gh-bar .proj b { font-family: "Oswald", "Arial Narrow", sans-serif; font-stretch: normal; }
 .gh-split .gpc { background: none; border: 0; padding: 0; color: inherit; }
+
+/* ---- Hardwood broadcast, whole game page: one light hardwood theme, explicit colours so no dark-theme text leaks in */
+body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0 62px, #00000012 62px 64px) fixed; }
+.gp { --ink: #1b1209; --muted: #5e4220; --line: rgba(27,18,9,.16); --edge: rgba(27,18,9,.16); --card: #fffaf0; --card-hi: #fffaf0; --paper: #fffaf0;
+  --accent: #0b6e4a; --neg: #a3202c; --pos: #0b6e4a; --lift: none; --lift-hi: none; --glow: 0; --bar-bg: #e8dec8; color: #1b1209; }
+.gp .panel, .gp .tile, .gp .listcard, .gp .tscroll, .gp .cmp, .gp .gm, .gp .hw-card { background: #fffaf0; background-image: none; color: #1b1209; border: 0; border-left: 10px solid #1b1209;
+  border-radius: 2px; box-shadow: none; }
+.gp .panel::before, .gp .tile::before { display: none; }
+.gp h1, .gp h2, .gp h3 { font-family: "Oswald", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #1b1209; font-stretch: normal; font-weight: 700; }
+.gp h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.gp h2::before { background: #1b1209; border-radius: 0; width: 14px; }
+.gp h3 { font-size: 18px; }
+.gp .sub, .gp .small, .gp p.sub { color: #5e4220; }
+.gp h2 .sub { text-transform: none; letter-spacing: 0; font-family: Inter, sans-serif; font-weight: 500; }
+.gp a { color: #7a1030; }
+.gp table { color: #1b1209; }
+.gp th { font-family: "Oswald", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; font-size: 12px; color: #5e4220; border-bottom: 2px solid #1b1209; }
+.gp td { border-bottom: 1px solid rgba(27,18,9,.18); }
+.gp td.n, .gp th.n { font-family: "Oswald", "Arial Narrow", sans-serif; font-stretch: normal; font-weight: 500; font-size: 16px; font-variant-numeric: tabular-nums; }
+.gp td.n.hl { font-weight: 700; color: #1b1209; background: rgba(226,182,118,.35); }
+.gp .ptable td.nm a { color: #1b1209; }
+.gp .ptable tr.out td { color: #6a5a45; text-decoration-color: rgba(27,18,9,.35); }
+.gp .ptable tr.ttot td { border-top: 2px solid #1b1209; background: #f3e9d2; }
+.gp .ptag { background: #1b1209; color: #e2b676; border-radius: 2px; }
+.gp .ptag.q, .gp .ptag.out { background: #e8dec8; color: #5e4220; }
+.gp .chip { background: #e8dec8; color: #1b1209; border-radius: 2px; }
+.gp .chip.ok { background: #1b1209; color: #e2b676; }
+.gp .num, .gp .v, .gp .stat-big { font-family: "Oswald", "Arial Narrow", sans-serif; font-stretch: normal; color: #1b1209; }
+.gp .cmp .b { background: #e8dec8; }
+.gp .cmp .lab { color: #5e4220; }
+.gp .tr, .gp .split { background: #e8dec8; }
+.gp details.more, .gp details { color: #1b1209; }
+.gp summary { color: #1b1209; font-weight: 600; }
+.gp svg text { fill: #1b1209; }
+.gp svg [stroke="#fff"], .gp svg [stroke="rgba(255,255,255,.2)"] { stroke: rgba(27,18,9,.35); }
+.gp .note { color: #1b1209; background: #fffaf0; border-left: 10px solid #1b1209; border-radius: 2px; }
+.gp .gh { margin: 0; }
+.gp > .wrap, .gp .wrap { color: #1b1209; }
+.gp .gh-split .gs, .gp .gh-split .gs a, .gp .gh-split .gs .sub, .gp .gh-split .gs .gpc { color: inherit; }
+.gp .gh-bar, .gp .gh-bar .gh-score, .gp .gh-bar .gh-score span, .gp .gh-bar .num { color: #fff; }
+.gp .gh-bar .gh-sub, .gp .gh-bar .proj { color: #cfd2da; }
+.gp .gh-bar .proj b { color: #FFC93C; }
+.gp .gh h1, .gp .gh-meta { color: #1b1209; }
+.gp .call { background: #f3e9d2; color: #1b1209; border-left: 6px solid #1b1209; border-radius: 2px; }
+.gp .call b { color: #7a1030; }
