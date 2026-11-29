@@ -14,10 +14,17 @@ const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
 const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
 return lg ? `<span class="mono lg ${cls}" style="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
 : `<span class="mono ${cls}" style="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };
+// a team colour mid-way between light and dark fails contrast with both black and white text: darken it until white reads
+function safeBg(c) {
+let n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, L = () => 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+for (let i = 0; i < 12 && Math.max(1.05 / (L() + 0.05), (L() + 0.05) / 0.05) < 5; i++) { r = r * .88 | 0; g = g * .88 | 0; b = b * .88 | 0; }
+return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
 function teamCols(A, H) {
 const q = c => parseInt(c.slice(1), 16), x = T(A).color || "#555", y = T(H).color || "#555", a = q(x), b = q(y);
 const d = Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255));
-return [x, d < 120 ? (T(H).alt || "#006BB6") : y];
+return [x, d < 120 ? (T(H).alt || "#006BB6") : y].map(safeBg);
 }
 function gameStrip(c) {
 const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph, [cA, cH] = teamCols(c.away, c.home);
