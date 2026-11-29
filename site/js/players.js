@@ -121,7 +121,7 @@ function legFor(p, b) {
 function gameBuilder(g) {
   const gid = String(g.id || g.game_id || location.hash.split("/")[2]);
   const legs = [...slipPool().values()].filter(l => String(l.game) === gid).sort((a, b) => b.p - a.p).slice(0, 12);
-  if (!legs.length || g.kind !== "estimate") return "";
+  if (true || !legs.length || g.kind !== "estimate") return "";  // predictions-only site (Nov 2026): no bet builder
   const row = l => `<div class="bb-leg"><span class="kind ${l.kind}">${KIND[l.kind] || l.kind}</span><span class="grow">${h(legDesc(l))}</span><span class="num sub">${pct(effP(l))}</span><b class="num">${fx(1.05 / effP(l), 2)}+</b>${addBtn(l)}</div>`;
   return `<section class="section"><h2>Legs from this game <span class="sub">the model's strongest; tap + to add to your ticket</span></h2>
     <div class="bb">${legs.slice(0, 5).map(row).join("")}${legs.length > 5 ? `<details class="vb-fold"><summary>Show ${legs.length - 5} more</summary>${legs.slice(5).map(row).join("")}</details>` : ""}</div></section>`;

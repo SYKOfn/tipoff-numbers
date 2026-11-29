@@ -1479,3 +1479,4 @@ body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0
 .gp .gh h1, .gp .gh-meta { color: #1b1209; }
 .gp .call { background: #f3e9d2; color: #1b1209; border-left: 6px solid #1b1209; border-radius: 2px; }
 .gp .call b { color: #7a1030; }
+.gp .mu-vs { color: #4a3b28; opacity: 1; }
