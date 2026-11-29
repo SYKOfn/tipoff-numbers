@@ -409,10 +409,12 @@ async function game(id) {
     : g.live ? `<div class="gh-score num">${g.live.away_pts ?? 0}<span>–</span>${g.live.home_pts ?? 0}</div><p class="gh-sub live">${h(g.live.detail || "Live")}</p>`
     : `<div class="gh-score num">${tipTime(g.tip)}</div><p class="gh-sub">${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(g.tip)) : day(g.day)}</p>`;
   const pa = 1 - e.win_home;
+  const dist = (x, y) => { const q = c => parseInt(c.slice(1), 16), a = q(x), b = q(y); return Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255)); };
+  const cA = T(A).color || "#555", cH = dist(cA, T(H).color || "#555") < 120 ? (T(H).alt || "#006BB6") : (T(H).color || "#555");
   app.innerHTML = `<section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
     <p class="gh-meta"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
-    <div class="gh-split"><div class="gs a" style="flex:${pa};background:${teamInk(A)};color:${monoText(teamInk(A))}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="pc num">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
-      <div class="gs b" style="flex:${e.win_home};background:${teamInk(H)};color:${monoText(teamInk(H))}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="pc num">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
+    <div class="gh-split"><div class="gs a" style="flex:${pa};background:${cA};color:${monoText(cA)}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="gpc">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
+      <div class="gs b" style="flex:${e.win_home};background:${cH};color:${monoText(cH)}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="gpc">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
     <div class="gh-bar"><div class="gh-mid">${big}</div>${e.away_pts != null && !res ? `<div class="proj">Projected <b class="num">${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</b></div>` : ""}</div>
     ${storyTxt ? `<p class="gh-story">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}
   </div></section>

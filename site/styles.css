@@ -1417,7 +1417,7 @@ h2 .sub, h2 .sub2 { text-wrap: pretty; }
 .gh-split .gs.a { clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%); padding-right: 52px; }
 .gh-split .gs.b { margin-left: -36px; padding-left: 64px; align-items: flex-end; text-align: right; clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%); }
 .gh-split a { color: inherit; font-family: var(--display), sans-serif; font-weight: 700; font-size: clamp(18px, 2.6vw, 30px); text-transform: uppercase; letter-spacing: .08em; }
-.gh-split .pc { font-family: var(--display), sans-serif; font-weight: 700; font-size: clamp(54px, 9vw, 112px); line-height: 1; letter-spacing: -.02em; }
+.gh-split .gpc { font-family: var(--display), sans-serif; font-weight: 700; font-size: clamp(54px, 9vw, 112px); line-height: 1; letter-spacing: -.02em; }
 .gh-split .sub { color: inherit; opacity: .85; font-size: 12px; }
 .gh-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; background: #000; color: #fff; padding: 10px 28px; }
 .gh-bar .gh-mid { display: flex; align-items: baseline; gap: 16px; text-align: left; }
@@ -1428,3 +1428,9 @@ h2 .sub, h2 .sub2 { text-wrap: pretty; }
 .gh-bar .proj b { color: var(--gold, #FFC93C); font-family: var(--display), sans-serif; font-size: 26px; margin-left: 8px; letter-spacing: 0; }
 .ptable td.nm img.hs { width: 34px; height: 25px; object-fit: cover; object-position: top; border-radius: 4px; vertical-align: middle; margin-right: 8px; background: var(--line, #1C1E26); }
 @media (max-width: 700px) { .gh-split .gs { padding: 14px 16px; } .gh-split .gs.a { padding-right: 38px; } .gh-split .gs.b { padding-left: 46px; } .gh-split { min-height: 120px; } .gh-bar { padding: 10px 16px; } }
+
+.gh { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0 62px, #00000012 62px 64px); border-bottom: 0; }
+.gh .gh-meta { color: #1b1209; } .gh .gh-meta .chip { background: #1b1209; color: #e2b676; border-color: transparent; }
+.gh .gh-story { color: #1b1209; }
+.gh-split a, .gh-split .gpc, .gh-bar .gh-score, .gh-bar .proj b { font-family: "Oswald", "Arial Narrow", sans-serif; font-stretch: normal; }
+.gh-split .gpc { background: none; border: 0; padding: 0; color: inherit; }
