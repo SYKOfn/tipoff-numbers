@@ -1436,7 +1436,7 @@ h2 .sub, h2 .sub2 { text-wrap: pretty; }
 .gh-split .gpc { background: none; border: 0; padding: 0; color: inherit; }
 
 /* ---- Hardwood broadcast, whole game page: one light hardwood theme, explicit colours so no dark-theme text leaks in */
-body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0 62px, #00000012 62px 64px) fixed; }
+body.gp, body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0 62px, #00000012 62px 64px) fixed; }
 .gp { --ink: #1b1209; --muted: #5e4220; --line: rgba(27,18,9,.16); --edge: rgba(27,18,9,.16); --card: #fffaf0; --card-hi: #fffaf0; --paper: #fffaf0;
   --accent: #0b6e4a; --neg: #a3202c; --pos: #0b6e4a; --lift: none; --lift-hi: none; --glow: 0; --bar-bg: #e8dec8; color: #1b1209; }
 .gp .panel, .gp .tile, .gp .listcard, .gp .tscroll, .gp .cmp, .gp .gm, .gp .hw-card { background: #fffaf0; background-image: none; color: #1b1209; border: 0; border-left: 10px solid #1b1209;
@@ -1499,3 +1499,55 @@ body:has(.gp) { background: #e2b676 repeating-linear-gradient(90deg, #0000000a 0
 .gp .lines .bar span { background: linear-gradient(90deg, var(--ca), var(--ch)); }
 .gp .muted, .gp .row .muted, .gp .row .sub, .gp .row small { color: #5e4220; }
 .gp .ok-t { color: #0b6e4a; } .gp .bad-t, .gp .live { color: #a3202c; }
+
+/* ---- site-wide Hardwood broadcast: body.gp makes the maple/cream theme the single theme; the TV bar nav ---- */
+.top { background: #000; border-bottom: 4px solid #e2b676; }
+.top .brand, .top .brand * { color: #fff; }
+.nav a, .more summary { color: #cfd2da; font-family: "Oswald", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-weight: 500; font-size: 15px; border-radius: 2px; }
+.nav a:hover, .more summary:hover { background: #1b1209; color: #fff; }
+.nav a[aria-current="page"], .more summary[aria-current="page"] { background: #e2b676; color: #1b1209; font-weight: 700; }
+.more-menu { background: #000; border: 1px solid #e2b676; border-radius: 2px; }
+.more-menu a, .more-menu b { color: #fff; } .more-menu a span, .more-menu .mm-h { color: #cfd2da; }
+.more-menu a[aria-current="page"] { background: #e2b676; } .more-menu a[aria-current="page"] b, .more-menu a[aria-current="page"] span { color: #1b1209; }
+.statuspill, .search-toggle, .hsearch input { color: #fff; }
+.ph-main { display: flex; align-items: center; gap: 16px; }
+.ph-shot { width: 96px; height: 70px; object-fit: cover; object-position: top; background: #e8dec8; border: 2px solid #1b1209; }
+.gp .ph-num { color: #1b1209; font-family: "Oswald", "Arial Narrow", sans-serif; }
+.gp .gh h1 { color: #1b1209; }
+.gp .eyebrow { color: #5e4220; }
+.gp .pill-btn, .gp .seg a, .gp .filters button, .gp .tab { color: #1b1209; border-color: #1b1209; background: #fffaf0; border-radius: 2px; }
+.gp .filters button[aria-pressed="true"], .gp .seg a[aria-current="true"], .gp .tab[aria-current="true"] { background: #1b1209; color: #e2b676; }
+.gp input, .gp select { background: #fffaf0; color: #1b1209; border-color: #1b1209; }
+.gp .hsearch input { background: #1b1209; color: #fff; }
+.gp .empty, .gp .verdict, .gp li, .gp dd, .gp dt, .gp p { color: inherit; }
+@media (max-width: 900px), (hover: none) and (pointer: coarse), (display-mode: standalone) {
+  .nav { background: #000 !important; border-top: 3px solid #e2b676; backdrop-filter: none; }
+  .nav a { color: #cfd2da !important; border-radius: 2px !important; font-size: 12px !important; }
+  .nav a[aria-current="page"], .nav a.on { color: #1b1209 !important; background: #e2b676 !important; }
+}
+/* leftovers from the dark theme, made light and explicit */
+.gp .hero, .gp .hero:not(.tn-hero) { background: transparent !important; background-image: none !important; color: #1b1209; }
+.gp .hero h1, .gp .hero h2, .gp .hero .num, .gp .hero b, .gp .hero a { color: #1b1209; }
+.gp .hero .sub, .gp .hero p, .gp .hero .eyebrow, .gp .hero span:not(.chip):not(.mono) { color: #5e4220; }
+.gp .foot { background: #000; color: #cfd2da; border-top: 4px solid #e2b676; } .gp .foot p, .gp .foot a, .gp .foot span { color: #cfd2da; }
+.gp .tile, .gp .call, .gp .pc-leg, .gp .daytabs a, .gp .slip-in, .gp .lr-n, .gp .yb-item, .gp .tw-card, .gp .hw-card, .gp .pill, .gp .chip.warn, .gp .cat, .gp .kind, .gp .ptag.news {
+  background: #fffaf0; color: #1b1209; border-color: rgba(27,18,9,.35); }
+.gp .tile .k, .gp .tile .v, .gp .tile .num, .gp .tile p { color: #1b1209; }
+.gp .daytabs a[aria-current="page"], .gp .daytabs a.on { background: #1b1209; color: #e2b676; }
+.gp .listcard a.row:hover, .gp .tscroll tr:hover td { background: #f3e9d2; }
+.gp .pc, .gp .gm, .gp .pc-nums > *, .gp .pc-name { color: #1b1209; background-image: none; }
+.gp .pc-nums span, .gp .pc-nums small, .gp .pc small { color: #5e4220; }
+.gp .gm .split, .gp .gh-win .split, .gp .edgebar .tr { background: #e8dec8; }
+.gp [style*="background:#0"], .gp [style*="background: #0"], .gp [style*="background:#1"] { background: #fffaf0 !important; color: #1b1209 !important; }
+.gp .panel p, .gp .panel li, .gp .panel span:not(.chip) { color: inherit; }
+.gp .hsearch .drop, .gp .drop { background: #fffaf0; color: #1b1209; }
+.gp .ph-num { background: #fffaf0; border: 3px solid #1b1209; border-radius: 2px; width: 72px; height: 70px; font-size: 34px; }
+.gp .projgrid > div { background: #fffaf0; color: #5e4220; border-left: 6px solid #1b1209; border-radius: 2px; } .gp .projgrid b { color: #1b1209; font-family: "Oswald", sans-serif; }
+.gp .verdict { background: #fffaf0; color: #1b1209; border-left: 10px solid #1b1209; } .gp .verdict b { color: #7a1030; }
+.gp button, .gp .more-btn { color: #1b1209; background: #fffaf0; border: 1px solid #1b1209; border-radius: 2px; }
+.gp .top button, .gp .top .search-toggle { background: transparent; color: #fff; border: 0; }
+.gp .drop a, .gp .drop { color: #1b1209; } .gp .drop a span, .gp .drop small { color: #5e4220; }
+.gp .thero { background: transparent !important; border-bottom: 0; color: #1b1209; }
+.gp .thero h1, .gp .thero .meta, .gp .thero .meta *, .gp .thero p, .gp .thero b, .gp .thero .num { color: #1b1209; }
+.gp .rec-tiles .tile.big, .gp .tile.big { background: #fffaf0 !important; border-color: #1b1209; }
+.gp .tile.big .v, .gp .tile.big .k, .gp .tile.big .s { color: #1b1209; }

@@ -205,7 +205,7 @@ async function statusLine() {
   parts.push(`<span class="${ageMin > 200 ? "down" : "up"}">●</span> Last update ${hm(META.updated)}${ageMin > 200 ? " (late)" : ""}`);
   parts.push(blocked ? `<span class="down">Safety checks blocked the last run: showing the previous good version</span>`
     : chk ? (chk.ok ? `Safety checks passed (${chk.games_checked} games)` : `<span class="down">Safety checks failed</span>`) : "Safety checks: not run yet");
-  if (st.odds_on) parts.push(`Odds credits today ${st.odds_spent_today ?? 0}/${h(String(st.odds_cap))}${st.odds_left ? ` · ${Number(st.odds_left).toLocaleString("en-GB")} left this month` : ""}`);
+  if (false /* no betting content on the site */ && st.odds_on) parts.push(`Odds credits today ${st.odds_spent_today ?? 0}/${h(String(st.odds_cap))}${st.odds_left ? ` · ${Number(st.odds_left).toLocaleString("en-GB")} left this month` : ""}`);
   if (st.next_refresh) parts.push(`Next refresh about ${hm(st.next_refresh)} (your local time)`);
   if (st.collector_errors && st.collector_errors.length) parts.push(`<span class="down" title="${h(st.collector_errors.join(" | "))}">feed warnings: ${st.collector_errors.length}</span>`);
   el.innerHTML = parts.join(" · ");
