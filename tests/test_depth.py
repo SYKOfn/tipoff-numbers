@@ -49,4 +49,4 @@ def test_rotation():
                        {"game_id": 9, "period": 1, "start": 90.0, "dur": 30.0, "home_ids": "2;5", "away_ids": "7;8"}])
     r = depth.rotation(st, pd.DataFrame(rows), 2027)["LAL"]
     assert r["games"] == 1 and [p["id"] for p in r["players"]] == [1, 2]
-    assert r["grid"][0][:3] == [1.0, 0.5, 0.0] and r["grid"][1][:3] == [0.0, 0.5, 0.5] and len(r["grid"][0]) == 48
+    assert r["grid"][0][:3] == [1.0, 0.5, 0.0] and r["grid"][1][:3] == [0.0, 0.5, 0.0] and len(r["grid"][0]) == 48

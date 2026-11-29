@@ -971,6 +971,11 @@ def main(demo=False, now=None, collect_data=True):
             page["acc"] = acc_.get(str(pid))
     except Exception as e:
         health.note("depth pages", e)
+    try:
+        rot_ = depth.rotation(stints, ep_d, cur)
+    except Exception as e:
+        rot_ = {}
+        health.note("rotation", e)
     (SITE / "player").mkdir(parents=True, exist_ok=True)
     for pid, page in ppages.items():
         write_json(SITE / "player" / f"{pid}.json", page)
@@ -1020,6 +1025,8 @@ def main(demo=False, now=None, collect_data=True):
         tp["mood"] = mood_of.get(ab)
         tp["players"] = [x for x in pindex if x["team"] == ab]
         tp["h2h_season"] = []
+        if rot_.get(ab):
+            tp["rot"] = rot_[ab]
         write_json(SITE / "team" / f"{ab}.json", tp)
     write_json(SITE / "teams.json", team_list)
     write_json(SITE / "standings.json", {"season": season_label(cur), "East": standings["East"], "West": standings["West"]})
