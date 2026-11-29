@@ -89,9 +89,9 @@ def reasoning(est, ctx, home, away, sd, rts_net=None):
         nh, na = rts_net
         better = H if nh >= na else A
         lines.append(f"On the season so far the {better} are the stronger team; with home court the {fav} start about "
-                     f"{abs(b['margin']):.0f} point{'s' if round(abs(b['margin'])) != 1 else ''} better, in a game of about {b['total']:.0f} points.")
+                     f"{abs(b['margin']):.0f} point{'s' if round(abs(b['margin'])) != 1 else ''} better, in a game of about {b['total']:.0f} points before tonight's adjustments.")
     else:
-        lines.append(f"On the season so far the {fav} start about {abs(b['margin']):.0f} point{'s' if round(abs(b['margin'])) != 1 else ''} better, in a game of about {b['total']:.0f} points.")
+        lines.append(f"On the season so far the {fav} start about {abs(b['margin']):.0f} point{'s' if round(abs(b['margin'])) != 1 else ''} better, in a game of about {b['total']:.0f} points before tonight's adjustments.")
     pm, mm = est["physical"]["margin"], est["mind"]["margin"]
     if abs(pm) >= 0.3:
         lines.append(f"Rest, travel and who is missing tilt it about {abs(pm):.0f} point{'s' if round(abs(pm)) != 1 else ''} towards the {H if pm > 0 else A}.")
