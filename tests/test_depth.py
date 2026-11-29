@@ -41,3 +41,12 @@ def test_accuracy(tmp_path):
         (tmp_path / f"{i}.json").write_text(json.dumps({"game_id": str(i), "frozen": True, "payload": {"players": {"home": [p], "away": []}}}))
     a = depth.accuracy(frame(), str(tmp_path / "*.json"))["2"]
     assert a["n"] == 6 and a["rng_hit"] == 0.83 and a["pts_mae"] == 1.5
+
+
+def test_rotation():
+    rows = [{"game_id": "9", "team": "LAL", "player_id": i, "name": f"P{i}", "min": 30 - i, "season": 2027, "day": "2026-11-01"} for i in (1, 2)]
+    st = pd.DataFrame([{"game_id": 9, "period": 1, "start": 0.0, "dur": 90.0, "home_ids": "1;5", "away_ids": "7;8"},
+                       {"game_id": 9, "period": 1, "start": 90.0, "dur": 30.0, "home_ids": "2;5", "away_ids": "7;8"}])
+    r = depth.rotation(st, pd.DataFrame(rows), 2027)["LAL"]
+    assert r["games"] == 1 and [p["id"] for p in r["players"]] == [1, 2]
+    assert r["grid"][0][:3] == [1.0, 0.5, 0.0] and r["grid"][1][:3] == [0.0, 0.5, 0.5] and len(r["grid"][0]) == 48

@@ -114,3 +114,42 @@ def without(ep, cur, team, missing_list, min_n=3):
         if mates:
             out.append({"out": m["name"], "mates": mates[:2]})
     return out
+
+
+def rotation(stints, ep, cur, n_games=10, top=12):
+    """{team: {players:[{id,name,min}], grid:[[48 floats]], games}}: share of the team's last n games each
+    player was on court in each regulation minute. stints.start is cumulative game seconds."""
+    e = _cur(ep, cur)
+    if stints is None or not len(stints) or not len(e):
+        return {}
+    s = stints[stints["start"] < 2880].copy()
+    s["game_id"] = s["game_id"].astype(str)
+    e = e.assign(game_id=e["game_id"].astype(str))
+    by_game = {g: d for g, d in s.groupby("game_id")}
+    out = {}
+    for team, te in e.groupby("team"):
+        gids = [g for g in te.drop_duplicates("game_id")["game_id"] if g in by_game][-n_games:]
+        if not gids:
+            continue
+        gset = set(gids)
+        names = te.drop_duplicates("player_id").set_index(te.drop_duplicates("player_id")["player_id"].astype(str))["name"].to_dict()
+        mins = te[te["game_id"].isin(gset)].groupby(te["player_id"].astype(str))["min"].sum()
+        sec = {}
+        for gid in gids:
+            d = by_game[gid]
+            home = set(te[te["game_id"] == gid]["player_id"].astype(str)) & set(";".join(d["home_ids"].astype(str)).split(";"))
+            col = "home_ids" if home else "away_ids"
+            for st, du, ids in zip(d["start"], d["dur"], d[col].astype(str)):
+                for pid in ids.split(";"):
+                    a = sec.setdefault(pid, {}).setdefault(gid, [0.0] * 48)
+                    t, end = st, st + du
+                    while t < end and t < 2880:
+                        b = int(t // 60)
+                        step = min(end, (b + 1) * 60) - t
+                        a[b] += step
+                        t += step
+        pids = [p for p in mins.sort_values(ascending=False).index if p in sec][:top]
+        out[team] = {"players": [{"id": int(p) if p.isdigit() else p, "name": names.get(p, p), "min": round(float(mins[p]) / len(gids), 1)} for p in pids],
+                     "grid": [[round(sum(v[b] for v in sec[p].values()) / 60 / len(gids), 2) for b in range(48)] for p in pids],
+                     "games": len(gids)}
+    return out
