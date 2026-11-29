@@ -72,7 +72,7 @@ if (rec) rec.onclick = () => { recordBet("My ticket", legs, p); rec.textContent 
 el.querySelectorAll(".slipodds").forEach(inp => inp.onchange = () => { const v = parseFloat(inp.value); LS.set(`tipoff.odds.${inp.dataset.id}`, v > 1 ? v : null); renderSlip(); });
 }
 /* ---------------------------------------------------------------- players */
-const PCOLS = [["gp", "GP", 0], ["mpg", "MIN", 1], ["ppg", "PTS", 1], ["rpg", "REB", 1], ["apg", "AST", 1], ["tpm", "3PM", 1], ["spg", "STL", 1], ["bpg", "BLK", 1], ["ts", "TS%", 3], ["usg", "USG%", 1], ["pm", "+/-", 1], ["l5", "Last 5", 1], ["next_pts", "Next game", 1]];
+const PCOLS = [["gp", "GP", 0], ["mpg", "MIN", 1], ["ppg", "PTS", 1], ["rpg", "REB", 1], ["apg", "AST", 1], ["tpm", "3PM", 1], ["spg", "STL", 1], ["bpg", "BLK", 1], ["ts", "TS%", 3], ["usg", "USG%", 1], ["pm", "+/-", 1], ["next_min", "Proj MIN", 1], ["l5", "Last 5", 1], ["next_pts", "Next game", 1]];
 const PSTATE = { sort: "ppg", dir: -1, q: "", team: "", pos: "", min: 3 };
 const plink = (id, name) => `<a href="#/player/${h(id)}">${h(name)}</a>`;
 function newsTag(n) {
@@ -238,10 +238,10 @@ const mx = Math.max(4, ...rows.map(r => Math.abs(r.score)));
 app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p></div></section>
 <div class="wrap">${demoBanner()}
 <div class="catsum">${["Hot", "Steady", "Cold", "Under pressure", "Coasting"].map(c => `<div style="border-left:4px solid ${CATCOL[c]}"><b>${counts[c] || 0}</b>${c}</div>`).join("")}</div>
-<div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n">Mind edge, next games &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
+<div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n" title="Measured edge in the next games">Mind edge &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
 const w = Math.min(50, Math.abs(r.score) / mx * 50);
 const bar = r.score >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
-return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
+return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
 }).join("")}</table></div>
 <details class="howto" style="margin-top:16px"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
 }
