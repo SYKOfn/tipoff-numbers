@@ -245,7 +245,7 @@ function teamPlayers(t) {
   const ps = (t.players || []).filter(p => p.gp > 0);
   if (!ps.length) return `<p class="sub">No box scores yet.</p>`;
   return `<div class="tscroll"><table class="ptable"><tr><th>Player</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">+/-</th><th class="n">Next</th></tr>
-    ${ps.map(p => `<tr class="${p.out ? "out" : ""}"><td class="nm">${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span>${ptags(p)}</td><td class="n">${p.gp}</td><td class="n">${fx(p.mpg)}</td><td class="n hl">${fx(p.ppg)}</td><td class="n">${fx(p.rpg)}</td><td class="n">${fx(p.apg)}</td><td class="n">${fx(p.tpm)}</td><td class="n">${fx(p.spg)}</td><td class="n">${fx(p.bpg)}</td><td class="n">${p.ts == null ? "–" : (p.ts * 100).toFixed(1)}</td><td class="n">${fx(p.usg)}</td><td class="n">${sgn(p.pm)}</td><td class="n">${p.next_pts == null ? "–" : fx(p.next_pts)}</td></tr>`).join("")}</table></div>`;
+    ${ps.map(p => `<tr class="${p.out ? "out" : ""}"><td class="nm">${shot(p.id)}${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span>${ptags(p)}</td><td class="n">${p.gp}</td><td class="n">${fx(p.mpg)}</td><td class="n hl">${fx(p.ppg)}</td><td class="n">${fx(p.rpg)}</td><td class="n">${fx(p.apg)}</td><td class="n">${fx(p.tpm)}</td><td class="n">${fx(p.spg)}</td><td class="n">${fx(p.bpg)}</td><td class="n">${p.ts == null ? "–" : (p.ts * 100).toFixed(1)}</td><td class="n">${fx(p.usg)}</td><td class="n">${sgn(p.pm)}</td><td class="n">${p.next_pts == null ? "–" : fx(p.next_pts)}</td></tr>`).join("")}</table></div>`;
 }
 
 function teamExtras(t) {
@@ -411,12 +411,9 @@ async function game(id) {
   const pa = 1 - e.win_home;
   app.innerHTML = `<section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
     <p class="gh-meta"><span class="chip ${g.kind === "estimate" ? "ok" : "warn"}">${h(kind)}</span><span>${h(stypeLabel(g.stype))}${series}</span>${g.venue ? `<span>${h(g.venue)}</span>` : ""}${g.national_tv ? `<span>National TV</span>` : ""}${g.rivalry ? `<span>Division rivals</span>` : ""}${g.refs && g.refs.length ? `<span>Referees: ${h(g.refs.join(", "))}</span>` : ""}</p>
-    <div class="gh-main">
-      <div class="gh-team">${mono(A, "xl")}<a href="#/team/${A}">${h(T(A).short)}</a><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""}</span></div>
-      <div class="gh-mid">${big}</div>
-      <div class="gh-team r">${mono(H, "xl")}<a href="#/team/${H}">${h(T(H).short)}</a><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""}</span></div>
-    </div>
-    <div class="gh-win"><span class="num"><b>${pct(pa)}</b> ${h(T(A).short)}</span><div class="split"><span style="width:${pa * 100}%;background:${teamInk(A)}"></span><span style="width:${e.win_home * 100}%;background:${teamInk(H)}"></span></div><span class="num">${h(T(H).short)} <b>${pct(e.win_home)}</b></span></div>
+    <div class="gh-split"><div class="gs a" style="flex:${pa};background:${teamInk(A)};color:${monoText(teamInk(A))}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="pc num">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
+      <div class="gs b" style="flex:${e.win_home};background:${teamInk(H)};color:${monoText(teamInk(H))}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="pc num">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
+    <div class="gh-bar"><div class="gh-mid">${big}</div>${e.away_pts != null && !res ? `<div class="proj">Projected <b class="num">${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</b></div>` : ""}</div>
     ${storyTxt ? `<p class="gh-story">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}
   </div></section>
   <div class="wrap">${demoBanner()}${scored}
@@ -517,6 +514,7 @@ function matchupSection(g) {
     </div></section>`;
 }
 
+const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" onerror="this.remove()">` : "";
 function playersSection(g) {
   const H = g.home.abbr, A = g.away.abbr;
   if (g.players) {
@@ -528,7 +526,7 @@ function playersSection(g) {
       const ex = k => rows.filter(p => !p.out).reduce((t, p) => t + (p[k] || 0) * pp(p), 0);
       return `<div class="tscroll"><table class="ptable"><tr><th>${disc(ab, "xs")} ${h(T(ab).short)}</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">PRA</th></tr>
         ${ord.map((p, i) => p.out ? `<tr class="out"><td class="nm">${plink(p.id, p.name)}<span class="ptag out">${h(p.status || "Out")}</span></td><td class="n" colspan="8">${h(p.detail || "")}</td></tr>`
-          : `<tr${pp(p) < 0.5 ? ' class="unlikely"' : ""}><td class="nm">${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span>${pp(p) < 0.95 ? `<span class="ptag q">plays ${pct(pp(p))}</span>` : ""}${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}${p.lineup ? `<span class="ptag${p.lineup === "starting" ? "" : " q"}">${p.lineup === "starting" ? "Starting" : "Not starting"}</span>` : ""}${p.sit ? `<span class="ptag" title="Before any news: how often a key player in this spot sits (measured). Used in the team-strength estimate until the injury report is in.">Sits ${Math.round(p.sit * 100)}% in this spot</span>` : ""}${(p.spots || []).filter(x => ["former_team", "returning", "contract_year", "without", "vs_opp"].includes(x.key) || (x.key === "hot")).map(x => `<span class="ptag" title="${h(x.text)}">${h(x.label)}</span>`).join("")}</td>
+          : `<tr${pp(p) < 0.5 ? ' class="unlikely"' : ""}><td class="nm">${shot(p.id)}${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span>${pp(p) < 0.95 ? `<span class="ptag q">plays ${pct(pp(p))}</span>` : ""}${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}${p.lineup ? `<span class="ptag${p.lineup === "starting" ? "" : " q"}">${p.lineup === "starting" ? "Starting" : "Not starting"}</span>` : ""}${p.sit ? `<span class="ptag" title="Before any news: how often a key player in this spot sits (measured). Used in the team-strength estimate until the injury report is in.">Sits ${Math.round(p.sit * 100)}% in this spot</span>` : ""}${(p.spots || []).filter(x => ["former_team", "returning", "contract_year", "without", "vs_opp"].includes(x.key) || (x.key === "hot")).map(x => `<span class="ptag" title="${h(x.text)}">${h(x.label)}</span>`).join("")}</td>
             <td class="n">${fx(p.min, 0)}</td><td class="n hl">${fx(p.pts)}${rg(p, "pts")}</td><td class="n">${fx(p.reb)}${rg(p, "reb")}</td><td class="n">${fx(p.ast)}${rg(p, "ast")}</td><td class="n">${fx(p.tpm)}</td><td class="n">${fx(p.stl)}</td><td class="n">${fx(p.blk)}</td><td class="n">${fx(p.pra)}</td></tr>`).join("")}
         <tr class="ttot"><td class="nm">Team, expected<span class="sub">weighted by chance of playing</span></td><td class="n">${fx(ex("min"), 0)}</td><td class="n hl">${fx(ex("pts"))}</td><td class="n">${fx(ex("reb"))}</td><td class="n">${fx(ex("ast"))}</td><td class="n">${fx(ex("tpm"))}</td><td class="n">${fx(ex("stl"))}</td><td class="n">${fx(ex("blk"))}</td><td class="n">${fx(ex("pra"))}</td></tr></table></div>
         <details class="more"><summary>Over/under chances for every player</summary>${rows.filter(p => !p.out && p.lines).map(p => `<h3 style="margin-top:12px">${h(p.name)}</h3>${linesBlock(p.lines)}`).join("")}</details>`;
@@ -537,7 +535,7 @@ function playersSection(g) {
   }
   if (g.players_actual) {
     const tbl = (side, ab) => `<div class="tscroll"><table class="ptable"><tr><th>${disc(ab, "xs")} ${h(T(ab).short)}</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">Proj</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">+/-</th></tr>
-      ${(g.players_actual[side] || []).map(p => `<tr><td class="nm">${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span></td><td class="n">${p.min}</td><td class="n hl">${p.pts}</td><td class="n sub">${p.proj ? fx(p.proj.pts) : "–"}</td><td class="n">${p.reb}</td><td class="n">${p.ast}</td><td class="n">${p.tpm}</td><td class="n">${sgn(p.pm, 0)}</td></tr>`).join("")}</table></div>`;
+      ${(g.players_actual[side] || []).map(p => `<tr><td class="nm">${shot(p.id)}${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span></td><td class="n">${p.min}</td><td class="n hl">${p.pts}</td><td class="n sub">${p.proj ? fx(p.proj.pts) : "–"}</td><td class="n">${p.reb}</td><td class="n">${p.ast}</td><td class="n">${p.tpm}</td><td class="n">${sgn(p.pm, 0)}</td></tr>`).join("")}</table></div>`;
     return `<section class="section"><h2>Players <span class="sub">result, with the model-check projection</span></h2><div class="grid2"><div>${tbl("away", A)}</div><div>${tbl("home", H)}</div></div></section>`;
   }
   return "";

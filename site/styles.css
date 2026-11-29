@@ -1410,3 +1410,21 @@ h2 .sub, h2 .sub2 { text-wrap: pretty; }
   .lsteps li { grid-template-columns: 34px 1fr; } .ls-r { grid-column: 2; } }
 .lpast .rec-tiles { margin: 12px 0; }
 .rg { display: block; font-size: max(11px, .72em); color: var(--muted); font-weight: 400; white-space: nowrap; }
+
+/* game header, "hardwood broadcast": slanted team-colour split, black score bar */
+.gh-split { display: flex; margin-top: 30px; min-height: 150px; }
+.gh-split .gs { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 18px 28px; min-width: 0; }
+.gh-split .gs.a { clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%); padding-right: 52px; }
+.gh-split .gs.b { margin-left: -36px; padding-left: 64px; align-items: flex-end; text-align: right; clip-path: polygon(36px 0, 100% 0, 100% 100%, 0 100%); }
+.gh-split a { color: inherit; font-family: var(--display), sans-serif; font-weight: 700; font-size: clamp(18px, 2.6vw, 30px); text-transform: uppercase; letter-spacing: .08em; }
+.gh-split .pc { font-family: var(--display), sans-serif; font-weight: 700; font-size: clamp(54px, 9vw, 112px); line-height: 1; letter-spacing: -.02em; }
+.gh-split .sub { color: inherit; opacity: .85; font-size: 12px; }
+.gh-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; background: #000; color: #fff; padding: 10px 28px; }
+.gh-bar .gh-mid { display: flex; align-items: baseline; gap: 16px; text-align: left; }
+.gh-bar .gh-score { font-size: clamp(28px, 4vw, 40px); }
+.gh-bar .gh-score span { color: #888; }
+.gh-bar .gh-sub { margin: 0; color: #cfd2da; font-size: 14px; }
+.gh-bar .proj { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: #cfd2da; }
+.gh-bar .proj b { color: var(--gold, #FFC93C); font-family: var(--display), sans-serif; font-size: 26px; margin-left: 8px; letter-spacing: 0; }
+.ptable td.nm img.hs { width: 34px; height: 25px; object-fit: cover; object-position: top; border-radius: 4px; vertical-align: middle; margin-right: 8px; background: var(--line, #1C1E26); }
+@media (max-width: 700px) { .gh-split .gs { padding: 14px 16px; } .gh-split .gs.a { padding-right: 38px; } .gh-split .gs.b { padding-left: 46px; } .gh-split { min-height: 120px; } .gh-bar { padding: 10px 16px; } }

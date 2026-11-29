@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from .store import PRED, ROOT
-from .xcard import card
+from .xcard import card, team_split
 
 ET = ZoneInfo("America/New_York")
 STATE = ROOT / "data" / "state" / "x_posts.json"
@@ -180,11 +180,10 @@ def run(now=None, season=None):
             key_ = "\n".join(f"{b['name']}: {b.get(s, 0):.1f} {s}" for b, s in zip(best, ("pts", "reb", "ast")))
             post(f"pre:{gid}", f"{hook}: {p['away']['short']} @ {p['home']['short']} ({tip.astimezone(ET):%-I:%M %p} ET)\n"
                  f"Our model: {t} {pct(w)} to win, {p['away']['abbr']} {e.get('away_pts', 0):.0f}-{e.get('home_pts', 0):.0f} {p['home']['abbr']}\n"
-                 f"Projections:\n{key_}\n#NBA {tags}", img=lambda: card(f"{p['away']['short']} @ {p['home']['short']}",
-                 f"{hook[2:]} · tip-off {tip.astimezone(ET):%-I:%M %p} ET",
-                 [(p["away"]["short"], pct(1 - (e.get("win_home") or 0.5)), 1 - (e.get("win_home") or 0.5), "mint" if t == p["away"]["abbr"] else "muted"),
-                  (p["home"]["short"], pct(e.get("win_home") or 0.5), e.get("win_home") or 0.5, "mint" if t == p["home"]["abbr"] else "muted")]
-                 + [(b["name"], f"{b.get(s_, 0):.1f} {s_}", None, "gold") for b, s_ in zip(best, ("pts", "reb", "ast"))]))
+                 f"Projections:\n{key_}\n#NBA {tags}", img=lambda: team_split(p["away"]["short"], p["home"]["short"], 1 - (e.get("win_home") or 0.5), e.get("win_home") or 0.5,
+                 (p["away"].get("color"), p["home"].get("color")), f"{tip.astimezone(ET):%-I:%M %p} ET",
+                 (round(e["away_pts"]), round(e["home_pts"])) if e.get("away_pts") and e.get("home_pts") else None,
+                 [(b["name"], f"{b.get(s_, 0):.1f} {s_}", None, "gold") for b, s_ in zip(best, ("pts", "reb", "ast"))]))
         snap = S["snap"].get(gid) or {}
         now_p = _proj(p)
         for name, pts in snap.items():
