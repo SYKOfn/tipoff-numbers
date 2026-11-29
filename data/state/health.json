@@ -1,8 +1,8 @@
 {
- "at": "2026-11-29T06:49+00:00",
+ "at": "2026-11-29T09:49+00:00",
  "parts": {
   "x posts": {
-   "runs": 9,
+   "runs": 10,
    "since": "2026-11-28T11:47+00:00",
    "error": "X refused the post: 403 {\"detail\":\"Your client app is not configured with the appropriate oauth1 app permissions for this endpoint.\",\"status\":403,\"title\":\"Forbidden\",\"type\":\"https://api.x.com/2/proble"
   }
