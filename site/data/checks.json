@@ -1,8 +1,6 @@
 {
  "games_checked": 79,
  "fails": [],
- "warnings": [
-  "57 player projections moved more than 40% with no news"
- ],
+ "warnings": [],
  "ok": true
 }
