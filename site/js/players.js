@@ -235,7 +235,7 @@ setTitle("Mind ranking");
 const counts = {};
 rows.forEach(r => counts[r.cat] = (counts[r.cat] || 0) + 1);
 const mx = Math.max(4, ...rows.map(r => Math.abs(r.score)));
-app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p></div></section>
+app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p><p class="sub small" style="margin-top:8px">Mind edge: points per game this team's current mood has been worth, measured on past seasons.</p></div></section>
 <div class="wrap">${demoBanner()}
 <div class="catsum">${["Hot", "Steady", "Cold", "Under pressure", "Coasting"].map(c => `<div style="border-left:4px solid ${CATCOL[c]}"><b>${counts[c] || 0}</b>${c}</div>`).join("")}</div>
 <div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n" title="Measured edge in the next games">Mind edge &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
