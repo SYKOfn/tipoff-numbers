@@ -23,6 +23,59 @@ def _old(path):
         return None
 
 
+def _real_names():
+    """Names in the stored box scores (this season and last): a projected player outside them is suspect."""
+    import gzip, csv
+    names = set()
+    for f in [ROOT / "data/history/players_2027.csv", ROOT / "data/history/players_2026.csv.gz"]:
+        if f.exists():
+            op = gzip.open if f.suffix == ".gz" else open
+            with op(f, "rt") as fh:
+                names |= {r.get("name") for r in csv.DictReader(fh)}
+    return names
+
+
+def product_checks(warns):
+    """Nov 2026 safety net: what reached the live site by mistake must never publish again (fake demo players,
+    lost team colours, ranges that miss their own projection, a new field gone missing everywhere)."""
+    fails = []
+    try:
+        teams = json.loads((SITE / "teams.json").read_text())
+    except (FileNotFoundError, ValueError):
+        return fails
+    teams = teams if isinstance(teams, list) else list(teams.values())
+    bad = [t.get("abbr") for t in teams if not str(t.get("color") or "").startswith("#") or len(str(t.get("color"))) != 7]
+    if bad:
+        fails.append(f"team colours missing or malformed: {', '.join(map(str, bad[:5]))}")
+    names, seen, known, with_ctx, upcoming = _real_names(), 0, 0, 0, 0
+    for f in sorted((SITE / "game").glob("*.json")):
+        if f.stem.startswith(("500", "9202")):
+            fails.append(f"{f.name}: a demo game id on the live site")
+            continue
+        try:
+            g = json.loads(f.read_text())
+        except ValueError:
+            continue
+        if g.get("result") or g.get("kind") not in (None, "estimate"):
+            continue
+        upcoming += 1
+        for side in ("home", "away"):
+            for p in (g.get("players") or {}).get(side, []):
+                if p.get("out"):
+                    continue
+                seen += 1
+                known += p.get("name") in names
+                with_ctx += "ctx" in p
+                r = (p.get("rng") or {}).get("pts")
+                if r and p.get("pts") is not None and not r[0] - 0.5 <= p["pts"] <= r[1] + 0.5:
+                    fails.append(f"{f.stem}: {p.get('name')} points {p['pts']} outside his range {r}")
+    if names and seen >= 50 and known / seen < 0.8:
+        fails.append(f"only {known} of {seen} projected players appear in the real box scores: demo or broken data")
+    if upcoming >= 3 and seen and not with_ctx:
+        warns.append("no player has a context line (ctx): the depth step may be failing")
+    return fails[:20]
+
+
 def run(compare=True):
     fails, warns = [], []
     games = 0
@@ -128,6 +181,7 @@ def run(compare=True):
             fails.append(f"{name}: missing")
         except ValueError:
             fails.append(f"{name}: not valid JSON")
+    fails += product_checks(warns)
     if not (SITE / "replay.json").exists():
         warns.append("replay.json missing: the Record and How it works pages lose the replay")
     report = {"games_checked": games, "fails": fails[:50], "warnings": warns, "ok": not fails}

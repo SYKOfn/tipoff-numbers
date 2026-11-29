@@ -944,7 +944,7 @@ def main(demo=False, now=None, collect_data=True):
                                       "history": [hist_day(h_) for h_ in history[-160:][::-1]]})
     try:  # share previews: a page and a picture per game ticket (pipeline/share.py)
         from . import share
-        share.write(today_parlay, read_json(SITE / "teams.json", []))
+        pass  # ticket share previews (site/t) retired: predictions-only site; their 14-day cleanup broke the save step
     except Exception as e:
         health.note("share previews", e)
 
