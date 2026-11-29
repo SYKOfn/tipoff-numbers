@@ -97,7 +97,7 @@ document.getElementById("ptab").innerHTML = `<div class="tscroll"><table class="
 document.querySelectorAll("#ptab th.sortable").forEach(th => th.onclick = () => { const k = th.dataset.k; PSTATE.dir = PSTATE.sort === k ? -PSTATE.dir : -1; PSTATE.sort = k; render(); });
 };
 const teams = Object.values(TEAMS).sort((a, b) => a.name.localeCompare(b.name));
-document.getElementById("pview").innerHTML = `<div class="toolbar"><input id="pq" type="search" placeholder="Filter by name" value="${h(PSTATE.q)}">
+document.getElementById("pview").innerHTML = `<div class="toolbar"><input id="pq" type="search" placeholder="Search" value="${h(PSTATE.q)}">
 <select id="pt"><option value="">All teams</option>${teams.map(t => `<option value="${t.abbr}" ${PSTATE.team === t.abbr ? "selected" : ""}>${h(t.name)}</option>`).join("")}</select>
 <select id="pp"><option value="">All positions</option>${["G", "F", "C"].map(x => `<option ${PSTATE.pos === x ? "selected" : ""}>${x}</option>`).join("")}</select>
 <select id="pm"><option value="1">1+ games</option><option value="3" selected>3+ games</option><option value="10">10+ games</option></select></div><div id="ptab"></div>`;
@@ -158,7 +158,7 @@ more.textContent = `Show more (${rows.length - TSTATE.n} more)`;
 syncAddButtons();
 enhance(document.getElementById("pcards"));
 };
-document.getElementById("pview").innerHTML = `<div class="toolbar"><label class="sr" for="tq">Search tonight's players</label><input id="tq" type="search" placeholder="Search tonight's players" value="${h(TSTATE.q)}">
+document.getElementById("pview").innerHTML = `<div class="toolbar"><label class="sr" for="tq">Search tonight's players</label><input id="tq" type="search" placeholder="Search" value="${h(TSTATE.q)}">
 <label class="sr" for="tt">Team</label><select id="tt"><option value="">All teams tonight</option>${teamsTonight.map(a => `<option value="${a}" ${TSTATE.team === a ? "selected" : ""}>${h(T(a).name)}</option>`).join("")}</select>
 <label class="sr" for="ts">Sort by</label><select id="ts">${[["next_pts", "Most points"], ["next_reb", "Most rebounds"], ["next_ast", "Most assists"], ["next_tpm", "Most threes"]].map(([k, l]) => `<option value="${k}" ${TSTATE.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
 <div class="pc-grid" id="pcards"></div><button type="button" class="vb-more pc-more" id="pmore" hidden></button>`;
@@ -241,7 +241,7 @@ app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking<
 <div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n" title="Measured edge in the next games">Mind edge &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
 const w = Math.min(50, Math.abs(r.score) / mx * 50);
 const bar = r.score >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
-return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
+return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><b class="medge num ${effCls(r.edge)}">Edge ${sgn(r.edge)}</b><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
 }).join("")}</table></div>
 <details class="howto" style="margin-top:16px"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
 }

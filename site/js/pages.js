@@ -47,7 +47,7 @@ return `<a class="gm" href="#/game/${h(c.id)}" style="--ga:${teamInk(c.away)};--
 <div class="split"><span style="width:${pa * 100}%;background:${teamInk(c.away)}"></span><span style="width:${ph * 100}%;background:${teamInk(c.home)}"></span></div>
 ${c.story ? `<p class="story2">${h(c.story)}</p>` : (c.tags && c.tags.length ? `<p class="story2">${h(c.tags.map(t => t.label).join(" · "))}</p>` : "")}</a>`;
 }
-const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${d.toLocaleDateString("en-GB", { weekday: "short" })} ${t}` : t; };
+const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${t} ${d.toLocaleDateString("en-GB", { weekday: "short" })}` : t; };
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
 async function home() {
 const [sch, acc, par, pl] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("parlay.json").catch(() => ({})), get("players.json").catch(() => [])]);
@@ -74,7 +74,8 @@ else { const ht = [...tonight].sort((x, y) => y.total - x.total)[0]; sl.push([ht
 const now = Date.now();
 const inPlay = tonight.filter(c => c.home_pts == null && (c.live || Date.parse(c.tip) <= now));
 const nextTip = tonight.find(c => c.home_pts == null && Date.parse(c.tip) > now);
-const liveStrip = inPlay.length ? `<a class="tn-live" data-live href="#/game/${h(inPlay[0].id)}"><b>Live now</b> ${h(T(inPlay[0].away).short)} at ${h(T(inPlay[0].home).short)}${inPlay.length > 1 ? ` and ${inPlay.length - 1} more` : ""}: live projections</a>` : `<p class="tn-live idle" data-live>Live chances appear here at tip-off${nextTip ? ` · next: <b class="num">${tipTime(nextTip.tip)}</b>` : ""}</p>`;
+const ghost = `<span class="lc-bar ghost"><i></i><i></i></span>`;
+const liveStrip = `<section class="live-card${inPlay.length ? " on" : ""}" data-live><div class="lc-h"><span class="live-badge">LIVE</span><b class="num">${inPlay.length} game${inPlay.length === 1 ? "" : "s"} live</b>${!inPlay.length && nextTip ? `<span class="lc-n">next tip <b class="num">${tipTime(nextTip.tip)}</b></span>` : ""}</div>${inPlay.length ? inPlay.slice(0, 4).map(c => { const [a_, h_] = teamCols(c.away, c.home), pa_ = 1 - c.win_home; return `<a class="lc-g" href="#/game/${h(c.id)}"><span>${h(T(c.away).abbr)} <b class="num">${c.live && c.live.away_pts != null ? c.live.away_pts : ""}</b> at ${h(T(c.home).abbr)} <b class="num">${c.live && c.live.home_pts != null ? c.live.home_pts : ""}</b></span><span class="lc-bar"><i style="flex:${pa_};background:${a_}"></i><i style="flex:${c.win_home};background:${h_}"></i></span><span class="num lc-p">${pct(pa_)}-${pct(c.win_home)}</span></a>`; }).join("") : `${ghost}<p class="lc-s">Live chances for every game appear here at tip-off.</p>`}</section>`;
 let w7 = "";
 { const rc = acc.recent || [], ld = rc.reduce((m, r) => r.day > m ? r.day : m, ""), cut = ld ? new Date(new Date(ld + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) w7 = ` · last 7 days <b class="num">${w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length}/${w.length}</b>`; }
@@ -83,8 +84,8 @@ let calHtml = "";
 if (bk.length) calHtml = `<p class="rs-cal">${bk.map(b => `<span><i class="dot"></i>said <b class="num">${pct(b.p)}</b> → won <b class="num">${pct(b.w)}</b></span>`).join("")}</p>`; }
 const rec = live ? `<a class="tn-rec" data-record href="#/accuracy"><span class="rs-k">Our record, scored after the buzzer</span><span class="rs-v"><b class="num">${Math.round(live.hit * live.n)}/${live.n}</b> <span>(${pct(live.hit)}) this season${w7}</span></span>${calHtml}<span class="rs-go">Track record →</span></a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
 const story = sl.length ? `<div class="tn-storycard"><p class="rs-k">Storylines</p><ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul></div>` : "";
-const hero = `<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
-<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p>${rec}</div><div class="side">${liveStrip}${story}</div></section>`;
+const hero = `${liveStrip}<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? ` · ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? ` · first tip ${tipTime(first)}` : ""}</p>
+<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p>${rec}</div><div class="side">${story}</div></section>`;
 const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"><div class="hd"><h2 id="gmh">Tonight's games</h2><a href="#/games">All games and estimates</a></div>
 <div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
 const lastDay = sch.results.length ? sch.results[0].day : null;
@@ -199,12 +200,12 @@ ${o ? `<section class="section grid2"><div><h2>Playoff chances <span class="sub"
 }
 /* ---------------------------------------------------------------- game */
 function marginChart(e, home, away, actual) {
-const W = 420, H = 120, m = e.margin, sd = e.sd_margin, lo = -36, hi = 36;
+const W = 420, H = 130, m = e.margin, sd = e.sd_margin, lo = -36, hi = 36;
 const x = v => ((v - lo) / (hi - lo)) * W;
 const pdf = v => Math.exp(-0.5 * ((v - m) / sd) ** 2);
 let ptsH = "", ptsA = "";
 for (let v = lo; v <= hi; v += 0.5) {
-const y = H - 22 - pdf(v) * (H - 34);
+const y = H - 22 - pdf(v) * (H - 52);
 if (v >= 0) ptsH += `${x(v)},${y} `; else ptsA += `${x(v)},${y} `;
 }
 const base = H - 22;
@@ -215,7 +216,7 @@ return `<svg class="mchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sprea
 <polygon points="${x(0)},${base} ${ptsH} ${x(hi)},${base}" fill="${hc}" opacity=".75"/>
 <line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/>
 ${[-30, -20, -10, 0, 10, 20, 30].map(v => `<text x="${x(v)}" y="${H - 6}" text-anchor="middle">${v === 0 ? "0" : Math.abs(v)}</text>`).join("")}
-<text x="4" y="12">← ${h(T(away).abbr)} wins by</text><text x="${W - 4}" y="12" text-anchor="end">${h(T(home).abbr)} wins by →</text>${act}</svg>`;
+<text x="4" y="14">← ${h(T(away).abbr)} wins by</text><text x="${W - 4}" y="14" text-anchor="end">${h(T(home).abbr)} wins by →</text>${act}</svg>`;
 }
 function gaugeSvg(v) {
 const c = Math.max(-4, Math.min(4, v || 0));
@@ -344,7 +345,7 @@ const big = res ? `<div class="gh-score num">${res.away_pts}<span>–</span>${re
 : `<div class="gh-score num">${tipTime(g.tip)}</div><p class="gh-sub">${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(g.tip)) : day(g.day)}</p>`;
 const pa = 1 - e.win_home;
 const [cA, cH] = teamCols(A, H);
-app.innerHTML = `<div class="gp" style="--ca:${cA};--ch:${cH}"><section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
+app.innerHTML = `<div class="gp" style="--ca:${cA};--ch:${cH}">${!res && !g.live && new Date(g.tip) > new Date() ? `<div class="wrap"><section class="live-card"><div class="lc-h"><span class="live-badge">LIVE</span><b>Live chances start at tip-off</b></div><span class="lc-bar ghost"><i></i><i></i></span></section></div>` : ""}<section class="gh" style="--ca:${teamInk(A)};--ch:${teamInk(H)}"><div class="wrap">
 <div class="gh-split"><div class="gs a" style="flex:${pa};background:${cA};color:${monoText(cA)}"><a href="#/team/${A}">${h(T(A).short)}</a><span class="gpc">${pct(pa)}</span><span class="sub">${h(g.away.record)}${g.away.seed ? ` · ${g.away.conf} #${g.away.seed}` : ""} · win chance</span></div>
 <div class="gs b" style="flex:${e.win_home};background:${cH};color:${monoText(cH)}"><a href="#/team/${H}">${h(T(H).short)}</a><span class="gpc">${pct(e.win_home)}</span><span class="sub">${h(g.home.record)}${g.home.seed ? ` · ${g.home.conf} #${g.home.seed}` : ""} · win chance</span></div></div>
 <div class="gh-bar"><div class="gh-mid">${big}</div>${e.away_pts != null && !res ? `<div class="proj">Projected <b class="num">${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</b></div>` : ""}</div>
@@ -553,7 +554,7 @@ if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.aw
 wk7 = `<section class="rec-tiles" style="margin-top:10px"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
 app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off · scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
 ${a.live && a.live.brier != null && a.live.brier_base != null ? `<p class="sublede" style="color:var(--text)"><b>How big is the edge?</b> Our win chances ${a.live.brier < a.live.brier_base ? "beat" : "do not beat"} plain season averages${a.live.brier < a.live.brier_base ? ", but only slightly" : ""}: Brier ${fx(a.live.brier, 3)} vs ${fx(a.live.brier_base, 3)} (lower is better).</p>` : ""}
-<p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
+${a.live && a.live.n ? (() => { const c = a.checks && a.checks.calibration ? a.checks.calibration.filter(x => x.n >= 10) : [], n_ = c.reduce((s, x) => s + x.n, 0), sp = n_ ? c.reduce((s, x) => s + x.p * x.n, 0) / n_ : 0, sh = n_ ? c.reduce((s, x) => s + x.hit * x.n, 0) / n_ : 0; return `<p class="sublede" style="color:var(--text)">${Math.round(a.live.hit * a.live.n)} of ${a.live.n} winners called (${pct(a.live.hit)}).${n_ ? ` When we made a team the favourite at about ${pct(sp)}, they won ${pct(sh)}${sh > sp ? ": our chances were slightly cautious" : sh < sp - 0.01 ? ": our chances were slightly bold" : ": our chances matched"}.` : ""}</p>`; })() : ""}<p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
 <section class="rec-tiles">
 <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="v" style="font-size:30px;line-height:1.15">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
 <div class="tile"><p class="k">Score estimates · average miss</p><p class="v num">${a.checks && a.checks.mae_m != null ? fx(a.checks.mae_m, 1) + " pts" : "–"}</p><p class="s">${a.checks && a.checks.mae_m_base != null ? `vs ${fx(a.checks.mae_m_base, 1)} for plain averages` : "margin of the final score"}</p></div>
