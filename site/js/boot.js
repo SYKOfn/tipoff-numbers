@@ -88,11 +88,11 @@ META = await get("meta.json");
 version = META.updated || version;
 const list = await get("teams.json");
 for (const t of list) TEAMS[t.abbr] = t;
-document.getElementById("freshness").textContent = `Updated ${ago(META.updated)} · ${META.season} season${META.mode === "demo" ? " · simulated preview data" : ""}`;
+document.getElementById("freshness").textContent = `Updated ${ago(META.updated)}, ${META.season} season${META.mode === "demo" ? " · simulated preview data" : ""}`;
 statusLine();
 } catch (e) { /* pages show their own error */ }
 setupSearch();
-try { PAR = await get("parlay.json"); } catch (e) { PAR = null; }
+PAR = null; /* ticket data retired: predictions-only site, so no 380 KB load before the first page */
 renderSlip();
 document.addEventListener("click", e => {
 const add = e.target.closest("[data-add]");

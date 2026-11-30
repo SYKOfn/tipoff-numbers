@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.tmp
 .pytest_cache/
+
+# private or local files (also excluded per clone)
+my-bets.json
+.env
+.claude/settings.local.json
