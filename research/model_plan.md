@@ -46,7 +46,7 @@ inside the "middle 80%", target 80%).
 ## Literature pass (2026-11-30, research/literature_2026-11-30.md) and cheap checks
 - Median instead of mean: season-wide it looked big (points miss 4.53 -> 4.42), but most of that was the old minutes
   over-projection. On after-fix Pinnacle lines it only helps 3PM clearly (1.139 -> 1.047, n 169; before the fix 1.236 -> 1.219,
-  n 702) and rebounds a little (2.157 -> 2.145); it hurts points, assists and PRA. Candidate: 3PM median (skeptic first).
+  n 702) and rebounds a little (2.157 -> 2.145); it hurts points, assists and PRA. Skeptic 2026-11-30: a scoring convention, not better information (whole-number outcomes favour a whole-number guess; smooth median gains only 0.02, integer median biases low by 0.23). Not shipped.
 - Market-implied minutes (minutes nudged by Pinnacle's points line vs ours, our rates kept): later-half test points
   miss 5.200 -> 5.125, PRA 6.558 -> 6.431, minutes 3.90 -> 3.74 (n 729). Fitted mostly on pre-fix days, so it may partly
   correct the old bias: re-judge on after-fix days at the 2026-12-14 scoreboard (tools/scoreboard/market_minutes.py).
