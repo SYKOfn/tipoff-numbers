@@ -38,3 +38,7 @@ inside the "middle 80%", target 80%).
   cut the points miss from 4.31 to 3.53 at most.
 - Minute swings are not predictable from last game's minutes, 5-game volatility, 3-vs-10-game trend or rest (all |corr| < 0.04).
 - Shooting form (last 3 games' points or shots per minute vs season) does not predict the per-minute miss (|corr| < 0.03, every bin within ±0.32 points): the hot-streak layer is sized right.
+- Teammates out (season points of out teammates): per-minute miss runs -0.28 with nobody out to +0.16 with 20+ points out
+  (corr 0.04): a slight under-sized usage bump, worth about 0.02 average miss at best. Below the bar; re-check on 2026-12-14.
+- Opponent defence (points allowed before the game): no pattern (bins -0.17 to +0.27, corr -0.03).
+- Referees: crew-member effect sd 0.23 points per player with 8-15 games each, smaller than sampling noise. Not detectable yet.
