@@ -1,0 +1,33 @@
+# Model plan (written 2026-11-30, owner-approved before any further model work)
+
+## Goal
+Projections at least as accurate as Pinnacle's closing player lines, with honest ranges. Measured by one scoreboard:
+`python -m tools.vs_pinnacle_split` (average miss per stat, us vs Pinnacle) plus the range check (share of results
+inside the "middle 80%", target 80%).
+
+## Where we are (2026-11-30, after-fix games only, about 5 days)
+- Points: us 5.05, Pinnacle 5.03. Rebounds: 2.16 vs 2.15. Assists: 1.96 vs 2.05. 3PM: 1.14 vs 1.17. PRA: 7.65 vs 7.49.
+- Ranges: points 82%, PRA 80%, rebounds 81%, assists 86%.
+- Live since 2026-11-30: stars' minutes trimmed in lopsided games (item 12); rebounds and assists ranges (nearest-tail bounds).
+
+## Rules for every item
+1. Cheap check first, run by me with a script on stored data, no agent. If the check does not show a gap, stop.
+2. Write the expected gain before testing. No agent run if it is under 0.02 average points miss for all players,
+   or under 0.5 minutes for a targeted group.
+3. One agent run per item at most, with a pass/fail rule written before the run. Skeptic before anything goes live.
+4. At most 2 model agent runs a month without the owner's approval.
+5. Verify the live path first: the data the idea needs must actually reach the live site in time.
+
+## Queue (in order)
+| When | Item | Cost | Decision rule |
+|---|---|---|---|
+| 2026-12-14 | Scoreboard: re-run the Pinnacle split, the player-type split and the range check | 3 scripts, no agent | If any stat is behind Pinnacle by 0.1+ with 300+ lines, it becomes the next item |
+| 2026-12-14 | Pinnacle blend retest (item 5), after-fix games only | 1 script, no agent | Ship if the blend is closer than us in 3+ of 5 stats, each in 90%+ of resamples; skeptic first |
+| 2026-12-14 | Rebounds verdict | in the scoreboard | Act only if rebounds are behind with 300+ lines |
+| Stage 3 | Stars resting on back-to-backs (item 3) | cheap check, then 1 run | Run only if the home / national-TV pattern still holds since the 2023 rule |
+| 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
+
+## Parked (do not start without new data or owner approval)
+- Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
+- Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.
+- Coach-specific habits: mostly noise (item 14).
