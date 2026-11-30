@@ -56,3 +56,13 @@
 {"at": "2026-11-30T21:01:41.139639+00:00", "game_id": "401909451", "books": {}}
 {"at": "2026-11-30T21:01:41.139639+00:00", "game_id": "401909452", "books": {}}
 {"at": "2026-11-30T21:01:41.139639+00:00", "game_id": "401909453", "books": {}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910062", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_away": 1.99, "ml_home": 1.9, "spread_price_away": 2.02, "spread_home": 1.0, "spread_price_home": 1.87, "total": 219.5, "over": 1.92, "under": 1.95}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910063", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_home": 3.8, "ml_away": 1.31, "spread_home": 9.0, "spread_price_home": 1.95, "spread_price_away": 1.95, "total": 225.5, "over": 1.99, "under": 1.9}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910064", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_home": 1.51, "ml_away": 2.8, "spread_home": -6.0, "spread_price_home": 1.98, "spread_price_away": 1.93, "total": 221.0, "over": 1.96, "under": 1.93}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910065", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_away": 1.75, "ml_home": 2.24, "spread_price_away": 1.89, "spread_home": 2.0, "spread_price_home": 2.02, "total": 218.5, "over": 1.86, "under": 2.03}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910066", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_home": 3.93, "ml_away": 1.29, "spread_home": 8.5, "spread_price_home": 1.92, "spread_price_away": 1.99, "total": 227.0, "over": 1.86, "under": 2.03}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401910067", "books": {"pinnacle": {"last_update": "2026-11-30T22:46:01Z", "ml_away": 1.83, "ml_home": 2.11, "spread_price_away": 1.98, "spread_home": 2.0, "spread_price_home": 1.93, "total": 230.5, "over": 1.94, "under": 1.94}}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401909450", "books": {}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401909451", "books": {}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401909452", "books": {}}
+{"at": "2026-11-30T22:46:02.801401+00:00", "game_id": "401909453", "books": {}}
