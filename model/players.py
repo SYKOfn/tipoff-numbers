@@ -249,7 +249,7 @@ class PlayerTracker:
         return out
 
     # ------------------------------------------------------------ projection
-    def min_features(self, pid, team, rot, absent, avail_of, exp_margin, b2b, returning, short_abs=0.0):
+    def min_features(self, pid, team, rot, absent, avail_of, exp_margin, b2b, returning, short_abs=0.0, starts=None):
         q = self.p[pid]
         m8 = ew_get(q["ew_min"], "m") or 0.0
         m3 = ew_get(q["ew3"], "m") or m8
@@ -277,14 +277,14 @@ class PlayerTracker:
             p_close = cdf(ROT_CLOSE - em) - cdf(-ROT_CLOSE - em)
             q4b = 12.0 * (rb - rc) * p_blow
             q4c = 12.0 * (rc - share) * p_close
-        return [1.0, m8, m3, sm, last, float(q["started"]), gain["same"], gain["other"],
+        return [1.0, m8, m3, sm, last, float(q["started"] if starts is None else starts), gain["same"], gain["other"],
                 abs(exp_margin or 0.0) / 10.0 * heavy, float(b2b) * heavy, float(returning),
                 float(q["gp"] < 10), (here_all / 240.0 - 1.0) * m8, early * m8, early * sm, short_abs * heavy, q4b, q4c,
                 float(b2b) * max(m8 - 28.0, 0.0) if B2B_KEY else 0.0,
                 min(max(abs(self.team_margin.get(team, 0.0)) - 15.0, 0.0), 20.0) / 10.0 * heavy if AFTER_BLOW else 0.0]
 
     def project(self, pid, team, opp, is_home, b2b, absent=(), missing_share=0.0, notes=None, eff=None, extra_min=None,
-                exp_margin=None):
+                exp_margin=None, starts=None):
         """absent: pids of teammates out. Returns dict of projections and the factor values."""
         q = self.p[pid]
         m = ew_get(q["ew_min"], "m") or 0.0
@@ -305,7 +305,7 @@ class PlayerTracker:
         # missed the last 2+ team games but fewer than BACK_GAP (no game in about a week): Nov 2026 test found
         # these players play 1.1-1.6 minutes under projection in every season
         short_abs = float(2 <= gap0 < BACK_GAP and q["gp"] > 5 and not returning)
-        self.last_mf = self.min_features(pid, team, rot, set(absent), avail_of, exp_margin, b2b, returning, short_abs)
+        self.last_mf = self.min_features(pid, team, rot, set(absent), avail_of, exp_margin, b2b, returning, short_abs, starts)
         pm = self.mm.predict(self.last_mf) if self.use_mm else None
         if pm is not None:
             mins = max(0.0, min(44.0, pm))

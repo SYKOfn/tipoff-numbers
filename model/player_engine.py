@@ -164,6 +164,12 @@ PPLAY_LIVE_KEY = {None: None, "probable": "Probable", "questionable": "Questiona
 # proportion to their usual minutes; the other stats follow the minutes through the per-minute rates.
 REPLACE = False
 
+# Backlog 13 (research switch, default off; backtest/tickets.py STARTERS_ROLE=1): when tonight's starting five is
+# known (live: g["starters"], posted ~30 min before tip; replay: the box-score starters), the minutes model's
+# "started" input is tonight's role (1 for the five, 0 for the rest) instead of last game's, for that game only.
+# Live, it replaces the role_minutes() step for the posted five.
+STARTERS_ROLE = False
+
 
 def replace_minutes(pt, team, rows, absent, get, put):
     """Move minutes between the present rows (REPLACE); get(r) -> (pid, minutes), put(r, factor) scales his stats."""
@@ -183,7 +189,7 @@ def pplay_cal(status, seen):
     return row[0 if seen <= 0 else 1 if seen <= 0.4 + 1e-9 else 2 if seen <= 0.8 + 1e-9 else 3]
 
 
-def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None):
+def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None, five=None):
     """A team's projections as project_game makes them at the lock from the report statuses {pid: status}
     (no news, posted fives or effects, which the walk's logged projections never had)."""
     rot = pt.rotation(team)
@@ -193,7 +199,8 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None)
     for pid in sorted(rot, key=lambda k: -rot[k]):
         if pid in absent:
             continue
-        proj, x = pt.project(pid, team, opp, is_home, b2b, absent - {pid}, missing, notes.get(pid), exp_margin=exp_margin)
+        proj, x = pt.project(pid, team, opp, is_home, b2b, absent - {pid}, missing, notes.get(pid), exp_margin=exp_margin,
+                             starts=(pid in five) if (STARTERS_ROLE and five) else None)
         s = sts.get(pid)
         if LOCK_MIN_RATIO.get(s):
             proj = {k: v * LOCK_MIN_RATIO[s] for k, v in proj.items()}
@@ -253,8 +260,10 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
             ml = getattr(c, "miss_lock", {}).get(gid) or {}
             for team, opp, side in ((g["home"], g["away"], "home"), (g["away"], g["home"], "away")):
                 e = LOCK[0].get((g["day"], team)) or {"st": {}}
+                five = {r_["player_id"] for r_ in rows.get(team, []) if r_.get("starter") in (1, True)} if STARTERS_ROLE else None
                 lst, _ = lock_side(pt, team, opp, side == "home", ctx[side]["b2b"] if ctx else 0,
-                                   ml.get(side, ctx[side]["missing"] if ctx else 0.0), notes, e["st"], exp_margin=em)
+                                   ml.get(side, ctx[side]["missing"] if ctx else 0.0), notes, e["st"], exp_margin=em,
+                                   five=five if five and len(five) == 5 else None)
                 for r_ in lst:
                     r_["proj"] = {k: round(v, 1) for k, v in r_["proj"].items() if k in ("min", "pts", "reb", "ast", "tpm", "pra")}
                     r_["dsp"] = dict(pt.p[r_["id"]].get("dsp") or {})  # his own spread before the game
@@ -406,7 +415,8 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                             "detail": st_.get("detail") or (sg.get("quote") if pid in rested else None), "news": sg or None})
                 continue
             proj, x = pt.project(pid, team, opp, side == "home", ctx[side]["b2b"], absent - {pid}, ctx[side]["missing"],
-                                 notes.get(pid), pe, exp_margin=exp_margin)
+                                 notes.get(pid), pe, exp_margin=exp_margin,
+                                 starts=(pid in five) if (STARTERS_ROLE and five) else None)
             ratio = (status or {}).get("min_ratio")
             if ratio:  # listed but playing: measured minutes for that status
                 proj = {k: v * ratio for k, v in proj.items()}
@@ -414,7 +424,7 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                 r_ = float(sg["min_cap"]) / proj["min"]
                 proj = {k: v * r_ for k, v in proj.items()}
             # starting role changed (posted five, or a start/bench report): measured minutes for a role change
-            role = (pid in five) if five else (True if sg.get("start") else False if sg.get("bench") else None)
+            role = (None if STARTERS_ROLE else pid in five) if five else (True if sg.get("start") else False if sg.get("bench") else None)
             late_scratch = bool(five) and pid not in five and q.get("started") and not status
             if role is not None and role != bool(q.get("started")) and not late_scratch and proj["min"] > 0:
                 r_ = max(0.3, role_minutes(proj["min"], role)) / proj["min"]
