@@ -543,12 +543,25 @@ def over_prob(stat, line, mu, disp):
     return max(0.0, min(1.0, 1.0 - cdf))
 
 
+# Rebounds and assists: the at-most-10%-each-side rule gave 88% and 92% coverage on 2,990 frozen 2026-27 player-games
+# (the model's own distribution said 88% and 91%: whole-number ends, not a wrong spread). Nearest-tail bounds: 81% and 86%.
+# Points and PRA keep the old rule (82% and 80%; nearest would give 76% and 77%). Nov 30 2026.
+RANGE_NEAREST = {"reb", "ast"}
+
+
 def quant_range(stat, mu, disp, lo=0.1, hi=0.9):
     """The middle 80% of the same negative binomial as over_prob: [10th, 90th] percentile, whole numbers."""
     mu = max(float(mu), 0.05)
     d = max(disp.get(stat, 1.5) if isinstance(disp, dict) else float(disp), 1.02)
     r, q = mu / (d - 1.0), 1.0 / d
     pk = math.exp(r * math.log(q)); cdf = pk; k = 0; a = None
+    if stat in RANGE_NEAREST:  # small whole numbers: each bound's tail chance closest to 10%, not at most 10%
+        c, below, a, b = 0.0, [], None, None
+        for x in range(200):
+            below.append(c); c += pk; pk *= (x + r) / (x + 1) * (1 - q)
+            if a is None and c > lo: a = x if abs(below[x] - lo) <= abs(c - lo) else x + 1
+            if c >= hi: b = x if abs(1 - c - (1 - hi)) <= abs(1 - below[x] - (1 - hi)) or x == 0 else x - 1; break
+        return [a, max(a, b if b is not None else x)]
     while cdf < hi and k < 200:
         if a is None and cdf >= lo:
             a = k
