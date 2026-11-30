@@ -31,3 +31,10 @@ inside the "middle 80%", target 80%).
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
 - Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.
 - Coach-specific habits: mostly noise (item 14).
+
+## Closed by cheap checks (2026-11-30, 3,163 frozen 2026-27 player-games)
+- Error map since the fix (782): 54% of points error comes from normal shooting nights with minutes about right,
+  27% from unexplained 4-8 minute swings, 7% blowouts, 7% in-game exits, 4% role changes, 1% fouls. Known minutes would
+  cut the points miss from 4.31 to 3.53 at most.
+- Minute swings are not predictable from last game's minutes, 5-game volatility, 3-vs-10-game trend or rest (all |corr| < 0.04).
+- Shooting form (last 3 games' points or shots per minute vs season) does not predict the per-minute miss (|corr| < 0.03, every bin within ±0.32 points): the hot-streak layer is sized right.
