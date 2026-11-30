@@ -17,7 +17,7 @@
   },
   "Michael Porter Jr.": {
    "contract_year": true,
-   "note": "$40.8M expiring deal, expected to be traded; double technical after shoving Grant Williams on Nov 28."
+   "note": "Expiring deal, widely expected to be traded by the deadline; scuffled with Grant Williams on Nov 28."
   },
   "Draymond Green": {
    "contract_year": true
@@ -33,7 +33,7 @@
   },
   "Zach LaVine": {
    "contract_year": true,
-   "note": "Expiring contract, likely trade chip; right knee kept him out on Nov 25."
+   "note": "Final year of his deal; knee has kept him out two games; reportedly wants a contender, denies buyout talk."
   },
   "De'Andre Hunter": {
    "contract_year": true
@@ -46,19 +46,19 @@
    "contract_year": true
   },
   "Brandon Ingram": {
-   "note": "Third game back; 2-of-16 from three so far, 'rust' per Ty Lue."
+   "note": "Rusty after Achilles surgery (2-of-16 from three); faces Phoenix with the 0-10-on-the-road Clippers."
   },
   "Darryn Peterson": {
    "note": "Five straight 20-point games for the 1-12 Jazz."
   },
   "Ja Morant": {
-   "note": "Upgraded to questionable for Nov 29 (hamstring, out since Oct 29); likely on a minutes limit if he returns."
+   "note": "Returned for Portland Nov 29 with 24 points and 10 assists after a hamstring absence."
   },
   "Anthony Davis": {
-   "note": "Missed Nov 28 (illness); Washington say they are not trading him; new interim coach after Keefe's firing."
+   "note": "Back from illness for interim coach Adam Caporn's debut after Brian Keefe's firing; Washington say they are not trading him."
   },
   "Domantas Sabonis": {
-   "note": "Tops the Kings' trade-candidate lists and reportedly wants out."
+   "note": "Reportedly 'begging for a change of address'; extension-eligible but Sacramento reluctant to offer one."
   },
   "Darius Acuff Jr.": {
    "note": "21 points in the Kings' first home win, over Boston."
@@ -68,7 +68,7 @@
    "contract_year": true
   },
   "Kristaps Porzingis": {
-   "note": "Stepped away for his health; Warriors withholding salary and trying to trade him."
+   "note": "Still away from the team; Warriors withholding salary, trade or buyout possible."
   },
   "Victor Wembanyama": {
    "note": "25 points and 16 rebounds in the 20-point comeback over the Lakers."
@@ -80,13 +80,13 @@
    "note": "Scored 36 against his former team, Philadelphia, in a 22-point win."
   },
   "Karl-Anthony Towns": {
-   "note": "Abdominal pain after the Cup exit; reportedly motivated by not being extended and can opt out next summer."
+   "note": "Playing through an abdominal problem; turned down an extension in the summer and a trade has been floated."
   },
   "Kyrie Irving": {
-   "note": "Rested Nov 27 to manage his surgically repaired knee; next is his former team, Boston."
+   "note": "Expected back from knee soreness to face his former team, Boston, on Nov 30."
   },
   "Anthony Edwards": {
-   "note": "Out after right knee surgery, possibly until January; the absence threatens his 65-game supermax eligibility."
+   "note": "Out after right knee surgery (Oct 29), no timeline."
   },
   "Jordan Poole": {
    "note": "Says he hopes to return to Golden State when his contract runs out after this season.",
@@ -96,11 +96,11 @@
    "note": "Day-to-day in concussion protocol."
   },
   "Kawhi Leonard": {
-   "note": "Left-knee swelling; out at least another week, Dec 1 vs Houston the earliest return."
+   "note": "Out with left knee tendinopathy for Toronto since Oct 23; return expected within weeks."
   },
   "RJ Barrett": {
    "contract_year": true,
-   "note": "Out at least two weeks with a right hamstring injury; possible return around Dec 3."
+   "note": "Hamstring strain, re-evaluation around Dec 3; final year of his deal."
   },
   "Paul Reed": {
    "contract_year": true
@@ -110,7 +110,7 @@
    "note": "Contract year; double-digit rebounds in four straight games."
   },
   "Stephen Curry": {
-   "note": "Oblique tear; re-evaluation Wednesday. Warriors 2-5 without him."
+   "note": "Right oblique tear; out for at least three games, re-evaluation Wednesday."
   },
   "James Harden": {
    "note": "51 points vs Indiana on Nov 20, his 26th career 50-point game (passed Kobe for third all-time)."
@@ -128,7 +128,7 @@
    "note": "Broken right hand."
   },
   "Cade Cunningham": {
-   "note": "Right knee tendinopathy; missed a third straight game Nov 29, status for the Nov 30 back-to-back unclear."
+   "note": "Right knee tendinopathy; Detroit taking a cautious approach, no return timeline."
   },
   "Zion Williamson": {
    "note": "Took the blame for the offense ('That's on me'), then scored 25 on 11-of-15 at the Clippers."
@@ -138,7 +138,7 @@
    "contract_year": true
   },
   "Evan Mobley": {
-   "note": "Toe sprain; out again Nov 29 with no return date; named in Cavs trade speculation."
+   "note": "Left great toe sprain, out with no timeline."
   },
   "Dejounte Murray": {
    "note": "Wants a trade after deleted posts alleging 'sabotage'; out with a left ankle sprain."
@@ -175,20 +175,20 @@
    "note": "34 points vs Brooklyn on Nov 27."
   },
   "Fred VanVleet": {
-   "note": "Back from the ACL tear that cost him last season; unrestricted free agent next summer.",
+   "note": "Plays Nov 30 but expected to sit Dec 1 (back-to-back) against his former team, Toronto.",
    "contract_year": true
   },
   "Damian Lillard": {
-   "note": "Right calf tightness; missed Nov 27, day-to-day."
+   "note": "Right calf tightness; missed two games, Dec 1 vs Minnesota is his next chance to play."
   },
   "Tyrese Haliburton": {
-   "note": "Still out (left hamstring); the long absence puts the 65-game mark at risk."
+   "note": "Hamstring strain, 14+ games out; targeted a return around the start of December."
   },
   "Kon Knueppel": {
    "note": "Re-strained his left hamstring; out at least four more weeks."
   },
   "Joel Embiid": {
-   "note": "Out Nov 28 at Houston (rest, plantar fasciitis management) a night after returning from illness."
+   "note": "Rested on the Nov 28 back-to-back (foot management); should be fresher Dec 1."
   },
   "Paolo Banchero": {
    "note": "High right ankle sprain; 16 straight games missed."
@@ -213,7 +213,7 @@
    "note": "Faces his former team Utah again on Nov 23."
   },
   "Jayson Tatum": {
-   "note": "Late turnover in the 87-86 loss to Atlanta; 'We're close. We're right there.'"
+   "note": "Working back from an Achilles tear while Boston have lost six of seven."
   },
   "Julius Randle": {
    "contract_year": true,
@@ -223,7 +223,7 @@
    "note": "Out at least four weeks with a calf strain; had already lost his starting job to Kingston Flemings."
   },
   "Deni Avdija": {
-   "note": "26 points, 7 rebounds and 7 assists in the rout of Golden State."
+   "note": "Left the Nov 29 win with a thigh/quad bruise; being evaluated."
   },
   "Yanic Konan Niederhauser": {
    "note": "Cleared for his season debut after a Lisfranc fracture."
@@ -283,14 +283,14 @@
    "note": "25 points and a career-high 6 steals in the one-point win over the Clippers."
   },
   "Shai Gilgeous-Alexander": {
-   "note": "34 in Milwaukee as OKC lost a fourth straight, their longest skid in four years."
+   "note": "Said the injury-hit Thunder are 'just not as good' during a four-game skid."
   },
   "DeMar DeRozan": {
    "note": "Former Bull returning to Chicago on a one-year deal with Denver.",
    "contract_year": true
   },
   "Luka Doncic": {
-   "note": "1-of-13 from three in the Cup loss at San Antonio; shoved by a fan afterwards, league reviewing."
+   "note": "Shoved by a fan after the Cup loss in San Antonio; unclear whether he faces discipline."
   },
   "Josh Hart": {
    "note": "Newly questionable with left calf tightness; extension talks tabled."
@@ -319,7 +319,7 @@
    "note": "Out with illness on Nov 29 at San Antonio."
   },
   "Josh Giddey": {
-   "note": "Pulled early in the second half on Nov 20; Splitter criticised his body language. Benched late in two straight games."
+   "note": "Sore right ankle again (the one operated on in May); timeline uncertain."
   },
   "T.J. McConnell": {
    "note": "Ruled out again with the hamstring."
@@ -361,7 +361,7 @@
    "note": "Hasn't signed the supermax extension offered in June; could be a free agent in 2027, though Denver believe he will stay."
   },
   "Giannis Antetokounmpo": {
-   "note": "Available Nov 29 at Cleveland despite groin tendinitis; 23 rebounds at New York."
+   "note": "Achilles discomfort pulled him from Miami's lineup Nov 29; scored 36 off the bench and says there is no issue."
   },
   "OG Anunoby": {
    "note": "Left calf strain; questionable Nov 29 vs Atlanta after four straight misses."
@@ -370,7 +370,7 @@
    "note": "Called the blown 21-point lead vs Dallas 'a meltdown... our worst loss of the year'."
   },
   "Myles Turner": {
-   "note": "Sprained his right knee in a collision on Nov 28; being evaluated."
+   "note": "Sprained right knee Nov 28; Milwaukee have tried to trade him since the offseason."
   },
   "Jalen Brunson": {
    "note": "Questionable with an illness on Nov 25."
@@ -382,7 +382,7 @@
    "note": "Small tear in the patellar tendon; return expected around New Year."
   },
   "LaMelo Ball": {
-   "note": "Left ankle sprain; out again Nov 29 at Sacramento."
+   "note": "Sprained left ankle; missed Minnesota's last two games."
   },
   "LeBron James": {
    "note": "Out Nov 28 at Houston (back management) after 21 in the Cup clincher."
@@ -400,7 +400,7 @@
    "note": "Signed by Orlando Nov 25; reconditioning before his debut."
   },
   "Jusuf Nurkic": {
-   "note": "Back after 19 games out (11 assists in 17 minutes on debut); faces his former team Phoenix Nov 29."
+   "note": "Triple-double in his return after missing 19 games with a toe injury."
   },
   "Ja'Kobe Walter": {
    "note": "Left the Nov 27 game with a right quad contusion."
