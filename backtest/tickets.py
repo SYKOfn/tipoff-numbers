@@ -58,6 +58,8 @@ def main(season, d0=None, d1=None, rules=("base",)):
     # live p_play and injury status. LOCK_STATUS=0 computes the same but only records it in the leg details.
     if os.environ.get("MIN_SCALE_HI"):  # most the pre-game list's minutes are scaled up (live 1.15)
         PE.SCALE_HI = float(os.environ["MIN_SCALE_HI"])
+    if os.environ.get("STAR_NOSCALE"):  # backlog 11: no scale-up for players projected >= this many minutes
+        PE.STAR_NOSCALE = float(os.environ["STAR_NOSCALE"])
     if os.environ.get("TICKET_CAL"):  # "a,b": honest ticket chance, sigmoid(a + b logit p) (parlay.TICKET_CAL; display only)
         parlay.TICKET_CAL = tuple(map(float, os.environ["TICKET_CAL"].split(",")))
     lock_mode = os.environ.get("LOCK_STATUS")

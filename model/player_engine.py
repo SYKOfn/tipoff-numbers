@@ -101,6 +101,23 @@ def team_minutes_scale(total, lo=0.85, hi=1.15):
 # plays (players back from an absence, Probable, Questionable), so the scale sat at its 1.15 limit for 35% of teams
 # and players who played were projected +1.4 min too high (2020-24, leak-free lists). Research switch:
 # backtest/tickets.py MIN_SCALE_HI; 1.02 fitted on 2020-24 (minutes RMSE 6.55 -> 6.31). Live default unchanged.
+# STAR_NOSCALE (backlog 11, research switch, off live): when the list is scaled UP (k > 1), players projected
+# >= STAR_NOSCALE minutes before the scale keep factor 1 and the others absorb the same team total (existing caps
+# kept). Used by project_game and lock_side only; backtest/tickets.py STAR_NOSCALE env.
+STAR_NOSCALE = None
+
+
+def star_caps(mins, k, caps=None):
+    """caps for capped_factors with STAR_NOSCALE: stars held at their pre-scale minutes when k > 1."""
+    if not STAR_NOSCALE or k <= 1.0:
+        return caps
+    out = dict(caps or {})
+    for i, m in enumerate(mins):
+        if m >= STAR_NOSCALE:
+            out[i] = min(m, out.get(i, m))
+    return out
+
+
 SCALE_HI = 1.05  # Nov 2026: was 1.15; leak-free 9-season replay, pre-registered rule, skeptic: ship (starters' minutes ran ~2 min high)
 
 
@@ -177,7 +194,8 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None)
         replace_minutes(pt, team, lst, absent, lambda r: (r["id"], r["proj"]["min"]),
                         lambda r, f: r.__setitem__("proj", {kk: v * f for kk, v in r["proj"].items()}))
     k = team_minutes_scale(sum(r["proj"]["min"] * r["p_play"] for r in lst), hi=SCALE_HI)
-    for r, kp in zip(lst, capped_factors([r["proj"]["min"] for r in lst], k)):
+    mins_ = [r["proj"]["min"] for r in lst]
+    for r, kp in zip(lst, capped_factors(mins_, k, caps=star_caps(mins_, k))):
         r["proj"] = {kk: v * kp for kk, v in r["proj"].items()}
     return lst, absent
 
@@ -445,7 +463,8 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
         k = team_minutes_scale(sum(r["min"] * r["p_play"] for r in lst if not r["out"]), hi=SCALE_HI)
         live = [r for r in lst if not r["out"]]
         caps = {i: float(r["news"]["min_cap"]) for i, r in enumerate(live) if (r.get("news") or {}).get("min_cap")}
-        for r, kp in zip(live, capped_factors([r["min"] for r in live], k, caps=caps)):
+        mins_ = [r["min"] for r in live]
+        for r, kp in zip(live, capped_factors(mins_, k, caps=star_caps(mins_, k, caps))):
             for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta"):
                 r[st] = round(r[st] * kp, 1)
         for r in lst:
