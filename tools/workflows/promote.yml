@@ -1,0 +1,52 @@
+name: promote
+# Every code change goes to the staging branch first. This runs the tests, the safety checks and the page tests on
+# staging merged with the latest main, and only if all pass moves it to main and starts a data update.
+on:
+  push:
+    branches: [staging]
+concurrency:
+  group: promote
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: staging
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Merge the latest main (data updates land there every 15 minutes)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge -q --no-edit origin/main
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Safety checks on the current site data
+        run: python -m pipeline.checks
+      - name: Page tests in a real browser
+        run: |
+          pip install -q playwright
+          python -m playwright install chromium
+          python -m tools.smoke site
+      - name: Move to main (only after everything above passed)
+        run: |
+          git checkout -q -- site/data
+          for i in 1 2 3; do
+            git pull -q --no-rebase --no-edit origin main && git push -q origin HEAD:main && break
+            sleep 10
+          done
+          git push -q origin HEAD:staging
+      - name: Start a data update with the new code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml

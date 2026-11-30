@@ -1,0 +1,26 @@
+name: watchdog
+# Phone alarm when the data is older than 45 minutes while a game tips within 3 hours (pipeline/alarm.py).
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Alarm when data is stale before games (one per outage)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ALARM_WORKFLOW: watchdog.yml
+        run: python -m pipeline.alarm stale

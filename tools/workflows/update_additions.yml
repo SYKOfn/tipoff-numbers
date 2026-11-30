@@ -1,0 +1,23 @@
+# Two edits to .github/workflows/update.yml
+#
+# 1. Under "permissions:" (near the top) add a second line, so it reads:
+permissions:
+  contents: write
+  actions: read
+#
+# 2. Paste these two steps right after the "Report a failed safety check" step (before "  # Needs Settings -> Pages"),
+#    at the same indentation as the other steps (6 spaces before the dash):
+      - name: Phone alarm when this update failed (one per outage)
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ALARM_WORKFLOW: update.yml
+        run: python -m pipeline.alarm failed
+      - name: Phone note when updates work again
+        if: success() && steps.gate.outputs.run == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ALARM_WORKFLOW: update.yml
+        run: python -m pipeline.alarm ok

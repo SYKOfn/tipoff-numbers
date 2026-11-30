@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks pushes from this computer straight to main: code goes to staging, and the promote workflow moves it to
+# main only after the tests, safety checks and page tests pass. Emergency override: TIPOFF_ALLOW_MAIN=1 git push
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ] && [ "$TIPOFF_ALLOW_MAIN" != "1" ]; then
+    echo "Blocked: push to staging instead (git push origin HEAD:staging). Override: TIPOFF_ALLOW_MAIN=1" >&2
+    exit 1
+  fi
+done
+exit 0
