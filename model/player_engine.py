@@ -105,6 +105,19 @@ def team_minutes_scale(total, lo=0.85, hi=1.15):
 # >= STAR_NOSCALE minutes before the scale keep factor 1 and the others absorb the same team total (existing caps
 # kept). Used by project_game and lock_side only; backtest/tickets.py STAR_NOSCALE env.
 STAR_NOSCALE = None
+# STAR_FAV_CUT (backlog 12, live 0.10 since 2026-11-30, skeptic: ship): players projected >= 30 min (both teams) get minutes and
+# stats x (1 - STAR_FAV_CUT * max(0, f - 0.6)), f = favourite's pre-game win chance from the model's results-only
+# margin, norm_cdf(|exp_margin| / FAV_SD). Minutes removed are not redistributed. backtest/tickets.py STAR_FAV_CUT env.
+STAR_FAV_CUT = 0.10
+FAV_SD = 13.45  # the game model's margin SD (c.eff.sd_margin, Nov 2026)
+
+
+def fav_cut(m, exp_margin):
+    """STAR_FAV_CUT factor for a player projected m minutes in a game with this expected margin (1.0 when off)."""
+    if not STAR_FAV_CUT or exp_margin is None or m < 30:
+        return 1.0
+    f = 0.5 * (1.0 + math.erf(abs(exp_margin) / FAV_SD / math.sqrt(2.0)))
+    return 1.0 - STAR_FAV_CUT * max(0.0, f - 0.6)
 
 
 def star_caps(mins, k, caps=None):
@@ -197,6 +210,10 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None)
     mins_ = [r["proj"]["min"] for r in lst]
     for r, kp in zip(lst, capped_factors(mins_, k, caps=star_caps(mins_, k))):
         r["proj"] = {kk: v * kp for kk, v in r["proj"].items()}
+    if STAR_FAV_CUT:
+        for r in lst:
+            fc = fav_cut(r["proj"]["min"], exp_margin)
+            r["proj"] = {kk: v * fc for kk, v in r["proj"].items()}
     return lst, absent
 
 
@@ -467,6 +484,11 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
         for r, kp in zip(live, capped_factors(mins_, k, caps=star_caps(mins_, k, caps))):
             for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta"):
                 r[st] = round(r[st] * kp, 1)
+        if STAR_FAV_CUT:
+            for r in live:
+                fc = fav_cut(r["min"], exp_margin)
+                for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta"):
+                    r[st] = round(r[st] * fc, 1)
         for r in lst:
             if r["out"]:
                 continue

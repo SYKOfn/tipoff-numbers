@@ -60,6 +60,8 @@ def main(season, d0=None, d1=None, rules=("base",)):
         PE.SCALE_HI = float(os.environ["MIN_SCALE_HI"])
     if os.environ.get("STAR_NOSCALE"):  # backlog 11: no scale-up for players projected >= this many minutes
         PE.STAR_NOSCALE = float(os.environ["STAR_NOSCALE"])
+    if os.environ.get("STAR_FAV_CUT"):  # backlog 12: stars' minutes cut in lopsided games
+        PE.STAR_FAV_CUT = float(os.environ["STAR_FAV_CUT"])
     if os.environ.get("TICKET_CAL"):  # "a,b": honest ticket chance, sigmoid(a + b logit p) (parlay.TICKET_CAL; display only)
         parlay.TICKET_CAL = tuple(map(float, os.environ["TICKET_CAL"].split(",")))
     lock_mode = os.environ.get("LOCK_STATUS")
