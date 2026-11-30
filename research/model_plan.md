@@ -42,3 +42,13 @@ inside the "middle 80%", target 80%).
   (corr 0.04): a slight under-sized usage bump, worth about 0.02 average miss at best. Below the bar; re-check on 2026-12-14.
 - Opponent defence (points allowed before the game): no pattern (bins -0.17 to +0.27, corr -0.03).
 - Referees: crew-member effect sd 0.23 points per player with 8-15 games each, smaller than sampling noise. Not detectable yet.
+
+## Literature pass (2026-11-30, research/literature_2026-11-30.md) and cheap checks
+- Median instead of mean: season-wide it looked big (points miss 4.53 -> 4.42), but most of that was the old minutes
+  over-projection. On after-fix Pinnacle lines it only helps 3PM clearly (1.139 -> 1.047, n 169; before the fix 1.236 -> 1.219,
+  n 702) and rebounds a little (2.157 -> 2.145); it hurts points, assists and PRA. Candidate: 3PM median (skeptic first).
+- Market-implied minutes (minutes nudged by Pinnacle's points line vs ours, our rates kept): later-half test points
+  miss 5.200 -> 5.125, PRA 6.558 -> 6.431, minutes 3.90 -> 3.74 (n 729). Fitted mostly on pre-fix days, so it may partly
+  correct the old bias: re-judge on after-fix days at the 2026-12-14 scoreboard (tools/scoreboard/market_minutes.py).
+- Pace (team + opponent possessions) and opponent missing players: no pattern (|corr| <= 0.02). Closed.
+- Age drift and a heavier 3P% prior: small (<= 0.04) and need data we lack (birth dates) or a refit; parked.
