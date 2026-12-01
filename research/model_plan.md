@@ -48,6 +48,11 @@ inside the "middle 80%", target 80%).
   knowing each game's ACTUAL defenders in advance cuts the points miss only 4.195 -> 4.178 (+0.017, under the 0.02 bar;
   same at every shrinkage). A live model would gain less. Closed; defender ratings stay display-only.
 
+- Injury type on return (2026-12-01, tools/scoreboard/injury_type.py, ESPN injury text exists only since 2026-11-09, 85
+  first games back): players return to their usual minutes whatever the injury (soft tissue 1.00x, joint/foot 0.96x,
+  illness 1.01x); minutes bias by type -1.3 to +1.1, within noise (about +-1.1 at n=20). Our return handling is already
+  right on average (bias -0.39). Closed; recheck free on 2027-02-01 when the log has 4x the returns.
+
 ## Literature pass (2026-11-30, research/literature_2026-11-30.md) and cheap checks
 - Median instead of mean: season-wide it looked big (points miss 4.53 -> 4.42), but most of that was the old minutes
   over-projection. On after-fix Pinnacle lines it only helps 3PM clearly (1.139 -> 1.047, n 169; before the fix 1.236 -> 1.219,
