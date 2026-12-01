@@ -68,16 +68,16 @@
    "contract_year": true
   },
   "Kristaps Porzingis": {
-   "note": "Still away from the team; Warriors withholding salary, trade or buyout possible."
+   "note": "Away from the team on a break from basketball; Warriors looking for a trade partner."
   },
   "Victor Wembanyama": {
-   "note": "25 points and 16 rebounds in the 20-point comeback over the Lakers."
+   "note": "Rested Nov 30 (back); Spurs moved the Raptors game up a day to rest before the Dec 4 Cup knockout."
   },
   "Trae Young": {
    "note": "Brian Keefe, the coach he publicly backed, was fired on Nov 28; Adam Caporn takes over as interim."
   },
   "Paul George": {
-   "note": "Scored 36 against his former team, Philadelphia, in a 22-point win."
+   "note": "Day to day after his third rest-related absence this month; Celtics have lost six of seven."
   },
   "Karl-Anthony Towns": {
    "note": "Playing through an abdominal problem; turned down an extension in the summer and a trade has been floated."
@@ -96,7 +96,7 @@
    "note": "Day-to-day in concussion protocol."
   },
   "Kawhi Leonard": {
-   "note": "Out with left knee tendinopathy for Toronto since Oct 23; return expected within weeks."
+   "note": "Out with a left knee injury; estimated back around Dec 7."
   },
   "RJ Barrett": {
    "contract_year": true,
@@ -110,7 +110,7 @@
    "note": "Contract year; double-digit rebounds in four straight games."
   },
   "Stephen Curry": {
-   "note": "Right oblique tear; out for at least three games, re-evaluation Wednesday."
+   "note": "Out with a right oblique tear; Kerr targets a return decision around Dec 7 in New Orleans."
   },
   "James Harden": {
    "note": "51 points vs Indiana on Nov 20, his 26th career 50-point game (passed Kobe for third all-time)."
@@ -119,7 +119,7 @@
    "note": "Game-winner at Brooklyn; averaging over 31 points in his last seven."
   },
   "Ayo Dosunmu": {
-   "note": "Starting with Edwards out; scored 30 vs Portland."
+   "note": "30.5 points and 7 assists over his last two games with LaMelo Ball and Anthony Edwards out."
   },
   "Cooper Flagg": {
    "note": "34 points, 8 assists, 5 steals and 4 blocks in the 21-point comeback over Phoenix; Dallas have won five straight."
@@ -175,20 +175,20 @@
    "note": "34 points vs Brooklyn on Nov 27."
   },
   "Fred VanVleet": {
-   "note": "Plays Nov 30 but expected to sit Dec 1 (back-to-back) against his former team, Toronto.",
+   "note": "Reported as expected to sit Dec 1 against his former team, Toronto (second night of a back-to-back).",
    "contract_year": true
   },
   "Damian Lillard": {
    "note": "Right calf tightness; missed two games, Dec 1 vs Minnesota is his next chance to play."
   },
   "Tyrese Haliburton": {
-   "note": "Hamstring strain, 14+ games out; targeted a return around the start of December."
+   "note": "Returns Dec 1 at Cleveland after 16 games out (left hamstring); unclear if he plays both nights of the back-to-back."
   },
   "Kon Knueppel": {
    "note": "Re-strained his left hamstring; out at least four more weeks."
   },
   "Joel Embiid": {
-   "note": "Rested on the Nov 28 back-to-back (foot management); should be fresher Dec 1."
+   "note": "Has not played on consecutive days this season; Sixers host Memphis Dec 1 and Denver Dec 2."
   },
   "Paolo Banchero": {
    "note": "High right ankle sprain; 16 straight games missed."
@@ -223,7 +223,7 @@
    "note": "Out at least four weeks with a calf strain; had already lost his starting job to Kingston Flemings."
   },
   "Deni Avdija": {
-   "note": "Left the Nov 29 win with a thigh/quad bruise; being evaluated."
+   "note": "Questionable Dec 1 after leaving Nov 29 with a right quad contusion; club says it doesn't look serious."
   },
   "Yanic Konan Niederhauser": {
    "note": "Cleared for his season debut after a Lisfranc fracture."
@@ -337,10 +337,10 @@
    "note": "Questionable with a left hip issue."
   },
   "Nolan Traore": {
-   "note": "Right hamstring strain; out 8-10 weeks."
+   "note": "Expected to miss 8-10 weeks with a hamstring strain."
   },
   "Cameron Boozer": {
-   "note": "Out at least a month with a right ankle sprain."
+   "note": "Out about a month with a right ankle sprain suffered Nov 26 against Golden State."
   },
   "De'Aaron Fox": {
    "note": "Back from a two-game shin absence; started vs the Lakers."
@@ -361,7 +361,7 @@
    "note": "Hasn't signed the supermax extension offered in June; could be a free agent in 2027, though Denver believe he will stay."
   },
   "Giannis Antetokounmpo": {
-   "note": "Achilles discomfort pulled him from Miami's lineup Nov 29; scored 36 off the bench and says there is no issue."
+   "note": "Questionable vs Atlanta (posterior tibialis tightness); came off the bench Nov 30 after 'Achilles discomfort' listing."
   },
   "OG Anunoby": {
    "note": "Left calf strain; questionable Nov 29 vs Atlanta after four straight misses."
@@ -382,10 +382,10 @@
    "note": "Small tear in the patellar tendon; return expected around New Year."
   },
   "LaMelo Ball": {
-   "note": "Sprained left ankle; missed Minnesota's last two games."
+   "note": "Out a third straight game (left ankle sprain) on Dec 1."
   },
   "LeBron James": {
-   "note": "Out Nov 28 at Houston (back management) after 21 in the Cup clincher."
+   "note": "Has not played on consecutive days this season; Sixers host Memphis Dec 1 and Denver Dec 2."
   },
   "Buddy Hield": {
    "note": "Faces Indiana, his former team (2022-24)."
@@ -428,6 +428,9 @@
   },
   "Kris Murray": {
    "contract_year": true
+  },
+  "Isaiah Stewart": {
+   "note": "First game back in Detroit (Dec 2) since the Pistons traded him in the offseason; day to day (hip)."
   }
  }
 }

@@ -1,138 +1,123 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401910061": {
-   "text": "Washington fired Brian Keefe on Saturday, with the front office citing 'a consistent regression in effort', and Adam Caporn makes his debut as interim coach here; first games under a new voice often bring a short effort bump. Anthony Davis is off the injury report after missing Saturday with illness. Charlotte have lost seven straight, Charles Lee has publicly questioned his team's effort and focus, and Kon Knueppel is out with Dennis Schroder doubtful. The news angle leans Washington.",
-   "sources": [
-    "https://abcnews.com/Sports/wireStory/wizards-front-office-cites-lack-effort-accountability-reason-138517542",
-    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-29/anthony-davis-illness-removed-from-injury-report",
-    "https://sports.yahoo.com/nba/articles/preview-wizards-kick-off-caporn-235258389.html"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910062": {
-   "text": "Cade Cunningham (right knee tendinopathy) has no return timeline, and Detroit are being cautious; Jalen Duren (hamstring) and Taurean Prince are also out, although the Pistons are 3-0 without Cunningham and Duren. Denver are on the second night of a back-to-back after losing at Toronto, with no rest announcement for Jokic or Murray so far. The angle is close to neutral, leaning slightly Denver if their stars play.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/pistons-taking-cautionary-approach-amid-160248108.html",
-    "https://www.tsn.ca/nba/article/barnes-matches-career-high-41-points-as-undermanned-raptors-stun-nuggets/"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910063": {
-   "text": "Oklahoma City have lost four straight, and Shai Gilgeous-Alexander said bluntly that they are 'just not as good' this season. Chet Holmgren, Jalen Williams and Cason Wallace are out long-term, and Aday Mara and Jaylin Williams have missed the last four games, leaving Isaiah Hartenstein as the only healthy center. Brooklyn start a home-heavy stretch after nearly blowing a 27-point lead against Charlotte, with Michael Porter Jr. widely expected to be traded. The mood leans Brooklyn more than the talent gap suggests.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/just-not-good-shai-gilgeous-172503764.html",
-    "https://www.thesportsanimal.com/2026/11/29/hobbled-thunder-look-to-snap-4-game-skid-vs-nets/"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910064": {
-   "text": "The Lakers come in on the second night of a back-to-back after blowing a 20-point lead and going out of the Cup at San Antonio, where a fan shoved Luka Doncic after the game. Houston get their first shot at the team that eliminated them from last year's playoffs; Steven Adams is out but Fred VanVleet plays tonight (he is expected to sit Tuesday). The news angle leans Houston.",
-   "sources": [
-    "https://www.espn.com/nba/story/_/id/50619658/lakers-luka-doncic-altercation-fan-loss-spurs",
-    "https://sports.yahoo.com/nba/articles/november-30th-injury-report-houston-000031416.html"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910065": {
-   "text": "Kyrie Irving is expected to play against his former team after sitting Thursday with knee soreness. Boston have lost six of seven, their worst stretch since 2015, and arrive on a back-to-back after Joe Mazzulla pulled his starters in a 21-point loss at San Antonio; Jayson Tatum is still working back from his Achilles tear. Dallas have won five straight. The angle leans Dallas.",
-   "sources": [
-    "https://fantasypros.com/nba/news/623325/kyrie-irving-knee-expected-to-play-monday.php",
-    "https://sports.yahoo.com/nba/articles/t-change-happened-jayson-tatum-035205750.html",
-    "https://sports.yahoo.com/nba/articles/4-takeaways-celtics-lose-spurs-233422652.html"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910066": {
-   "text": "San Antonio play on consecutive days after Victor Wembanyama's 40-point win over Boston, and Tobias Harris and Jayden Quaintance are out. Milwaukee beat Oklahoma City on Saturday with Kel'el Ware scoring a career-high 30, but Myles Turner sprained his right knee in that game, and Tyler Herro, Kyle Kuzma and Jaime Jaquez Jr. sat with minor injuries; their status is unclear. Fatigue gives the Bucks a slightly better shot than their record suggests, but the news does not change who the stronger side is.",
-   "sources": [
-    "https://abcnews.com/Sports/wireStory/wembanyama-40-points-10-rebounds-blocks-powering-spurs-138520240",
-    "https://sports.yahoo.com/nba/articles/spurs-vs-bucks-watch-game-182845386.html",
-    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-28/myles-turner-knee-will-not-return-saturday"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910067": {
-   "text": "Sacramento's locker room is unsettled: Domantas Sabonis is reportedly 'begging for a change of address', Zach LaVine (knee, missed the last two games) reportedly wants a contender, and Doug Christie has admitted his seat is hot. New Orleans have lost five of six and blew a 15-point fourth-quarter lead at Portland on Sunday, with Zion Williamson (thigh), Dejounte Murray and Bennedict Mathurin out. Both teams are low on morale, so the angle is close to neutral, leaning slightly New Orleans.",
-   "sources": [
-    "https://basketnews.com/news-260363-sacramento-kings-stars-seeking-for-a-change-of-address-report.html",
-    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-29/zach-lavine-knee-remains-out-vs-minnesota",
-    "https://africa.espn.com/nba/recap/_/gameId/401910058",
-    "https://www.nbcsportsbayarea.com/nba/sacramento-kings/doug-christie-hot-seat-coach-job/1980022/"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
   "401910068": {
-   "text": "Cleveland have lost three straight, and Donovan Mitchell called it the worst start of his time there; Evan Mobley (toe) and Nae'Qwan Tomlin are out with no timeline. Tyrese Haliburton has missed 14+ games with a hamstring strain but targeted a return around the start of December, so this game is a possible comeback spot. Indiana have struggled badly from three. The angle leans slightly Indiana if Haliburton returns; otherwise it is neutral.",
+   "text": "Tyrese Haliburton returns tonight after missing 16 games with a left hamstring strain; Indiana are easing him in and it is unclear whether he plays both nights of this back-to-back. Cleveland have lost three straight, Evan Mobley is still a week or two away, and Kenny Atkinson is now named on national hot-seat lists. A returning star against a pressured, short-handed home side leans Indiana more than the records suggest.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/diving-deeper-cavs-124-119-030000841.html",
-    "https://sports.yahoo.com/nba/articles/pacers-latest-tyrese-haliburton-injury-014551235.html",
-    "https://www.nba.com/pacers/news/preview-pacers-bulls-261128"
+    "https://espn.com/nba/story/_/id/50646923/pacers-haliburton-hamstring-set-return-16-game-absence",
+    "https://www.espn.com/nba/story/_/id/50647075/cavs-evan-mobley-cleared-expected-return-1-2-weeks",
+    "https://www.si.com/nba/wizards-fired-brian-keefe-which-nba-coach-hot-seat-is-next"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910069": {
-   "text": "Philadelphia rested Joel Embiid (foot management) and LeBron James (back) in the 38-point loss at Houston, so both should be fresher here, but Jaylen Brown's hamstring has no timeline. Memphis are very thin up front, with Cameron Boozer, Zach Edey, Jerami Grant and others out, and a quick turnaround at Detroit followed by a Cup quarterfinal at Portland, against Ja Morant, could make this a look-ahead spot. The angle leans Philadelphia if Embiid and James play.",
+   "text": "Joel Embiid and LeBron James are off the injury report after resting Saturday's second night, so Philadelphia should have both stars; Jaylen Brown and Dean Wade remain out with hamstring injuries. Memphis are thin, with Cameron Boozer out about a month (ankle) plus Zach Edey, Jerami Grant and Scotty Pippen Jr. sidelined. The angle leans Philadelphia.",
    "sources": [
-    "https://www.inquirer.com/sixers/sixers-rockets-nba-tyrese-maxey-lebron-james-20261128.html",
-    "https://www.phillyvoice.com/sixers-vs-rockets-injury-report-lebron-james-status-joel-embiid-jaylen-brown-hamstring-nba-76ers-news-analysis/",
-    "https://sports.yahoo.com/nba/articles/grizzlies-survive-nba-cup-group-064758901.html"
+    "https://phillyvoice.com/sixers-vs-grizzlies-injury-report-lebron-james-status-joel-embiid-jaylen-brown-nuggets-jokic-nick-nurse-nba-rumors/",
+    "https://www.nbcsports.com/nba/news/2026-27-nba-news-injury-updates-nov-30-brian-keefe-out-as-coach-in-washington-cam-boozer-out-injured"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910070": {
-   "text": "Atlanta have won six straight, the longest active run in the league, and never trailed in a 24-point win at New York, though CJ McCollum (calf) is out until mid-December. Giannis Antetokounmpo was pulled from Miami's starting lineup on Sunday with left Achilles discomfort, then scored 36 off the bench and says there is no issue; watch his status. The angle leans Atlanta on form, with Giannis's health the swing factor.",
+   "text": "Giannis Antetokounmpo is questionable with left posterior tibialis tightness after coming off the bench Sunday in Cleveland, when Miami first listed 'left Achilles discomfort'; Pelle Larsson is also questionable. Atlanta are without CJ McCollum but arrive in form, with Quin Snyder praising 'a selfless group'. If Giannis sits or is limited, the angle leans Atlanta.",
    "sources": [
-    "https://www.atlantanewsfirst.com/2026/11/30/hawks-never-trail-132-108-victory-over-knicks/",
-    "https://basketnews.com/news-260443-giannis-breaks-silence-on-achilles-injury-scare-for-miami-heat.html",
-    "https://sports.yahoo.com/nba/articles/giannis-antetokounmpo-told-erik-spoelstra-031125270.html"
+    "https://heatnation.com/team-news/heat-list-giannis-antetokounmpo-and-pelle-larsson-as-questionable-vs-hawks/",
+    "https://www.yardbarker.com/nba/articles/heats_star_bigs_to_go_back_to_school_in_matchup_with_hot_hawks/s1_17045_44644073"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910071": {
-   "text": "The Knicks showed a 'rare lack of fight' in the 24-point loss to Atlanta. Josh Hart (calf) is out, Karl-Anthony Towns is playing through an abdominal problem, and Mike Brown says the light early-December schedule is a chance to heal. Chicago have won three straight under Tiago Splitter, but Josh Giddey's surgically repaired ankle is sore again and Norman Powell is out. The mood leans Chicago, though not by much.",
+   "text": "Josh Hart (calf) is questionable after missing Sunday's loss to Atlanta, and Andre Drummond is out with a concussion, but OG Anunoby is back from a four-game absence. Chicago remain without Norman Powell and Caleb Wilson, with Josh Giddey day to day (ankle). There's no strong mental angle here, and the injury news leans slightly New York.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/knicks-show-rare-lack-fight-014807416.html",
-    "https://sports.yahoo.com/nba/articles/knicks-elimination-nba-cup-blessing-173000500.html",
-    "https://chicago.suntimes.com/bulls/2026/11/28/tre-jones-josh-giddey-chicago-bulls-indiana-pacers-tiago-splitter-dailyn-swain-buddy-hield-matas-buzelis-jordan-hawkins"
+    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-11-30/josh-hart-calf-questionable-tuesday-vs-chicago",
+    "https://www.timesargus.com/sports/pro_national_sports/new-york-faces-chicago-aims-for-4th-straight-road-win/article_70345e58-b4af-5f7e-8352-f8d5646e2af2.html"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910072": {
-   "text": "Houston play the second night of a back-to-back after hosting the Lakers, and Fred VanVleet is expected to sit against his former team, although Steven Adams could return. Toronto are without RJ Barrett (hamstring, re-evaluation around Dec 3) and Kawhi Leonard (knee). Rest and VanVleet's absence trim Houston's edge; the angle leans slightly Toronto relative to the numbers.",
+   "text": "Toronto are without Kawhi Leonard (knee, back around Dec 7) and RJ Barrett (hamstring), and are on a shorter turnaround after Sunday's upset of Denver. Houston report Steven Adams could return, while Fred VanVleet, who faces his former team, was reported as expected to sit this second night of a back-to-back (one injury page still lists him as a starter). The angle leans Houston.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/november-30th-injury-report-houston-000031416.html",
-    "https://www.hoopsrumors.com/2026/11/raptors-rj-barrett-hamstring-out-at-least-two-weeks.html",
-    "https://heavy.com/sports/nba/toronto-raptors/kawhi-leonard-major-statement-return-looms/"
+    "https://hoopsnightly.com/games/2026-12-01-tor-at-hou",
+    "https://sports.yahoo.com/nba/articles/november-30th-injury-report-houston-000031416.html"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
-  },
-  "401910073": {
-   "text": "The Clippers lost at Golden State on a buzzer-beater, their seventh straight defeat, and are 0-10 on the road while the front office works under interim leadership after the league's Kawhi Leonard penalties. Phoenix have lost three straight, including a 21-point collapse against Dallas that Devin Booker called 'just a meltdown', and Jordan Ott has demanded sharper starts. Both teams are frustrated; the angle leans slightly Phoenix at home.",
-   "sources": [
-    "https://www.espn.com/nba/recap?gameId=401910059",
-    "https://www.1075thegame.com/2026/11/28/clippers-strive-for-1st-road-win-of-season-vs-curry-less-warriors/",
-    "https://www.deseret.com/sports/2026/11/29/utah-jazz-beat-phoenix-suns-jusuf-nurkic-triple-double/"
-   ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910075": {
-   "text": "Stephen Curry (oblique tear) misses this game, Jimmy Butler and Moses Moody are out after surgery, and Kristaps Porzingis remains away from the team amid trade or buyout talk. Utah snapped a four-game skid at Phoenix as Jusuf Nurkic, back after 19 games out, posted a triple-double. Golden State are still strong at home, but the news narrows the gap; the angle leans Utah relative to the numbers.",
+   "text": "Golden State are badly depleted: Stephen Curry (oblique) is out until at least next week, Jimmy Butler and Moses Moody are out long-term, and Kristaps Porzingis is away from the team while the club looks for a trade partner. Brandin Podziemski, De'Anthony Melton and Gui Santos are all questionable. Utah are still the weaker team, but the news makes the Jazz more live than usual.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/golden-state-warriors-release-injury-191828447.html",
-    "https://www.deseret.com/sports/2026/11/29/utah-jazz-beat-phoenix-suns-jusuf-nurkic-triple-double/"
+    "https://heavy.com/sports/nba/golden-state-warriors/injury-report-vs-jazz-december-1/",
+    "https://www.nbcsportsbayarea.com/nba/golden-state-warriors/steph-curry-injury-update-steve-kerr-3/1983466/",
+    "https://www.hoopsrumors.com/2026/11/injury-notes-pistons-nuggets-avdija-ball-curry-more.html"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
   },
   "401910074": {
-   "text": "Portland have won four straight, and Ja Morant returned on Sunday with 24 points and 10 assists, but Damian Lillard (calf) is day-to-day and Deni Avdija left that game with what Micah Nori hopes is a deep thigh bruise. Minnesota are without LaMelo Ball (ankle) and Anthony Edwards (knee surgery, no timeline), and Chris Finch admits they have no central playmaker. The angle leans Portland.",
+   "text": "Minnesota rule out LaMelo Ball (left ankle) for a third straight game, with Anthony Edwards still recovering from knee surgery; Ayo Dosunmu has averaged 30.5 points over the past two games in their place. Portland are without Damian Lillard, and Deni Avdija is questionable with a quad bruise the club says doesn't look serious. Both teams are missing stars, so the news angle is close to neutral.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/trail-blazers-showcase-resilience-fourth-025152177.html",
-    "https://basketnews.com/news-260442-blazers-coach-gives-important-deni-avdija-injury-update-after-pelicans-game-exit.html",
-    "https://www.1075thegame.com/2026/11/29/timberwolves-without-injured-lamelo-ball-face-struggling-kings/",
-    "https://www.espn.com/nba/story/_/id/50587119/lamelo-ball-minnesota-timberwolves-anthony-edwards"
+    "https://www.espn.com/nba/story/_/id/50648379/timberwolves-rule-ball-ankle-3rd-straight-game",
+    "https://www.hoopsrumors.com/2026/11/injury-notes-pistons-nuggets-avdija-ball-curry-more.html"
    ],
-   "written_at": "2026-11-30T06:45:35Z"
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910076": {
+   "text": "Isaiah Stewart, traded by Detroit in the offseason, faces his former team for the first time and is day to day with a hip issue. Cade Cunningham (knee tendinopathy) and Jalen Duren (hamstring) are listed with a possible return around this game, but Detroit have been cautious with Cunningham. Memphis are thin, without Cameron Boozer, Zach Edey, Jerami Grant and Scotty Pippen Jr. The angle leans Detroit, more so if either star returns.",
+   "sources": [
+    "https://hoopsnightly.com/games/2026-12-02-mem-at-det",
+    "https://sports.yahoo.com/nba/articles/john-collins-erupts-leads-detroit-024340165.html"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910077": {
+   "text": "Philadelphia play Memphis the night before, and neither Joel Embiid nor LeBron James has played on consecutive days this season; Nick Nurse has not ruled either out. Denver have lost two straight, including a heavy loss in Detroit, and Jamal Murray (knee), Aaron Gordon, DeMar DeRozan and Christian Braun are all day to day. Whichever side gets its stars back decides this one, and if Philadelphia rest theirs it leans Denver.",
+   "sources": [
+    "https://phillyvoice.com/sixers-vs-grizzlies-injury-report-lebron-james-status-joel-embiid-jaylen-brown-nuggets-jokic-nick-nurse-nba-rumors/",
+    "https://hoopsnightly.com/games/2026-12-02-den-at-phi",
+    "https://www.si.com/nba/nuggets/onsi/why-we-cant-overreact-about-the-nuggets-crushing-loss-to-pistons"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910078": {
+   "text": "Boston are in the worst stretch of Joe Mazzulla's tenure, having lost six of seven, and Mazzulla blamed an easy schedule for leaving them mentally unprepared. Paul George is day to day after his third rest-related absence this month, and Mitchell Robinson is cleared after COVID. Charlotte's Charles Lee is on hot-seat lists, although the coverage blames the roster. A frustrated home favourite with something to prove leans Boston.",
+   "sources": [
+    "https://wisevoter.com/world/us/ma/boston/2026/12/01/mazzulla-celtics-losing-streak-easy-season",
+    "https://hoopsnightly.com/injuries/3010-paul-george-day-to-day",
+    "https://bvmsports.com/2026/11/30/nba-hot-seat-rankings-six-coaches-facing-job-pressure/"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910082": {
+   "text": "This is a rematch two days after Oklahoma City came back from 20 down to win in Brooklyn and end a four-game skid. The Thunder are still without Chet Holmgren, Jalen Williams and Cason Wallace. Brooklyn add Nolan Traore (8-10 weeks, hamstring) and Moritz Wagner to their absences, and Jordi Fernandez's job is mentioned in hot-seat coverage. The angle leans Oklahoma City.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/shai-gilgeous-alexander-okc-thunder-030118434.html",
+    "https://sports.yahoo.com/nba/articles/nets-no-answer-shai-gilgeous-051236236.html",
+    "https://www.nbcsports.com/nba/news/2026-27-nba-news-injury-updates-nov-30-brian-keefe-out-as-coach-in-washington-cam-boozer-out-injured"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910085": {
+   "text": "Indiana are on the second night of a back-to-back, and it is unclear whether Tyrese Haliburton, who returns Tuesday from a 16-game hamstring absence, will be cleared for both games. Ben Sheppard is out until January. Atlanta are without CJ McCollum (calf, mid-December). If Haliburton sits, the angle leans Atlanta.",
+   "sources": [
+    "https://espn.com/nba/story/_/id/50646923/pacers-haliburton-hamstring-set-return-16-game-absence",
+    "https://hoopsnightly.com/games/2026-12-02-ind-at-atl"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910088": {
+   "text": "San Antonio moved this game up a day to get rest before Friday's NBA Cup knockout game against Dallas, which is a clear look-ahead spot. Victor Wembanyama (back) and Dylan Harper (hip) both rested Monday's loss in Milwaukee and are day to day. Toronto are without Kawhi Leonard and RJ Barrett. The Spurs' focus on the Cup gives the Raptors a better shot than usual.",
+   "sources": [
+    "https://particle.news/story/spurs-rest-wembanyama-and-harper-move-raptors-game-after-cup-advance",
+    "https://hoopsnightly.com/injuries/3015-dylan-harper-day-to-day"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
+  },
+  "401910083": {
+   "text": "Sacramento are 2-17, and Doug Christie is named the coach most likely to be fired next after Washington let Brian Keefe go. Domantas Sabonis remains in trade talk amid reports he wants out, and Zach LaVine is out. Phoenix are on the second night of a back-to-back, but the Kings' instability still leans Phoenix.",
+   "sources": [
+    "https://www.si.com/nba/wizards-fired-brian-keefe-which-nba-coach-hot-seat-is-next",
+    "https://bvmsports.com/2026/11/30/nba-hot-seat-rankings-six-coaches-facing-job-pressure/",
+    "https://www.basketballnews.com/news/basketballnews-nba-active-news-fact-check-is-the-nba-investigating-domantas-sabonis-over-recent-performances/"
+   ],
+   "written_at": "2026-12-01T06:44:14Z"
   }
  }
 }
