@@ -26,6 +26,7 @@ inside the "middle 80%", target 80%).
 | 2026-12-14 | Rebounds verdict | in the scoreboard | Act only if rebounds are behind with 300+ lines |
 | Stage 3 | Stars resting on back-to-backs (item 3) | cheap check, then 1 run | Run only if the home / national-TV pattern still holds since the 2023 rule |
 | 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
+| Next free slot | Man-to-man matchups: data/history/matchups_2025-26.csv.gz (NBA.com, who guarded whom, 152k rows, fetched locally by tools/fetch_matchups_local.py) | cheap check, no agent | Defender quality = points allowed per 100 matchup possessions vs the scorer's own rate, shrunk. Check on 2025-26 replay: does the minutes-weighted quality of a scorer's usual defenders (from earlier meetings only) explain his points miss? Go only if it cuts the miss by 0.02+ points and NBA.com's terms allow the use (check first) |
 
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
