@@ -189,7 +189,7 @@ ${yp != null ? `<line x1="${pad + i * bw + 1}" x2="${pad + (i + 1) * bw - 1}" y1
 }
 const RATING_CATS = [["threes", "Three-point shooting", "threes per 36 and 3P%"], ["inside", "Two-point scoring", "twos per 36 and 2P%"], ["ft", "Free throws", "trips per 36 and FT%"], ["reb", "Rebounding", "per 36"], ["play", "Playmaking", "assists per 36 and per turnover"], ["def", "Steals and blocks", "per 36"]];
 function ratingsHtml(r) {
-return r ? `<section class="section"><h2>Ratings <span class="sub">this season, 1 to 99</span></h2><p class="sub small">${r.ranked ? "Share of players (150+ minutes) he beats" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i style="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
+return r ? `<section class="section"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i style="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
 }
 async function player(id) {
 const p = await get(`player/${id}.json`);

@@ -15,7 +15,7 @@ def _rows(n=30):
 def test_ratings_rank_and_range():
     out = ratings(_rows())
     assert out["29"]["reb"] > out["0"]["reb"] and out["29"]["threes"] > out["0"]["threes"]
-    assert all(1 <= v[k] <= 99 for v in out.values() for k in ("threes", "inside", "ft", "reb", "play", "def"))
+    assert all(25 <= v[k] <= 99 for v in out.values() for k in ("threes", "inside", "ft", "reb", "play", "def"))
     assert out["29"]["ranked"] and not out["few"]["ranked"]
 
 
@@ -34,4 +34,4 @@ def test_non_shooter_is_not_average_from_three():
     r["tpm"] = (0.36 * r["tpa"]).round()  # realistic shooters around the league rate
     r.loc[len(r)] = {"pid": "big", "min": 600, "fgm": 120, "fga": 200, "tpm": 0, "tpa": 0, "ftm": 30, "fta": 50,
                      "reb": 200, "ast": 30, "tov": 20, "stl": 10, "blk": 40}
-    assert ratings(r)["big"]["threes"] < 20
+    assert ratings(r)["big"]["threes"] < 50

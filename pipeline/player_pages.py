@@ -1,5 +1,6 @@
 """Season lines, advanced stats, splits and game logs for every player (site data)."""
 import math
+from statistics import NormalDist
 
 import numpy as np
 import pandas as pd
@@ -88,11 +89,12 @@ def next_summary(nxt):
 RATING_POOL_MIN = 150  # season minutes to be ranked; fewer minutes get ratings marked "few minutes"
 
 
+_ND = NormalDist()  # 2K-style scale: 70 = typical rotation player, +-13 per standard deviation, 25-99
 SEASON_W = (1.0, 0.5, 0.25)  # this season, last season, the one before
 
 
 def ratings(rows, cur=None):
-    """1-99 category ratings: percentile among players with RATING_POOL_MIN+ minutes this season, from the last three
+    """25-99 category ratings (2K-style: 70 typical, 90+ elite) from the percentile among players with RATING_POOL_MIN+ minutes this season, from the last three
     seasons weighted SEASON_W (one hot month can't make a shooter). Shooting percentages are shrunk to the league
     rate, and threes to a poor shooter's rate (0.30), so rarely shooting never looks average. Display only."""
     if not len(rows):
@@ -131,7 +133,8 @@ def ratings(rows, cur=None):
         score = sum(x.map(lambda v, ref=x[pool]: (ref < v).mean() + 0.5 * (ref == v).mean()) for x in parts) / len(parts)
         ref = score[pool]
         for pid, v in score.items():
-            out[pid][k] = int(round(1 + 98 * ((ref < v).mean() + 0.5 * (ref == v).mean())))
+            pct = min(max((ref < v).mean() + 0.5 * (ref == v).mean(), 0.002), 0.998)
+            out[pid][k] = int(min(99, max(25, round(70 + 13 * _ND.inv_cdf(pct)))))
     return out
 
 
