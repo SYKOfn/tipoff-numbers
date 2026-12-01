@@ -452,7 +452,7 @@ const ln = Object.entries(r.lines || {}).map(([st, v]) => `${STATS_SHORT[st] || 
 return `<tr><td><a href="#/player/${h(id)}">${h(nameOf[id].name)}</a>${r.p_play < 0.95 ? ` <span class="chip warn">plays in ${pct(r.p_play)}</span>` : ""}</td><td>${rng("min")}</td><td>${rng("pts")}</td><td>${rng("reb")}</td><td>${rng("ast")}</td><td class="small">${ln || "–"}</td></tr>`;
 }).join("");
 const tbl = (side, ab) => `<div><h4>${disc(ab, "sm")} ${h(T(ab).short)}</h4><table class="simt"><thead><tr><th>Player</th><th>Minutes</th><th>Points</th><th>Rebounds</th><th>Assists</th><th>Clears the line</th></tr></thead><tbody>${rows(side)}</tbody></table></div>`;
-return `<section class="section reveal"><h2>How tonight plays out <span class="sub">${S.n.toLocaleString("en-GB")} simulations of this game before tip-off</span></h2>
+return `<section class="section"><h2>How tonight plays out <span class="sub">${S.n.toLocaleString("en-GB")} simulations of this game before tip-off</span></h2>
 <div class="panel">
 <p class="sim-story">${h(story)}</p>
 <div class="sim-tiles">
@@ -484,7 +484,7 @@ return `<div class="mu-p"><p class="mu-n">${plink(pl.id, pl.name)} <span class="
 <tr><td class="num">${v(s.pts)}</td><td class="num">${v(s.reb)}</td><td class="num">${v(s.ast)}</td><td class="num">${p3(pl.p3)}</td><td class="num">${p3(pl.ts)}</td><td class="num">${v(s.tov)}</td><td class="num">${v(pl.stocks36)}</td></tr></table></div>`;
 };
 const tm = (t, ab) => t ? `${disc(ab, "xs")} ${h(T(ab).short)}: ${[t.height ? `avg ${t.height}` : "", t.weight_lb ? `${Math.round(t.weight_lb)} lb` : "", t.age ? `${fx(t.age, 1)} yrs` : "", `${fx(t.min7, 0)} min last 7 days`, t.p3 ? `3P ${p3(t.p3)}` : ""].filter(Boolean).map(h).join(" · ")}` : "";
-return `<section class="section reveal"><h2>Player matchups <span class="sub">likely starters paired by role: size, age, workload and skills</span></h2>
+return `<section class="section"><h2>Player matchups <span class="sub">likely starters paired by role: size, age, workload and skills</span></h2>
 <div class="panel">
 <p class="small">${tm(M.teams.away, A)}<br>${tm(M.teams.home, H)}</p>
 ${M.slots.map(sl => `<div class="mu-row"><div>${body(sl.away)}</div><div class="mu-vs">vs</div><div>${body(sl.home)}</div>

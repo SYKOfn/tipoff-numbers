@@ -151,16 +151,8 @@ const blk = (w, hgt, r = 18) => `<div class="sk" style="width:${w};height:${hgt}
 return `<div class="wrap" style="padding-top:72px">${blk("180px", 14, 7)}<div style="height:18px"></div>${blk("60%", 64, 14)}<div style="height:14px"></div>${blk("40%", 20, 8)}
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:48px">${blk("100%", 190, 22).repeat(4)}</div></div>`;
 }
-let revealObs = null;
 function enhance(root) {
 if (!REDUCED) root.querySelectorAll(".tile .v.num, .take .v, .tk-foot .v, .rec-tiles .v.num, .ph-tiles .v, .count").forEach(el => countUp(el));
-if (!("IntersectionObserver" in window) || REDUCED) return;
-if (revealObs) revealObs.disconnect();
-revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
-root.querySelectorAll(".tn-sec, .section, .gm, .panel, .tk-mini, .hw-card, .hw-step, .listcard .row").forEach((el, i) => {
-const r = el.getBoundingClientRect();
-if (r.top > window.innerHeight * 0.92) { el.classList.add("reveal"); el.style.setProperty("--d", `${(i % 6) * 45}ms`); revealObs.observe(el); }
-});
 }
 function countUp(el) {
 const txt = el.textContent.trim(), m = txt.match(/^([^0-9\-−+]*)([+\-−]?)([0-9]+(?:[.,][0-9]+)?)(.*)$/);
