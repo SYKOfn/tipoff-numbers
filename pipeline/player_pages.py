@@ -85,6 +85,45 @@ def next_summary(nxt):
             "next_spots": [x.get("label") for x in (nxt.get("spots") or []) if x.get("label")][:2]}
 
 
+RATING_POOL_MIN = 150  # season minutes to be ranked; fewer minutes get ratings marked "few minutes"
+
+
+def ratings(rows):
+    """1-99 category ratings: percentile among players with RATING_POOL_MIN+ minutes this season. Shooting
+    percentages are shrunk to the league rate (so 3-of-4 is not elite). Display only, not a model input."""
+    if not len(rows):
+        return {}
+    cols = ["min", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "reb", "ast", "tov", "stl", "blk"]
+    t = rows.groupby("pid")[cols].sum(min_count=1).fillna(0)
+    t = t[t["min"] > 0]
+    per = 36 / t["min"]
+    lg = t.sum()
+
+    def shrunk(m, a, prior):
+        return (t[m] + prior * lg[m] / max(lg[a], 1)) / (t[a] + prior)
+
+    two_m, two_a = t["fgm"] - t["tpm"], t["fga"] - t["tpa"]
+    two = (two_m + 100 * (lg["fgm"] - lg["tpm"]) / max(lg["fga"] - lg["tpa"], 1)) / (two_a + 100)
+    raw = {
+        "threes": [t["tpm"] * per, shrunk("tpm", "tpa", 75)],
+        "inside": [two_a * per, two],
+        "ft": [t["fta"] * per, shrunk("ftm", "fta", 40)],
+        "reb": [t["reb"] * per],
+        "play": [t["ast"] * per, t["ast"] / (t["tov"] + 3)],
+        "def": [(t["stl"] + t["blk"]) * per],
+    }
+    pool = t["min"] >= RATING_POOL_MIN
+    if pool.sum() < 20:
+        return {}
+    out = {pid: {"min": int(t.at[pid, "min"]), "ranked": bool(pool[pid])} for pid in t.index}
+    for k, parts in raw.items():
+        score = sum(x.map(lambda v, ref=x[pool]: (ref < v).mean() + 0.5 * (ref == v).mean()) for x in parts) / len(parts)
+        ref = score[pool]
+        for pid, v in score.items():
+            out[pid][k] = int(round(1 + 98 * ((ref < v).mean() + 0.5 * (ref == v).mean())))
+    return out
+
+
 def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
     """Returns (index list, {pid: page})."""
     ep = enrich(players, games)
@@ -97,6 +136,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
         b2b[(gid, "away")] = ctx["away"]["b2b"]
     ep["b2b"] = [b2b.get((g, "home" if h else "away"), 0) for g, h in zip(ep["game_id"], ep["is_home"])]
     cur_rows = ep[ep["season"] == cur]
+    rates = ratings(cur_rows)
     active = set(cur_rows["pid"]) | set(next_proj)
     index, pages = [], {}
     for pid, df in ep[ep["pid"].isin(active)].groupby("pid"):
@@ -155,7 +195,8 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
         page = {"id": pid, "name": q.get("name") or last["name"], "pos": q.get("pos") or last["pos"],
                 "jersey": None if pd.isna(last.get("jersey")) else str(last.get("jersey")).split(".")[0],
                 "team": team, "seasons": seasons, "current": cur_line, "splits": splits, "vs": vs[:12], "log": glog[:82],
-                "next": nxt, "story": story, "former": former, "contract_year": bool(nt.get("contract_year"))}
+                "next": nxt, "story": story, "former": former, "contract_year": bool(nt.get("contract_year")),
+                "ratings": rates.get(pid)}
         pages[pid] = page
         cl = cur_line or {}
         index.append({"id": pid, "name": page["name"], "team": team, "pos": page["pos"], "gp": cl.get("gp", 0), "mpg": cl.get("mpg"),

@@ -1,6 +1,6 @@
 # Site plan
 
-## Player cards (added 2026-12-01, owner-approved)
+## Player cards (added 2026-12-01, owner-approved; built 2026-12-01, fills on the next data update)
 A ratings card on each player page, 1-99, as percentiles among rotation players this season (500+ minutes for a
 qualified rank, otherwise shown greyed): threes (3PM per 36 and 3P%), finishing inside (2P%, shots near the rim),
 free throws (FT% and trips per 36), rebounding (per 36), playmaking (AST per 36 and AST/TOV), defence (STL+BLK per 36;
