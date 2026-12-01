@@ -25,6 +25,7 @@ inside the "middle 80%", target 80%).
 | 2026-12-14 | Pinnacle blend retest (item 5), after-fix games only | 1 script, no agent | Ship if the blend is closer than us in 3+ of 5 stats, each in 90%+ of resamples; skeptic first |
 | 2026-12-14 | Rebounds verdict | in the scoreboard | Act only if rebounds are behind with 300+ lines |
 | Stage 3 | Stars resting on back-to-backs (item 3) | cheap check, then 1 run | Run only if the home / national-TV pattern still holds since the 2023 rule |
+| 2026-12-01 to 12-14 | News trial (owner-approved 2026-12-01, 14 extra runs): scheduled task news-trial reads reputable news at 22:30 Madrid and writes rest / min_cap / start / bench facts to data/overrides/news.json | 1 short run a day | 2026-12-15 verdict by tools/news_check.py: keep only if rest/min_cap/start/bench facts (n >= 10) cut the minutes miss by 0.5+ minutes |
 | 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
 
 ## Parked (do not start without new data or owner approval)
