@@ -30,6 +30,8 @@ def test_too_few_players_gives_nothing():
 
 def test_non_shooter_is_not_average_from_three():
     r = _rows()
+    r["tpa"] = 3 * r["tpa"]
+    r["tpm"] = (0.36 * r["tpa"]).round()  # realistic shooters around the league rate
     r.loc[len(r)] = {"pid": "big", "min": 600, "fgm": 120, "fga": 200, "tpm": 0, "tpa": 0, "ftm": 30, "fta": 50,
                      "reb": 200, "ast": 30, "tov": 20, "stl": 10, "blk": 40}
     assert ratings(r)["big"]["threes"] < 20
