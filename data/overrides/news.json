@@ -1,4 +1,12 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Tyrese Haliburton": {
+      "day": "2026-12-01",
+      "team": "IND",
+      "returning": true,
+      "quote": "Taken off the injury report; returns vs. Cleveland after missing the last 16 games.",
+      "source": "https://sports.yahoo.com/nba/articles/pacers-tyrese-haliburton-makes-sure-174538630.html"
+    }
+  }
 }
