@@ -88,14 +88,25 @@ def next_summary(nxt):
 RATING_POOL_MIN = 150  # season minutes to be ranked; fewer minutes get ratings marked "few minutes"
 
 
-def ratings(rows):
-    """1-99 category ratings: percentile among players with RATING_POOL_MIN+ minutes this season. Shooting
-    percentages are shrunk to the league rate (so 3-of-4 is not elite). Display only, not a model input."""
+SEASON_W = (1.0, 0.5, 0.25)  # this season, last season, the one before
+
+
+def ratings(rows, cur=None):
+    """1-99 category ratings: percentile among players with RATING_POOL_MIN+ minutes this season, from the last three
+    seasons weighted SEASON_W (one hot month can't make a shooter). Shooting percentages are shrunk to the league
+    rate, and threes to a poor shooter's rate (0.30), so rarely shooting never looks average. Display only."""
     if not len(rows):
         return {}
     cols = ["min", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "reb", "ast", "tov", "stl", "blk"]
-    t = rows.groupby("pid")[cols].sum(min_count=1).fillna(0)
-    t = t[t["min"] > 0]
+    if cur is None:
+        cur = rows["season"].max() if "season" in rows else 0
+    if "season" not in rows:
+        rows = rows.assign(season=cur)
+    rows = rows[rows["season"] > cur - len(SEASON_W)]
+    w = rows["season"].map(lambda x: SEASON_W[int(cur - x)])
+    now = rows[rows["season"] == cur].groupby("pid")["min"].sum()
+    t = (rows[cols].fillna(0).mul(w, axis=0)).groupby(rows["pid"]).sum()
+    t = t.loc[t.index.isin(now[now > 0].index)]
     per = 36 / t["min"]
     lg = t.sum()
 
@@ -105,17 +116,17 @@ def ratings(rows):
     two_m, two_a = t["fgm"] - t["tpm"], t["fga"] - t["tpa"]
     two = (two_m + 100 * (lg["fgm"] - lg["tpm"]) / max(lg["fga"] - lg["tpa"], 1)) / (two_a + 100)
     raw = {
-        "threes": [t["tpm"] * per, shrunk("tpm", "tpa", 75)],
+        "threes": [t["tpa"] * per, (t["tpm"] + 100 * 0.30) / (t["tpa"] + 100)],
         "inside": [two_a * per, two],
         "ft": [t["fta"] * per, shrunk("ftm", "fta", 40)],
         "reb": [t["reb"] * per],
         "play": [t["ast"] * per, t["ast"] / (t["tov"] + 3)],
         "def": [(t["stl"] + t["blk"]) * per],
     }
-    pool = t["min"] >= RATING_POOL_MIN
+    pool = now.reindex(t.index).fillna(0) >= RATING_POOL_MIN
     if pool.sum() < 20:
         return {}
-    out = {pid: {"min": int(t.at[pid, "min"]), "ranked": bool(pool[pid])} for pid in t.index}
+    out = {pid: {"min": int(now.get(pid, 0)), "ranked": bool(pool[pid])} for pid in t.index}
     for k, parts in raw.items():
         score = sum(x.map(lambda v, ref=x[pool]: (ref < v).mean() + 0.5 * (ref == v).mean()) for x in parts) / len(parts)
         ref = score[pool]
@@ -136,7 +147,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
         b2b[(gid, "away")] = ctx["away"]["b2b"]
     ep["b2b"] = [b2b.get((g, "home" if h else "away"), 0) for g, h in zip(ep["game_id"], ep["is_home"])]
     cur_rows = ep[ep["season"] == cur]
-    rates = ratings(cur_rows)
+    rates = ratings(ep, cur)
     active = set(cur_rows["pid"]) | set(next_proj)
     index, pages = [], {}
     for pid, df in ep[ep["pid"].isin(active)].groupby("pid"):

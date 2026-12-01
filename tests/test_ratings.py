@@ -26,3 +26,10 @@ def test_small_samples_are_shrunk():
 
 def test_too_few_players_gives_nothing():
     assert ratings(_rows(5)) == {}
+
+
+def test_non_shooter_is_not_average_from_three():
+    r = _rows()
+    r.loc[len(r)] = {"pid": "big", "min": 600, "fgm": 120, "fga": 200, "tpm": 0, "tpa": 0, "ftm": 30, "fta": 50,
+                     "reb": 200, "ast": 30, "tov": 20, "stl": 10, "blk": 40}
+    assert ratings(r)["big"]["threes"] < 20
