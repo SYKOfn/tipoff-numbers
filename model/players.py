@@ -546,7 +546,7 @@ def over_prob(stat, line, mu, disp):
 # Rebounds and assists: the at-most-10%-each-side rule gave 88% and 92% coverage on 2,990 frozen 2026-27 player-games
 # (the model's own distribution said 88% and 91%: whole-number ends, not a wrong spread). Nearest-tail bounds: 81% and 86%.
 # Points and PRA keep the old rule (82% and 80%; nearest would give 76% and 77%). Nov 30 2026.
-RANGE_NEAREST = {"reb", "ast"}
+RANGE_NEAREST = {"reb", "ast", "tpm"}  # tpm added 2026-12-02: 87.6% inside vs 93.9% (old rule), 3,288 frozen rows
 
 
 def quant_range(stat, mu, disp, lo=0.1, hi=0.9):

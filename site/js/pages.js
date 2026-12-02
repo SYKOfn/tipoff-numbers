@@ -338,7 +338,7 @@ const fold = (title, html) => html ? `<details class="howto"><summary>${title}</
 function topPlayers(g) {
 const sec = (side, ab) => {
 const r = (g.players[side] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= 0.5)).sort((a, b) => b.pts - a.pts).slice(0, 3), opp = ab === g.home.abbr ? g.away.abbr : g.home.abbr;
-return `<div class="panel"><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3><ul class="spots">${r.map(p => `<li><div class="sh"><span>${plink(p.id, p.name)}</span><span class="num"><span class="pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></span></div>${ctxLine(p.ctx, opp)}${dvpLine(p, opp)}</li>`).join("")}</ul></div>`;
+return `<div class="panel"><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3><ul class="spots">${r.map(p => `<li><div class="sh"><span>${plink(p.id, p.name)}</span><span class="num"><span class="pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span><span class="pst">${fx(p.tpm, 1)} threes ${rg(p, "tpm")}</span></span></div>${ctxLine(p.ctx, opp)}${dvpLine(p, opp)}</li>`).join("")}</ul></div>`;
 };
 return g.players ? `<section class="section"><h2>Top projections <span class="sub">small figures: the likely range</span></h2><div class="grid2">${sec("away", g.away.abbr)}${sec("home", g.home.abbr)}</div>${withoutNote(g)}</section>` : "";
 }
