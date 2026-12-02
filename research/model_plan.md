@@ -53,6 +53,11 @@ inside the "middle 80%", target 80%).
   illness 1.01x); minutes bias by type -1.3 to +1.1, within noise (about +-1.1 at n=20). Our return handling is already
   right on average (bias -0.39). Closed; recheck free on 2027-02-01 when the log has 4x the returns.
 
+- Stars' rebounds (2026-12-02, tools/scoreboard/reb_tiers.py, 2,826 frozen player-games, per-minute so minutes errors
+  drop out): big rebounders are projected right (11+ per 36: 12.98 vs 12.92); stars who rebound little are over-projected
+  by about 0.3 per game, about one standard error, worth under 0.02 rebounds of average miss if fixed. The 0.04 gap to
+  Pinnacle on 129 star lines is noise. Nothing to fix; the 2026-12-14 rebounds verdict stands.
+
 ## Literature pass (2026-11-30, research/literature_2026-11-30.md) and cheap checks
 - Median instead of mean: season-wide it looked big (points miss 4.53 -> 4.42), but most of that was the old minutes
   over-projection. On after-fix Pinnacle lines it only helps 3PM clearly (1.139 -> 1.047, n 169; before the fix 1.236 -> 1.219,
