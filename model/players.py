@@ -549,8 +549,15 @@ def over_prob(stat, line, mu, disp):
 RANGE_NEAREST = {"reb", "ast", "tpm"}  # tpm added 2026-12-02: 87.6% inside vs 93.9% (old rule), 3,288 frozen rows
 
 
-def quant_range(stat, mu, disp, lo=0.1, hi=0.9):
-    """The middle 80% of the same negative binomial as over_prob: [10th, 90th] percentile, whole numbers."""
+RANGE_TAIL = {"pra": 0.045}  # chance left out on each side; 0.05 otherwise (owner, 2026-12-02: ranges must hold 90%+)
+
+
+def quant_range(stat, mu, disp, lo=None, hi=None):
+    """The likely range from the same negative binomial as over_prob, whole numbers: 5% left out on each side (4.5%
+    for PRA). On 3,288 frozen 2026-27 rows: pts 91.0%, reb 91.5%, ast 93.9%, tpm 95.3%, PRA 90.6% inside."""
+    t = RANGE_TAIL.get(stat, 0.05)
+    lo = t if lo is None else lo
+    hi = 1 - t if hi is None else hi
     mu = max(float(mu), 0.05)
     d = max(disp.get(stat, 1.5) if isinstance(disp, dict) else float(disp), 1.02)
     r, q = mu / (d - 1.0), 1.0 / d

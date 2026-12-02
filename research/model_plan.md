@@ -3,7 +3,7 @@
 ## Goal
 Projections at least as accurate as Pinnacle's closing player lines, with honest ranges. Measured by one scoreboard:
 `python -m tools.vs_pinnacle_split` (average miss per stat, us vs Pinnacle) plus the range check (share of results
-inside the "middle 80%", target 80%).
+inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 
 ## Where we are (2026-11-30, after-fix games only, about 5 days)
 - Points: us 5.05, Pinnacle 5.03. Rebounds: 2.16 vs 2.15. Assists: 1.96 vs 2.05. 3PM: 1.14 vs 1.17. PRA: 7.65 vs 7.49.

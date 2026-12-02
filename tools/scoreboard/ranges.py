@@ -20,7 +20,7 @@ for f in glob.glob("data/predictions/2027/*.json"):
         for p in ((g.get("payload") or {}).get("players") or {}).get(s, []):
             a = act.get((str(g["game_id"]), str(p["id"])))
             if p.get("out") or not p.get("disp") or a is None or not a.min: continue
-            for st in ("pts", "reb", "ast", "pra"):
+            for st in ("pts", "reb", "ast", "tpm", "pra"):
                 if p.get(st) is None or st not in p["disp"]: continue
                 y = a.pts + a.reb + a.ast if st == "pra" else getattr(a, st)
                 c = quant_range(st, p[st], p["disp"]); pm = pmf(p[st], p["disp"][st])
