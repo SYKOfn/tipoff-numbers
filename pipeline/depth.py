@@ -55,9 +55,10 @@ def def_vs_pos(ep, cur):
         n = ng[team]
         out.setdefault(team, {})[pos] = {"pts": _r(r["pts"] / n), "reb": _r(r["reb"] / n), "ast": _r(r["ast"] / n)}
     for pos in ("G", "F", "C"):
-        order = sorted((t for t in out if pos in out[t]), key=lambda t: -out[t][pos]["pts"])
-        for i, t in enumerate(order):
-            out[t][pos]["rank"] = i + 1
+        for st, key in (("pts", "rank"), ("reb", "rank_reb"), ("ast", "rank_ast")):
+            order = sorted((t for t in out if pos in out[t]), key=lambda t: -(out[t][pos][st] or 0))
+            for i, t in enumerate(order):
+                out[t][pos][key] = i + 1
     return out
 
 

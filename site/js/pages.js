@@ -276,7 +276,7 @@ return `<div class="ctx">last 5: <b class="num">${c.l5.join(" ")}</b>${c.szn != 
 function dvpLine(p, opp) {
 const k = String(p.pos || "")[0], d = (T(opp).def_vs_pos || {})[k];
 if (!d || d.rank == null) return "";
-return `<div class="ctx">${h(opp)} allow the ${d.rank === 1 ? "most" : ORD(d.rank)} points to ${POSW[k]}</div>`;
+return `<div class="ctx">${h(opp)} allow the ${ORD(d.rank)} points${d.rank_reb ? `, ${ORD(d.rank_reb)} rebounds and ${ORD(d.rank_ast)} assists` : ""} to ${POSW[k]}</div>`;
 }
 function withoutNote(g) {
 const rows = [];
