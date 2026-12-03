@@ -115,6 +115,24 @@ def _vs_market(players, season):
         health.note("vs market", e)
         return None
 
+def _top3(fn, *a):
+    """Top 3 tonight and its nightly scoring (pipeline/top3.py); never breaks the update."""
+    try:
+        from . import top3
+        return getattr(top3, fn)(*a)
+    except Exception as e:
+        health.note("top 3", e)
+        return None
+
+
+def _nights(scored, season):
+    out = {}
+    for p in scored:
+        if int(p.get("season") or 0) == season:
+            out.setdefault(p["payload"]["day"], []).append(p["payload"])
+    return out
+
+
 def _games_vs_pin(scored):
     """Our frozen margin and total against Pinnacle's last line before tip-off (pipeline/vsmarket.py)."""
     try:
@@ -666,6 +684,7 @@ def main(demo=False, now=None, collect_data=True):
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},
         "vs_market": _vs_market(players, cur),
         "games_vs_pin": _games_vs_pin(live_scored),
+        "top3": _top3("score", _nights(live_scored, cur), players, STATE / "top3_scored.json"),
         "players": {"track": ptrack, "factors": PM.effects_table(pe), "dispersion": {k: round(v, 2) for k, v in pdisp.items()},
                     "lines_test": lines_test, "minutes_model": pt.mm.table(), "injury_status": inj_cal,
                     "rest": rest_table},
@@ -1040,7 +1059,9 @@ def main(demo=False, now=None, collect_data=True):
         write_json(SITE / "team" / f"{ab}.json", tp)
     write_json(SITE / "teams.json", team_list)
     write_json(SITE / "standings.json", {"season": season_label(cur), "East": standings["East"], "West": standings["West"]})
-    write_json(SITE / "schedule.json", {"upcoming": cards_up, "results": cards_res})
+    d0 = min((g["day"] for g, _, _ in upcoming_payloads.values()), default=None)
+    t3 = d0 and _top3("tonight", [pay for g, pay, _ in upcoming_payloads.values() if g["day"] == d0])
+    write_json(SITE / "schedule.json", {"upcoming": cards_up, "results": cards_res, "top3": t3 and {"day": d0, **t3}})
     spots = []
     for cd in cards_up[:40]:
         for tg in cd["tags"]:

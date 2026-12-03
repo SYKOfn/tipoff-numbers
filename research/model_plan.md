@@ -28,6 +28,12 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 | 2026-12-01 to 12-14 | News trial (owner-approved 2026-12-01, 14 extra runs): scheduled task news-trial reads reputable news at 22:30 Madrid and writes rest / min_cap / start / bench facts to data/overrides/news.json | 1 short run a day | 2026-12-15 verdict by tools/news_check.py: keep only if rest/min_cap/start/bench facts (n >= 10) cut the minutes miss by 0.5+ minutes |
 | 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
 
+- **Top 3 tonight (2026-12-03, shipped):** chance to lead the night, simulated from each player's negative binomial
+  and p_play (pipeline/top3.py). On 23 frozen nights the leader was in the top 3: points 10 (said 9.5), rebounds 12
+  (10.2), assists 10 (9.0), threes 6 (6.1): calibrated. Ranking by chance did not beat ranking by projection (9/14/9/5),
+  so the gain is honest chances, not more hits. Ceiling about 40% (27% threes): night-to-night noise. Scored nightly
+  on the accuracy page.
+
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
 - Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.

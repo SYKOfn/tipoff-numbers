@@ -31,5 +31,16 @@ def test_top3_post_once_a_day_and_short(tmp_path, monkeypatch):
     setup(tmp_path, monkeypatch, games)
     X.run(now)
     X.run(now)
-    t = [x for x in drafts(tmp_path) if "top projections" in x]
+    t = [x for x in drafts(tmp_path) if "Who leads tonight" in x]
     assert len(t) == 1 and len(t[0]) <= 270 and "Threes:" in t[0]
+
+
+def test_top3_chances_sum_to_one_and_respect_p_play():
+    from pipeline import top3
+    pl = [{"id": str(i), "name": f"A B{i}", "pts": 20.0, "reb": 5, "ast": 5, "tpm": 2, "p_play": pp,
+           "disp": {"pts": 2.0}} for i, pp in enumerate((1.0, 1.0, 0.3))]
+    r = top3.tonight([{"players": {"home": pl}, "home": {"abbr": "H"}}], n=20000)
+    p = {x["id"]: x["p"] for x in r["pts"]}
+    assert abs(sum(p.values()) - 1) < 0.01            # someone always leads
+    assert p["2"] < 0.2 < p["0"]                       # same projection, 30% to play -> far less likely to lead
+    assert [x["id"] for x in r["pts"]][:2] in (["0", "1"], ["1", "0"])
