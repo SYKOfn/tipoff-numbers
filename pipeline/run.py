@@ -421,11 +421,6 @@ def main(demo=False, now=None, collect_data=True):
             ours_at_lines.log(g["game_id"], proj_players, now)
         except Exception as e:  # noqa: BLE001  logging must never stop the update
             print("ours_at_lines skipped:", e)
-        try:  # points and rebounds blended with Pinnacle's latest line (pipeline/vsmarket.py BLEND_W)
-            from .vsmarket import blend_market
-            blend_market(proj_players, g["game_id"], now)
-        except Exception as e:  # noqa: BLE001
-            health.note("market blend", e)
         if sig_ and any(x.get("news") for sd in ("home", "away") for x in proj_players.get(sd, [])):
             NEWS.log(g["day"], g["game_id"], proj_players,
                      PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em))
