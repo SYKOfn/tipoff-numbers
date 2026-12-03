@@ -416,6 +416,11 @@ def main(demo=False, now=None, collect_data=True):
         em = engine.predict(c, g, ctx, rts)["base"]["margin"]  # results-only margin: blowout risk for minutes
         sig_ = NEWS.signals_for(g["day"]) if news else {}
         proj_players = PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em, signals=sig_)
+        try:
+            from . import ours_at_lines
+            ours_at_lines.log(g["game_id"], proj_players, now)
+        except Exception as e:  # noqa: BLE001  logging must never stop the update
+            print("ours_at_lines skipped:", e)
         if sig_ and any(x.get("news") for sd in ("home", "away") for x in proj_players.get(sd, [])):
             NEWS.log(g["day"], g["game_id"], proj_players,
                      PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em))

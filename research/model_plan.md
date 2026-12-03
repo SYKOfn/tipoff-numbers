@@ -26,6 +26,7 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 | 2026-12-14 | Rebounds verdict | in the scoreboard | Act only if rebounds are behind with 300+ lines |
 | Stage 3 | Stars resting on back-to-backs (item 3) | cheap check, then 1 run | Run only if the home / national-TV pattern still holds since the 2023 rule |
 | 2026-12-01 to 12-14 | News trial (owner-approved 2026-12-01, 14 extra runs): scheduled task news-trial reads reputable news at 22:30 Madrid and writes rest / min_cap / start / bench facts to data/overrides/news.json | 1 short run a day | 2026-12-15 verdict by tools/news_check.py: keep only if rest/min_cap/start/bench facts (n >= 10) cut the minutes miss by 0.5+ minutes |
+| 2026-12-21 | Betting-method test (owner, 2026-12-03; the X tipster's method): data/props/ours_at_lines.csv saves our projection when each line snapshot is taken. Bet our side only where our chance beats the best book's no-vig price by 5+ points, at that book's price | 1 script, no agent | Pass only with 300+ bets: win rate above break-even by 2+ standard errors AND the line moved our way by Pinnacle's close more often than not. Otherwise closed. The site stays predictions-only either way |
 | 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
 
 - **Top 3 tonight (2026-12-03, shipped):** chance to lead the night, simulated from each player's negative binomial

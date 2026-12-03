@@ -368,6 +368,14 @@ def archive_props(ev, g, now, phase):
         for r in rows.values():
             if r["over"] and r["under"]:
                 w.writerow(r)
+    # marker for the projection step (a separate process): our projection gets saved next to this snapshot
+    try:
+        sp = STATE / "props_snapped.json"
+        snapped = json.loads(sp.read_text()) if sp.exists() else {}
+        snapped[str(g["game_id"])] = {"phase": phase, "at": now.isoformat()}
+        sp.write_text(json.dumps(dict(list(snapped.items())[-60:])))
+    except Exception as e:  # noqa: BLE001  never let the marker stop the odds step
+        print("props marker skipped:", e)
 
 
 def attach(upcoming):
