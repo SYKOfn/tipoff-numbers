@@ -223,6 +223,7 @@ app.innerHTML = `<section class="gh ph" style="--ca:${teamInk(p.team)};--ch:${te
 <div class="wrap">${demoBanner()}
 ${p.ctx && (p.ctx.l5 || []).length ? `<div class="panel ctxp">${ctxLine(p.ctx, p.next_opp ? T(p.next_opp).abbr : "")}</div>` : ""}
 ${p.acc && p.acc.n ? `<div class="panel ctxp trust">Our points projections for him miss by <b class="num">${fx(p.acc.pts_mae, 1)}</b> on average (${p.acc.n} games)${p.acc.rng_hit != null ? ` · <b class="num">${Math.round(p.acc.rng_hit * 100)}%</b> landed in our range` : ""}</div>` : ""}
+<div id="px"></div>
 ${p.story.length ? `<p class="call"><b>Storylines:</b> ${p.story.map(h).join(" ")}</p>` : ""}
 <section class="grid2" style="margin-top:14px">${nextHtml}<div class="panel" style="align-self:start"><h3>Recent games</h3><p class="sub small">Points per game, newest on the right. Green bar: his team won; red: it lost. Dark line: what the model projected before that game.</p>${formChart(p.log)}</div></section>
 ${ratingsHtml(p.ratings)}
@@ -230,6 +231,8 @@ ${adv ? `<section class="section"><h2>Advanced <span class="sub">this season</sp
 ${splits ? `<section class="section grid2"><div><h2>Splits</h2>${splits}</div><div><h2>Against each opponent <span class="sub">this season and last</span></h2>${vs}</div></section>` : ""}
 <section class="section"><h2>Season by season</h2><div class="tscroll"><table><tr><th>Season</th><th>Team</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">FG%</th><th class="n">3P%</th><th class="n">FT%</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">Pts/36</th><th class="n">+/-</th></tr>${seasonRows}</table></div></section>
 <section class="section"><h2>Game log</h2>${glog}</section></div>`;
+const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
+if (px) window.pxHtml ? go() : Object.assign(document.head.appendChild(document.createElement("script")), { src: "js/duel.js", onload: go });
 const lt = document.getElementById("ltabs");
 if (lt && n && n.lines) lt.onclick = e => { const b = e.target.closest("button"); if (!b) return; lt.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("lbox").innerHTML = linesList(n.lines[b.dataset.k], null, "Over"); };
 }

@@ -1005,6 +1005,11 @@ def main(demo=False, now=None, collect_data=True):
             page["acc"] = acc_.get(str(pid))
     except Exception as e:
         health.note("depth pages", e)
+    try:  # player-page extras: zones, position rank, next opponent, absences (pipeline/profile.py)
+        from . import profile
+        profile.attach(ppages, ep_d, dvp, games, cur, next_proj)
+    except Exception as e:
+        health.note("player extras", e)
     try:
         rot_ = depth.rotation(stints, ep_d, cur)
     except Exception as e:
