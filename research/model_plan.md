@@ -93,3 +93,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   correct the old bias: re-judge on after-fix days at the 2026-12-14 scoreboard (tools/scoreboard/market_minutes.py).
 - Pace (team + opponent possessions) and opponent missing players: no pattern (|corr| <= 0.02). Closed.
 - Age drift and a heavier 3P% prior: small (<= 0.04) and need data we lack (birth dates) or a refit; parked.
+
+## Shot zones vs opponent (cheap check 2026-12-03): CLOSED
+- Idea: scale points by how the opponent defends the zones a player shoots from (relative to the opponent's overall defence, already in the model).
+- 2,668 player-games this season, projections frozen before tip-off, only earlier games used.
+- Effect is tiny (spread 2.1%), correlation with the projection miss 0.025. Points miss 4.868 → 4.869 (half weight) and 4.871 (full weight).
+- Verdict: no gain. Zones stay on the player page as context only.
