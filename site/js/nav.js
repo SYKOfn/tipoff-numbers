@@ -84,7 +84,7 @@ const [page, arg] = parts;
 document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === (page || "home") || (page === "game" && a.dataset.nav === "games") || (page === "team" && a.dataset.nav === "teams") || (page === "player" && a.dataset.nav === "players") || (page === "you" && a.dataset.nav === "accuracy") ? "page" : "false"));
 const more = document.querySelector("[data-nav-more]");
 if (more) {
-more.setAttribute("aria-current", document.querySelector(".more-menu [aria-current='page']") ? "page" : "false");
+more.setAttribute("aria-current", document.querySelector(".more-menu [aria-current='page']") && !document.querySelector(".nav > a[aria-current='page']") ? "page" : "false");
 more.parentElement.open = false;
 }
 const render = async () => {
