@@ -38,7 +38,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   from earlier days only, effect beyond the team-level factor already in the model. Points, assists, threes: no
   effect (corr -0.02 to +0.00), and adding it made average misses worse (pts 4.83 -> 4.85 at half weight). Rebounds:
   softest 20% beat projection by +4.4%, toughest -2.6%, average miss 1.780 -> 1.773 at half weight (0.4%): weak.
-  Re-check rebounds only with more data (about 2026-01-15) or on the replay (walk(opp_mode="pos"), rebounds only).
+  Replay 2026-12-03 (rebounds only, half weight, all seasons): FAIL. 2024-25 1.8672 -> 1.8675, 2025-26 1.8395 ->
+  1.8398 (worse); older seasons and 2026-27 better by at most 0.002. Closed; reopen only with a new mechanism (e.g.
+  team defensive-rebound rate by position from tracking data).
 
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
