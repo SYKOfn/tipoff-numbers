@@ -18,9 +18,9 @@ Read-only scans from the site's X account. Update this file on each scan; add a 
 
 | Idea | Who | Fits predictions-only? | Cost | Status |
 |---|---|---|---|---|
-| Record against the spread and the total, in plain counts, in every post | Karpuc | Yes: we already project margin and total; scoring them is accuracy, not picks | small (accuracy page + X recap line) | proposed |
-| "Top 3 tonight" in points, rebounds, assists, threes | xEP | Yes: an X post and a home-page strip from data we have | small | proposed |
-| Luck table: record vs point differential ("winning while outscored") | Ward | Yes: standings already have net rating | small | proposed |
+| Record against the spread and the total, in plain counts, in every post | Karpuc | Yes: we already project margin and total; scoring them is accuracy, not picks | small | built 2026-12-03 (accuracy page; at build: ours closer 68/156 margins, 63/156 totals, Pinnacle slightly ahead) |
+| "Top 3 tonight" in points, rebounds, assists, threes | xEP | Yes: an X post and a home-page strip from data we have | small | built 2026-12-03 (home strip + daily X post) |
+| Luck table: record vs point differential ("winning while outscored") | Ward | Yes: standings already have net rating | small | built 2026-12-03 (Luck column on standings) |
 | Our number vs the market line, as a gap | MC Analytics, OddsJam, Dani | Borderline: showing book lines next to ours reads as picks; owner decides | small | owner's call |
 | Closing-line value (beat the close %) | OddsJam 68%, Dani 73% | Only as a measure of the model, not as bets (see model_plan betting-method test) | needs ours_at_lines.csv pushed | waiting on push |
 | Projections out before injury news | OddsJam | Yes: news trial running 2026-12-01 to 12-14 | running | running |

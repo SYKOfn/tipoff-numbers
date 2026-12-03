@@ -13,4 +13,4 @@
 .live-card.idle{padding:8px 14px;font-size:14px}
 
 .rt{display:grid;gap:10px;max-width:720px}.rt>div{display:grid;grid-template-columns:1.3fr 1fr 2em;gap:12px;align-items:center}.rt .sub{display:block}.rt i{display:block;height:8px;background:linear-gradient(90deg,var(--accent) var(--w),var(--bar-bg) 0)}.rt b{text-align:right}@media(max-width:480px){.rt>div{grid-template-columns:1fr 2em}.rt i{grid-column:1/-1;grid-row:2}}
-button,select,summary,label[for]{cursor:pointer}
+button,select,summary,label[for]{cursor:pointer}.t3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}.t3 div{display:grid}.h28{font-size:28px;margin:0}.mt{margin-top:12px}

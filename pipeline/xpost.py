@@ -162,6 +162,16 @@ def run(now=None, season=None):
         post("morning", head + body + "#NBA", img=lambda: card(f"{len(games)} NBA games tonight", "Our model's favourite and its chance to win",
              [(f"{p['away']['abbr']} @ {p['home']['abbr']}", f"{_fav(p)[0]} {pct(_fav(p)[1])}", _fav(p)[1],
                "gold" if _fav(p)[1] < 0.56 else "mint") for _, p in games]))
+        allp = [x for _, p in games for x in _proj(p).values() if (x.get("p_play") is None or x["p_play"] >= 0.5)]
+        if allp:
+            sn = lambda n: " ".join(n.split()[1:]) or n
+            tops = [(lab, sorted(allp, key=lambda x: -(x.get(k) or 0))[:3], k) for k, lab in
+                    (("pts", "Points"), ("reb", "Rebounds"), ("ast", "Assists"), ("tpm", "Threes"))]
+            txt = lambda n: "📈 Tonight's top projections, per our model:\n" + "\n".join(
+                f"{lab}: " + ", ".join(f"{sn(x['name'])} {x.get(k) or 0:.1f}" for x in t[:n]) for lab, t, k in tops) + "\n#NBA"
+            post("top3", txt(3) if len(txt(3)) <= 270 else txt(2),
+                img=lambda: card("Tonight's top projections", "Our model's leader in each stat",
+                [(lab, f"{t[0]['name']} {t[0].get(k) or 0:.1f}", None, "gold") for lab, t, k in tops]))
         if not S["snap"]:
             S["snap"] = {str(d["game_id"]): {n: x.get("pts") for n, x in _proj(p).items()} for d, p in games}
     for d, p in games:

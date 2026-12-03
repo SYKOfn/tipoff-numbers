@@ -115,6 +115,15 @@ def _vs_market(players, season):
         health.note("vs market", e)
         return None
 
+def _games_vs_pin(scored):
+    """Our frozen margin and total against Pinnacle's last line before tip-off (pipeline/vsmarket.py)."""
+    try:
+        from .vsmarket import games_vs_pinnacle
+        return games_vs_pinnacle(scored)
+    except Exception as e:  # never breaks the update
+        health.note("games vs pinnacle", e)
+        return None
+
 def main(demo=False, now=None, collect_data=True):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(espn.ET).date()
@@ -656,6 +665,7 @@ def main(demo=False, now=None, collect_data=True):
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},
         "vs_market": _vs_market(players, cur),
+        "games_vs_pin": _games_vs_pin(live_scored),
         "players": {"track": ptrack, "factors": PM.effects_table(pe), "dispersion": {k: round(v, 2) for k, v in pdisp.items()},
                     "lines_test": lines_test, "minutes_model": pt.mm.table(), "injury_status": inj_cal,
                     "rest": rest_table},

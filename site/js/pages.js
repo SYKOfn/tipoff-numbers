@@ -14,7 +14,6 @@ const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
 const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
 return lg ? `<span class="mono lg ${cls}" style="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
 : `<span class="mono ${cls}" style="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };
-// a team colour mid-way between light and dark fails contrast with both black and white text: darken it until white reads
 function safeBg(c) {
 let n = parseInt(c.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
 const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }, L = () => 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
@@ -89,15 +88,16 @@ const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"
 <div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
 const lastDay = sch.results.length ? sch.results[0].day : null;
 const last = sch.results.filter(c => c.day === lastDay);
-const lastHtml = last.length ? `<div><h2 style="font-size:28px;margin:0">Last night</h2><div class="listcard" style="margin-top:16px">${last.map(c => {
+const lastHtml = last.length ? `<div><h2 class="h28">Last night</h2><div class="listcard" style="margin-top:16px">${last.map(c => {
 const hw = c.home_pts > c.away_pts;
 return `<a class="row" href="#/game/${h(c.id)}">${mono(hw ? c.home : c.away, "sm")}<span class="grow"><b>${h(T(c.away).short)} ${c.away_pts}</b> <span class="muted">at</span> <b>${h(T(c.home).short)} ${c.home_pts}</b></span>
 <span class="muted">${c.kind === "frozen" ? "Estimate" : "Check"}</span><span class="val ${c.hit ? "ok-t" : "bad-t"}">${c.hit ? "✓" : "✗"}</span></a>`; }).join("")}</div></div>` : "";
 const ids = new Set(tonight.map(c => c.id));
 const top = [];
 tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"].forEach(sd => (g.players[sd] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= .5) && p.pts != null).forEach(p => top.push({ ...p, team: g[sd].abbr }))); });
+const t3 = top.length ? `<div class="t3">${[["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"]].map(([k, l]) => `<div><h3>${l}</h3>${[...top].sort((x, y) => y[k] - x[k]).slice(0, 3).map(p => `<a href="#/player/${h(p.id)}"><span class="num">${fx(p[k], 1)}</span>&ensp;${h(p.name)}</a>`).join("")}</div>`).join("")}</div>` : "";
 top.sort((a, b) => b.pts - a.pts); top.length = Math.min(top.length, 8);
-const topHtml = top.length ? `<div><h2 style="font-size:28px;margin:0">Players to watch <span class="sub">tonight's projections</span></h2><div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="num pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="num pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="num pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></a>`).join("")}</div></div>` : "";
+const topHtml = top.length ? `<div><h2 class="h28">Players to watch <span class="sub">tonight's projections</span></h2>${t3}<div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="num pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="num pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="num pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></a>`).join("")}</div></div>` : "";
 app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
 }
 /* ---------------------------------------------------------------- games */
@@ -409,7 +409,7 @@ ${topPlayers(g)}
 ${fold("Simulations: how tonight could play out", simSection(g))}
 ${gameBuilder(g)}
 <details class="howto"><summary>How the number was built: base, rest and travel, mood</summary><section class="section"><h2>How the number was built <span class="sub">points on the margin</span></h2><div class="panel">${buildRows(g)}
-<p class="sub small" style="margin-top:12px">Win chance with mood and motivation: <b>${pct(Math.max(e.win_home, 1 - e.win_home))}</b> ${h(T(e.win_home >= 0.5 ? H : A).abbr)} · without it: <b>${pct(e.win_home_nomind >= 0.5 ? e.win_home_nomind : 1 - e.win_home_nomind)}</b> ${h(T(e.win_home_nomind >= 0.5 ? H : A).abbr)} · plain averages: <b>${pct(Math.max(e.baseline.win_home, 1 - e.baseline.win_home))}</b> ${h(T(e.baseline.win_home >= 0.5 ? H : A).abbr)}</p></div></section></details>
+<p class="sub small mt">Win chance with mood and motivation: <b>${pct(Math.max(e.win_home, 1 - e.win_home))}</b> ${h(T(e.win_home >= 0.5 ? H : A).abbr)} · without it: <b>${pct(e.win_home_nomind >= 0.5 ? e.win_home_nomind : 1 - e.win_home_nomind)}</b> ${h(T(e.win_home_nomind >= 0.5 ? H : A).abbr)} · plain averages: <b>${pct(Math.max(e.baseline.win_home, 1 - e.baseline.win_home))}</b> ${h(T(e.baseline.win_home >= 0.5 ? H : A).abbr)}</p></div></section></details>
 <details class="howto"><summary>Mood and motivation: each team's spots, sized by past worth</summary><section class="section">
 <div class="panel mind grid2">${mindCol("away", A)}${mindCol("home", H)}</div></section></details>
 <details class="howto"><summary>Rest, travel and availability</summary><section class="section">${news}<div class="panel body grid2">${bodyCol("away", A)}${bodyCol("home", H)}</div></section></details>
@@ -590,8 +590,8 @@ const rowsFor = o => o ? [["Full model", o.full || o, "var(--ball)"], ["Without 
 const liveO = a.live ? { full: { brier: a.live.brier, hit: a.live.hit, mae_margin: a.live.mae_m, mae_total: a.live.mae_t }, no_mind: { brier: a.live.brier_nomind, mae_margin: a.live.mae_m_nomind }, plain_average: { brier: a.live.brier_base, mae_margin: a.live.mae_m_base, mae_total: a.live.mae_t_base } } : null;
 const chkO = a.checks ? { full: { brier: a.checks.brier, hit: a.checks.hit, mae_margin: a.checks.mae_m, mae_total: a.checks.mae_t }, no_mind: { brier: a.checks.brier_nomind, mae_margin: a.checks.mae_m_nomind }, plain_average: { brier: a.checks.brier_base, mae_margin: a.checks.mae_m_base, mae_total: a.checks.mae_t_base } } : null;
 const block = (title, o, n, note, cal) => o ? `<section class="section"><h2>${title} <span class="sub">${n} games</span></h2>${note ? `<p class="sub">${note}</p>` : ""}
-<div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small" style="margin-top:12px">Winners called (share of games where the favourite won)</p>${o.full && o.full.hit != null ? `<div class="duel"><div class="row"><span>Full model</span><span class="bar" style="width:${Math.round(o.full.hit*100)}%;background:var(--ball)"></span><span class="d">${n ? Math.round(o.full.hit * n) + "/" + n + " · " : ""}${pct(o.full.hit)}</span></div></div>` : ""}${o.full && o.no_mind && o.full.brier != null && o.no_mind.brier != null && Math.abs(o.full.brier - o.no_mind.brier) < 0.0015 ? `<p class="sub small" style="margin-top:10px">Without the mood-and-motivation layer the score is about the same (${fx(o.no_mind.brier, 4)} vs ${fx(o.full.brier, 4)}): that layer has not proven itself yet.</p>` : ""}</div>
-<div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small" style="margin-top:12px">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
+<div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small mt">Winners called (share of games where the favourite won)</p>${o.full && o.full.hit != null ? `<div class="duel"><div class="row"><span>Full model</span><span class="bar" style="width:${Math.round(o.full.hit*100)}%;background:var(--ball)"></span><span class="d">${n ? Math.round(o.full.hit * n) + "/" + n + " · " : ""}${pct(o.full.hit)}</span></div></div>` : ""}${o.full && o.no_mind && o.full.brier != null && o.no_mind.brier != null && Math.abs(o.full.brier - o.no_mind.brier) < 0.0015 ? `<p class="sub small" style="margin-top:10px">Without the mood-and-motivation layer the score is about the same (${fx(o.no_mind.brier, 4)} vs ${fx(o.full.brier, 4)}): that layer has not proven itself yet.</p>` : ""}</div>
+<div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small mt">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
 ${cal ? `<div class="panel"><h3>Calibration</h3><p class="sub small">When the favourite was given X%, how often did it win? Dots on the line = honest chances.</p>${calibSvg(cal)}</div>` : ""}</div></section>` : "";
 let wk7 = "";
 { const rc = a.recent || [], last = rc.reduce((m, r) => r.day > m ? r.day : m, "");
@@ -614,6 +614,7 @@ ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estima
 <details class="howto" style="margin-bottom:14px"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>
+${(g => g ? `<p>Against Pinnacle's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
 <details class="howto" style="margin-bottom:14px"><summary>Player projections against Pinnacle, scored every night</summary>
 ${vsMarketHtml(a.vs_market)}
 </details>
@@ -718,12 +719,12 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 <li><span class="dot"></span><b>After the buzzer</b><span>Everything is scored: winners, scores and every player projection, in public on the Track record page.</span></li>
 </ol></section>
 <section class="tn-sec duo2" style="align-items:start">
-<div><h2 style="font-size:28px;margin:0">Keeping it honest</h2><ul class="hw-checks">
+<div><h2 class="h28">Keeping it honest</h2><ul class="hw-checks">
 <li>${ic("check", 18)}<span>Estimates are frozen at tip-off; the public history of the site proves each one existed before the game.</span></li>
 <li>${ic("check", 18)}<span>The model is always compared with plain averages and with itself without mood and motivation.</span></li>
 <li>${ic("check", 18)}<span>Safety checks run before every update; a bad run never reaches the site.</span></li>
 <li>${ic("check", 18)}<span>The live record is the headline number, not the research figures.</span></li></ul></div>
-<div><h2 style="font-size:28px;margin:0">Limits</h2><ul class="hw-checks warn">
+<div><h2 class="h28">Limits</h2><ul class="hw-checks warn">
 <li>${ic("clock", 18)}<span>Psychology is noisy: most spots are worth a point or two at most.</span></li>
 <li>${ic("clock", 18)}<span>A late scratch after the last refresh isn't in the numbers.</span></li>
 <li>${ic("clock", 18)}<span>About 3 in 10 games go against even the best estimate. That is basketball.</span></li>

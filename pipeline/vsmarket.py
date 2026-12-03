@@ -68,3 +68,30 @@ def summary(players_df, season):
             "lean": lean, "lean_wins": wins, "big": big, "big_wins": big_wins,
             "by_stat": {k: {"n": s[0], "mae_ours": round(s[1] / s[0], 3), "mae_line": round(s[2] / s[0], 3),
                             "lean": s[3], "lean_wins": s[4]} for k, s in sorted(by_stat.items())}}
+
+
+def games_vs_pinnacle(scored):
+    """Our frozen margin and total against Pinnacle's last spread and total before tip-off (books_last), scored on
+    the final result: how often ours was closer, and each side's average miss. Ties count for neither."""
+    out = {}
+    for key, ours, theirs, actual in (
+            ("margin", lambda e: e["margin"], lambda b: -b["spread_home"], lambda r: r["home_pts"] - r["away_pts"]),
+            ("total", lambda e: e["total"], lambda b: b["total"], lambda r: r["home_pts"] + r["away_pts"])):
+        n = closer = tie = 0
+        m_us = m_pin = 0.0
+        for p in scored:
+            pin = ((p.get("books_last") or {}).get("pinnacle") or {})
+            try:
+                a, b, y = ours(p["payload"]["est"]), theirs(pin), actual(p["result"])
+            except (KeyError, TypeError):
+                continue
+            du, dp = abs(a - y), abs(b - y)
+            n += 1
+            m_us += du
+            m_pin += dp
+            closer += du < dp
+            tie += du == dp
+        if n:
+            out[key] = {"n": n, "closer": closer, "tie": tie,
+                        "miss": round(m_us / n, 2), "miss_pin": round(m_pin / n, 2)}
+    return out
