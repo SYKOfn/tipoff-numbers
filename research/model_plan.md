@@ -99,3 +99,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - 2,668 player-games this season, projections frozen before tip-off, only earlier games used.
 - Effect is tiny (spread 2.1%), correlation with the projection miss 0.025. Points miss 4.868 → 4.869 (half weight) and 4.871 (full weight).
 - Verdict: no gain. Zones stay on the player page as context only.
+
+## Play types (owner's private NBA.com export, 2026-12-03): CLOSED for now
+- Data: 10 offensive play-type tables saved by the owner in data/private/playtypes (gitignored, never on the site).
+- 2,509 player-games. Style bias: self-created-heavy players beat our points projection by +1.6%, light ones by -0.7% (small, in-sample).
+- Matchups (transition x opp pace, finishers x opp rim FG%, off-ball x opp 3P%, self-created x opp rim): every correlation is between -0.04 and 0.
+- Fitted on the first half of the season, tested on the second: points miss 4.927 -> 5.012 (worse).
+- Caveat: one season-to-date snapshot. Re-test only with NBA.com's team defensive play-type tables.
