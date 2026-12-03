@@ -19,7 +19,7 @@ for r in L.itertuples():
     p, day = x; a = act.get((r.game_id, str(p["id"])))
     if a is None or not a.min or p.get(r.stat) is None: continue
     y = a.pts + a.reb + a.ast if r.stat == "pra" else getattr(a, r.stat)
-    rows.append((r.stat, day, p[r.stat], r.line, y))
+    rows.append((r.stat, day, (p.get("model") or {}).get(r.stat, p[r.stat]), r.line, y))  # raw model, not the blend
 d = pd.DataFrame(rows, columns=["st", "day", "pr", "line", "y"]); W = np.round(np.arange(0, 1.01, .05), 2)
 rng = np.random.default_rng(0); tot = {"us": 0, "pin": 0, "blend": 0, "n": 0}
 for st, s in d.groupby("st"):

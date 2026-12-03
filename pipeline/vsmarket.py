@@ -95,3 +95,45 @@ def games_vs_pinnacle(scored):
             out[key] = {"n": n, "closer": closer, "tie": tie,
                         "miss": round(m_us / n, 2), "miss_pin": round(m_pin / n, 2)}
     return out
+
+
+# Our weight in the projection; the rest is Pinnacle's latest player line before tip-off. Fitted 2026-12-03 by
+# tools/scoreboard/blend.py (leave-one-day-out, 1,554 lines since the minutes fix): points 5.138 -> 5.078 (beats us in
+# 94% of resamples), rebounds 2.210 -> 2.192 (97%). Assists and threes: we beat Pinnacle, no blend.
+BLEND_W = {"pts": 0.25, "reb": 0.5}
+_PIN = {}
+
+
+def _pin_latest(now):
+    if now not in _PIN:
+        _PIN.clear()
+        L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "book"])
+        L = L[(L.book == "pinnacle") & L.stat.isin(list(BLEND_W)) & L.line.notna() & (L.fetched_at <= now.isoformat())]
+        L = L.sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat"], keep="last")
+        _PIN[now] = {(g, norm_name(p), s): float(v) for g, p, s, v in zip(L.game_id, L.player, L.stat, L.line)}
+    return _PIN[now]
+
+
+def blend_market(proj, gid, now):
+    """Blend points and rebounds with Pinnacle's latest line (model value kept in r["model"]); ranges and X+ chances
+    are recomputed from the blended mean. Players without a Pinnacle line keep our projection."""
+    from model import players as P
+    pin = _pin_latest(now) if LINES.exists() else {}
+    for lst in proj.values():
+        for r in lst:
+            if r.get("out"):
+                continue
+            done = []
+            for st, w in BLEND_W.items():
+                ln = pin.get((str(gid), norm_name(r["name"]), st))
+                if ln is None or r.get(st) is None:
+                    continue
+                new = round(w * r[st] + (1 - w) * ln, 1)
+                r.setdefault("model", {})[st] = r[st]
+                r["pra"] = round(r["pra"] + new - r[st], 1)
+                r[st] = new
+                done.append(st)
+            for st in done + (["pra"] if done else []):
+                r["lines"][st] = P.lines_for(st, r[st], r["disp"])
+                r["rng"][st] = P.quant_range(st, r[st], r["disp"])
+    return proj

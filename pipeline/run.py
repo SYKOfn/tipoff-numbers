@@ -419,6 +419,11 @@ def main(demo=False, now=None, collect_data=True):
         if sig_ and any(x.get("news") for sd in ("home", "away") for x in proj_players.get(sd, [])):
             NEWS.log(g["day"], g["game_id"], proj_players,
                      PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em))
+        try:  # points and rebounds blended with Pinnacle's latest line (pipeline/vsmarket.py BLEND_W); after the news log
+            from .vsmarket import blend_market
+            blend_market(proj_players, g["game_id"], now)
+        except Exception as e:  # noqa: BLE001
+            health.note("market blend", e)
         lf = None
         # far from tip-off, key players not on the injury report may still sit (measured rates)
         hours = (tip - now).total_seconds() / 3600

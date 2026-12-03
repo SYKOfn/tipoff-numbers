@@ -47,6 +47,13 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   per-minute rate 3%, luck 82%. Rebound-specific ideas can gain at most about 0.05; rebounds improve only through
   minutes (shared with every stat: news trial, market minutes, both judged 2026-12-14).
 
+- **Pinnacle blend, item 5 (2026-12-03, built early at the owner's request):** tools/scoreboard/blend.py on 1,554
+  lines, 7 after-fix days, leave-one-day-out: points 5.138 -> 5.078 (94% of resamples), rebounds 2.210 -> 2.192 (97%),
+  PRA 82%; assists and threes keep ours (we beat Pinnacle). Passes 2 of 5 stats where the rule asked 3: shipped on the
+  owner's call. Points 25% ours, rebounds 50%, latest Pinnacle line before tip (pipeline/vsmarket.py BLEND_W); raw
+  model kept in players[].model. Ranges centred on the blend: points 92.9% -> 93.3%, rebounds 89.0% -> 88.7%.
+  Re-judge 2026-12-14 with the raw model values; drop if the blend stops beating us.
+
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
 - Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.
