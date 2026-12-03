@@ -1,4 +1,4 @@
-/* Tip-Off Numbers: player-page extras, loaded only when a player page opens (players.js).
+/* Tip-Off Numbers: player-page styles and extras, loaded before a player page renders (players.js).
    Data from pipeline/profile.py: gp, pos_rank, zones, absent, opp. Context only: none of it feeds the projections. */
 "use strict";
 (() => {
@@ -11,7 +11,15 @@ const css = `.pxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280p
 .pxt{display:flex;gap:6px;flex-wrap:wrap}.pxt button{font:inherit;font-size:.85rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink)}
 .pxt button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 .pxl{margin:0;padding-left:20px;line-height:1.7}.pxw{grid-column:1/-1}
-.px5{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.px5 span{font-size:.85rem;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}`;
+.px5{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.px5 span{font-size:.85rem;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.ph-main{align-items:flex-end}.ph-pic{position:relative;flex:none;width:220px;height:160px;overflow:hidden;border:3px solid #1b1209;background:repeating-linear-gradient(115deg,#ffffff14 0 14px,#0000 14px 28px) var(--ca)}
+.ph .ph-pic b.num{position:absolute;right:10px;top:-4px;font:700 104px/1 "Oswald",sans-serif;color:#fff6}
+.ph-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph-tiles{grid-template-columns:repeat(6,1fr)}
+.pxf{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:14px}.pxf .k{margin:0 0 6px;font-size:.85rem;color:var(--muted)}.pxf .v{margin:0 0 4px;font:700 40px/1 "Oswald",sans-serif}
+.pxf .px5 span{font-size:1.1rem;font-weight:700;min-width:2.6em;text-align:center;padding:6px 8px}
+.pxf .px5 .up{color:var(--pos);border-color:currentColor;background:color-mix(in srgb,var(--pos) 12%,transparent)}.pxf .px5 .down{color:var(--neg);border-color:currentColor;background:color-mix(in srgb,var(--neg) 12%,transparent)}
+@media (max-width:640px){.ph-pic{width:150px;height:110px}.ph .ph-pic b.num{font-size:72px}.ph-tiles{grid-template-columns:repeat(3,1fr)}}`;
 if (!document.getElementById("pxcss")) { const s = document.createElement("style"); s.id = "pxcss"; s.textContent = css; document.head.appendChild(s); }
 const POS = { G: "guards", F: "forwards", C: "centres" }, ST = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" };
 const ZN = { rim: "Rim, 0-4 ft", short: "5-14 ft", mid: "Mid-range", three: "Three" };

@@ -172,27 +172,12 @@ function linesBlock(lines, which) {
 const keys = which || Object.keys(lines || {});
 return `<div class="plines">${keys.filter(k => lines[k]).map(k => `<div><h4>${h({ pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes", pra: "Pts+Reb+Ast" }[k] || k)}</h4>${linesList(lines[k], null, "Over")}</div>`).join("")}</div>`;
 }
-function formChart(log) {
-const g = log.slice(0, 15).reverse();
-if (!g.length) return "";
-const W = 520, H = 160, pad = 22, top = 18, bw = (W - pad * 2) / g.length;
-const mx = Math.max(10, ...g.map(x => Math.max(x.pts, x.proj ? x.proj.pts : 0)));
-const y = v => H - pad - v / mx * (H - pad - top);
-return `<svg class="formchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Points in recent games">
-${g.map((x, i) => {
-const cx = pad + i * bw + bw / 2, yb = y(x.pts), yp = x.proj ? y(x.proj.pts) : null;
-const yl = Math.min(yb, yp ?? yb) - 6;
-return `<rect x="${pad + i * bw + 3}" y="${yb}" width="${bw - 6}" height="${H - pad - yb}" rx="3" fill="${x.win ? "var(--pos)" : "var(--neg)"}" opacity=".8"><title>${day(x.day)} ${x.home ? "vs" : "at"} ${lab3(x.opp)}: ${x.pts} pts${x.proj ? `, projected ${fx(x.proj.pts)}` : ""} (${x.win ? "win" : "loss"} ${h(x.score)})</title></rect>
-${yp != null ? `<line x1="${pad + i * bw + 1}" x2="${pad + (i + 1) * bw - 1}" y1="${yp}" y2="${yp}" stroke="var(--ink)" stroke-width="2.5"/>` : ""}
-<text x="${cx}" y="${yl}" text-anchor="middle">${x.pts}</text><text x="${cx}" y="${H - 6}" text-anchor="middle">${h(lab3(x.opp))}</text>`; }).join("")}
-<line x1="${pad}" x2="${W - pad}" y1="${H - pad}" y2="${H - pad}" stroke="var(--line)"/></svg>`;
-}
 const RATING_CATS = [["threes", "Three-point shooting", "threes per 36 and 3P%"], ["inside", "Two-point scoring", "twos per 36 and 2P%"], ["ft", "Free throws", "trips per 36 and FT%"], ["reb", "Rebounding", "per 36"], ["play", "Playmaking", "assists per 36 and per turnover"], ["def", "Steals and blocks", "per 36"]];
 function ratingsHtml(r) {
 return r ? `<section class="section"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i style="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
 }
 async function player(id) {
-const p = await get(`player/${id}.json`);
+const [p] = await Promise.all([get(`player/${id}.json`), window.pxHtml || new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src: "js/duel.js", onload: r, onerror: r })))]);
 setTitle(p.name);
 const t = T(p.team), col = readable(t.color), c = p.current || {};
 const n = p.next;
@@ -216,23 +201,22 @@ const vs = p.vs.length ? `<div class="tscroll"><table><tr><th>Opponent</th><th c
 const glog = `<div class="tscroll"><table class="ptable"><tr><th>Date</th><th>Opp</th><th>Result</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">Proj</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TO</th><th class="n">FG</th><th class="n">3PT</th><th class="n">FT</th><th class="n">+/-</th></tr>
 ${p.log.map(r => `<tr><td><a href="#/game/${r.id}">${day(r.day)}</a></td><td>${r.home ? "vs" : "@"} ${h(lab3(r.opp))}</td><td class="${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${h(r.score)}</td><td class="n">${r.min}</td><td class="n hl">${r.pts}</td><td class="n sub">${r.proj ? fx(r.proj.pts) : "–"}</td><td class="n">${r.reb}</td><td class="n">${r.ast}</td><td class="n">${r.tpm ?? "–"}</td><td class="n">${r.stl ?? "–"}</td><td class="n">${r.blk ?? "–"}</td><td class="n">${r.tov ?? "–"}</td><td class="n">${r.fg ?? "–"}</td><td class="n">${r.tp ?? "–"}</td><td class="n">${r.ft ?? "–"}</td><td class="n">${sgn(r.pm, 0)}</td></tr>`).join("")}</table></div>`;
 app.innerHTML = `<section class="gh ph" style="--ca:${teamInk(p.team)};--ch:${teamInk(p.team)}"><div class="wrap">
-<div class="ph-main">${p.id ? `<img class="ph-shot" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(p.id)}.png&w=96&h=70" alt="" loading="lazy" onerror="this.remove()">` : ""}<div class="ph-num num">${h(p.jersey ?? p.pos ?? "")}</div>
+<div class="ph-main"><div class="ph-pic"><b class="num">${h(p.jersey ?? "")}</b>${p.id ? `<img class="ph-shot" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(p.id)}.png&w=440&h=320" alt="" onerror="this.remove()">` : ""}</div>
 <div class="ph-id"><p class="eyebrow">${h(p.pos || "")} · <a href="#/team/${p.team}">${h(t.name)}</a>${p.former.length ? ` · formerly ${p.former.map(x => h(T(x).short)).join(", ")}` : ""}</p><h1>${h(p.name)}</h1></div></div>
-<div class="ph-tiles">${[["Points", fx(c.ppg)], ["Rebounds", fx(c.rpg)], ["Assists", fx(c.apg)], ["Minutes", fx(c.mpg)], ["True shooting", c.ts == null ? "–" : (c.ts * 100).toFixed(1) + "%"], ["Usage", c.usg == null ? "–" : fx(c.usg) + "%"], ["Games", c.gp ?? 0]].map(([k, v]) => `<div class="tile"><p class="k">${k}</p><p class="v num">${v}</p></div>`).join("")}</div>
+<div class="ph-tiles">${[["Points", fx(c.ppg)], ["Rebounds", fx(c.rpg)], ["Assists", fx(c.apg)], ["Minutes", fx(c.mpg)], ["True shooting", c.ts == null ? "–" : (c.ts * 100).toFixed(1) + "%"], ["Usage", c.usg == null ? "–" : fx(c.usg) + "%"]].map(([k, v]) => `<div class="tile"><p class="k">${k}</p><p class="v num">${v}</p></div>`).join("")}</div>
 </div></section>
 <div class="wrap">${demoBanner()}
-${p.ctx && (p.ctx.l5 || []).length ? `<div class="panel ctxp">${ctxLine(p.ctx, p.next_opp ? T(p.next_opp).abbr : "")}</div>` : ""}
-${p.acc && p.acc.n ? `<div class="panel ctxp trust">Our points projections for him miss by <b class="num">${fx(p.acc.pts_mae, 1)}</b> on average (${p.acc.n} games)${p.acc.rng_hit != null ? ` · <b class="num">${Math.round(p.acc.rng_hit * 100)}%</b> landed in our range` : ""}</div>` : ""}
+${(() => { const x = p.ctx || {}, l = x.l5 || [], a = p.acc || {}; return l.length || a.n ? `<div class="panel pxf">${l.length ? `<div><p class="k">Points, last ${l.length} games</p><div class="px5">${l.map(v => `<span class="num ${v >= x.szn ? "up" : "down"}">${v}</span>`).join("")}</div><p class="sub small">Newest on the right. Season average ${fx(x.szn, 1)}${x.vs && p.next_opp ? `; ${fx(x.vs[0], 0)} against ${h(T(p.next_opp).short)} (${x.vs[1]} games)` : ""}</p></div>` : ""}${a.n ? `<div><p class="k">Our points projections miss him by</p><p class="v num">${fx(a.pts_mae, 1)}</p><p class="sub small">on average over ${a.n} games${a.rng_hit != null ? `; ${Math.round(a.rng_hit * 100)}% landed in our range` : ""}</p></div>` : ""}</div>` : ""; })()}
 <div id="px"></div>
 ${p.story.length ? `<p class="call"><b>Storylines:</b> ${p.story.map(h).join(" ")}</p>` : ""}
-<section class="grid2" style="margin-top:14px">${nextHtml}<div class="panel" style="align-self:start"><h3>Recent games</h3><p class="sub small">Points per game, newest on the right. Green bar: his team won; red: it lost. Dark line: what the model projected before that game.</p>${formChart(p.log)}</div></section>
+<section class="mt">${nextHtml}</section>
 ${ratingsHtml(p.ratings)}
 ${adv ? `<section class="section"><h2>Advanced <span class="sub">this season</span></h2>${adv}</section>` : ""}
 ${splits ? `<section class="section grid2"><div><h2>Splits</h2>${splits}</div><div><h2>Against each opponent <span class="sub">this season and last</span></h2>${vs}</div></section>` : ""}
 <section class="section"><h2>Season by season</h2><div class="tscroll"><table><tr><th>Season</th><th>Team</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">FG%</th><th class="n">3P%</th><th class="n">FT%</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">Pts/36</th><th class="n">+/-</th></tr>${seasonRows}</table></div></section>
 <section class="section"><h2>Game log</h2>${glog}</section></div>`;
 const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
-if (px) window.pxHtml ? go() : Object.assign(document.head.appendChild(document.createElement("script")), { src: "js/duel.js", onload: go });
+if (px && window.pxHtml) go();
 const lt = document.getElementById("ltabs");
 if (lt && n && n.lines) lt.onclick = e => { const b = e.target.closest("button"); if (!b) return; lt.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("lbox").innerHTML = linesList(n.lines[b.dataset.k], null, "Over"); };
 }

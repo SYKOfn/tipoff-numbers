@@ -97,7 +97,7 @@ const ids = new Set(tonight.map(c => c.id));
 const top = [];
 tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"].forEach(sd => (g.players[sd] || []).filter(p => !p.out && (p.p_play == null || p.p_play >= .5) && p.pts != null).forEach(p => top.push({ ...p, team: g[sd].abbr }))); });
 const t3d = sch.top3?.day === d1 && sch.top3;
-const t3 = t3d ? `<p class="sub small mt">Chance to lead tonight, then our projection.</p><div class="t3">${T3.map(([k, l]) => `<div><h3>${l}</h3>${t3d[k].map(p => `<a href="#/player/${h(p.id)}"><span class="num">${pct(p.p)}</span>&ensp;${h(p.name)} · ${fx(p.v, 1)}</a>`).join("")}</div>`).join("")}</div>` : "";
+const t3 = t3d ? `<p class="sub small mt">Chance to lead tonight, then our projection.</p><div class="t3">${T3.map(([k, l]) => `<div><h3>${l}</h3>${t3d[k].map(p => `<a href="#/player/${h(p.id)}">${shot(p.id)}<span class="num">${pct(p.p)}</span>&ensp;${h(p.name)} · ${fx(p.v, 1)}</a>`).join("")}</div>`).join("")}</div>` : "";
 top.sort((a, b) => b.pts - a.pts); top.length = Math.min(top.length, 8);
 const topHtml = top.length ? `<div><h2 class="h28">Players to watch <span class="sub">tonight's projections</span></h2>${t3}<div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="num pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="num pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="num pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></a>`).join("")}</div></div>` : "";
 app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
@@ -273,7 +273,7 @@ const ORD = n => { const v = n % 100, sf = (v >= 11 && v <= 13) ? "th" : ({ 1: "
 const POSW = { G: "guards", F: "forwards", C: "centres" };
 function ctxLine(c, opp) {
 if (!c || !(c.l5 || []).length) return "";
-return `<div class="ctx">last 5: <b class="num">${c.l5.join(" ")}</b>${c.szn != null ? ` · season <b class="num">${fx(c.szn, 1)}</b>` : ""}${c.vs && opp ? ` · vs ${h(opp)} <b class="num">${fx(c.vs[0], 0)}</b> (${c.vs[1]})` : ""}</div>`;
+return `<div class="ctx">last 5: ${c.l5.map(v => `<b class="num ${v >= c.szn ? "up" : "down"}">${v}</b>`).join(" ")}${c.szn != null ? ` · season <b class="num">${fx(c.szn, 1)}</b>` : ""}${c.vs && opp ? ` · vs ${h(opp)} <b class="num">${fx(c.vs[0], 0)}</b> (${c.vs[1]})` : ""}</div>`;
 }
 function dvpLine(p, opp) {
 const k = String(p.pos || "")[0], d = (T(opp).def_vs_pos || {})[k];
