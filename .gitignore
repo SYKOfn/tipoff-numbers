@@ -7,3 +7,4 @@ __pycache__/
 my-bets.json
 .env
 .claude/settings.local.json
+data/private/
