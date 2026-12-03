@@ -616,6 +616,7 @@ ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estima
 <details class="howto" style="margin-bottom:14px"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>
+<p class="sub">Points and rebounds projections blend our model with Pinnacle's latest line before tip-off (points 25% ours, rebounds 50%). Assists and threes are ours alone.</p>
 ${(t => t ? `<p>Top 3 tonight: over ${t.pts.n} nights, the night's leader was in our list for ${T3.map(([k, l]) => `${l.toLowerCase()} ${t[k].hits} times (our chances said ${fx(t[k].said, 1)})`).join(", ")}.</p>` : "")(a.top3)}
 ${(g => g ? `<p>Against Pinnacle's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
 <details class="howto" style="margin-bottom:14px"><summary>Player projections against Pinnacle, scored every night</summary>
