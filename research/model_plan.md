@@ -34,6 +34,12 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   so the gain is honest chances, not more hits. Ceiling about 40% (27% threes): night-to-night noise. Scored nightly
   on the accuracy page.
 
+- **Opponent defence by position (2026-12-03, closed except rebounds):** 1,722 frozen 2026-27 player-games, defence
+  from earlier days only, effect beyond the team-level factor already in the model. Points, assists, threes: no
+  effect (corr -0.02 to +0.00), and adding it made average misses worse (pts 4.83 -> 4.85 at half weight). Rebounds:
+  softest 20% beat projection by +4.4%, toughest -2.6%, average miss 1.780 -> 1.773 at half weight (0.4%): weak.
+  Re-check rebounds only with more data (about 2026-01-15) or on the replay (walk(opp_mode="pos"), rebounds only).
+
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
 - Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.
