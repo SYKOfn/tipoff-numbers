@@ -42,6 +42,11 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   1.8398 (worse); older seasons and 2026-27 better by at most 0.002. Closed; reopen only with a new mechanism (e.g.
   team defensive-rebound rate by position from tracking data).
 
+- **Where rebound misses come from (2026-12-03, 3,683 frozen 2026-27 player-games):** average miss 1.886; with
+  actual minutes 1.596; pure count luck (Poisson at the minutes-corrected projection) 1.547. So minutes 15%,
+  per-minute rate 3%, luck 82%. Rebound-specific ideas can gain at most about 0.05; rebounds improve only through
+  minutes (shared with every stat: news trial, market minutes, both judged 2026-12-14).
+
 ## Parked (do not start without new data or owner approval)
 - Tonight's starting five: no legal free source (RotoWire terms forbid scraping, NBA.com blocks scripts, ESPN only after tip).
 - Chance-to-play for regulars (top 9 play 1.5-2 min more than expected): bigger job; needs a cheap check showing at least 0.02 points-miss gain.
