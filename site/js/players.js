@@ -124,7 +124,7 @@ return `<section class="section"><h2>Legs from this game <span class="sub">the m
 function playerCard(p) {
 const ink = teamInk(p.team);
 return `<article class="pc" style="--c:${ink}">
-<div class="pc-top">${mono(p.team, "sm")}<div class="grow"><a class="pc-name" href="#/player/${h(p.id)}">${h(p.name)}</a>
+<div class="pc-top">${shot(p.id)}<div class="grow"><a class="pc-name" href="#/player/${h(p.id)}">${h(p.name)}</a>
 <span class="sub small">${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)} · ${tipTime(p.next_tip)}${p.pos ? ` · ${h(p.pos)}` : ""}</span></div>
 ${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}</div>
 <div class="pc-nums">${[["Points", p.next_pts], ["Rebounds", p.next_reb], ["Assists", p.next_ast], ["Threes", p.next_tpm]].map(([k, v]) => `<div><b class="num">${v == null ? "–" : fx(v, 1)}</b><span>${k}</span></div>`).join("")}</div>
