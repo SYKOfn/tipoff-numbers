@@ -121,3 +121,11 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - The blend is shipped like the total blend: it keeps the margin in line with the blended win chance (both 0.4).
 - Scoreboards (vsmarket.games_vs_pinnacle) now score the raw margin and total (margin_model / total_model).
 - Re-judge at 300 games.
+
+## Win-chance calibration map (2026-12-04): CLOSED, not needed
+- Replay, 1,372 games with Pinnacle prices (2025-26 + this season): blend 0.4 Brier 0.1956 vs Pinnacle 0.1963.
+- Bands: 55/55, 65/61, 75/80, 85/85, 93/98. The gaps go both ways, so they are noise. Best Platt slope 1.06.
+- Walk-forward Platt is worse (0.1948 vs 0.1946). The live 179-game "71% said, 64% won" was noise (LODO Platt 0.2195 vs 0.2190).
+
+## Assist and three ranges (2026-12-04): SHIPPED
+- Tails 7% / 8% (from 5%): 94.1% / 95.2% inside -> 91.1% / 90.8% on 7,150 frozen rows; each half 90.7-91.4%.
