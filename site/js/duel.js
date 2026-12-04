@@ -3,6 +3,7 @@
 "use strict";
 (() => {
 const css = `.pxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+@media (min-width:700px){.pxg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pxb{display:flex;align-items:flex-end;gap:6px;height:120px;margin:10px 0 4px}
 .pxb div{flex:1;position:relative;border-radius:3px 3px 0 0;min-height:2px}
 .pxb .up{background:var(--pos)}.pxb .dn{background:var(--neg)}

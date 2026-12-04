@@ -918,5 +918,6 @@ button,select,summary,label[for]{cursor:pointer}
 .fpills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 :is(.fpills button,.daytabs a,.ltabs button,.filters button,.xact button,.xact a){border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;font:600 14px/1 Inter,sans-serif}
 .fpills button{border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.fpills button:hover{border-color:var(--ink)}
-.fpills button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+:is(.fpills,.ltabs,.pxt) button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 :is(.panel,.tile,.listcard,.pc,.tn-storycard,.xw a,.tn-rec,.gm2,.vb-more){border-radius:14px}.gm2{overflow:hidden}
+@media (min-width:700px){.adv:has(> :nth-child(8):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}

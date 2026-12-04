@@ -25,3 +25,10 @@ def test_formlist_oldest_first():
     from pipeline.player_pages import formlist
     g = [{"pts": 20, "proj": {"pts": 15.0}}, {"pts": 10, "proj": {"pts": 15.4}}, {"pts": 12, "proj": None}, {"pts": 9, "proj": {"pts": 9.0}}]
     assert formlist(g) == [0, -5, 5] and formlist(g[:2]) is None
+
+
+def test_seo_page_large_image_card():
+    from pipeline import seo
+    t = seo._page("T", "D", "game/1", "s/g/1.html", "<p>x</p>", "https://x/s/g/1.png?v=1")
+    assert 'twitter:card" content="summary_large_image"' in t and 'og:image" content="https://x/s/g/1.png?v=1"' in t
+    assert 'twitter:card" content="summary"' in seo._page("T", "D", "game/1", "s/g/1.html", "")
