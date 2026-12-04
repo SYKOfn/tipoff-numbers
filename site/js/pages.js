@@ -316,7 +316,7 @@ const W = 520, H = 120, mx = Math.max(2880, a[a.length - 1][0]), X = t => 8 + t 
 const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5;
 const pts = a.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
 return `<div class="wp"><div class="wp-n"><span class="num wp-big" style="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span></div>
-<svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg></div>`;
+<svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg><p class="sub small">Score, time left and our pre-game margin. Checked on every 2025-26 game: each 10-point band of this chance came true within 3 points.</p></div>`;
 }
 function livePanel(g, lg) {
 wpRecord(g, lg);

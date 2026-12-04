@@ -156,3 +156,8 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   - Assists 1.644 -> 1.629. Threes no gain; PRA follows its parts.
 - Honest bar: our chances do not beat any bookmaker yet. Next idea: use the books' de-vigged over chance at their own
   line as the published chance there (it is the market's, so it would be labelled), or fit the shape near the line.
+
+## Live win chance (2026-12-04): calibrated, no change
+- tools/live_wp_check.py 2025 2026: sigma 13.5 x 1.35 = 18.2 (the live chart's value), fitted on 2024-25 and judged on
+  2025-26 (one point a minute, 10 bands of 3,400-9,500 points each). Worst band gap 2.8 points: pass (±3).
+- Brier 0.1495 vs 0.1511 at k=1. The chart now says so.
