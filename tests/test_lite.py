@@ -19,3 +19,9 @@ def test_form10_needs_five_projected_games():
     assert form10(g) is None
     g += [{"pts": 10, "reb": 5, "ast": 5, "proj": {"pts": 15.0, "pra": 25.0}}, {"pts": 9, "proj": None}]
     assert form10(g) == [5, 3.0, 3.0, 4]
+
+
+def test_formlist_oldest_first():
+    from pipeline.player_pages import formlist
+    g = [{"pts": 20, "proj": {"pts": 15.0}}, {"pts": 10, "proj": {"pts": 15.4}}, {"pts": 12, "proj": None}, {"pts": 9, "proj": {"pts": 9.0}}]
+    assert formlist(g) == [0, -5, 5] and formlist(g[:2]) is None

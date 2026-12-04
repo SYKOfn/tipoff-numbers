@@ -8,7 +8,7 @@ const css = `.xact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .xw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .xw a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
 .xw a:hover{border-color:var(--ink)}.xw b{display:block;font-size:1.02rem}.xw .sub{font-size:.85rem}
-.xw .xn{display:flex;gap:14px;margin-top:8px}.xw .xn span{font-size:.8rem;color:var(--muted)}.xw .xn b{font:700 1.3rem/1.1 Oswald,sans-serif}
+.xw .xf{display:block;margin-top:8px}.xw .xn{display:flex;gap:14px;margin-top:8px}.xw .xn span{font-size:.8rem;color:var(--muted)}.xw .xn b{font:700 1.3rem/1.1 Oswald,sans-serif}
 .xhc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .xhc td.up{color:var(--pos);font-weight:700}.xhc td.dn{color:var(--neg);font-weight:700}
 .xcmp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -49,7 +49,7 @@ window.xFollowHome = async el => {
   if (!rows.length) return;
   el.innerHTML = `<section class="tn-sec"><h2>Players you follow</h2><div class="xw">${rows.map(p => `<a href="#/player/${h(p.id)}"><b>${h(p.name)}</b>
 <span class="sub">${p.out ? `${h(p.status || "Out")} for the next game` : p.next_tip ? `${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)}, ${when(p.next_tip)}` : "No game scheduled"}</span>
-${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "points"], ["reb", p.next_reb, "rebounds"], ["ast", p.next_ast, "assists"]].map(([, v, l]) => `<span><b class="num">${fx(v)}</b> ${l}</span>`).join("")}</span>` : ""}</a>`).join("")}</div>
+${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "points"], ["reb", p.next_reb, "rebounds"], ["ast", p.next_ast, "assists"]].map(([, v, l]) => `<span><b class="num">${fx(v)}</b> ${l}</span>`).join("")}</span>` : ""}${p.fl ? `<span class="xf">${formBars(p.fl)}</span>` : ""}</a>`).join("")}</div>
 <p class="sub small">Saved in this browser only. Follow a player from his page.</p></section>`;
   el.hidden = false;
 };
@@ -58,11 +58,11 @@ ${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "point
 window.xHotCold = (el, list) => {
   const ok = list.filter(p => p.f10 && p.f10[0] >= 8 && (p.mpg || 0) >= 20 && p.f10[1] != null);
   if (ok.length < 10) return;
-  const tbl = (rows, cls) => `<div class="tscroll"><table><tr><th>Player</th><th class="n">Over our points</th><th class="n">Points a game vs ours</th></tr>${rows.map(p => `<tr><td><a href="#/player/${h(p.id)}">${h(p.name)}</a> <span class="sub">${h(lab3(p.team))}</span></td><td class="n">${p.f10[3]} of ${p.f10[0]}</td><td class="n ${cls}">${sgn(p.f10[1])}</td></tr>`).join("")}</table></div>`;
+  const tbl = (rows, cls) => `<div class="tscroll"><table><tr><th>Player</th><th class="n">Last 10</th><th class="n">Points a game vs ours</th></tr>${rows.map(p => `<tr><td><a href="#/player/${h(p.id)}">${h(p.name)}</a> <span class="sub">${h(lab3(p.team))}</span></td><td class="n">${p.fl ? formBars(p.fl) : `${p.f10[3]} of ${p.f10[0]}`}</td><td class="n ${cls}">${sgn(p.f10[1])}</td></tr>`).join("")}</table></div>`;
   const hot = [...ok].sort((a, b) => b.f10[1] - a.f10[1]).slice(0, 6), cold = [...ok].sort((a, b) => a.f10[1] - b.f10[1]).slice(0, 6);
   el.innerHTML = `<section class="tn-sec"><h2>Beating and missing our numbers <span class="sub">last 10 games</span></h2>
 <div class="xhc"><div class="panel"><h3>Above our projection</h3>${tbl(hot, "up")}</div><div class="panel"><h3>Below our projection</h3>${tbl(cold, "dn")}</div></div>
-<p class="sub small">Form, not a prediction: our projections already use recent games, and in our tests giving recent form more weight did not make them more accurate. Players with 20+ minutes a game.</p></section>`;
+<p class="sub small">Form, not a prediction: recent games are already in our projections, and weighting them more did not help in our tests. Players with 20+ minutes a game.</p></section>`;
 };
 
 /* #/compare/:a/:b */

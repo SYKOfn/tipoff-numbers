@@ -26,6 +26,8 @@ const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&
 const STATS_SHORT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
 const pct = p => (p == null ? "–" : `${Math.round(p * 100)}%`);
 const fx = (x, d = 1) => (x == null ? "–" : Number(x).toFixed(d));
+/* form bars: points minus our projection in recent games, oldest first (green above, red below) */
+const formBars = fl => (!fl || !fl.length ? "" : `<span class="fbars" role="img" aria-label="Beat our points projection in ${fl.filter(v => v > 0).length} of the last ${fl.length} games">${fl.map(v => `<i class="${v > 0 ? "up" : v < 0 ? "dn" : ""}" style="height:${Math.min(100, 18 + Math.abs(v) * 7)}%"></i>`).join("")}</span>`);
 const sgn = (x, d = 1) => (x == null ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(Number(x)).toFixed(d)}`);
 const half = x => (Math.round(x * 2) / 2).toFixed(1);
 const fmt = o => new Intl.DateTimeFormat("en-GB", o);

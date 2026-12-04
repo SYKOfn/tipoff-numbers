@@ -97,6 +97,12 @@ def form10(glog):
     return [len(g), _r(sum(dp) / len(g)), _r(sum(dpra) / len(dpra)) if dpra else None, sum(d > 0 for d in dp)]
 
 
+def formlist(glog):
+    """Points minus our projection in his last 10 projected games, oldest first (the form bars on player cards)."""
+    g = [r for r in glog if r.get("proj") and r["proj"].get("pts") is not None and r.get("pts") is not None][:10]
+    return [round(r["pts"] - r["proj"]["pts"]) for r in reversed(g)] if len(g) >= 3 else None
+
+
 RATING_POOL_MIN = 150  # season minutes to be ranked; fewer minutes get ratings marked "few minutes"
 
 
@@ -231,6 +237,6 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_pts": nxt["proj"]["pts"] if nxt and not nxt.get("out") else None,
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
-                      "f10": form10(glog), **next_summary(nxt)})
+                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt)})
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages

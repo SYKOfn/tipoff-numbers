@@ -34,13 +34,14 @@ const q = c => parseInt(c.slice(1), 16), x = T(A).color || "#555", y = T(H).colo
 const d = Math.abs((a >> 16) - (b >> 16)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255));
 return [x, d < 120 ? (T(H).alt || "#006BB6") : y].map(safeBg);
 }
-function gameStrip(c) {
+function gameStrip(c, g) {
+const star = sd => { const r = ((g && g.players && g.players[sd]) || []).filter(x => !x.out && x.pts != null).sort((x, y) => y.pts - x.pts)[0]; return r ? `<span class="gstar">${shot(r.id)}<span>${h(r.name.split(" ").slice(-1)[0])} <b class="num">${fx(r.pts, 0)}</b> pts</span></span>` : ""; };
 const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph, [cA, cH] = teamCols(c.away, c.home);
 const mid = done ? `<span class="gh-score num">${c.away_pts}<span>–</span>${c.home_pts}</span><span class="gh-sub">Final</span>`
 : `<span class="gh-score num">${c.live ? "Live" : tipTime(c.tip)}</span>${c.live && c.live.home_pts != null ? `<span class="gh-sub">${c.live.away_pts}-${c.live.home_pts}</span>` : ""}`;
 const isLive = !done && (c.live || Date.parse(c.tip) <= Date.now());
-return `<a class="gm2" href="#/game/${h(c.id)}">${isLive ? `<span class="live-badge">LIVE</span>` : ""}<div class="gh-split"><div class="gs a" style="flex:${Math.max(pa, .3)};background:${cA};color:${monoText(cA)}"><b>${h(T(c.away).short)}</b><span class="gpc">${pct(pa)}</span></div>
-<div class="gs b" style="flex:${Math.max(ph, .3)};background:${cH};color:${monoText(cH)}"><b>${h(T(c.home).short)}</b><span class="gpc">${pct(ph)}</span></div></div>
+return `<a class="gm2" href="#/game/${h(c.id)}">${isLive ? `<span class="live-badge">LIVE</span>` : ""}<div class="gh-split"><div class="gs a" style="flex:${Math.max(pa, .3)};background:${cA};color:${monoText(cA)}"><b>${h(T(c.away).short)}</b><span class="gpc">${pct(pa)}</span>${done ? "" : star("away")}</div>
+<div class="gs b" style="flex:${Math.max(ph, .3)};background:${cH};color:${monoText(cH)}"><b>${h(T(c.home).short)}</b><span class="gpc">${pct(ph)}</span>${done ? "" : star("home")}</div></div>
 <div class="gh-bar"><div class="gh-mid">${mid}</div>${!done && c.total != null ? `<div class="proj">${Math.abs(c.margin) < 0.5 ? "Even game" : `${h(T(c.margin >= 0 ? c.home : c.away).short)} by ${fx(Math.abs(c.margin), 0)}`}, total <b class="num">${fx(c.total, 0)}</b></div>` : ""}</div></a>`;
 }
 function gameCard(c) {
@@ -89,12 +90,12 @@ if (w.length) w7 = `; <b class="num">${w.filter(r => (r.margin >= 0) === (r.home
 let calHtml = "";
 { const cal = live && live.calibration || [], bk = [[0, .65], [.65, .8], [.8, 2]].map(([lo, hi]) => { const q = cal.filter(x => x.p >= lo && x.p < hi), n = q.reduce((m, x) => m + x.n, 0); return n ? { p: q.reduce((m, x) => m + x.p * x.n, 0) / n, w: q.reduce((m, x) => m + x.hit * x.n, 0) / n, n } : null; }).filter(Boolean);
 if (bk.length) calHtml = `<p class="rs-cal">${bk.map(b => `<span><i class="dot"></i>said <b class="num">${pct(b.p)}</b> → won <b class="num">${pct(b.w)}</b></span>`).join("")}</p>`; }
-const rec = live ? `<a class="tn-rec" data-record href="#/accuracy"><span class="rs-k">Our record, scored after the buzzer</span><span class="rs-v"><b class="num">${Math.round(live.hit * live.n)} of ${live.n}</b> <span>games called right this season (${pct(live.hit)})${w7}</span></span>${calHtml}<span class="rs-go">See the full record</span></a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
-const story = sl.length ? `<div class="tn-storycard"><p class="rs-k">Storylines</p><ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul></div>` : "";
+const rec = live ? `<a class="tn-rec" data-record href="#/accuracy"><span class="rs-k">Our record</span><span class="rs-v"><b class="num">${Math.round(live.hit * live.n)} of ${live.n}</b> <span>games called right this season (${pct(live.hit)})${w7}</span></span>${calHtml}<span class="rs-go">See the full record</span></a>` : `<a class="tn-rec" data-record href="#/accuracy">Our calls: record starts with tonight's games</a>`;
+const story = sl.length ? `<div class="tn-storycard"><ul class="tn-story" data-storylines>${sl.map(([c, t]) => `<li><a href="#/game/${h(c.id)}">${h(t)}</a></li>`).join("")}</ul></div>` : "";
 const hero = `${liveStrip}<section class="tn-hero"><div class="lead"><p class="eyebrow">${d1 ? h(longDay(d1)) : ""}${tonight.length ? `: ${tonight.length} game${tonight.length > 1 ? "s" : ""}` : ""}${first ? `, first tip ${tipTime(first)}` : ""}</p>
-<h1>Tonight in the NBA</h1><p class="sublede">Win chances for every game, and who is missing.</p>${rec}</div><div class="side">${story}</div></section>`;
+<h1>Tonight in the NBA</h1>${rec}</div></section>`;
 const gamesSec = tonight.length ? `<section class="tn-sec" aria-labelledby="gmh"><div class="hd"><h2 id="gmh">Tonight's games</h2><a href="#/games">All games and estimates</a></div>
-<div class="gm-grid">${tonight.map(gameStrip).join("")}</div></section>` : "";
+<div class="gm-grid">${tonight.map((c, i) => gameStrip(c, gj[i])).join("")}</div></section>` : "";
 const lastDay = sch.results.length ? sch.results[0].day : null;
 const last = sch.results.filter(c => c.day === lastDay);
 const lastHtml = last.length ? `<div><h2 class="h28">Last night</h2><div class="listcard" style="margin-top:16px">${last.map(c => {
@@ -108,7 +109,7 @@ const t3d = sch.top3?.day === d1 && sch.top3;
 const t3 = t3d ? `<p class="sub small mt">Chance to lead tonight, then our projection.</p><div class="t3">${T3.map(([k, l]) => `<div><h3>${l}</h3>${t3d[k].map(p => `<a href="#/player/${h(p.id)}">${shot(p.id)}<b class="num">${pct(p.p)}</b><span>${h(p.name)}</span><span class="num sub">${fx(p.v, 1)}</span></a>`).join("")}</div>`).join("")}</div>` : "";
 top.sort((a, b) => b.pts - a.pts); top.length = Math.min(top.length, 8);
 const topHtml = top.length ? `<div><h2 class="h28">Players to watch <span class="sub">tonight's projections</span></h2>${t3}<div class="listcard" style="margin-top:16px">${top.map(p => `<a class="row" href="#/player/${h(p.id)}">${mono(p.team, "sm")}<span class="grow"><b>${h(p.name)}</b><br><span class="muted">${h(T(p.team).short)}${p.status ? ` · ${h(p.status)}` : ""}</span></span><span class="num pst">${fx(p.pts, 0)} pts ${rg(p, "pts")}</span><span class="num pst">${fx(p.reb, 0)} reb ${rg(p, "reb")}</span><span class="num pst">${fx(p.ast, 0)} ast ${rg(p, "ast")}</span></a>`).join("")}</div></div>` : "";
-app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}<div id="xfollow" hidden></div>${gamesSec}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
+app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}${hero}${gamesSec}<div id="xfollow" hidden></div>${story ? `<section class="tn-sec"><h2>Storylines</h2>${story}</section>` : ""}${lastHtml || topHtml ? `<section class="tn-sec duo2">${lastHtml}${topHtml}</section>` : ""}</div></div>`;
 try { if (JSON.parse(localStorage.getItem("tipoff-follow") || "[]").length) need("js/extras.js").then(() => { const x = document.getElementById("xfollow"); if (x && window.xFollowHome) xFollowHome(x); }); } catch (e) { /* no storage */ }
 }
 /* ---------------------------------------------------------------- games */

@@ -44,6 +44,7 @@ return `<article class="pc" style="--c:${ink}">
 <div class="pc-top">${shot(p.id)}<div class="grow"><a class="pc-name" href="#/player/${h(p.id)}">${h(p.name)}</a>
 <span class="sub small">${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)} · ${tipTime(p.next_tip)}${p.pos ? ` · ${h(p.pos)}` : ""}</span></div>
 ${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}</div>
+${p.fl ? `<div class="pc-form"><span>Points vs our projection, last ${p.fl.length}</span>${formBars(p.fl)}</div>` : ""}
 <div class="pc-nums">${[["Points", p.next_pts], ["Rebounds", p.next_reb], ["Assists", p.next_ast], ["Threes", p.next_tpm]].map(([k, v]) => `<div><b class="num">${v == null ? "–" : fx(v, 1)}</b><span>${k}</span></div>`).join("")}</div>
 ${(p.next_best || []).length ? `<div class="pc-legs">${p.next_best.map(b => `<div class="pc-leg"><span>${Math.ceil(b.line)}+ ${STATW[b.stat] || b.stat}</span><b class="num">${pct(b.over)}</b></div>`).join("")}</div>` : ""}
 ${(p.next_spots || []).length ? `<p class="pc-spots">${p.next_spots.map(h).join(" · ")}</p>` : ""}
@@ -62,13 +63,15 @@ const teamsTonight = [...new Set(tonight.map(p => p.team))].sort((a, b) => T(a).
 app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">${mode === "tonight" ? `${tonight.length} players in tonight's games` : "Every player this season"}</p><h1>Players</h1>
 <p class="sublede">${mode === "tonight" ? "Tonight's projections and each player's likeliest overs." : "Per-game numbers, shooting efficiency, usage and the projection for each player's next game."}</p></div></section>
 <nav class="daytabs" aria-label="View"><a href="#/players" aria-current="${mode === "tonight" ? "page" : "false"}">Tonight</a><a href="#/players/all" aria-current="${mode === "all" ? "page" : "false"}">All players</a></nav>
-<div id="xhc"></div><div id="pview" style="margin-top:24px"></div></div>`;
+<div id="pview" style="margin-top:24px"></div><div id="xhc" style="margin-top:32px"></div></div>`;
 need("js/extras.js").then(() => { const x = document.getElementById("xhc"); if (x && window.xHotCold) xHotCold(x, list); });
 if (mode === "all") { allPlayersTable(list); return; }
 const render = () => {
 const q = TSTATE.q.toLowerCase();
 let rows = tonight.filter(p => (!TSTATE.team || p.team === TSTATE.team) && (!q || p.name.toLowerCase().includes(q)));
-rows.sort((a, b) => (b[TSTATE.sort] ?? -1) - (a[TSTATE.sort] ?? -1));
+const sv = p => (TSTATE.sort === "form" ? (p.f10 && p.f10[1] != null ? p.f10[1] : -99) : (p[TSTATE.sort] ?? -1));
+rows.sort((a, b) => sv(b) - sv(a));
+document.querySelectorAll("#ts button").forEach(b => b.setAttribute("aria-pressed", b.dataset.sort === TSTATE.sort));
 document.getElementById("pcards").innerHTML = rows.slice(0, TSTATE.n).map(playerCard).join("") || `<p class="empty">No player matches.</p>`;
 const more = document.getElementById("pmore");
 more.hidden = rows.length <= TSTATE.n;
@@ -77,11 +80,11 @@ enhance(document.getElementById("pcards"));
 };
 document.getElementById("pview").innerHTML = `<div class="toolbar"><label class="sr" for="tq">Search tonight's players</label><input id="tq" type="search" placeholder="Search" value="${h(TSTATE.q)}">
 <label class="sr" for="tt">Team</label><select id="tt"><option value="">All teams tonight</option>${teamsTonight.map(a => `<option value="${a}" ${TSTATE.team === a ? "selected" : ""}>${h(T(a).name)}</option>`).join("")}</select>
-<label class="sr" for="ts">Sort by</label><select id="ts">${[["next_pts", "Most points"], ["next_reb", "Most rebounds"], ["next_ast", "Most assists"], ["next_tpm", "Most threes"]].map(([k, l]) => `<option value="${k}" ${TSTATE.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+</div><div class="fpills" id="ts" role="group" aria-label="Sort by">${[["next_pts", "Points"], ["next_reb", "Rebounds"], ["next_ast", "Assists"], ["next_tpm", "Threes"], ["form", "Form, last 10"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${TSTATE.sort === k}">${l}</button>`).join("")}</div>
 <div class="pc-grid" id="pcards"></div><button type="button" class="vb-more pc-more" id="pmore" hidden></button>`;
 document.getElementById("tq").oninput = e => { TSTATE.q = e.target.value; render(); };
 document.getElementById("tt").onchange = e => { TSTATE.team = e.target.value; render(); };
-document.getElementById("ts").onchange = e => { TSTATE.sort = e.target.value; render(); };
+document.getElementById("ts").onclick = e => { const b = e.target.closest("button"); if (b) { TSTATE.sort = b.dataset.sort; render(); } };
 document.getElementById("pmore").onclick = () => { TSTATE.n += 48; render(); };
 render();
 }
