@@ -28,8 +28,8 @@ document.addEventListener("pointerleave", () => { if (cur) reset(cur); cur = nul
 /* ---------------------------------------------------------------- installable app (home-screen icon, offline copy) */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
 window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {}));
-let reloaded = false;
-navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded && navigator.serviceWorker.controller) { reloaded = true; location.reload(); } });
+const hadCtrl = !!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtrl) window.addEventListener("hashchange", () => location.reload(), { once: true }); });
 }
 (function installPrompt() {
 const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
@@ -84,9 +84,9 @@ place();
 /* ---------------------------------------------------------------- start-up */
 (async function init() {
 try {
-META = await get("meta.json");
+const [m, list] = await Promise.all([get("meta.json"), get("teams.json")]);
+META = m;
 version = META.updated || version;
-const list = await get("teams.json");
 for (const t of list) TEAMS[t.abbr] = t;
 document.getElementById("freshness").textContent = `Updated ${ago(META.updated)}, ${META.season} season${META.mode === "demo" ? " · simulated preview data" : ""}`;
 statusLine();

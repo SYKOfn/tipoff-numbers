@@ -57,7 +57,7 @@ const d1 = [...days.keys()][0];
 const tonight = sch.upcoming.filter(c => c.day === d1).sort((a, b) => a.tip.localeCompare(b.tip));
 const first = tonight.length ? tonight[0].tip : null;
 const live = acc.live && acc.live.n ? acc.live : null;
-const gj = await Promise.all(tonight.map(c => get("game/" + c.id + ".json").catch(() => null)));
+const gj = await Promise.all(tonight.map(c => get("lite/" + c.id + ".json").catch(() => get("game/" + c.id + ".json")).catch(() => null)));
 const nm = c => T(c.win_home >= .5 ? c.home : c.away).short;
 const fav = c => Math.max(c.win_home, 1 - c.win_home);
 const sl = [];

@@ -114,7 +114,7 @@ else if (LAST_GAME) { const c = app.querySelector(`.gm[href="#/game/${CSS.escape
 if (page === "player") { const h1 = app.querySelector(".ph h1, h1"); if (h1) h1.style.viewTransitionName = "player-name"; }
 else if (LAST_PLAYER) { const n = app.querySelector(`.pc-name[href="#/player/${CSS.escape(LAST_PLAYER)}"]`); if (n) n.style.viewTransitionName = "player-name"; }
 };
-if (document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk")) {
+if (document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk, .loading")) {
 if (!(page === "game")) { const gh = app.querySelector(".gh"); if (gh && LAST_GAME) gh.style.viewTransitionName = "game-hero"; }
 if (page !== "player" && LAST_PLAYER) { const h1 = app.querySelector(".ph h1"); if (h1) h1.style.viewTransitionName = "player-name"; }
 app.classList.remove("entering", "leaving");

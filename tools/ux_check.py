@@ -65,7 +65,7 @@ def main(argv):
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pages = ["#/", f"#/game/{gid}", "#/accuracy", "#/players"]
-    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "jargon"]}
+    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "jargon"]}
     httpd, url = serve()
     with sync_playwright() as p:
         browser = p.chromium.launch(**({} if "--ci" in argv else {"channel": "chrome"}))
@@ -123,14 +123,19 @@ def main(argv):
         ctx = browser.new_context(service_workers="block", **SIZES["phone"])
         pg = ctx.new_page()
         cdp = ctx.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        # time until the page shows real content instead of "Loading…" (first paint alone can be the placeholder)
+        pg.add_init_script("new MutationObserver((m, o) => { const a = document.getElementById('app'); if (a && a.firstElementChild && !a.querySelector('.loading')) { window.__ready = performance.now(); o.disconnect(); } }).observe(document, {childList: true, subtree: true})")
         pg.goto(url + "#/"); pg.wait_for_load_state("networkidle")
         fcp = pg.evaluate("performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? -1")
         if not 0 <= fcp <= 1500:
             res["fcp"].append(f"{fcp:.0f}ms > 1500")
+        ready = pg.evaluate("window.__ready ?? -1")
+        if not 0 <= ready <= 1000:
+            res["content"].append(f"{ready:.0f}ms > 1000")
         ctx.close(); browser.close()
     httpd.shutdown()
     names = {"fonts": "fonts", "min text": "min text >=12px", "sections": "game open sections <=5", "first screen": "phone first screen",
-             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "jargon": "jargon"}
+             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "content": f"content ({ready:.0f}ms)", "jargon": "jargon"}
     fail = 0
     for k, v in res.items():
         fail += bool(v)

@@ -610,6 +610,11 @@ def main(demo=False, now=None, collect_data=True):
         if state == "in":
             out["live"] = {"home_pts": g.get("home_pts"), "away_pts": g.get("away_pts"), "detail": g.get("detail")}
         write_json(SITE / "game" / f"{gid}.json", out)
+        try:  # slim copy for the home page (pipeline/lite.py)
+            from .lite import lite_game
+            write_json(SITE / "lite" / f"{gid}.json", lite_game(out))
+        except Exception as e_:  # noqa: BLE001
+            health.note("home lite", f"{gid}: {e_}")
         cards_up.append(card(payload, live=out.get("live")))
     for gid, (g, payload) in result_payloads.items():
         recent = g["day"] >= recent_from
