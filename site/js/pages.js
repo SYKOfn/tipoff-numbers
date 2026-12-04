@@ -409,7 +409,7 @@ ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_marg
 ${topPlayers(g)}
 <section class="section"><div class="panel"><h3>Why</h3><ul class="why">${g.reasoning.map(r => `<li>${h(r.replace(/, in a game of about \d+ points\./, ", before tonight's adjustments."))}</li>`).join("")}</ul></div></section>
 ${fold("Simulations: how tonight could play out", simSection(g))}
-${gameBuilder(g)}
+
 <details class="howto"><summary>How the number was built: base, rest and travel, mood</summary><section class="section"><h2>How the number was built <span class="sub">points on the margin</span></h2><div class="panel">${buildRows(g)}
 <p class="sub small mt">Win chance with mood and motivation: <b>${pct(Math.max(e.win_home, 1 - e.win_home))}</b> ${h(T(e.win_home >= 0.5 ? H : A).abbr)} · without it: <b>${pct(e.win_home_nomind >= 0.5 ? e.win_home_nomind : 1 - e.win_home_nomind)}</b> ${h(T(e.win_home_nomind >= 0.5 ? H : A).abbr)} · plain averages: <b>${pct(Math.max(e.baseline.win_home, 1 - e.baseline.win_home))}</b> ${h(T(e.baseline.win_home >= 0.5 ? H : A).abbr)}</p></div></section></details>
 <details class="howto"><summary>Mood and motivation: each team's spots, sized by past worth</summary><section class="section">

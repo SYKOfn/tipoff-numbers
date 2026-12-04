@@ -92,12 +92,6 @@ document.getElementById("freshness").textContent = `Updated ${ago(META.updated)}
 statusLine();
 } catch (e) { /* pages show their own error */ }
 setupSearch();
-PAR = null; /* ticket data retired: predictions-only site, so no 380 KB load before the first page */
-renderSlip();
-document.addEventListener("click", e => {
-const add = e.target.closest("[data-add]");
-if (add) { e.preventDefault(); e.stopPropagation(); toggleSlip(add.dataset.add, add.dataset.leg ? JSON.parse(add.dataset.leg) : null); }
-}, true);
 document.addEventListener("click", async e => {
 const b = e.target.closest("[data-copy]");
 if (!b) return;

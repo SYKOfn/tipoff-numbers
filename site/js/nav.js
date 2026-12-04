@@ -103,15 +103,12 @@ else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash 
 else if (page === "accuracy") await accuracy();
 else if (page === "about") await about();
 else await home();
-startLive();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
 } catch (err) {
 app.innerHTML = `<div class="wrap" style="padding-top:40px"><p class="empty">Couldn't load this page (${h(err.message)}).</p><p><a href="#/">Back home</a></p></div>`;
 }
 window.scrollTo(0, SCROLL[HERE] || 0);
 enhance(app);
-syncAddButtons();
-renderSlip();
 if (page === "game") { const gh = app.querySelector(".gh"); if (gh) gh.style.viewTransitionName = "game-hero"; }
 else if (LAST_GAME) { const c = app.querySelector(`.gm[href="#/game/${CSS.escape(LAST_GAME)}"], a[href="#/game/${CSS.escape(LAST_GAME)}"] .gm`); if (c) c.style.viewTransitionName = "game-hero"; }
 if (page === "player") { const h1 = app.querySelector(".ph h1, h1"); if (h1) h1.style.viewTransitionName = "player-name"; }
@@ -182,7 +179,6 @@ const parts = [];
 parts.push(`<span class="${ageMin > 200 ? "down" : "up"}">●</span> Last update ${hm(META.updated)}${ageMin > 200 ? " (late)" : ""}`);
 parts.push(blocked ? `<span class="down">Safety checks blocked the last run: showing the previous good version</span>`
 : chk ? (chk.ok ? `Safety checks passed (${chk.games_checked} games)` : `<span class="down">Safety checks failed</span>`) : "Safety checks: not run yet");
-if (false /* no betting content on the site */ && st.odds_on) parts.push(`Odds credits today ${st.odds_spent_today ?? 0}/${h(String(st.odds_cap))}${st.odds_left ? ` · ${Number(st.odds_left).toLocaleString("en-GB")} left this month` : ""}`);
 if (st.next_refresh) parts.push(`Next refresh about ${hm(st.next_refresh)} (your local time)`);
 if (st.collector_errors && st.collector_errors.length) parts.push(`<span class="down" title="${h(st.collector_errors.join(" | "))}">feed warnings: ${st.collector_errors.length}</span>`);
 el.innerHTML = parts.join(" · ");

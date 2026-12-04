@@ -17,3 +17,4 @@ button,select,summary,label[for]{cursor:pointer}.t3{display:grid;grid-template-c
 .ctx b.num{padding:0 4px;border-radius:3px;border:1px solid}.ctx b.up.num{color:var(--pos)}.ctx b.down.num{color:var(--neg)}@media (max-width:640px){.top-inner{gap:10px 12px}}@media (max-width:640px){.spots .sh{flex-wrap:wrap}.spots .sh>span:first-child{flex-basis:100%;font-weight:700}.spots .sh>span.num{display:flex;justify-content:space-between;width:100%}}
 @media (max-width:640px){.resp li{grid-template-columns:1fr 4em;gap:4px 12px}.resp li>:first-child{grid-column:1/-1}}.pc-top img.hs{width:60px;height:44px;border-radius:6px;margin:0;background:var(--c)}@media (min-width:1000px){.projgrid{grid-template-columns:repeat(9,minmax(0,1fr))}}
 .howto>summary{display:flex;justify-content:space-between;align-items:center;gap:12px}.howto>summary::after{content:"+";font-size:1.5em;line-height:1;font-weight:400}.howto[open]>summary::after{content:"−"}
+.gh-split .gs .sub{opacity:1}

@@ -111,3 +111,26 @@ return `<tr class="z-${r.zone}${cut}">${base}${rest}</tr>`;
 }).join("");
 return `<div class="tscroll"><table>${cols}${body}</table></div>`;
 }
+
+/* ---------------------------------------------------------------- shared: browser storage, live game polling */
+const LS = {
+get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
+};
+let liveTimer = null;
+function stopLive() { clearInterval(liveTimer); liveTimer = null; }
+async function liveGame(gid) {
+const j = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(gid)}`).then(r => r.json());
+const comp = j.header.competitions[0], st = comp.status.type;
+const side = k => comp.competitors.find(c => c.homeAway === k) || {};
+const g = { state: st.state, final: st.completed, clock: st.shortDetail, period: comp.status.period || 1, dclock: comp.status.displayClock || "12:00", players: {},
+home: { abbr: side("home").team.abbreviation, pts: +side("home").score || 0 }, away: { abbr: side("away").team.abbreviation, pts: +side("away").score || 0 } };
+for (const tm of (j.boxscore && j.boxscore.players) || []) for (const blk of tm.statistics || []) for (const a of blk.athletes || []) {
+const v = a.stats || [];
+if (!v.length) continue;
+const r = { min: +v[0] || 0, pts: +v[1] || 0, reb: +v[5] || 0, ast: +v[6] || 0, tpm: +String(v[3] || "0").split("-")[0] || 0 };
+r.pra = r.pts + r.reb + r.ast;
+g.players[String(a.athlete.id)] = r;
+}
+return g;
+}

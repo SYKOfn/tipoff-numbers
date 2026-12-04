@@ -25,21 +25,10 @@ def page():
                 pytest.skip(f"no browser: {e}")
         pg = b.new_page()
         pg.goto(url + "#/about")
-        pg.wait_for_function("() => typeof nbOver === 'function' && Object.keys(TEAMS).length")
+        pg.wait_for_function("() => typeof searchHits === 'function' && Object.keys(TEAMS).length")
         yield pg
         b.close()
     httpd.shutdown()
-
-
-@pytest.mark.parametrize("line,mu,disp", [(4.5, 7.6, 1.32), (9.5, 15.3, 3.0), (0.5, 1.9, 1.22), (24.5, 26.0, 2.5), (2.5, 0.8, 1.02)])
-def test_negative_binomial_matches_python(page, line, mu, disp):
-    js = page.evaluate(f"nbOver({line}, {mu}, {disp})")
-    assert abs(js - over_prob("pts", line, mu, {"pts": disp})) < 1e-9
-
-
-def test_normal_cdf(page):
-    for x in (-2.0, -0.5, 0.0, 0.7, 1.96):
-        assert abs(page.evaluate(f"ncdf({x})") - 0.5 * (1 + math.erf(x / math.sqrt(2)))) < 1e-6
 
 
 def test_formatting(page):
@@ -61,7 +50,3 @@ def test_search_finds_pages_teams_and_players(page):
     assert "#/game/9" in hrefs(team["name"].lower()[:5], "[]", gs)
 
 
-def test_ring_draws_the_chance(page):
-    svg = page.evaluate("ring(0.5, 40)")
-    r = 40 / 2 - 3
-    assert f'stroke-dasharray="{0.5 * 2 * math.pi * r:.1f} {2 * math.pi * r:.1f}"' in svg

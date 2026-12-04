@@ -1,7 +1,7 @@
 /* Tip-Off Numbers offline support. Everything is fetched fresh from the network first (the data changes
    every 15 minutes and must never be stale); the last good copy is kept and used only when there is no signal. */
 const CACHE = "tipoff-v3";
-const SHELL = ["./", "./index.html", "./styles.css", "./js/core.js", "./js/pages.js", "./js/nav.js", "./js/players.js", "./js/tickets.js", "./js/boot.js", "./manifest.webmanifest", "./icons/icon-192.png"];
+const SHELL = ["./", "./index.html", "./styles.css", "./js/core.js", "./js/pages.js", "./js/nav.js", "./js/players.js", "./js/boot.js", "./manifest.webmanifest", "./icons/icon-192.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
