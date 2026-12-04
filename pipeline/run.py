@@ -42,6 +42,9 @@ BLEND_W = 0.4  # model weight in the Pinnacle blend (log-odds), from the 1,368-g
 # beat a plain baseline and ran 2.4 points high this season; the market's total is the better anchor (Nov 2026).
 # Not yet tuned: only a few nights of Pinnacle totals are stored. Revisit the weight after ~300 games.
 TOTAL_BLEND_W = 0.4
+# Margin: same blend with Pinnacle's spread (2026-12-04 check, 169 frozen games: miss 10.89 raw -> 10.77, better than
+# raw in 88% of resamples; Pinnacle alone 10.73). Also keeps the margin in line with the blended win chance.
+MARGIN_BLEND_W = 0.4
 
 
 MODEL_HIST = int(os.environ.get("MODEL_HIST", "9"))  # full seasons before the current one used by the model
@@ -458,12 +461,15 @@ def main(demo=False, now=None, collect_data=True):
         if p_mkt is not None and market_blend_on:
             lo = lambda x: math.log(max(x, 1e-6) / max(1 - x, 1e-6))
             est["win_home"] = 1 / (1 + math.exp(-(BLEND_W * lo(est["win_home"]) + (1 - BLEND_W) * lo(p_mkt))))
-        est["total_model"] = est["total"]
+        est["total_model"], est["margin_model"] = est["total"], est["margin"]
+        if pin.get("spread_home") is not None:
+            est["margin_market"] = -float(pin["spread_home"])
+            est["margin"] = MARGIN_BLEND_W * est["margin"] + (1 - MARGIN_BLEND_W) * est["margin_market"]
         if pin.get("total"):
-            t_new = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * float(pin["total"])
             est["total_market"] = float(pin["total"])
-            est["home_pts"], est["away_pts"] = (t_new + est["margin"]) / 2, (t_new - est["margin"]) / 2
-            est["total"] = t_new
+            est["total"] = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * est["total_market"]
+        if est["margin"] != est["margin_model"] or est["total"] != est["total_model"]:
+            est["home_pts"], est["away_pts"] = (est["total"] + est["margin"]) / 2, (est["total"] - est["margin"]) / 2
         payload = game_payload(g, ctx, est, "estimate", {t: injuries.get(t, []) for t in (g["home"], g["away"])} if news else None)
         payload["news"] = news
         payload["refs"] = g.get("refs")

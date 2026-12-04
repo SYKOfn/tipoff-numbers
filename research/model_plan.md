@@ -114,3 +114,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - pipeline/injury_pdf.py: the newest report (public PDF, plain request) only adds or upgrades players to Out/Doubtful.
   It never softens ESPN. Replays already use official statuses (injury_status.csv.gz), so no replay change is needed.
 - Re-measure coverage on 2027-01-04 from injury_log plus the reports.
+
+## Margin blended with Pinnacle's spread (2026-12-04): SHIPPED at model weight 0.4
+- 169 frozen games: raw margin miss 10.89, Pinnacle 10.73, blend 0.4 10.77 (better than raw in 88% of resamples).
+  Any model weight is worse than Pinnacle alone (leave-one-day-out 10.76).
+- The blend is shipped like the total blend: it keeps the margin in line with the blended win chance (both 0.4).
+- Scoreboards (vsmarket.games_vs_pinnacle) now score the raw margin and total (margin_model / total_model).
+- Re-judge at 300 games.

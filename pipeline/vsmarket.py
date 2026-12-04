@@ -72,12 +72,12 @@ def summary(players_df, season):
 
 
 def games_vs_pinnacle(scored):
-    """Our frozen margin and total against Pinnacle's last spread and total before tip-off (books_last), scored on
+    """Our raw model's frozen margin and total (before the Pinnacle blend) against Pinnacle's last spread and total before tip-off (books_last), scored on
     the final result: how often ours was closer, and each side's average miss. Ties count for neither."""
     out = {}
     for key, ours, theirs, actual in (
-            ("margin", lambda e: e["margin"], lambda b: -b["spread_home"], lambda r: r["home_pts"] - r["away_pts"]),
-            ("total", lambda e: e["total"], lambda b: b["total"], lambda r: r["home_pts"] + r["away_pts"])):
+            ("margin", lambda e: e.get("margin_model", e["margin"]), lambda b: -b["spread_home"], lambda r: r["home_pts"] - r["away_pts"]),
+            ("total", lambda e: e.get("total_model", e["total"]), lambda b: b["total"], lambda r: r["home_pts"] + r["away_pts"])):
         n = closer = tie = 0
         m_us = m_pin = 0.0
         for p in scored:
