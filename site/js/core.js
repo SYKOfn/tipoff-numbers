@@ -16,6 +16,11 @@ return r.json();
 }
 return cache[path];
 }
+/* scripts loaded on demand (extras.js: follow list, compare, hot/cold) */
+const NEED = {};
+function need(src) {
+return NEED[src] || (NEED[src] = new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: r, onerror: r }))));
+}
 /* ---------------------------------------------------------------- helpers */
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const STATS_SHORT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };

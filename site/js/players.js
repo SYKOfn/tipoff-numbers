@@ -27,9 +27,9 @@ document.querySelectorAll("#ptab th.sortable").forEach(th => th.onclick = () => 
 };
 const teams = Object.values(TEAMS).sort((a, b) => a.name.localeCompare(b.name));
 document.getElementById("pview").innerHTML = `<div class="toolbar"><input id="pq" type="search" placeholder="Search" value="${h(PSTATE.q)}">
-<select id="pt"><option value="">All teams</option>${teams.map(t => `<option value="${t.abbr}" ${PSTATE.team === t.abbr ? "selected" : ""}>${h(t.name)}</option>`).join("")}</select>
-<select id="pp"><option value="">All positions</option>${["G", "F", "C"].map(x => `<option ${PSTATE.pos === x ? "selected" : ""}>${x}</option>`).join("")}</select>
-<select id="pm"><option value="1">1+ games</option><option value="3" selected>3+ games</option><option value="10">10+ games</option></select></div><div id="ptab"></div>`;
+<label class="sr" for="pt">Team</label><select id="pt"><option value="">All teams</option>${teams.map(t => `<option value="${t.abbr}" ${PSTATE.team === t.abbr ? "selected" : ""}>${h(t.name)}</option>`).join("")}</select>
+<label class="sr" for="pp">Position</label><select id="pp"><option value="">All positions</option>${["G", "F", "C"].map(x => `<option ${PSTATE.pos === x ? "selected" : ""}>${x}</option>`).join("")}</select>
+<label class="sr" for="pm">Games played</label><select id="pm"><option value="1">1+ games</option><option value="3" selected>3+ games</option><option value="10">10+ games</option></select></div><div id="ptab"></div>`;
 document.getElementById("pm").value = String(PSTATE.min);
 document.getElementById("pq").oninput = e => { PSTATE.q = e.target.value; render(); };
 document.getElementById("pt").onchange = e => { PSTATE.team = e.target.value; render(); };
@@ -62,7 +62,8 @@ const teamsTonight = [...new Set(tonight.map(p => p.team))].sort((a, b) => T(a).
 app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">${mode === "tonight" ? `${tonight.length} players in tonight's games` : "Every player this season"}</p><h1>Players</h1>
 <p class="sublede">${mode === "tonight" ? "Tonight's projections and each player's likeliest overs." : "Per-game numbers, shooting efficiency, usage and the projection for each player's next game."}</p></div></section>
 <nav class="daytabs" aria-label="View"><a href="#/players" aria-current="${mode === "tonight" ? "page" : "false"}">Tonight</a><a href="#/players/all" aria-current="${mode === "all" ? "page" : "false"}">All players</a></nav>
-<div id="pview" style="margin-top:24px"></div></div>`;
+<div id="xhc"></div><div id="pview" style="margin-top:24px"></div></div>`;
+need("js/extras.js").then(() => { const x = document.getElementById("xhc"); if (x && window.xHotCold) xHotCold(x, list); });
 if (mode === "all") { allPlayersTable(list); return; }
 const render = () => {
 const q = TSTATE.q.toLowerCase();
@@ -72,7 +73,6 @@ document.getElementById("pcards").innerHTML = rows.slice(0, TSTATE.n).map(player
 const more = document.getElementById("pmore");
 more.hidden = rows.length <= TSTATE.n;
 more.textContent = `Show more (${rows.length - TSTATE.n} more)`;
-syncAddButtons();
 enhance(document.getElementById("pcards"));
 };
 document.getElementById("pview").innerHTML = `<div class="toolbar"><label class="sr" for="tq">Search tonight's players</label><input id="tq" type="search" placeholder="Search" value="${h(TSTATE.q)}">
@@ -118,7 +118,7 @@ const glog = `<div class="tscroll"><table class="ptable"><tr><th>Date</th><th>Op
 ${p.log.map(r => `<tr><td><a href="#/game/${r.id}">${day(r.day)}</a></td><td>${r.home ? "vs" : "@"} ${h(lab3(r.opp))}</td><td class="${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${h(r.score)}</td><td class="n">${r.min}</td><td class="n hl">${r.pts}</td><td class="n sub">${r.proj ? fx(r.proj.pts) : "–"}</td><td class="n">${r.reb}</td><td class="n">${r.ast}</td><td class="n">${r.tpm ?? "–"}</td><td class="n">${r.stl ?? "–"}</td><td class="n">${r.blk ?? "–"}</td><td class="n">${r.tov ?? "–"}</td><td class="n">${r.fg ?? "–"}</td><td class="n">${r.tp ?? "–"}</td><td class="n">${r.ft ?? "–"}</td><td class="n">${sgn(r.pm, 0)}</td></tr>`).join("")}</table></div>`;
 app.innerHTML = `<section class="gh ph" style="--ca:${teamInk(p.team)};--ch:${teamInk(p.team)}"><div class="wrap">
 <div class="ph-main"><div class="ph-pic"><b class="num">${h(p.jersey ?? "")}</b>${p.id ? `<img class="ph-shot" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(p.id)}.png&w=440&h=320" alt="" onerror="this.remove()">` : ""}</div>
-<div class="ph-id"><p class="eyebrow">${h(p.pos || "")} · <a href="#/team/${p.team}">${h(t.name)}</a>${p.former.length ? ` · formerly ${p.former.map(x => h(T(x).short)).join(", ")}` : ""}</p><h1>${h(p.name)}</h1></div></div>
+<div class="ph-id"><p class="eyebrow">${h(p.pos || "")} · <a href="#/team/${p.team}">${h(t.name)}</a>${p.former.length ? ` · formerly ${p.former.map(x => h(T(x).short)).join(", ")}` : ""}</p><h1>${h(p.name)}</h1><div id="xact"></div></div></div>
 <div class="ph-tiles">${[["Points", fx(c.ppg)], ["Rebounds", fx(c.rpg)], ["Assists", fx(c.apg)], ["Minutes", fx(c.mpg)], ["True shooting", c.ts == null ? "–" : (c.ts * 100).toFixed(1) + "%"], ["Usage", c.usg == null ? "–" : fx(c.usg) + "%"]].map(([k, v]) => `<div class="tile"><p class="k">${k}</p><p class="v num">${v}</p></div>`).join("")}</div>
 </div></section>
 <div class="wrap">${demoBanner()}
@@ -133,6 +133,7 @@ ${splits ? `<section class="section grid2"><div><h2>Splits</h2>${splits}</div><d
 <section class="section"><h2>Game log</h2>${glog}</section></div>`;
 const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
 if (px && window.pxHtml) go();
+need("js/extras.js").then(() => { const x = document.getElementById("xact"); if (x && window.xActions) xActions(x, p); });
 const lt = document.getElementById("ltabs");
 if (lt && n && n.lines) lt.onclick = e => { const b = e.target.closest("button"); if (!b) return; lt.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("lbox").innerHTML = linesList(n.lines[b.dataset.k], null, "Over"); };
 }

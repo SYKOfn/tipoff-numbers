@@ -62,11 +62,13 @@ def pages():
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pl = sorted(p.stem for p in (SITE / "data" / "player").glob("*.json"))
-    out = ["#/", "#/games", "#/players", "#/mind", "#/standings", "#/teams", "#/team/BOS", "#/accuracy", "#/about"]
+    out = ["#/", "#/games", "#/players", "#/players/all", "#/compare", "#/mind", "#/standings", "#/teams", "#/team/BOS", "#/accuracy", "#/about"]
     if gid:
         out.append(f"#/game/{gid}")
     if pl:
         out.append(f"#/player/{pl[0]}")
+    if len(pl) > 1:
+        out.append(f"#/compare/{pl[0]}/{pl[1]}")
     return out
 
 
@@ -177,6 +179,9 @@ def main(argv):
                 page.evaluate("document.getElementById('app').classList.remove('entering','leaving')")
                 page.wait_for_timeout(150)
                 key = f"{size} {hsh}"
+                broke = page.evaluate("() => (document.querySelector('#app .empty') || {}).textContent || ''")
+                if broke.startswith("Couldn't load"):
+                    errors.append(broke)  # the route caught an error and showed the fallback
                 layouts[key] = page.evaluate(FINGERPRINT)
                 prob = page.evaluate(PROBLEMS)
                 ax = []

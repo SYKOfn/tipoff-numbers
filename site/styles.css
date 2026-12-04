@@ -203,7 +203,7 @@ td .mk{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:
 .ptable td,.ptable th{padding:7px 6px}
 .ptable th.sortable{cursor:pointer;user-select:none}
 .ptable th.sortable:hover{color:var(--ink)}
-.ptable th.sorted{color:var(--ball)}
+.ptable th.sorted{color:var(--ink);text-decoration:underline;text-decoration-color:var(--ball);text-decoration-thickness:3px;text-underline-offset:4px}
 .ptable td.nm a{color:var(--ink);font-weight:650;text-decoration:none;white-space:nowrap}
 .ptable td.nm a:hover{text-decoration:underline}
 .ptable td.nm .sub{font-size:.76rem;margin-left:6px}

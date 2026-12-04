@@ -11,3 +11,11 @@ def test_lite_keeps_only_what_home_reads():
     assert o["home"] == {"abbr": "MIA", "missing": 0.1, "missing_list": [{"name": "A"}]}
     assert o["players"]["home"] == [{"id": "1", "name": "X", "pts": 20.1, "reb": 5, "ast": 3, "rng": {"pts": [12, 29]}}]
     assert o["players"]["away"] == []
+
+
+def test_form10_needs_five_projected_games():
+    from pipeline.player_pages import form10
+    g = [{"pts": 20, "reb": 5, "ast": 5, "proj": {"pts": 15.0, "pra": 25.0}} for _ in range(4)]
+    assert form10(g) is None
+    g += [{"pts": 10, "reb": 5, "ast": 5, "proj": {"pts": 15.0, "pra": 25.0}}, {"pts": 9, "proj": None}]
+    assert form10(g) == [5, 3.0, 3.0, 4]

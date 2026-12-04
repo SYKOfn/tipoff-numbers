@@ -86,6 +86,17 @@ def next_summary(nxt):
             "next_spots": [x.get("label") for x in (nxt.get("spots") or []) if x.get("label")][:2]}
 
 
+def form10(glog):
+    """Last 10 games with a projection (most recent first in glog): [games, points above our projection a game,
+    PRA above a game, games over our points]. Form, not a prediction: shown as hot/cold on the players page."""
+    g = [r for r in glog if r.get("proj") and r["proj"].get("pts") is not None and r.get("pts") is not None][:10]
+    if len(g) < 5:
+        return None
+    dp = [r["pts"] - r["proj"]["pts"] for r in g]
+    dpra = [r["pts"] + r["reb"] + r["ast"] - r["proj"]["pra"] for r in g if r["proj"].get("pra") is not None]
+    return [len(g), _r(sum(dp) / len(g)), _r(sum(dpra) / len(dpra)) if dpra else None, sum(d > 0 for d in dp)]
+
+
 RATING_POOL_MIN = 150  # season minutes to be ranked; fewer minutes get ratings marked "few minutes"
 
 
@@ -220,6 +231,6 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_pts": nxt["proj"]["pts"] if nxt and not nxt.get("out") else None,
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
-                      **next_summary(nxt)})
+                      "f10": form10(glog), **next_summary(nxt)})
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages
