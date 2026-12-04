@@ -44,3 +44,8 @@
 {"at": "2026-12-04T22:46:03.868796+00:00", "game_id": "401909452", "books": {}}
 {"at": "2026-12-04T22:46:03.868796+00:00", "game_id": "401909453", "books": {"pinnacle": {"last_update": "2026-12-04T22:45:57Z", "ml_away": 2.74, "ml_home": 1.49, "spread_price_away": 2.0, "spread_home": -4.5, "spread_price_home": 1.87, "total": 224.5, "over": 1.93, "under": 1.92}}}
 {"at": "2026-12-04T22:46:03.868796+00:00", "game_id": "401937096", "books": {}}
+{"at": "2026-12-04T23:46:16.380289+00:00", "game_id": "401909450", "books": {"pinnacle": {"last_update": "2026-12-04T23:46:05Z", "ml_home": 2.02, "ml_away": 1.91, "spread_home": 1.0, "spread_price_home": 1.97, "spread_price_away": 1.95, "total": 226.0, "over": 1.98, "under": 1.91}}}
+{"at": "2026-12-04T23:46:16.380289+00:00", "game_id": "401909451", "books": {"pinnacle": {"last_update": "2026-12-04T23:46:05Z", "ml_home": 3.75, "ml_away": 1.32, "spread_home": 8.5, "spread_price_home": 2.01, "spread_price_away": 1.9, "total": 225.0, "over": 1.95, "under": 1.93}}}
+{"at": "2026-12-04T23:46:16.380289+00:00", "game_id": "401909452", "books": {}}
+{"at": "2026-12-04T23:46:16.380289+00:00", "game_id": "401909453", "books": {"pinnacle": {"last_update": "2026-12-04T23:46:05Z", "ml_away": 2.64, "ml_home": 1.52, "spread_price_away": 1.94, "spread_home": -4.5, "spread_price_home": 1.93, "total": 224.5, "over": 1.93, "under": 1.92}}}
+{"at": "2026-12-04T23:46:16.380289+00:00", "game_id": "401937096", "books": {}}
