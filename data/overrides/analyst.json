@@ -1,49 +1,43 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401910086": {
-   "text": "Washington arrive on a three-game skid, still searching for a response after Brian Keefe's firing: interim coach Adam Caporn's debut was a 115-103 loss in Charlotte, and he called the play 'just not good enough for the NBA' while Trae Young said the team is still adjusting. Miami have won 13 of 16 since an 0-4 start behind the Antetokounmpo-Adebayo 'ground and pound' frontcourt and just edged Atlanta. Momentum and stability both sit with the home side; the angle leans Miami.",
-   "sources": [
-    "https://www.yardbarker.com/nba/articles/heats_ground_and_pound_duo_welcomes_wobbly_wizards/s1_17045_44655360",
-    "https://hoopsrumors.com/2026/12/wizards-notes-caporn-long-term-plan-young-trade-targets.html"
-   ],
-   "written_at": "2026-12-03T06:42:41Z"
-  },
-  "401910087": {
-   "text": "Cleveland's losing streak hit four with a 124-107 loss to Indiana in which they were outscored 104-76 after leading by 13; fans chanted 'Fire Kenny', and Peyton Watson called the effort 'unacceptable', saying the team stopped fighting at times. James Harden (illness) is questionable after missing that game and Evan Mobley (toe) misses a 10th straight, though he has been cleared for full activity. Chicago have won four straight but are without Norman Powell. Cleveland's frustration could produce a reaction, but with the locker room this unsettled and Harden uncertain, the angle leans Chicago.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/unacceptable-cavs-forced-look-inward-075836328.html",
-    "https://cavaliersnation.com/2026/12/02/james-harden-questionable-evan-mobley-out-for-cavs-rematch-with-bulls/"
-   ],
-   "written_at": "2026-12-03T06:42:41Z"
-  },
-  "401910089": {
-   "text": "Damian Lillard (right calf tightness) misses a fourth game, though Micah Nori says he is 'not overly concerned … yet', and Robert Williams III is questionable with an illness. Ja Morant is three games back from a 15-game hamstring absence and still sharpening (nine turnovers in his return). Portland host Memphis in an NBA Cup quarterfinal on Saturday, a possible look-ahead spot against a Utah side that has won two straight. Portland remain the stronger side, but the angle tilts slightly towards Utah keeping it closer than the records suggest.",
-   "sources": [
-    "https://www.hoopsrumors.com/2026/12/trail-blazers-notes-lillard-nori-avdija-morant.html",
-    "https://www.blazersedge.com/trail-blazers-news/119217/portland-trail-blazers-utah-jazz-injury-report"
-   ],
-   "written_at": "2026-12-03T06:42:41Z"
-  },
   "401909450": {
-   "text": "NBA Cup quarterfinal, with real money on it: each Sixers player gets about $121,000 for reaching the semifinal. Philadelphia sat Joel Embiid (foot), LeBron James (back) and Jaylen Brown (hamstring) on the second night of a back-to-back and still routed Denver 119-103 behind Tyrese Maxey and VJ Edgecombe; Embiid and James get two days of rest before this game, but no return has been confirmed. Atlanta have lost two straight after a six-game run and play their third game in four nights. If Embiid and James are cleared, the angle leans Philadelphia; if not, it is closer to even.",
+   "text": "NBA Cup quarterfinal with a semifinal trip and bonus money at stake. Joel Embiid and LeBron James, who sat the Dec 2 back-to-back win over Denver, are off Thursday's injury report and expected back, while Jaylen Brown (hamstring management, five of the last seven games missed) and Dean Wade remain out. Atlanta went 10-2 in November but have lost two straight and play their third game in four nights; CJ McCollum is still out. With Philadelphia's two stars rested and returning, the angle leans Philadelphia.",
    "sources": [
-    "https://www.inquirer.com/sixers/sixers-lebron-james-nick-nurse-joel-embiid-nba-cup-20261201.html",
-    "https://www.espn.com/nba/story/_/id/50666420/sixers-joel-embiid-jaylen-brown-lebron-james-doubtful-nuggets",
-    "https://sports.yahoo.com/nba/articles/nick-nurse-reveals-where-76ers-050810904.html",
-    "https://sports.yahoo.com/nba/articles/hawks-fall-short-miami-battle-124537951.html"
+    "https://phillyvoice.com/sixers-vs-hawks-injury-report-lebron-james-status-joel-embiid-jaylen-brown-dean-wade-dominick-barlow-nba-cup",
+    "https://sports.yahoo.com/nba/articles/76ers-major-lebron-james-joel-012041568.html",
+    "https://sports.yahoo.com/nba/article/nba-cup-2026-what-to-know-for-76ers-hawks-spurs-mavericks-and-every-quarterfinal-matchup-161143405.html"
    ],
-   "written_at": "2026-12-03T06:42:41Z"
+   "written_at": "2026-12-04T07:30:00Z"
   },
   "401909451": {
-   "text": "NBA Cup quarterfinal in Dallas. San Antonio moved their Toronto game up a day for this, rested Wembanyama and Harper in Milwaukee, then got 34 from Wembanyama and 31 from Harper in a comeback win; Stephon Castle (right hip management) sat that game and his status is the key question. The Spurs have made it clear they want the Cup that eluded them last year. Dallas have lost two straight, most recently 104-96 to Orlando, with Dusty May blaming defensive mistakes. The angle leans San Antonio, more firmly if Castle plays.",
+   "text": "Stephon Castle is off San Antonio's injury report after sitting Dec 2 with hip management, so the Spurs should have Wembanyama, Harper and Castle together; Tobias Harris (calf) is out. San Antonio have beaten Dallas twice already and openly want the Cup that slipped away in last year's final. Dallas have lost two straight and list Caleb Martin and Marcus Sasser as doubtful, with Dereck Lively II out. Motivation and health both lean San Antonio.",
    "sources": [
-    "https://www.ksat.com/sports/2026/12/03/victor-wembanyama-dylan-harper-lead-second-half-rally-as-spurs-beat-raptors-120-109/",
-    "https://particle.news/story/spurs-rule-out-stephon-castle-as-wembanyama-and-harper-return-for-raptors-game",
-    "https://sports.yahoo.com/nba/articles/spurs-set-play-dallas-nba-085021279.html",
-    "https://www.yardbarker.com/nba/articles/mavericks_dusty_may_drops_blunt_message_after_loss_to_magic/s1_17810_44656254"
+    "https://dallassportsjournal.com/spurs-mavericks-nba-cup-injury-report-tobias-harris/",
+    "https://sports.yahoo.com/nba/article/nba-cup-2026-what-to-know-for-76ers-hawks-spurs-mavericks-and-every-quarterfinal-matchup-161143405.html",
+    "https://sports.yahoo.com/nba/articles/spurs-set-play-dallas-nba-085021279.html"
    ],
-   "written_at": "2026-12-03T06:42:41Z"
+   "written_at": "2026-12-04T07:30:00Z"
+  },
+  "401909452": {
+   "text": "Detroit are ruled without Cade Cunningham (right knee, a sixth straight game) and Jalen Duren, who hurt his ankle in a rehab workout, so they lean on defence and depth, as they did in beating Orlando without Cunningham to win their group. Boston arrive with a clean injury report and have won two straight to stop a 1-6 slide, with Jayson Tatum still rounding into form and Paul George and Derrick White carrying more of the scoring. The Celtics also want to answer the season-opening loss in Detroit. The angle leans Boston.",
+   "sources": [
+    "https://fanduel.com/research/nba/player-news/injuries/cade-cunningham-out-december-5-2026-against-celtics-knee",
+    "https://sports.yahoo.com/nba/articles/pistons-jalen-duren-suffers-injury-201224797.html",
+    "https://hoopsnightly.com/games/2026-12-05-bos-at-det",
+    "https://heavy.com/sports/nba/boston-celtics/celtics-great-news-quarterfinal-pistons/",
+    "https://sports.yahoo.com/nba/articles/celtics-gave-jayson-tatum-exactly-033153058.html"
+   ],
+   "written_at": "2026-12-04T07:30:00Z"
+  },
+  "401909453": {
+   "text": "Ja Morant faces Memphis, his team for seven seasons, in a knockout game and only a few games back from the hamstring strain he suffered against them on Oct 29. Damian Lillard has missed four straight with right calf management and his status is unclear, and a win would send Portland to the first Cup semifinal in franchise history. Memphis reached the knockouts for the first time but have lost three straight and are without rookie Cameron Boozer, though they beat Portland by 21 in the first meeting. Morant's revenge spot and home court tilt it slightly towards Portland, more so if Lillard plays.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/grizzlies-survive-nba-cup-group-064758901.html",
+    "https://www.si.com/nba/trailblazers/onsi/5-takeaways-portland-trail-blazers-schedule-moves-december",
+    "https://sports.yahoo.com/nba/article/nba-cup-2026-what-to-know-for-76ers-hawks-spurs-mavericks-and-every-quarterfinal-matchup-161143405.html"
+   ],
+   "written_at": "2026-12-04T07:30:00Z"
   }
  }
 }

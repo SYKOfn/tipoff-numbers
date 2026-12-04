@@ -39,7 +39,7 @@
    "contract_year": true
   },
   "Jaylen Brown": {
-   "note": "Left hamstring; missed a fourth straight game on Dec 2."
+   "note": "Out (hamstring management) for the Dec 4 Cup quarterfinal at Atlanta; has missed five of Philadelphia's last seven games."
   },
   "Kyle Kuzma": {
    "note": "On an expiring deal; Milwaukee have been trying to trade him since the offseason.",
@@ -52,7 +52,7 @@
    "note": "Five straight 20-point games for the 1-12 Jazz."
   },
   "Ja Morant": {
-   "note": "Returned for Portland Nov 29 with 24 points and 10 assists after a hamstring absence."
+   "note": "Faces Memphis, his team for seven seasons, in the Dec 5 Cup quarterfinal; hurt his hamstring against them on Oct 29."
   },
   "Anthony Davis": {
    "note": "Back from illness for interim coach Adam Caporn's debut after Brian Keefe's firing; Washington say they are not trading him."
@@ -128,7 +128,7 @@
    "note": "Broken right hand."
   },
   "Cade Cunningham": {
-   "note": "Knee tendinopathy; upgraded to questionable for Dec 2 vs Memphis."
+   "note": "Ruled out (right knee tendinopathy) for the Dec 5 Cup quarterfinal vs Boston."
   },
   "Zion Williamson": {
    "note": "Season-best 34 points on 14-of-19 in the win at Sacramento after saying he needs to shoot more."
@@ -179,7 +179,7 @@
    "contract_year": true
   },
   "Damian Lillard": {
-   "note": "Out a fourth game (right calf tightness) vs Utah Dec 3; Nori 'not overly concerned … yet'. Not his surgically repaired leg."
+   "note": "Missed four straight (right calf management); status for the Dec 5 Cup quarterfinal vs Memphis unclear."
   },
   "Tyrese Haliburton": {
    "note": "Returned Dec 1 (12 points in 16 minutes, sat the second half); expects to sit one or both nights of back-to-backs for about a month."
@@ -188,7 +188,7 @@
    "note": "Re-strained his left hamstring; out at least four more weeks."
   },
   "Joel Embiid": {
-   "note": "Sat the Dec 2 back-to-back game (right foot plantar fascia management); two days' rest before the Cup quarterfinal in Atlanta."
+   "note": "Off the injury report for the Dec 4 Cup quarterfinal at Atlanta after sitting Dec 2 (right foot plantar fascia management)."
   },
   "Paolo Banchero": {
    "note": "High ankle sprain, out since Oct 23; nearing a return, possibly Dec 6 at Cleveland."
@@ -213,7 +213,7 @@
    "note": "Faces his former team Utah again on Nov 23."
   },
   "Jayson Tatum": {
-   "note": "Working back from an Achilles tear while Boston have lost six of seven."
+   "note": "16 points, 11 rebounds, 7 assists in the Dec 2 win over Charlotte; Boston have won two straight after a 1-6 slide."
   },
   "Julius Randle": {
    "contract_year": true,
@@ -376,7 +376,7 @@
    "note": "Questionable with an illness on Nov 25."
   },
   "Jalen Duren": {
-   "note": "Hamstring; practicing with the G League Motor City Cruise to ramp up."
+   "note": "Hurt his left ankle in a rehab workout after a hamstring strain; re-evaluation in about a week."
   },
   "Chet Holmgren": {
    "note": "Small tear in the patellar tendon; return expected around New Year."
@@ -385,7 +385,7 @@
    "note": "Out a third straight game (left ankle sprain) on Dec 1."
   },
   "LeBron James": {
-   "note": "Sat Dec 2 with low back/sciatica management; has not played both nights of a back-to-back this season."
+   "note": "Off the injury report for the Dec 4 Cup quarterfinal at Atlanta after sitting Dec 2 (low back/sciatica)."
   },
   "Buddy Hield": {
    "note": "Faces Indiana, his former team (2022-24)."
@@ -454,13 +454,19 @@
    "note": "Season-high 33 points against Nikola Jokic on Nov 30."
   },
   "Stephon Castle": {
-   "note": "Sat Dec 2 vs Toronto with right hip management; status for the Dec 4 Cup quarterfinal at Dallas is the key question."
+   "note": "Off the injury report for the Dec 4 Cup quarterfinal at Dallas after sitting Dec 2 (right hip management)."
   },
   "Peyton Watson": {
    "note": "Called the Cavs' effort in the loss to Indiana 'unacceptable', saying they stopped fighting at times."
   },
   "Donovan Mitchell": {
    "note": "Took responsibility for the Cavs' four-game skid; Atkinson: 'we need Donovan to score'."
+  },
+  "Tobias Harris": {
+   "note": "Out with a left calf strain for the Dec 4 Cup quarterfinal at Dallas."
+  },
+  "Caleb Martin": {
+   "note": "Doubtful (left ankle sprain) for the Dec 4 Cup quarterfinal vs San Antonio."
   }
  }
 }
