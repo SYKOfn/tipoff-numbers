@@ -549,12 +549,14 @@ def over_prob(stat, line, mu, disp):
 RANGE_NEAREST = {"reb", "ast", "tpm"}  # tpm added 2026-12-02: 87.6% inside vs 93.9% (old rule), 3,288 frozen rows
 
 
-RANGE_TAIL = {"pra": 0.045}  # chance left out on each side; 0.05 otherwise (owner, 2026-12-02: ranges must hold 90%+)
+RANGE_TAIL = {"pra": 0.045, "ast": 0.07, "tpm": 0.08}  # chance left out on each side; 0.05 otherwise (owner, 2026-12-02:
+# ranges must hold 90%+). ast/tpm widened from 0.05 on 2026-12-04: 94.1% / 95.2% inside was too wide; now 91.1% / 90.8%
+# on 7,150 frozen rows (each half of the season 90.7-91.4%).
 
 
 def quant_range(stat, mu, disp, lo=None, hi=None):
-    """The likely range from the same negative binomial as over_prob, whole numbers: 5% left out on each side (4.5%
-    for PRA). On 3,288 frozen 2026-27 rows: pts 91.0%, reb 91.5%, ast 93.9%, tpm 95.3%, PRA 90.6% inside."""
+    """The likely range from the same negative binomial as over_prob, whole numbers: 5% left out on each side (PRA,
+    assists and threes: RANGE_TAIL). Inside on frozen 2026-27 rows: pts 91.0%, reb 91.5%, ast 91.1%, tpm 90.8%, PRA 90.6%."""
     t = RANGE_TAIL.get(stat, 0.05)
     lo = t if lo is None else lo
     hi = 1 - t if hi is None else hi
