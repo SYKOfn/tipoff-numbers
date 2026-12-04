@@ -98,26 +98,35 @@ def games_vs_pinnacle(scored):
     return out
 
 
-# Our weight in the projection; the rest is Pinnacle's latest player line before tip-off. Fitted 2026-12-03 by
-# tools/scoreboard/blend.py (leave-one-day-out, 1,554 lines since the minutes fix): points 5.138 -> 5.078 (beats us in
-# 94% of resamples), rebounds 2.210 -> 2.192 (97%). Assists and threes: we beat Pinnacle, no blend.
-BLEND_W = {"pts": 0.25, "reb": 0.5}
+# Our weight in the projection; the rest is the bookmakers' consensus line before tip-off: each book's latest main
+# line (the one whose de-vigged over is nearest 50%), median across books. Points and rebounds fitted 2026-12-03 on
+# Pinnacle's line (tools/scoreboard/blend.py: points 5.138 -> 5.078, rebounds 2.210 -> 2.192). 2026-12-04 (plan A4,
+# frozen 2026-27 rows): the consensus line beats Pinnacle's own on the rows Pinnacle quotes (points 5.069 -> 5.053,
+# assists 1.949 -> 1.935), covers more players (assists 1,697 vs 811), and assists gain from a 0.5 blend
+# (1.644 -> 1.629). Threes: no gain (1.131 -> 1.129), no blend.
+BLEND_W = {"pts": 0.25, "reb": 0.5, "ast": 0.5}
 _PIN = {}
 
 
 def _pin_latest(now):
+    """{(game, player key, stat): consensus line} from every book's latest prices before now."""
     if now not in _PIN:
         _PIN.clear()
-        L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "book"])
-        L = L[(L.book == "pinnacle") & L.stat.isin(list(BLEND_W)) & L.line.notna() & (L.fetched_at <= now.isoformat())]
-        L = L.sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat"], keep="last")
-        _PIN[now] = {(g, norm_name(p), s): float(v) for g, p, s, v in zip(L.game_id, L.player, L.stat, L.line)}
+        L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"])
+        L = L[L.stat.isin(list(BLEND_W)) & L.line.notna() & (L.fetched_at <= now.isoformat())]
+        k = ["game_id", "player", "stat", "book"]
+        L = L[L.fetched_at == L.groupby(k).fetched_at.transform("max")].copy()
+        io, iu = 1 / L.over.astype(float), 1 / L.under.astype(float)
+        L["d"] = (io / (io + iu) - 0.5).abs().fillna(0.5)
+        L = L.sort_values("d").drop_duplicates(k)
+        med = L.groupby(["game_id", "player", "stat"]).line.median()
+        _PIN[now] = {(g, norm_name(p), s): float(v) for (g, p, s), v in med.items()}
     return _PIN[now]
 
 
 def blend_market(proj, gid, now):
-    """Blend points and rebounds with Pinnacle's latest line (model value kept in r["model"]); ranges and X+ chances
-    are recomputed from the blended mean. Players without a Pinnacle line keep our projection."""
+    """Blend points, rebounds and assists with the bookmakers' consensus line (model value kept in r["model"]); ranges
+    and X+ chances are recomputed from the blended mean. Players without a line keep our projection."""
     from model import players as P
     pin = _pin_latest(now) if LINES.exists() else {}
     for lst in proj.values():

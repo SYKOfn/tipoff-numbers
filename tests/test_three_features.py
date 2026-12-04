@@ -46,20 +46,24 @@ def test_top3_chances_sum_to_one_and_respect_p_play():
     assert [x["id"] for x in r["pts"]][:2] in (["0", "1"], ["1", "0"])
 
 
-def test_blend_market_uses_latest_pinnacle_line_before_now(tmp_path, monkeypatch):
+def test_blend_market_uses_consensus_line_before_now(tmp_path, monkeypatch):
     import pipeline.vsmarket as V
     f = tmp_path / "lines.csv"
     f.write_text("fetched_at,game_id,day,player,stat,line,over,under,book,phase\n"
                  "2026-12-03T20:00:00+00:00,1,d,A B,pts,20.5,1.9,1.9,pinnacle,open\n"
                  "2026-12-03T23:00:00+00:00,1,d,A B,pts,24.5,1.9,1.9,pinnacle,close\n"
                  "2026-12-03T21:00:00+00:00,1,d,A B,reb,7.5,1.9,1.9,pinnacle,open\n"
-                 "2026-12-03T21:00:00+00:00,1,d,A B,ast,9.5,1.9,1.9,pinnacle,open\n")
+                 "2026-12-03T21:00:00+00:00,1,d,A B,ast,9.5,1.9,1.9,pinnacle,open\n"
+                 "2026-12-03T21:30:00+00:00,1,d,A B,pts,22.5,1.9,1.9,fanduel,open\n"
+                 "2026-12-03T21:30:00+00:00,1,d,A B,pts,30.5,4.0,1.2,fanduel,open\n"
+                 "2026-12-03T21:30:00+00:00,1,d,A B,pts,21.5,1.9,1.9,draftkings,open\n")
     monkeypatch.setattr(V, "LINES", f); V._PIN.clear()
     disp = {"pts": 2.0, "reb": 1.4, "ast": 1.3, "tpm": 1.2, "pra": 2.5}
     r = {"name": "A B", "out": False, "pts": 16.5, "reb": 5.5, "ast": 4.0, "tpm": 1.0, "pra": 26.0, "disp": disp,
          "lines": {}, "rng": {}}
     from datetime import datetime, timezone
     V.blend_market({"home": [r]}, "1", datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc))
-    assert r["pts"] == 19.5 and r["reb"] == 6.5 and r["ast"] == 4.0      # 20.5 line (24.5 not out yet); assists untouched
-    assert r["model"] == {"pts": 16.5, "reb": 5.5, "pra": 26.0} and r["pra"] == 30.0  # raw PRA kept for scoring
-    assert set(r["rng"]) == {"pts", "reb", "pra"}
+    # points: median of each book's main line (20.5 Pinnacle, 22.5 FanDuel (not its 30.5 alt), 21.5 DraftKings); 24.5 not out yet
+    assert r["pts"] == 20.2 and r["reb"] == 6.5 and r["ast"] == 6.8
+    assert r["model"] == {"pts": 16.5, "reb": 5.5, "ast": 4.0, "pra": 26.0} and r["pra"] == 33.5  # raw PRA kept for scoring
+    assert set(r["rng"]) == {"pts", "reb", "ast", "pra"}

@@ -140,3 +140,19 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   It changes the "plays in X%" chip, the >= 50% filters and the top-3 draw. The raw value is kept as p_play_model.
 - Open (needs backtest/tickets.py replay): applying it before the team-minutes scale, so minutes-when-playing drop for
   regulars too. Scaling minutes alone by the walk-forward ratio over-corrects points (bias -0.33 -> +0.24).
+
+## Every-bookmaker test, plan A4 (2026-12-04): consensus line SHIPPED; chances still trail the books
+- Over/under chances at each book's last line before tip, frozen 2026-27 rows, players who played. Log loss, ours vs book:
+  betmgm 0.699/0.688, betonline 0.698/0.687, betrivers 0.701/0.687, bovada 0.677/0.665, draftkings 0.703/0.688,
+  fanduel 0.703/0.688, pinnacle 0.696/0.688, williamhill 0.704/0.690.
+  We trail every book by about 0.011-0.014; consensus 0.677 vs ours 0.690.
+- Ours is overconfident at book lines (said 0.30 -> 0.39, 0.70 -> 0.62). The cause is projection error where we disagree
+  with the line: with our mean set to the consensus line, ours is still 0.682 vs the books' 0.676 (the books price the
+  shape near the line better).
+- Shipped: the projection blend uses the consensus line (every book's main line, median) instead of Pinnacle's last
+  line, and adds assists at model weight 0.5.
+  - On Pinnacle's rows the consensus beats Pinnacle's own line (pts 5.069 -> 5.053, reb 2.163 -> 2.161, ast 1.949 -> 1.935).
+  - It covers more players (pts 2,144 vs 1,772; ast 1,697 vs 811).
+  - Assists 1.644 -> 1.629. Threes no gain; PRA follows its parts.
+- Honest bar: our chances do not beat any bookmaker yet. Next idea: use the books' de-vigged over chance at their own
+  line as the published chance there (it is the market's, so it would be labelled), or fit the shape near the line.
