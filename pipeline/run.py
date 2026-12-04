@@ -20,7 +20,7 @@ from model import players as PM
 from model.features import Tracker
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
-from . import depth
+from . import depth, pplay_map
 from . import health, ladder
 from . import espn
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_games, load_players, load_stints, read_json, write_json)
@@ -470,6 +470,10 @@ def main(demo=False, now=None, collect_data=True):
             est["total"] = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * est["total_market"]
         if est["margin"] != est["margin_model"] or est["total"] != est["total_model"]:
             est["home_pts"], est["away_pts"] = (est["total"] + est["margin"]) / 2, (est["total"] - est["margin"]) / 2
+        try:  # published chance he plays, calibrated for regulars (pipeline/pplay_map.py); projections unchanged
+            pplay_map.apply(proj_players, *pplay_map.load(now.date().isoformat(), cur))
+        except Exception as e:
+            health.note("pplay map", str(e))
         payload = game_payload(g, ctx, est, "estimate", {t: injuries.get(t, []) for t in (g["home"], g["away"])} if news else None)
         payload["news"] = news
         payload["refs"] = g.get("refs")

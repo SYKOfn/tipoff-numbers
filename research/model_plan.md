@@ -129,3 +129,14 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 
 ## Assist and three ranges (2026-12-04): SHIPPED
 - Tails 7% / 8% (from 5%): 94.1% / 95.2% inside -> 91.1% / 90.8% on 7,150 frozen rows; each half 90.7-91.4%.
+
+## Regulars' chance-he-plays calibration (2026-12-04): SHIPPED (published chance only)
+- Live, 4,830 frozen rows. Expected-minutes bias by projected rank, DNPs as 0: 1-5 +0.89, 6-9 +0.72.
+  Stated play chances ran low (0.80 said -> 0.87 played, 0.60 -> 0.69, 0.40 -> 0.56).
+  Minutes when playing ran about 1 high (31.3 vs 30.2).
+- Walk-forward by day, map fitted on regulars (top 9): play Brier 0.1029 -> 0.0884;
+  expected-minutes MAE 5.32 -> 4.86 (first half 5.08 -> 4.76, second 5.49 -> 4.92).
+- pipeline/pplay_map.py applies it after the projections and win chance: minutes, points and win chances are unchanged.
+  It changes the "plays in X%" chip, the >= 50% filters and the top-3 draw. The raw value is kept as p_play_model.
+- Open (needs backtest/tickets.py replay): applying it before the team-minutes scale, so minutes-when-playing drop for
+  regulars too. Scaling minutes alone by the walk-forward ratio over-corrects points (bias -0.33 -> +0.24).
