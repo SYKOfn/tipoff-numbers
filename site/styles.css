@@ -894,3 +894,7 @@ button,select,summary,label[for]{cursor:pointer}
 .howto>summary::after{content:"+";font-size:1.5em;line-height:1;font-weight:400}
 .howto[open]>summary::after{content:"−"}
 .gh-split .gs .sub{opacity:1}
+.rb{display:inline-block;position:relative;width:52px;height:6px;margin:0 6px 0 8px;vertical-align:middle;border-radius:3px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.rb i{position:absolute;top:0;bottom:0;border-radius:3px;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.rb b{position:absolute;top:-3px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+@media (max-width:640px){.rb{width:40px;margin-left:6px}}

@@ -4,7 +4,15 @@ Plain scripts loaded in order (index.html); they share one global scope, no buil
 const T3 = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"]];
 /* ---------------------------------------------------------------- home */
 /* ---------------------------------------------------------------- Tonight (home) */
-const rg = (p, s) => p.rng && p.rng[s] ? `<small class="rg">${p.rng[s][0]}–${p.rng[s][1]}</small>` : "";
+/* likely range: a bar on a fixed scale per stat (points 0-50, rebounds 0-20, assists 0-15) with the projection
+   marked, then the numbers; the bar is decoration, the text carries the meaning */
+const RGMAX = { pts: 50, reb: 20, ast: 15, tpm: 10, pra: 70, min: 48 };
+const rg = (p, s) => {
+if (!p.rng || !p.rng[s]) return "";
+const [lo, hi] = p.rng[s], mx = RGMAX[s] || 50, c = v => Math.max(0, Math.min(100, v / mx * 100)).toFixed(1);
+const mark = p[s] != null ? `<b style="left:${c(p[s])}%"></b>` : "";
+return `<small class="rg"><span class="rb" aria-hidden="true"><i style="left:${c(lo)}%;width:${(c(hi) - c(lo)).toFixed(1)}%"></i>${mark}</span>${lo}–${hi}</small>`;
+};
 function teamInk(ab) {
 const t = T(ab), lum = c => { const n = parseInt((c || "#555").slice(1), 16); const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 return lum(t.color) >= 60 ? t.color : (lum(t.alt) >= 60 ? t.alt : "#5B6070");
