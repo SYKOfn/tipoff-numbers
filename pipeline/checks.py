@@ -103,7 +103,9 @@ def run(compare=True):
             rows = [p for p in pl.get(side, []) if not p.get("out")]
             if not rows:
                 continue
-            tot = sum(p.get("min", 0) * p.get("p_play", 1.0) for p in rows)
+            # the engine's own minute budget: projections use the raw chance he plays (p_play_model when pplay_map
+            # recalibrated the published p_play for regulars; that map leaves projections unchanged)
+            tot = sum(p.get("min", 0) * p.get("p_play_model", p.get("p_play", 1.0)) for p in rows)
             if not 170 <= tot <= 265:
                 fails.append(f"{name} {side}: expected minutes add up to {tot:.0f} (should be about 240)")
             top = sorted((p.get("min", 0) for p in rows), reverse=True)[:5]
