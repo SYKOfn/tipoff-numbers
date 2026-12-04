@@ -167,6 +167,14 @@ def collect(today=None):
             s = espn.summary(g["game_id"])
             for ab, lst in ((s or {}).get("injuries") or {}).items():
                 inj.setdefault(ab, lst)
+    try:  # the NBA's official injury report adds or upgrades Out/Doubtful players ESPN lacks (pipeline/injury_pdf.py)
+        from . import injury_pdf
+        txt = injury_pdf.fetch_latest(espn.now_utc())
+        if txt:
+            inj, n_pdf = injury_pdf.merge(inj or {}, injury_pdf.parse(txt), injury_pdf.roster())
+            print(f"official injury report: {n_pdf} players added or upgraded")
+    except Exception as e:  # noqa: BLE001 (never block the update)
+        print("official injury report skipped:", e)
     write_json(STATE / "injuries.json", {"as_of": espn.now_utc().isoformat(), "teams": inj or {}})
 
     meta = read_json(STATE / "teams_meta.json", {}) or {}

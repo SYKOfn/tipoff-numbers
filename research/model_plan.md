@@ -107,3 +107,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - Matchups (transition x opp pace, finishers x opp rim FG%, off-ball x opp 3P%, self-created x opp rim): every correlation is between -0.04 and 0.
 - Fitted on the first half of the season, tested on the second: points miss 4.927 -> 5.012 (worse).
 - Caveat: one season-to-date snapshot. Re-test only with NBA.com's team defensive play-type tables.
+
+## Official NBA injury report as a second source (2026-12-04): SHIPPED (live data only)
+- Cheap check, 10 days (2026-11-24 to 12-03), 226 regulars (15+ min, 5+ games) who sat. Known Out/Doubtful before tip:
+  ESPN list 74%, official report 30 min before tip 77%, both 81% (+15 absences, +7 points).
+- pipeline/injury_pdf.py: the newest report (public PDF, plain request) only adds or upgrades players to Out/Doubtful.
+  It never softens ESPN. Replays already use official statuses (injury_status.csv.gz), so no replay change is needed.
+- Re-measure coverage on 2027-01-04 from injury_log plus the reports.
