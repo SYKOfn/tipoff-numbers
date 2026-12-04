@@ -440,9 +440,9 @@ const el = document.getElementById("howdoing"), cal = a && a.live && a.live.cali
 if (!el || !cal || !cal.length || wp == null) return;
 const fav = Math.max(wp, 1 - wp), band = cal.filter(b => b.n >= 10).reduce((x, b) => (Math.abs(b.p - fav) < Math.abs(x.p - fav) ? b : x));
 const won = Math.round(band.hit * band.n), gv = a.games_vs_pin && a.games_vs_pin.margin;
-el.innerHTML = `<section class="section"><div class="panel"><h3>How chances like this have done</h3>
+el.innerHTML = `<details class="howto"><summary>How chances like this have done</summary><section class="section"><div class="panel">
 <p>When we gave the favourite about <b>${pct(band.p)}</b>, it won <b>${won} of ${band.n}</b> games (${pct(band.hit)}). This season we called the winner in <b>${pct(a.live.hit)}</b> of ${a.live.n} games${gv ? `, and our margin was closer than Pinnacle's in ${gv.closer} of ${gv.n}` : ""}.</p>
-<p class="sub small">Estimates frozen at tip-off and never changed. <a href="#/accuracy">Full record</a></p></div></section>`;
+<p class="sub small">Estimates frozen at tip-off and never changed. <a href="#/accuracy">Full record</a></p></div></section></details>`;
 }).catch(() => {});
 if (!res && (g.live || new Date(g.tip) <= new Date())) {  // in play: live projections every 45 seconds
 app.querySelector(".gh").insertAdjacentHTML("afterend", `<div class="wrap"><section class="section" id="livepj"><p class="sub">Loading live projections…</p></section></div>`);
