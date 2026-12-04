@@ -27,7 +27,10 @@ AXE = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.0/axe.min.js"
 SIZES = {"desktop": dict(viewport={"width": 1280, "height": 900}),
          "phone": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2),
          "small": dict(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True, device_scale_factor=2),
-         "tablet": dict(viewport={"width": 768, "height": 1024}, is_mobile=True, has_touch=True)}
+         "tablet": dict(viewport={"width": 768, "height": 1024}, is_mobile=True, has_touch=True),
+         "dark": dict(viewport={"width": 1280, "height": 900}, color_scheme="dark"),
+         "dark-phone": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2,
+                            color_scheme="dark")}
 QUIET = "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}.reveal{opacity:1!important;transform:none!important}"
 
 FINGERPRINT = """() => {

@@ -46,10 +46,13 @@ if (m < 60) return `${Math.max(m, 1)} min ago`;
 if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;
 return day(iso.slice(0, 10));
 }
+/* dark mode: the reader's choice (data-theme on <html>) or else the system setting */
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 function readable(hex) {
 const n = parseInt(String(hex || "#555").slice(1), 16);
-const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-return (0.299 * r + 0.587 * g + 0.114 * b) > 200 ? "#3a3f4a" : hex;
+const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, y = 0.299 * r + 0.587 * g + 0.114 * b;
+if (isDark()) return y < 110 ? `rgb(${[r, g, b].map(v => Math.round(v + (255 - v) * 0.55)).join(",")})` : hex;  // lift dark team colours
+return y > 200 ? "#3a3f4a" : hex;
 }
 function disc(ab, size = "sm") {
 const t = T(ab);

@@ -100,3 +100,17 @@ try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copi
 window.addEventListener("hashchange", route);
 route();
 })();
+/* colour theme: System (follows the device), Light or Dark; kept in this browser */
+(() => {
+const btns = document.querySelectorAll("[data-theme-set]");
+const cur = () => { try { return localStorage.getItem("tipoff-theme") || "system"; } catch (e) { return "system"; } };
+const sync = () => btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.themeSet === cur()));
+btns.forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.themeSet;
+  try { if (t === "system") localStorage.removeItem("tipoff-theme"); else localStorage.setItem("tipoff-theme", t); } catch (e) { /* not kept */ }
+  if (t === "system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  sync();
+  if (typeof route === "function") route();  // redraw team colours for the new theme
+}));
+sync();
+})();

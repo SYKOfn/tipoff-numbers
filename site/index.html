@@ -11,7 +11,8 @@
 <meta property="og:description" content="Win chances, scores and player projections for every NBA game, frozen at tip-off and scored in public.">
 <meta property="og:url" content="https://sykofn.github.io/tipoff-numbers/"><meta property="og:image" content="https://sykofn.github.io/tipoff-numbers/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0A0B0F">
+<meta name="theme-color" content="#1b1209">
+<script>try { const t = localStorage.getItem("tipoff-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) { /* no storage */ }</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -49,6 +50,8 @@
         <a href="#/mind" data-nav="mind"><b>Mind ranking</b><span>Measured psychological edges, team by team</span></a>
         <a href="#/about" data-nav="about"><b>How it works</b><span>Methods, tests and what was rejected</span></a>
         <p class="mm-h">You</p>
+        <a href="#/compare" data-nav="compare"><b>Compare players</b><span>Two players side by side</span></a>
+        <div class="mm-theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="system">System</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>
       </div>
     </details>
     <button type="button" class="search-toggle" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
