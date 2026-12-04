@@ -22,7 +22,8 @@ for r in L.itertuples():
     p, day, g = x; a = act.get((r.game_id, str(p["id"]))); dd = (p.get("disp") or {}).get(r.stat)
     if a is None or not a.min or p.get(r.stat) is None or not dd: continue
     y = a.pts + a.reb + a.ast if r.stat == "pra" else getattr(a, r.stat)
-    rows.append((r.stat, day >= "2026-11-25", g, y, p[r.stat], cdfq(p[r.stat], dd, False), cdfq(p[r.stat], dd, True), r.line))
+    pr = (p.get("model") or {}).get(r.stat, p[r.stat])  # raw model
+    rows.append((r.stat, day >= "2026-11-25", g, y, pr, cdfq(pr, dd, False), cdfq(pr, dd, True), r.line))
 d = pd.DataFrame(rows, columns=["st", "after", "g", "y", "mean", "med", "cmed", "pin"])
 rng = np.random.default_rng(0)
 for after, h in d.groupby("after"):

@@ -30,7 +30,7 @@ for r in L.itertuples():
     if a is None or not a.min or p.get(r.stat) is None:
         continue
     y = a.pts + a.reb + a.ast if r.stat == "pra" else getattr(a, r.stat)
-    rows.append(dict(st=r.stat, after=day >= SPLIT, pr=p[r.stat], y=y, line=r.line, pm=p["min"], am=a.min))
+    rows.append(dict(st=r.stat, after=day >= SPLIT, pr=(p.get("model") or {}).get(r.stat, p[r.stat]), y=y, line=r.line, pm=p["min"], am=a.min))
 d = pd.DataFrame(rows)
 for (st, after), g in d.groupby(["st", "after"]):
     g2 = g[(g.y != g.line) & (g.pr != g.line)]

@@ -61,5 +61,5 @@ def test_blend_market_uses_latest_pinnacle_line_before_now(tmp_path, monkeypatch
     from datetime import datetime, timezone
     V.blend_market({"home": [r]}, "1", datetime(2026, 12, 3, 22, 0, tzinfo=timezone.utc))
     assert r["pts"] == 19.5 and r["reb"] == 6.5 and r["ast"] == 4.0      # 20.5 line (24.5 not out yet); assists untouched
-    assert r["model"] == {"pts": 16.5, "reb": 5.5} and r["pra"] == 30.0
+    assert r["model"] == {"pts": 16.5, "reb": 5.5, "pra": 26.0} and r["pra"] == 30.0  # raw PRA kept for scoring
     assert set(r["rng"]) == {"pts", "reb", "pra"}

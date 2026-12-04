@@ -42,7 +42,7 @@ def summary(players_df, season):
     L = L.drop_duplicates(["game_id", "player", "stat"], keep="last")
     n = 0; ours = line = 0.0; lean = wins = big = big_wins = 0
     games, days = set(), set()
-    by_stat = defaultdict(lambda: [0, 0.0, 0.0, 0, 0])
+    by_stat = defaultdict(lambda: [0, 0.0, 0.0, 0, 0, 0.0])
     for r in L.itertuples():
         p = proj.get((r.game_id, norm_name(r.player)))
         if not p or p.get(r.stat) is None:
@@ -56,6 +56,7 @@ def summary(players_df, season):
         pr = float(p[r.stat]); n += 1; games.add(r.game_id); days.add(r.day)
         ours += abs(v - pr); line += abs(v - r.line)
         s = by_stat[r.stat]; s[0] += 1; s[1] += abs(v - pr); s[2] += abs(v - r.line)
+        s[5] += abs(v - float((p.get("model") or {}).get(r.stat, pr)))  # raw model before the Pinnacle blend
         if pr != r.line:
             won = (pr > r.line) == (v > r.line)
             lean += 1; wins += won; s[3] += 1; s[4] += won
@@ -67,7 +68,7 @@ def summary(players_df, season):
             "mae_ours": round(ours / n, 3), "mae_line": round(line / n, 3),
             "lean": lean, "lean_wins": wins, "big": big, "big_wins": big_wins,
             "by_stat": {k: {"n": s[0], "mae_ours": round(s[1] / s[0], 3), "mae_line": round(s[2] / s[0], 3),
-                            "lean": s[3], "lean_wins": s[4]} for k, s in sorted(by_stat.items())}}
+                            "mae_raw": round(s[5] / s[0], 3), "lean": s[3], "lean_wins": s[4]} for k, s in sorted(by_stat.items())}}
 
 
 def games_vs_pinnacle(scored):
@@ -130,6 +131,7 @@ def blend_market(proj, gid, now):
                     continue
                 new = round(w * r[st] + (1 - w) * ln, 1)
                 r.setdefault("model", {})[st] = r[st]
+                r["model"].setdefault("pra", r["pra"])  # raw PRA, before any blend
                 r["pra"] = round(r["pra"] + new - r[st], 1)
                 r[st] = new
                 done.append(st)
