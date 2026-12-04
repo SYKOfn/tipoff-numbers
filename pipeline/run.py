@@ -1109,6 +1109,12 @@ def main(demo=False, now=None, collect_data=True):
             spots.append({**tg, "game": cd["id"], "tip": cd["tip"], "home": cd["home"], "away": cd["away"]})
     spots.sort(key=lambda x: -abs(x["pts"]))
     write_json(SITE / "home.json", {"spots": spots[:10]})
+    if not demo:
+        try:  # share pages, sitemap and robots.txt for search engines and link previews (pipeline/seo.py)
+            from . import seo
+            seo.write(now)
+        except Exception as e:
+            health.note("seo pages", e)
     cs = read_json(STATE / "collect.json", {}) or {}
     write_json(SITE / "meta.json", {"updated": now.isoformat(), "mode": "demo" if demo else "live", "season": season_label(cur),
                                     "games": int(len(games)), "box_games": int(games["box"].sum()) if len(games) else 0,
