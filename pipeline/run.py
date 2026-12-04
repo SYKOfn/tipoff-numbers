@@ -118,6 +118,16 @@ def _vs_market(players, season):
         health.note("vs market", e)
         return None
 
+def _vs_books(players, season):
+    """Our over/under chances against every bookmaker's (pipeline/books_board.py); never breaks the update."""
+    try:
+        from .books_board import board
+        return board(players, season)
+    except Exception as e:
+        health.note("vs books", e)
+        return None
+
+
 def _top3(fn, *a):
     """Top 3 tonight and its nightly scoring (pipeline/top3.py); never breaks the update."""
     try:
@@ -709,6 +719,7 @@ def main(demo=False, now=None, collect_data=True):
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},
         "vs_market": _vs_market(players, cur),
         "games_vs_pin": _games_vs_pin(live_scored),
+        "vs_books": _vs_books(players, cur),
         "top3": _top3("score", _nights(live_scored, cur), players, STATE / "top3_scored.json"),
         "players": {"track": ptrack, "factors": PM.effects_table(pe), "dispersion": {k: round(v, 2) for k, v in pdisp.items()},
                     "lines_test": lines_test, "minutes_model": pt.mm.table(), "injury_status": inj_cal,

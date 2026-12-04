@@ -424,8 +424,18 @@ ${tops ? fold("Top scorers", tops) : ""}
 ${others ? fold("Other numbers", `<div class="grid">${others}</div>`) : ""}
 ${g.analyst ? `<details class="howto"><summary>Analyst view</summary><p class="call">${h(g.analyst.text || g.analyst.overall || "")}</p></details>` : ""}
 ${fold("Head to head: recent meetings", h2hSection(g))}
+<div id="howdoing"></div>
 ${g.made_at ? `<p class="sub small section">Estimate made ${ago(g.made_at)}.</p>` : ""}
 </div></div>`;
+get("accuracy.json").then(a => {  // how chances like this one have done, from the frozen live record
+const el = document.getElementById("howdoing"), cal = a && a.live && a.live.calibration, wp = e && e.win_home;
+if (!el || !cal || !cal.length || wp == null) return;
+const fav = Math.max(wp, 1 - wp), band = cal.filter(b => b.n >= 10).reduce((x, b) => (Math.abs(b.p - fav) < Math.abs(x.p - fav) ? b : x));
+const won = Math.round(band.hit * band.n), gv = a.games_vs_pin && a.games_vs_pin.margin;
+el.innerHTML = `<section class="section"><div class="panel"><h3>How chances like this have done</h3>
+<p>When we gave the favourite about <b>${pct(band.p)}</b>, it won <b>${won} of ${band.n}</b> games (${pct(band.hit)}). This season we called the winner in <b>${pct(a.live.hit)}</b> of ${a.live.n} games${gv ? `, and our margin was closer than Pinnacle's in ${gv.closer} of ${gv.n}` : ""}.</p>
+<p class="sub small">Estimates frozen at tip-off and never changed. <a href="#/accuracy">Full record</a></p></div></section>`;
+}).catch(() => {});
 if (!res && (g.live || new Date(g.tip) <= new Date())) {  // in play: live projections every 45 seconds
 app.querySelector(".gh").insertAdjacentHTML("afterend", `<div class="wrap"><section class="section" id="livepj"><p class="sub">Loading live projections…</p></section></div>`);
 liveTickGame(g);
@@ -617,12 +627,15 @@ ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estima
 <details class="howto" style="margin-bottom:14px"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>
-<p class="sub">Points and rebounds projections blend our model with Pinnacle's latest line before tip-off (points 25% ours, rebounds 50%). Assists and threes are ours alone.</p>
+<p class="sub">Player projections blend our model with the bookmakers' consensus line before tip-off (points 25% ours, rebounds and assists 50%); threes are ours alone. Win chances, margins and totals blend our model (40%) with Pinnacle's price. Every comparison below scores our model alone, before any blend.</p>
 ${(t => t ? `<p>Top 3 tonight: over ${t.pts.n} nights, the night's leader was in our list for ${T3.map(([k, l]) => `${l.toLowerCase()} ${t[k].hits} times (our chances said ${fx(t[k].said, 1)})`).join(", ")}.</p>` : "")(a.top3)}
 ${(g => g ? `<p>Against Pinnacle's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
 <details class="howto" style="margin-bottom:14px"><summary>Player projections against Pinnacle, scored every night</summary>
 ${vsMarketHtml(a.vs_market)}
 </details>
+${(b => b ? `<details class="howto" style="margin-bottom:14px"><summary>Our over/under chances against every bookmaker</summary>
+<p class="sub small">Each book's last line before tip-off, this season, players who played. Log loss scores a chance (lower is better; 0.693 is a coin flip). The book's chance has its margin removed. Our chances do not beat any bookmaker yet; we publish this so you can see by how much.</p>
+<div class="tscroll"><table><tr><th>Bookmaker</th><th class="n">Lines</th><th class="n">Our log loss</th><th class="n">Book's log loss</th><th class="n">Ours closer</th></tr>${b.map(r => `<tr><td>${h(r.name)}</td><td class="n">${r.n.toLocaleString("en-GB")}</td><td class="n">${fx(r.ours, 3)}</td><td class="n">${fx(r.book_ll, 3)}</td><td class="n">${pct(r.closer)}</td></tr>`).join("")}</table></div></details>` : "")(a.vs_books)}
 <section class="section"><details class="howto"><summary>Research details: how each part of the model is tested</summary>
 ${a.upgrade ? `<section class="section"><h2>Player-based strength <span class="sub">this season, weights fitted on earlier games only (${a.upgrade.games} games)</span></h2><div class="grid">${[["Winners called", "winners", true, v => pct(v)], ["Brier score", "brier", false, v => fx(v, 4)], ["Log loss", "logloss", false, v => fx(v, 4)], ["Margin miss", "mae_margin", false, v => fx(v, 2)]].map(([l, k, up, f]) => `<div class="panel"><h3>${l}</h3><div class="adv"><div><b>${f(a.upgrade.before[k])}</b>results-based only</div><div><b class="${(up ? a.upgrade.after[k] > a.upgrade.before[k] : a.upgrade.after[k] < a.upgrade.before[k]) ? "up" : "down"}">${f(a.upgrade.after[k])}</b>with player strength</div></div></div>`).join("")}</div>${a.market_blend && a.market_blend.n ? `<p class="sub small mt">Market blend: ${a.market_blend.on ? "on" : "off"} · model ${fx(a.market_blend.brier_model, 4)} vs Pinnacle ${fx(a.market_blend.brier_market, 4)} vs blend ${fx(a.market_blend.brier_blend, 4)} on ${a.market_blend.n} frozen games</p>` : ""}</section>` : ""}
 ${a.checks ? block("This season's model checks", chkO, a.checks.n, "Research view. Walk-forward: base ratings from games before each week, factor sizes from earlier seasons, and the players who actually played (a live estimate cannot know late scratches). Made after the fact, so not part of the live record.", a.checks.calibration) : ""}
