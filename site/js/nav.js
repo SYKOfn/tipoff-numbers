@@ -38,7 +38,7 @@ if (input.value.trim().toLowerCase() !== q) return;
 hits = searchHits(q, ps, games); act = hits.length ? 0 : -1;
 let last = "";
 drop.innerHTML = hits.length ? hits.map((x, i) => `${x.kind !== last ? (last = x.kind, `<p class="drop-h" role="presentation">${x.kind}s</p>`) : ""}<a id="hq-o${i}" role="option" aria-selected="false" href="${x.href}" tabindex="-1">${x.html}</a>`).join("")
-: `<p class="sub" style="padding:8px" role="presentation">Nothing found for “${h(q)}”.</p>`;
+: `<p class="p8 sub" role="presentation">Nothing found for “${h(q)}”.</p>`;
 drop.hidden = false; input.setAttribute("aria-expanded", "true"); mark();
 };
 input.addEventListener("input", show);
@@ -107,7 +107,7 @@ else if (page === "about") await about();
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
 } catch (err) {
-app.innerHTML = `<div class="wrap" style="padding-top:40px"><p class="empty">Couldn't load this page (${h(err.message)}).</p><p><a href="#/">Back home</a></p></div>`;
+app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page (${h(err.message)}).</p><p><a href="#/">Back home</a></p></div>`;
 }
 window.scrollTo(0, SCROLL[HERE] || 0);
 enhance(app);
@@ -146,9 +146,9 @@ if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.text
 /* ---------------------------------------------------------------- motion */
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function skeleton() {
-const blk = (w, hgt, r = 18) => `<div class="sk" style="width:${w};height:${hgt}px;border-radius:${r}px"></div>`;
-return `<div class="wrap" style="padding-top:72px">${blk("180px", 14, 7)}<div style="height:18px"></div>${blk("60%", 64, 14)}<div style="height:14px"></div>${blk("40%", 20, 8)}
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:48px">${blk("100%", 190, 22).repeat(4)}</div></div>`;
+const blk = (w, hgt, r = 18) => `<div class="sk" data-s="width:${w};height:${hgt}px;border-radius:${r}px"></div>`;
+return `<div class="pt72 wrap">${blk("180px", 14, 7)}<div class="h18"></div>${blk("60%", 64, 14)}<div class="h14"></div>${blk("40%", 20, 8)}
+<div class="gfill">${blk("100%", 190, 22).repeat(4)}</div></div>`;
 }
 function enhance(root) {
 if (!REDUCED) root.querySelectorAll(".tile .v.num, .take .v, .tk-foot .v, .rec-tiles .v.num, .ph-tiles .v, .count").forEach(el => countUp(el));

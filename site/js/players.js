@@ -22,7 +22,7 @@ rows.sort((a, b) => ((a[PSTATE.sort] ?? -1e9) - (b[PSTATE.sort] ?? -1e9)) * PSTA
 const head = `<tr><th><span>Player</span></th><th><span>Team</span></th>${PCOLS.map(([k, l]) => `<th class="n"${PSTATE.sort === k ? ` aria-sort="${PSTATE.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${l}${PSTATE.sort === k ? (PSTATE.dir < 0 ? " ▾" : " ▴") : ""}</button></th>`).join("")}</tr>`;
 const body = rows.slice(0, 400).map((p, i) => `<tr class="${p.out ? "out" : ""}"><td><a class="tpl" href="#/player/${h(p.id)}">${shot(p.id)}<span><b>${h(p.name)}</b><small>${h(p.pos || "")}${p.status ? ` · <em class="q">${h(p.status)}</em>` : ""}</small></span></a></td><td>${tlink(p.team)}</td>
 ${PCOLS.map(([k, , d]) => `<td class="n ${PSTATE.sort === k ? "hl" : ""}">${k === "ts" ? (p[k] == null ? "–" : (p[k] * 100).toFixed(1)) : k === "pm" ? sgn(p[k]) : fx(p[k], d)}</td>`).join("")}</tr>`).join("");
-document.getElementById("ptab").innerHTML = `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="sub small" style="margin-top:8px">${rows.length} players${rows.length > 400 ? " (first 400 shown)" : ""}. "Next game" is the projected points for his next game.</p>`;
+document.getElementById("ptab").innerHTML = `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="mt8 sub small">${rows.length} players${rows.length > 400 ? " (first 400 shown)" : ""}. "Next game" is the projected points for his next game.</p>`;
 document.querySelectorAll("#ptab th button").forEach(th => th.onclick = () => { const k = th.dataset.k; PSTATE.dir = PSTATE.sort === k ? -PSTATE.dir : -1; PSTATE.sort = k; render(); });
 };
 const teams = Object.values(TEAMS).sort((a, b) => a.name.localeCompare(b.name));
@@ -40,7 +40,7 @@ render();
 const STATW = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes", pra: "pts+reb+ast" };
 function playerCard(p) {
 const ink = teamInk(p.team);
-return `<article class="pc" style="--c:${ink}">
+return `<article class="pc" data-s="--c:${ink}">
 <div class="pc-top">${shot(p.id)}<div class="grow"><a class="pc-name" href="#/player/${h(p.id)}">${h(p.name)}</a>
 <span class="sub small">${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)} · ${tipTime(p.next_tip)}${p.pos ? ` · ${h(p.pos)}` : ""}</span></div>
 ${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}</div>
@@ -93,7 +93,7 @@ return `<div class="plines">${keys.filter(k => lines[k]).map(k => `<div><h4>${h(
 }
 const RATING_CATS = [["threes", "Three-point shooting", "threes per 36 and 3P%"], ["inside", "Two-point scoring", "twos per 36 and 2P%"], ["ft", "Free throws", "trips per 36 and FT%"], ["reb", "Rebounding", "per 36"], ["play", "Playmaking", "assists per 36 and per turnover"], ["def", "Steals and blocks", "per 36"]];
 function ratingsHtml(r) {
-return r ? `<section class="section"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i style="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
+return r ? `<section class="section"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i data-s="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
 }
 async function player(id) {
 const [p] = await Promise.all([get(`player/${id}.json`), window.pxHtml || new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src: "js/duel.js", onload: r, onerror: r })))]);
@@ -108,7 +108,7 @@ ${n.status ? `<p class="call"><b>${h(n.status)}</b>${n.detail ? ` — ${h(n.deta
 ${n.spots && n.spots.length ? `<ul class="spots">${n.spots.map(s => `<li><div class="sh"><b>${h(s.label)}</b><span class="eff ${effCls(s.pct)}">${sgn(s.pct)}% to his points</span></div><p>${h(s.text)}</p><div class="hist">${ev(s.evidence)}</div></li>`).join("")}</ul>` : `<p class="none-note">No special spot for him in this game.</p>`}
 ${(() => {
 const best = Object.entries(n.lines || {}).map(([st, lst]) => { const ok = (lst || []).filter(l => l.over >= 0.6); return ok.length ? { stat: st, ...ok.reduce((a, b) => (b.line > a.line ? b : a)) } : null; }).filter(Boolean);
-return best.length ? `<h4 style="margin:16px 0 8px">Likeliest overs</h4><div class="pc-legs">${best.map(b => `<div class="pc-leg"><span>${Math.ceil(b.line)}+ ${STATW[b.stat] || b.stat}</span><b class="num">${pct(b.over)}</b></div>`).join("")}</div>` : "";
+return best.length ? `<h4 class="mt16 mb8">Likeliest overs</h4><div class="pc-legs">${best.map(b => `<div class="pc-leg"><span>${Math.ceil(b.line)}+ ${STATW[b.stat] || b.stat}</span><b class="num">${pct(b.over)}</b></div>`).join("")}</div>` : "";
 })()}`}</div>`
 : `<div class="panel"><h3>Next game</h3><p class="sub">Not in a projected rotation for the next two weeks (injury, or too few recent minutes).</p></div>`;
 const seasonRows = p.seasons.map(s => `<tr><td>${s.season - 1}-${String(s.season).slice(2)}</td><td>${tlink(s.team)}</td><td class="n">${s.gp}</td><td class="n">${fx(s.mpg)}</td><td class="n">${fx(s.ppg)}</td><td class="n">${fx(s.rpg)}</td><td class="n">${fx(s.apg)}</td><td class="n">${fx(s.tpm)}</td><td class="n">${fx(s.spg)}</td><td class="n">${fx(s.bpg)}</td><td class="n">${s.fg == null ? "–" : (s.fg * 100).toFixed(1)}</td><td class="n">${s.tp == null ? "–" : (s.tp * 100).toFixed(1)}</td><td class="n">${s.ft == null ? "–" : (s.ft * 100).toFixed(1)}</td><td class="n">${s.ts == null ? "–" : (s.ts * 100).toFixed(1)}</td><td class="n">${fx(s.usg)}</td><td class="n">${fx(s.p36)}</td><td class="n">${sgn(s.pm)}</td></tr>`).join("");
@@ -158,13 +158,13 @@ setTitle("Mind ranking");
 const counts = {};
 rows.forEach(r => counts[r.cat] = (counts[r.cat] || 0) + 1);
 const mx = Math.max(4, ...rows.map(r => Math.abs(r.score)));
-app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="sub" style="margin-top:8px">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p><p class="sub small" style="margin-top:8px">Mind edge: points per game this team's current mood has been worth, measured on past seasons.</p></div></section>
+app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Mind ranking</h1><p class="mt8 sub">Which teams are hot, cold or under pressure right now, ranked by momentum, with the measured edge each carries into its next games.</p><p class="mt8 sub small">Mind edge: points per game this team's current mood has been worth, measured on past seasons.</p></div></section>
 <div class="wrap">${demoBanner()}
-<div class="catsum">${["Hot", "Steady", "Cold", "Under pressure", "Coasting"].map(c => `<div style="border-left:4px solid ${CATCOL[c]}"><b>${counts[c] || 0}</b>${c}</div>`).join("")}</div>
+<div class="catsum">${["Hot", "Steady", "Cold", "Under pressure", "Coasting"].map(c => `<div data-s="border-left:4px solid ${CATCOL[c]}"><b>${counts[c] || 0}</b>${c}</div>`).join("")}</div>
 <div class="tscroll"><table class="mtable"><tr><th>#</th><th>Team</th><th>State</th><th>Momentum</th><th>Why</th><th class="n" title="Measured edge in the next games">Mind edge &#9660;</th></tr>${[...rows].sort((x, y) => x.rank - y.rank).map(r => {
 const w = Math.min(50, Math.abs(r.score) / mx * 50);
 const bar = r.score >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
-return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><b class="medge num ${effCls(r.edge)}">Edge ${sgn(r.edge)}</b><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td style="min-width:130px"><span class="mtrack"><span style="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
+return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><b class="medge num ${effCls(r.edge)}">Edge ${sgn(r.edge)}</b><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td class="mw130"><span class="mtrack"><span data-s="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
 }).join("")}</table></div>
-<details class="howto" style="margin-top:16px"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
+<details class="mt16 howto"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
 }

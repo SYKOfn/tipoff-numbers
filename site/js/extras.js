@@ -70,6 +70,7 @@ window.comparePage = async (a, b) => {
   setTitle("Compare players");
   const list = await get("players.json");
   const byId = new Map(list.map(p => [p.id, p])), byName = new Map(list.map(p => [p.name.toLowerCase(), p.id]));
+  if (!a && !b) { const top = list.filter(p => p.next_pts != null && !p.out).sort((x, y) => y.next_pts - x.next_pts); const t = top.length > 1 ? top : [...list].sort((x, y) => (y.ppg || 0) - (x.ppg || 0)); if (t.length > 1) { a = t[0].id; b = t[1].id; history.replaceState(null, "", `#/compare/${a}/${b}`); } }
   const [pa, pb] = await Promise.all([a, b].map(x => (x && byId.has(x) ? get(`player/${x}.json`).catch(() => null) : null)));
   const pick = (i, p) => `<label><span class="sub small">Player ${i}</span><input id="xc${i}" list="xcl" autocomplete="off" placeholder="Type a name" value="${p ? h(p.name) : ""}"></label>`;
   let body = `<p class="empty">Pick two players to compare them side by side.</p>`;
@@ -96,7 +97,7 @@ ${sec("Rank at his position (1 = most)")}${[["pts", "Points"], ["reb", "Rebounds
 ${h2h.length ? `<h3 class="mt">When they met</h3><div class="tscroll"><table><tr><th>Date</th><th class="n">${h(pa.name)}</th><th class="n">${h(pb.name)}</th></tr>${h2h.map(([rb, ra]) => `<tr><td>${day(rb.day)}</td><td class="n">${ra.pts} pts, ${ra.reb} reb, ${ra.ast} ast</td><td class="n">${rb.pts} pts, ${rb.reb} reb, ${rb.ast} ast</td></tr>`).join("")}</table></div>` : ""}
 <p class="sub small mt">Green: the higher number. Form against our projection is not a prediction.</p>`;
   }
-  app.innerHTML = `<div class="wrap tn"><section class="tn-hero" style="padding-bottom:20px"><div class="lead"><h1>Compare players</h1></div></section>
+  app.innerHTML = `<div class="wrap tn"><section class="pb24 tn-hero"><div class="lead"><h1>Compare players</h1></div></section>
 <section class="section"><div class="xcmp-pick">${pick(1, pa)}${pick(2, pb)}</div><datalist id="xcl">${list.map(p => `<option value="${h(p.name)}">`).join("")}</datalist>${body}</section></div>`;
   app.onchange = e => {
     if (!e.target.matches("#xc1, #xc2")) return;

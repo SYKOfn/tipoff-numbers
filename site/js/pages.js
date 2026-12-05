@@ -10,8 +10,8 @@ const RGMAX = { pts: 50, reb: 20, ast: 15, tpm: 10, pra: 70, min: 48 };
 const rg = (p, s) => {
 if (!p.rng || !p.rng[s]) return "";
 const [lo, hi] = p.rng[s], mx = RGMAX[s] || 50, c = v => Math.max(0, Math.min(100, v / mx * 100)).toFixed(1);
-const mark = p[s] != null ? `<b style="left:${c(p[s])}%"></b>` : "";
-return `<small class="rg"><span class="rb" aria-hidden="true"><i style="left:${c(lo)}%;width:${(c(hi) - c(lo)).toFixed(1)}%"></i>${mark}</span>${lo}–${hi}</small>`;
+const mark = p[s] != null ? `<b data-s="left:${c(p[s])}%"></b>` : "";
+return `<small class="rg"><span class="rb" aria-hidden="true"><i data-s="left:${c(lo)}%;width:${(c(hi) - c(lo)).toFixed(1)}%"></i>${mark}</span>${lo}–${hi}</small>`;
 };
 function teamInk(ab) {
 const t = T(ab), lum = c => { const n = parseInt((c || "#555").slice(1), 16); const r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return 0.2126 * r + 0.7152 * g + 0.0722 * b; };

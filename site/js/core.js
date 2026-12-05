@@ -27,7 +27,7 @@ const STATS_SHORT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
 const pct = p => (p == null ? "–" : `${Math.round(p * 100)}%`);
 const fx = (x, d = 1) => (x == null ? "–" : Number(x).toFixed(d));
 /* form bars: points minus our projection in recent games, oldest first (green above, red below) */
-const formBars = fl => (!fl || !fl.length ? "" : `<span class="fbars" role="img" aria-label="Beat our points projection in ${fl.filter(v => v > 0).length} of the last ${fl.length} games">${fl.map(v => `<i class="${v > 0 ? "up" : v < 0 ? "dn" : ""}" style="height:${Math.min(100, 18 + Math.abs(v) * 7)}%"></i>`).join("")}</span>`);
+const formBars = fl => (!fl || !fl.length ? "" : `<span class="fbars" role="img" aria-label="Beat our points projection in ${fl.filter(v => v > 0).length} of the last ${fl.length} games">${fl.map(v => `<i class="${v > 0 ? "up" : v < 0 ? "dn" : ""}" data-s="height:${Math.min(100, 18 + Math.abs(v) * 7)}%"></i>`).join("")}</span>`);
 const sgn = (x, d = 1) => (x == null ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(Number(x)).toFixed(d)}`);
 const half = x => (Math.round(x * 2) / 2).toFixed(1);
 const fmt = o => new Intl.DateTimeFormat("en-GB", o);
@@ -58,8 +58,8 @@ return y > 200 ? "#3a3f4a" : hex;
 }
 function disc(ab, size = "sm") {
 const t = T(ab);
-if (t.logo) return `<span class="disc logo ${size}" style="--tc:${teamInk(ab)}"><img src="${h(logoDark(t))}" alt="" loading="lazy" decoding="async"></span>`;
-return `<span class="disc ${size}" style="background:${readable(t.color)}">${h(ab)}</span>`;
+if (t.logo) return `<span class="disc logo ${size}" data-s="--tc:${teamInk(ab)}"><img src="${h(logoDark(t))}" alt="" loading="lazy" decoding="async"></span>`;
+return `<span class="disc ${size}" data-s="background:${readable(t.color)}">${h(ab)}</span>`;
 }
 const tlink = ab => `<a class="tlink" href="#/team/${h(ab)}">${disc(ab, "xs")}<span>${h(T(ab).short)}</span></a>`;
 const ev = e => `<span class="pill ${h(e)}">${h(EVID[e] || e)}</span>`;
@@ -96,7 +96,7 @@ const right = done ? `<span class="pp">${pts}</span>` : live ? `<span class="pp"
 return `<div class="fc-team ${cls}">${disc(ab, "sm")}<span class="nm">${h(T(ab).short)}<small>${h(rec || "")}</small></span>${right}</div>`;
 };
 const tags = (c.tags || []).map(t => `<span class="chip">${h(T(t.team).abbr)} · ${h(t.label)}</span>`).join("");
-return `<a class="fcard" href="#/game/${h(c.id)}" style="--hc:${readable(T(c.home).color)};--ac:${readable(T(c.away).color)}">
+return `<a class="fcard" href="#/game/${h(c.id)}" data-s="--hc:${readable(T(c.home).color)};--ac:${readable(T(c.away).color)}">
 <div class="fc-top">${top}</div>${rows.map(team).join("")}
 <div class="fc-exp"><div><b>${done ? `${T(fav(c)).abbr} ${pct(Math.max(c.win_home, 1 - c.win_home))}` : spreadTxt(c)}</b>${done ? "estimate" : "spread est."}</div>
 <div><b>${fx(c.total, 0)}</b>total est.</div><div><b class="m">${mindTxt(c)}</b>mind edge</div></div>
@@ -116,7 +116,7 @@ const cut = r.seed === 6 || r.seed === 10 ? " cut" : "";
 const base = `<td class="pos">${r.seed}</td><td>${tlink(r.abbr)}</td><td class="n">${r.w}</td><td class="n">${r.l}</td>`;
 const rest = short
 ? `<td class="n">${r.gb ? fx(r.gb, 1) : "–"}</td><td class="n">${sgn(r.net)}</td><td class="n">${r.odds ? pct(r.odds.playoffs) : "–"}</td>`
-: `<td class="n">${fx(r.pct, 3).replace(/^0/, "")}</td><td class="n">${r.gb ? fx(r.gb, 1) : "–"}</td><td class="n">${r.home}</td><td class="n">${r.away}</td><td class="n">${r.conf}</td><td class="n">${r.l10}</td><td class="n">${r.streak}</td><td class="n">${sgn(r.pd)}</td><td class="n">${sgn(Math.round((r.w - (r.w + r.l) * (.5 + .033 * r.pd)) * 10) / 10)}</td><td class="n">${sgn(r.net)}</td><td class="n ${effCls(r.confidence)}">${sgn(r.confidence)}</td><td class="n">${r.odds ? fx(r.odds.wins, 0) : "–"}</td><td>${r.odds ? `<span class="oddsbar"><span style="width:${r.odds.playoffs * 100}%"></span></span>${pct(r.odds.playoffs)}` : "–"}</td><td class="n">${r.odds ? pct(r.odds.top6) : "–"}</td>`;
+: `<td class="n">${fx(r.pct, 3).replace(/^0/, "")}</td><td class="n">${r.gb ? fx(r.gb, 1) : "–"}</td><td class="n">${r.home}</td><td class="n">${r.away}</td><td class="n">${r.conf}</td><td class="n">${r.l10}</td><td class="n">${r.streak}</td><td class="n">${sgn(r.pd)}</td><td class="n">${sgn(Math.round((r.w - (r.w + r.l) * (.5 + .033 * r.pd)) * 10) / 10)}</td><td class="n">${sgn(r.net)}</td><td class="n ${effCls(r.confidence)}">${sgn(r.confidence)}</td><td class="n">${r.odds ? fx(r.odds.wins, 0) : "–"}</td><td>${r.odds ? `<span class="oddsbar"><span data-s="width:${r.odds.playoffs * 100}%"></span></span>${pct(r.odds.playoffs)}` : "–"}</td><td class="n">${r.odds ? pct(r.odds.top6) : "–"}</td>`;
 return `<tr class="z-${r.zone}${cut}">${base}${rest}</tr>`;
 }).join("");
 return `<div class="tscroll"><table>${cols}${body}</table></div>`;
@@ -182,5 +182,5 @@ const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
 const monoText = bg => { const n = parseInt(bg.slice(1), 16), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 const L = 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0A0B0F" : "#fff"; };
 const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
-return lg ? `<span class="mono lg ${cls}" style="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
-: `<span class="mono ${cls}" style="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };
+return lg ? `<span class="mono lg ${cls}" data-s="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
+: `<span class="mono ${cls}" data-s="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };

@@ -63,7 +63,7 @@ def main(argv):
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pages = ["#/", f"#/game/{gid}", "#/accuracy", "#/players"]
-    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "lcp", "jargon"]}
+    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "lcp", "jargon", "inline"]}
     httpd, url = serve()
     with sync_playwright() as p:
         browser = p.chromium.launch(**({} if "--ci" in argv else {"channel": "chrome"}))
@@ -132,8 +132,13 @@ def main(argv):
             res["content"].append(f"{ready:.0f}ms > 1000")
         ctx.close(); browser.close()
     httpd.shutdown()
+    # no style attributes in markup (2026-12-05 terminal plan: style=" <= 5; the CSS size target was dropped by the owner)
+    import glob
+    n_inl = sum(open(f).read().count('style="') for f in glob.glob(str(SITE / "js" / "*.js")))
+    if n_inl > 5:
+        res["inline"].append(f"{n_inl} style attributes in site/js")
     names = {"fonts": "fonts", "min text": "min text >=12px", "sections": "game open sections <=5", "first screen": "phone first screen",
-             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "content": f"content ({ready:.0f}ms)", "lcp": f"largest paint ({lcp:.0f}ms)", "jargon": "jargon"}
+             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "content": f"content ({ready:.0f}ms)", "lcp": f"largest paint ({lcp:.0f}ms)", "jargon": "jargon", "inline": f"inline styles ({n_inl})"}
     fail = 0
     for k, v in res.items():
         fail += bool(v)

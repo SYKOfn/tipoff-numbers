@@ -1,6 +1,10 @@
 /* Tip-Off Numbers: Page-wide behaviour (depth, offline, install, tab bar) and start-up. Loaded last: init calls into every other file.
 Plain scripts loaded in order (index.html); they share one global scope, no build step. */
 "use strict";
+/* Data-driven sizes and colours arrive as data-s / data-w (no style attributes in markup): applied as nodes are added. */
+{ const done = new WeakSet(), one = e => { if (done.has(e)) return; done.add(e); if (e.dataset.s) e.style.cssText += ";" + e.dataset.s; if (e.dataset.w) e.style.width = e.dataset.w + "%"; };
+const all = n => { if (n.nodeType !== 1) return; if (n.matches("[data-s],[data-w]")) one(n); n.querySelectorAll("[data-s],[data-w]").forEach(one); };
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(all))).observe(document.documentElement, {childList: true, subtree: true}); all(document.body); }
 /* ---------------------------------------------------------------- depth: cards lean toward the pointer and catch the light */
 (function tilt() {
 if (REDUCED || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;

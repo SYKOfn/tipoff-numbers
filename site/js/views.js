@@ -5,10 +5,10 @@ const ln = Math.abs(c.margin) < 1 ? "Even" : `${T(c.margin >= 0 ? c.home : c.awa
 const right = (side, p) => done ? `<span class="p num ${(side === "home") === (c.home_pts > c.away_pts) ? "" : "sub"}">${side === "home" ? c.home_pts : c.away_pts}</span>` : `<span class="p num">${pct(p)}</span>`;
 const top = done ? `<span class="num">Final</span><span class="num">Estimate: ${ln} <b class="${c.hit ? "ok-t" : "bad-t"}">${c.hit ? "✓" : "✗"}</b></span>`
 : `<span class="num">${c.live ? `<span class="live">Live${c.live.home_pts != null ? ` ${c.live.away_pts}-${c.live.home_pts}` : ""}</span>` : tipTime(c.tip)}</span><span class="num">${ln}, total ${fx(c.total, 0)}</span>`;
-return `<a class="gm" href="#/game/${h(c.id)}" style="--ga:${teamInk(c.away)};--gh:${teamInk(c.home)}"><div class="top2">${top}</div>
+return `<a class="gm" href="#/game/${h(c.id)}" data-s="--ga:${teamInk(c.away)};--gh:${teamInk(c.home)}"><div class="top2">${top}</div>
 <div class="teams"><div class="tm">${mono(c.away, "sm")}<span class="nm">${h(T(c.away).short)}<span class="rec">${h(c.away_rec || "")}</span></span>${right("away", pa)}</div>
 <div class="tm">${mono(c.home, "sm")}<span class="nm">${h(T(c.home).short)}<span class="rec">${h(c.home_rec || "")}</span></span>${right("home", ph)}</div></div>
-<div class="split"><span style="width:${pa * 100}%;background:${teamInk(c.away)}"></span><span style="width:${ph * 100}%;background:${teamInk(c.home)}"></span></div>
+<div class="split"><span data-s="width:${pa * 100}%;background:${teamInk(c.away)}"></span><span data-s="width:${ph * 100}%;background:${teamInk(c.home)}"></span></div>
 ${c.story ? `<p class="story2">${h(c.story)}</p>` : (c.tags && c.tags.length ? `<p class="story2">${h(c.tags.map(t => t.label).join(" · "))}</p>` : "")}</a>`;
 }
 /* ---------------------------------------------------------------- games */
@@ -30,11 +30,11 @@ const i = keys.indexOf(cur);
 const win = keys.slice(Math.max(0, i - 3), i + 6);
 const list = days.get(cur) || [];
 const fbar = `<div class="filters" id="gf">${FILTERS.map(f => `<button class="${f[3] || ""}" data-f="${f[0]}" aria-pressed="${GFILTER === f[0]}">${f[1]}</button>`).join("")}</div>`;
-app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">The next two weeks and the last three</p><h1>Games</h1>
+app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">The next two weeks and the last three</p><h1>Games</h1>
 <p class="sublede">Every estimate updates until tip-off and is then frozen. Results show whether the estimate called the winner.</p></div></section>
 <nav class="daytabs" aria-label="Days">${i > 3 ? `<a href="#/games/${keys[Math.max(0, i - 7)]}" aria-label="Earlier days">←</a>` : ""}${win.map(k => `<a href="#/games/${k}" aria-current="${k === cur ? "page" : "false"}">${day(k)}</a>`).join("")}${i + 6 < keys.length ? `<a href="#/games/${keys[Math.min(keys.length - 1, i + 7)]}" aria-label="Later days">→</a>` : ""}</nav>
 ${fbar}
-${cur ? `<section class="tn-sec" style="margin-top:36px"><div class="hd"><h2>${h(longDay(cur))}</h2><span class="sub">${list.length} game${list.length === 1 ? "" : "s"}</span></div>
+${cur ? `<section class="mt36 tn-sec"><div class="hd"><h2>${h(longDay(cur))}</h2><span class="sub">${list.length} game${list.length === 1 ? "" : "s"}</span></div>
 <div class="gm-grid">${list.map(gameCard).join("")}</div></section>` : `<p class="empty">No game matches this filter.</p>`}</div>`;
 document.getElementById("gf").onclick = e => { const b = e.target.closest("button"); if (!b) return; GFILTER = b.dataset.f; games(sel); };
 }
@@ -42,9 +42,9 @@ document.getElementById("gf").onclick = e => { const b = e.target.closest("butto
 async function standings() {
 const st = await get("standings.json");
 setTitle("Standings");
-app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Standings</h1><p class="sub" style="margin-top:8px">${h(st.season)} regular season, with playoff chances from 4,000 simulations of the rest of the schedule.</p></div></section>
-<div class="wrap">${demoBanner()}${["East", "West"].map(cf => `<section class="section" style="margin-top:0;margin-bottom:34px"><h2>${cf}ern Conference</h2>${standingsTable(st[cf])}</section>`).join("")}
-<div class="legend"><span><i style="background:var(--pos)"></i>Playoff spots (1-6)</span><span><i style="background:var(--body)"></i>Play-in (7-10)</span></div>
+app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Standings</h1><p class="mt8 sub">${h(st.season)} regular season, with playoff chances from 4,000 simulations of the rest of the schedule.</p></div></section>
+<div class="wrap">${demoBanner()}${["East", "West"].map(cf => `<section class="mt0 mb32 section"><h2>${cf}ern Conference</h2>${standingsTable(st[cf])}</section>`).join("")}
+<div class="legend"><span><i class="bg-up"></i>Playoff spots (1-6)</span><span><i class="bg-body"></i>Play-in (7-10)</span></div>
 <p class="note small">Net: points better than an average team per game. Conf.: last five games against what the ratings expected.</p></div>`;
 }
 /* ---------------------------------------------------------------- teams */
@@ -53,13 +53,13 @@ const list = await get("teams.json");
 setTitle("Teams");
 const conf = cf => list.filter(t => t.conf === cf).sort((a, b) => a.name.localeCompare(b.name));
 app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Teams</h1></div></section><div class="wrap">${demoBanner()}
-${["East", "West"].map(cf => `<section style="margin-bottom:30px"><h2>${cf}</h2><ul class="teamgrid">${conf(cf).map(t => `<li><a href="#/team/${t.abbr}" style="--tc:${readable(t.color)}">${disc(t.abbr, "sm")}${h(t.name)}<span class="sub">${h(t.record)}</span></a></li>`).join("")}</ul></section>`).join("")}</div>`;
+${["East", "West"].map(cf => `<section class="mb32"><h2>${cf}</h2><ul class="teamgrid">${conf(cf).map(t => `<li><a href="#/team/${t.abbr}" data-s="--tc:${readable(t.color)}">${disc(t.abbr, "sm")}${h(t.name)}<span class="sub">${h(t.record)}</span></a></li>`).join("")}</ul></section>`).join("")}</div>`;
 }
 function respRow(label, p, help) {
 if (!p || !p.n) return `<li><span>${label}<br><small>${help}</small></span><span class="sub">no games</span><span></span></li>`;
 const v = p.vs_exp, w = Math.min(50, Math.abs(v) / 8 * 50);
 const bar = v >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 - w}%;width:${w}%;background:var(--neg)`;
-return `<li><span>${label}<br><small>${help} · ${p.n} game${p.n > 1 ? "s" : ""}${p.n < 15 ? " (small sample)" : ""}</small></span><span class="track"><span style="${bar}"></span></span><span class="v ${effCls(v)}">${sgn(v)}</span></li>`;
+return `<li><span>${label}<br><small>${help} · ${p.n} game${p.n > 1 ? "s" : ""}${p.n < 15 ? " (small sample)" : ""}</small></span><span class="track"><span data-s="${bar}"></span></span><span class="v ${effCls(v)}">${sgn(v)}</span></li>`;
 }
 async function team(ab) {
 const t = await get(`team/${ab}.json`);
@@ -69,8 +69,8 @@ const form = t.form.map(r => `<i class="${r.win ? "W" : "L"}" title="${r.home ? 
 const m = t.mind;
 const inj = t.injuries.length ? `<ul class="spots">${t.injuries.map(i => `<li><div class="sh"><b>${h(i.name)}</b><span class="pill ${i.weight >= 1 ? "weak" : "none"}">${h(i.status)}</span></div>${i.detail ? `<p>${h(i.detail)}</p>` : ""}</li>`).join("")}</ul>` : `<p class="sub">Nobody listed.</p>`;
 const roster = t.roster.length ? `<div class="tscroll"><table><tr><th>Player</th><th class="n">GP</th><th class="n">Min</th><th class="n">Pts</th><th class="n">Reb</th><th class="n">Ast</th><th>Share of production</th></tr>
-${t.roster.map(p => `<tr><td>${h(p.name)}</td><td class="n">${p.gp}</td><td class="n">${fx(p.mpg)}</td><td class="n">${fx(p.ppg)}</td><td class="n">${fx(p.rpg)}</td><td class="n">${fx(p.apg)}</td><td>${p.share ? `<span class="share"><span style="width:${Math.min(100, p.share * 300)}%"></span></span>${pct(p.share)}` : `<span class="sub">not a current regular</span>`}</td></tr>`).join("")}</table></div>` : `<p class="sub">No box scores yet.</p>`;
-app.innerHTML = `<section class="thero" style="--tc:${col}"><div class="wrap">${disc(t.abbr, "lg")}
+${t.roster.map(p => `<tr><td>${h(p.name)}</td><td class="n">${p.gp}</td><td class="n">${fx(p.mpg)}</td><td class="n">${fx(p.ppg)}</td><td class="n">${fx(p.rpg)}</td><td class="n">${fx(p.apg)}</td><td>${p.share ? `<span class="share"><span data-s="width:${Math.min(100, p.share * 300)}%"></span></span>${pct(p.share)}` : `<span class="sub">not a current regular</span>`}</td></tr>`).join("")}</table></div>` : `<p class="sub">No box scores yet.</p>`;
+app.innerHTML = `<section class="thero" data-s="--tc:${col}"><div class="wrap">${disc(t.abbr, "lg")}
 <div><h1>${h(t.name)}</h1><p class="meta">${h(t.conf)}ern Conference · ${h(t.div)}</p>
 <div class="facts"><div><b>${h(t.record)}</b>record</div><div><b>${t.seed ?? "–"}</b>seed</div><div><b>${sgn(t.net)}</b>net rating (#${t.net_rank})</div>
 <div><b>#${t.off_rank}</b>offence</div><div><b>#${t.def_rank}</b>defence</div><div><b>${t.streak ? (t.streak > 0 ? "W" : "L") + Math.abs(t.streak) : "–"}</b>streak</div></div></div></div></section>
@@ -82,7 +82,7 @@ ${respRow("On a back-to-back", m.b2b, "second night")}${respRow("Revenge games",
 <p class="sub small mt">Close games (5 points or fewer): <b>${m.close.w}-${m.close.n - m.close.w}</b></p></div>
 <div class="panel"><h3>Form</h3><p class="sub small">Last ${t.form.length} games, newest right. Confidence: ${sgn(t.confidence)} points a game versus expectation over the last five.</p>
 <div class="form">${form}</div>
-<ul class="spots" style="margin-top:12px">${t.form.slice(-5).reverse().map(r => `<li><div class="sh"><span>${r.home ? "vs" : "at"} ${h(T(r.opp).short)} · ${day(r.day)}</span><span class="eff ${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${sgn(r.margin, 0)}</span></div>${r.vs_exp != null ? `<p>${sgn(r.vs_exp)} versus expected margin</p>` : ""}</li>`).join("")}</ul></div>
+<ul class="mt12 spots">${t.form.slice(-5).reverse().map(r => `<li><div class="sh"><span>${r.home ? "vs" : "at"} ${h(T(r.opp).short)} · ${day(r.day)}</span><span class="eff ${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${sgn(r.margin, 0)}</span></div>${r.vs_exp != null ? `<p>${sgn(r.vs_exp)} versus expected margin</p>` : ""}</li>`).join("")}</ul></div>
 </section>
 ${t.upcoming.length ? `<section class="section"><h2>Next games</h2><div class="cards">${t.upcoming.map(fcard).join("")}</div></section>` : ""}
 ${t.results.length ? `<section class="section"><h2>Recent results</h2><div class="cards">${t.results.map(fcard).join("")}</div></section>` : ""}
@@ -95,7 +95,7 @@ ${rotChart(t)}
 function rotChart(t) {
 const r = t.rot; if (!r || !(r.players || []).length || !r.grid) return "";
 const col = readable(t.color);
-return `<section class="section"><h2>Who plays when <span class="sub">last ${r.games} games</span></h2><div class="rot"><div class="rot-in">${r.players.map((p, i) => `<div class="rot-r"><span class="rot-n">${h(p.name)} <b class="num">${fx(p.min, 0)}</b></span><span class="rot-g">${(r.grid[i] || []).map((v, k) => `<i style="background:${col};opacity:${(0.06 + 0.94 * Math.max(0, Math.min(1, v))).toFixed(2)}"${k && k % 12 === 0 ? ' class="q"' : ""}></i>`).join("")}</span></div>`).join("")}</div></div><p class="sub small">Each cell is one minute of the game; darker means he is on the floor more often. Lines mark the quarters.</p></section>`;
+return `<section class="section"><h2>Who plays when <span class="sub">last ${r.games} games</span></h2><div class="rot"><div class="rot-in">${r.players.map((p, i) => `<div class="rot-r"><span class="rot-n">${h(p.name)} <b class="num">${fx(p.min, 0)}</b></span><span class="rot-g">${(r.grid[i] || []).map((v, k) => `<i data-s="background:${col};opacity:${(0.06 + 0.94 * Math.max(0, Math.min(1, v))).toFixed(2)}"${k && k % 12 === 0 ? ' class="q"' : ""}></i>`).join("")}</span></div>`).join("")}</div></div><p class="sub small">Each cell is one minute of the game; darker means he is on the floor more often. Lines mark the quarters.</p></section>`;
 }
 function teamPlayers(t) {
 const ps = (t.players || []).filter(p => p.gp > 0);
@@ -161,13 +161,13 @@ return `<ul class="build">${rows.map(([lab, col, v]) => {
 const w = Math.min(50, Math.abs(v || 0) / scale * 50);
 const st = v >= 0 ? `left:50%;width:${w}%` : `left:${50 - w}%;width:${w}%`;
 const txt = Math.abs(v || 0) < 0.05 ? "even" : `${v > 0 ? H : A} ${sgn(Math.abs(v))}`;
-return `<li><span class="lab"><i style="background:${col}"></i>${lab}</span><span class="track"><span style="${st};background:${col}"></span></span><span class="v">${txt}</span></li>`;
+return `<li><span class="lab"><i data-s="background:${col}"></i>${lab}</span><span class="track"><span data-s="${st};background:${col}"></span></span><span class="v">${txt}</span></li>`;
 }).join("")}</ul><div class="ends"><span>← ${h(A)}</span><span>${h(H)} →</span></div>`;
 }
 function linesList(lines, actual, label) {
 return `<ul class="lines">${lines.map(l => {
 const cls = actual == null ? "" : ((actual > l.line) === (l.over >= 0.5) ? "hit" : "miss");
-return `<li class="${cls}"><span>${label} ${l.line}</span><span class="bar"><span style="width:${l.over * 100}%"></span></span><span class="pct">${pct(l.over)}</span></li>`;
+return `<li class="${cls}"><span>${label} ${l.line}</span><span class="bar"><span data-s="width:${l.over * 100}%"></span></span><span class="pct">${pct(l.over)}</span></li>`;
 }).join("")}</ul>`;
 }
 function nbAtLeast(k, m, d) {
@@ -214,7 +214,7 @@ const a = LIVEWP[g.id] || []; if (!a.length) return "";
 const W = 520, H = 120, mx = Math.max(2880, a[a.length - 1][0]), X = t => 8 + t / mx * (W - 16), Y = p => 8 + (1 - p) * (H - 16), last = a[a.length - 1][1];
 const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5;
 const pts = a.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
-return `<div class="wp"><div class="wp-n"><span class="num wp-big" style="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span></div>
+return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span></div>
 <svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg><p class="sub small">Score, time left and our pre-game margin. Checked on every 2025-26 game: each 10-point band of this chance came true within 3 points.</p></div>`;
 }
 function livePanel(g, lg) {
@@ -267,12 +267,12 @@ const t = g[side];
 return `<div class="mindcol"><h3>${disc(ab, "sm")}${h(T(ab).short)}</h3>
 <div class="gauge">${gaugeSvg(g.gauge[side])}</div>
 <div class="minifacts"><span><b>${t.streak ? (t.streak > 0 ? "W" : "L") + Math.abs(t.streak) : "–"}</b>streak</span><span><b class="${effCls(t.confidence)}">${sgn(t.confidence)}</b>last 5 vs expected</span>${t.series ? `<span><b>${h(t.series)}</b>series</span>` : ""}</div>
-${t.form && t.form.length ? `<div class="form sm" style="margin-bottom:8px">${t.form.map(f => `<i class="${f[0]}" title="${f[0]} ${sgn(f[1], 0)} v ${h(f[2])}">${f[0]}</i>`).join("")}</div>` : ""}
+${t.form && t.form.length ? `<div class="mb8 form sm">${t.form.map(f => `<i class="${f[0]}" title="${f[0]} ${sgn(f[1], 0)} v ${h(f[2])}">${f[0]}</i>`).join("")}</div>` : ""}
 ${spotList(sides[side].mind, "mind", T(ab).short)}</div>`;
 };
 const bodyCol = (side, ab) => {
 const t = g[side];
-const inj = (t.injuries || []).length ? `<div class="hist" style="margin-top:8px">Injury list: ${t.injuries.map(i => `${h(i.name)} (${h(i.status)})`).join(", ")}</div>` : "";
+const inj = (t.injuries || []).length ? `<div class="mt8 hist">Injury list: ${t.injuries.map(i => `${h(i.name)} (${h(i.status)})`).join(", ")}</div>` : "";
 return `<div><h3>${disc(ab, "sm")} ${h(T(ab).short)}</h3>
 <div class="minifacts"><span><b>${t.b2b ? "0" : Math.min(t.rest, 9)}</b>days rest</span><span><b>${(t.km || 0).toLocaleString("en-GB")}</b>km travelled</span><span><b>${pct(t.missing)}</b>production missing</span></div>
 ${spotList(sides[side].physical, "body", T(ab).short)}${inj}</div>`;
@@ -284,7 +284,7 @@ ${linesList(o.lines, act, "Over")}<p class="sub small mt">Base ratings only.</p>
 }).join("");
 const box = res && res.box && res.box.home.fgm != null ? (() => {
 const b = res.box, rows = [["FG%", b.away.fgm / b.away.fga * 100, b.home.fgm / b.home.fga * 100, 1], ["3PT made", b.away.tpm, b.home.tpm, 0], ["Rebounds", b.away.reb, b.home.reb, 0], ["Assists", b.away.ast, b.home.ast, 0], ["Turnovers", b.away.tov, b.home.tov, 0], ["Free throws", b.away.ftm, b.home.ftm, 0]];
-return `<ul class="cmp">${rows.map(([l, va, vh, d]) => `<li><span class="lab">${l}</span><span class="v">${fx(va, d)}</span><span class="b"><span style="flex:${va};background:${ac}"></span><span style="flex:${vh};background:${hc}"></span></span><span class="v r">${fx(vh, d)}</span></li>`).join("")}</ul>`;
+return `<ul class="cmp">${rows.map(([l, va, vh, d]) => `<li><span class="lab">${l}</span><span class="v">${fx(va, d)}</span><span class="b"><span data-s="flex:${va};background:${ac}"></span><span data-s="flex:${vh};background:${hc}"></span></span><span class="v r">${fx(vh, d)}</span></li>`).join("")}</ul>`;
 })() : "";
 const tops = res && res.top ? `<div class="grid2">${[["away", A], ["home", H]].map(([s, ab]) => `<div class="panel"><h3>${disc(ab, "xs")} ${h(T(ab).short)} top scorers</h3><ul class="spots">${res.top[s].map(p => `<li><div class="sh"><span>${h(p.name)}</span><span class="num">${p.pts} pts · ${p.reb} reb · ${p.ast} ast</span></div></li>`).join("")}</ul></div>`).join("")}</div>` : "";
 const news = g.kind === "estimate" && !g.news ? `<p class="note">Team news is only read for games in the next three days; availability here assumes full squads.</p>` : "";
@@ -317,8 +317,8 @@ ${storyTxt ? `<p class="tsub">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.sl
 <div role="tabpanel" id="p-ov" aria-labelledby="t-ov" class="tgrid">${scored}
 <div class="tgrid tg2e"><section class="panel2"><h2 class="h2t">Score estimate</h2><div class="teampts"><div>${disc(A, "sm")}<b>${fx(e.away_pts, 0)}</b></div><div>${disc(H, "sm")}<b>${fx(e.home_pts, 0)}</b></div></div>
 ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_margin)} points is one standard deviation).</p>
-<div class="stat-row" style="margin-top:12px"><span class="sub">Total points</span><span class="stat-big">${fx(e.total, 0)}</span><span class="range" title="The middle 80% of simulated games land in this span.">likely ${fx(e.total - 1.28 * e.sd_total, 0)}–${fx(e.total + 1.28 * e.sd_total, 0)}</span>${at != null ? `<span class="actual">actual ${at}</span>` : ""}</div>
-<details class="more mlines"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span style="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
+<div class="mt12 stat-row"><span class="sub">Total points</span><span class="stat-big">${fx(e.total, 0)}</span><span class="range" title="The middle 80% of simulated games land in this span.">likely ${fx(e.total - 1.28 * e.sd_total, 0)}–${fx(e.total + 1.28 * e.sd_total, 0)}</span>${at != null ? `<span class="actual">actual ${at}</span>` : ""}</div>
+<details class="more mlines"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span data-s="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
 <p class="sub small mt">Base ${fx(e.base.total, 0)} · rest, travel and injuries ${sgn(e.physical.total)} · mood and motivation ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></details></section>
 <section class="panel2"><h2 class="h2t">Why</h2><ul class="why">${g.reasoning.map(r => `<li>${h(r.replace(/, in a game of about \d+ points\./, ", before tonight's adjustments."))}</li>`).join("")}</ul></section></div>
 ${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
@@ -365,7 +365,7 @@ S.ot >= 0.04 ? `overtime in about ${Math.round(S.ot * 100)} of every 100` : "",
 ].filter(Boolean).join("; ") + ".";
 const ed = S.margin_hist.edges, ps = S.margin_hist.p, mx = Math.max(...ps);
 const lab = i => i === 0 ? `${T(A).abbr} 30+` : i === ps.length - 1 ? `${T(H).abbr} 30+` : (() => { const lo = ed[i - 1], hi = ed[i]; return hi <= 0 ? `${T(A).abbr} ${-hi}–${-lo}` : `${T(H).abbr} ${lo}–${hi}`; })();
-const bars = ps.map((p, i) => { const homeSide = i > 0 && ed[i - 1] >= 0; return `<div class="sb" title="${h(lab(i))}: ${pct(p)}"><span style="height:${(p / mx) * 100}%;background:${teamInk(homeSide ? H : A)}"></span><em>${i % 2 ? "" : h(lab(i).replace(/^\S+ /, ""))}</em></div>`; }).join("");
+const bars = ps.map((p, i) => { const homeSide = i > 0 && ed[i - 1] >= 0; return `<div class="sb" title="${h(lab(i))}: ${pct(p)}"><span data-s="height:${(p / mx) * 100}%;background:${teamInk(homeSide ? H : A)}"></span><em>${i % 2 ? "" : h(lab(i).replace(/^\S+ /, ""))}</em></div>`; }).join("");
 const nameOf = {};
 for (const side of ["home", "away"]) for (const x of (g.players || {})[side] || []) nameOf[x.id] = { name: x.name, side };
 const rows = side => Object.entries(S.players).filter(([id]) => (nameOf[id] || {}).side === side)
@@ -429,7 +429,7 @@ ${ord.map((p, i) => p.out ? `<tr class="out"><td class="nm">${plink(p.id, p.name
 : `<tr${pp(p) < 0.5 ? ' class="unlikely"' : ""}><td class="nm">${shot(p.id)}${plink(p.id, p.name)}<span class="sub">${h(p.pos || "")}</span>${pp(p) < 0.95 ? `<span class="ptag q">plays ${pct(pp(p))}</span>` : ""}${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}${p.lineup ? `<span class="ptag${p.lineup === "starting" ? "" : " q"}">${p.lineup === "starting" ? "Starting" : "Not starting"}</span>` : ""}${p.sit ? `<span class="ptag" title="Before any news: how often a key player in this spot sits (measured). Used in the team-strength estimate until the injury report is in.">Sits ${Math.round(p.sit * 100)}% in this spot</span>` : ""}${(p.spots || []).filter(x => ["former_team", "returning", "contract_year", "without", "vs_opp"].includes(x.key) || (x.key === "hot")).map(x => `<span class="ptag" title="${h(x.text)}">${h(x.label)}</span>`).join("")}</td>
 <td class="n">${fx(p.min, 0)}</td><td class="n hl">${fx(p.pts)}${rg(p, "pts")}</td><td class="n">${fx(p.reb)}${rg(p, "reb")}</td><td class="n">${fx(p.ast)}${rg(p, "ast")}</td><td class="n">${fx(p.tpm)}</td><td class="n">${fx(p.stl)}</td><td class="n">${fx(p.blk)}</td><td class="n">${fx(p.pra)}</td></tr>`).join("")}
 <tr class="ttot"><td class="nm">Team, expected<span class="sub">weighted by chance of playing</span></td><td class="n">${fx(ex("min"), 0)}</td><td class="n hl">${fx(ex("pts"))}</td><td class="n">${fx(ex("reb"))}</td><td class="n">${fx(ex("ast"))}</td><td class="n">${fx(ex("tpm"))}</td><td class="n">${fx(ex("stl"))}</td><td class="n">${fx(ex("blk"))}</td><td class="n">${fx(ex("pra"))}</td></tr></table></div>
-<details class="more"><summary>Over/under chances for every player</summary>${rows.filter(p => !p.out && p.lines).map(p => `<h3 style="margin-top:12px">${h(p.name)}</h3>${linesBlock(p.lines)}`).join("")}</details>`;
+<details class="more"><summary>Over/under chances for every player</summary>${rows.filter(p => !p.out && p.lines).map(p => `<h3 class="mt12">${h(p.name)}</h3>${linesBlock(p.lines)}`).join("")}</details>`;
 };
 return `<section class="section"><h2>Player projections <span class="sub">each line assumes the player plays · ${g.kind === "estimate" ? "updated until tip-off" : "as frozen"}</span></h2><div class="grid2"><div>${tbl("away", A)}</div><div>${tbl("home", H)}</div></div></section>`;
 }
@@ -471,13 +471,13 @@ const mx = Math.max(...vals), mn = Math.min(...vals);
 return `<div class="duel">${rows.filter(r => r[1] && r[1][key] != null).map(([lab, o, col]) => {
 const v = o[key];
 const w = mx === mn ? 80 : 30 + 70 * (lowerBetter ? (mx - v) / (mx - mn) : (v - mn) / (mx - mn));
-return `<div class="row"><span>${lab}</span><span class="bar" style="width:${w}%;background:${col}"></span><span class="d">${key === "hit" ? pct(v) : fx(v, d)}</span></div>`;
+return `<div class="row"><span>${lab}</span><span class="bar" data-s="width:${w}%;background:${col}"></span><span class="d">${key === "hit" ? pct(v) : fx(v, d)}</span></div>`;
 }).join("")}</div>`;
 }
 function factorTable(f, target) {
 const rows = f.filter(r => r.target === target);
 return `<div class="tscroll"><table><tr><th>Factor</th><th>Per unit</th><th class="n">Points</th><th class="n">±</th><th class="n">Games</th><th>Evidence</th></tr>
-${rows.map(r => `<tr><td><span class="mk" style="background:${r.layer === "mind" ? "var(--mind)" : "var(--body)"}"></span>${h(r.label)}</td><td class="sub small">${h(r.means)}</td><td class="n ${effCls(r.pts)}">${sgn(r.pts, 2)}</td><td class="n">${r.se == null ? "–" : fx(r.se, 2)}</td><td class="n">${r.n.toLocaleString("en-GB")}</td><td>${ev(r.evidence)}</td></tr>`).join("")}</table></div>`;
+${rows.map(r => `<tr><td><span class="mk" data-s="background:${r.layer === "mind" ? "var(--mind)" : "var(--body)"}"></span>${h(r.label)}</td><td class="sub small">${h(r.means)}</td><td class="n ${effCls(r.pts)}">${sgn(r.pts, 2)}</td><td class="n">${r.se == null ? "–" : fx(r.se, 2)}</td><td class="n">${r.n.toLocaleString("en-GB")}</td><td>${ev(r.evidence)}</td></tr>`).join("")}</table></div>`;
 }
 /* our player projections against Pinnacle's closing player lines, scored every night (pipeline/vsmarket.py) */
 function vsMarketHtml(v) {
@@ -486,9 +486,9 @@ const wr = v.lean ? v.lean_wins / v.lean : 0, prog = Math.min(1, v.games / v.tar
 const name = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes", pra: "Pts+reb+ast" };
 return `<section class="section" id="vs-market"><h2>Player projections vs Pinnacle <span class="sub">the sharpest bookmaker, scored every night</span></h2>
 <div class="rs-sum">
-<div class="tile"><p class="k">Average miss on the stat</p><p class="v num">${fx(v.mae_ours, 2)} <span class="sub" style="font-size:16px">vs ${fx(v.mae_line, 2)}</span></p><p class="sub small">ours vs Pinnacle's line, lower is better</p></div>
+<div class="tile"><p class="k">Average miss on the stat</p><p class="v num">${fx(v.mae_ours, 2)} <span class="fs16 sub">vs ${fx(v.mae_line, 2)}</span></p><p class="sub small">ours vs Pinnacle's line, lower is better</p></div>
 <div class="tile"><p class="k">When we disagree with the line</p><p class="v num ${good ? "up" : ""}">${pct(wr)}</p><p class="sub small">our side won ${v.lean_wins} of ${v.lean}; about ${pct(v.break_even)} breaks even</p></div>
-<div class="tile"><p class="k">Evidence so far</p><p class="v num">${v.games} <span class="sub" style="font-size:16px">of ${v.target_games} games</span></p><span class="vm-bar"><span style="width:${Math.round(prog * 100)}%"></span></span><p class="sub small">since ${h(longDay(v.since))}</p></div>
+<div class="tile"><p class="k">Evidence so far</p><p class="v num">${v.games} <span class="fs16 sub">of ${v.target_games} games</span></p><span class="vm-bar"><span data-s="width:${Math.round(prog * 100)}%"></span></span><p class="sub small">since ${h(longDay(v.since))}</p></div>
 </div>
 <div class="tscroll"><table><tr><th>Stat</th><th class="n">Lines</th><th class="n">Our miss</th><th class="n">Pinnacle's miss</th><th class="n">Our side won</th></tr>
 ${Object.entries(v.by_stat).map(([k, r]) => `<tr><td>${name[k] || h(k)}</td><td class="n">${r.n}</td><td class="n ${r.mae_ours < r.mae_line ? "up" : ""}">${fx(r.mae_ours, 2)}</td><td class="n">${fx(r.mae_line, 2)}</td><td class="n">${r.lean ? pct(r.lean_wins / r.lean) : "–"}</td></tr>`).join("")}</table></div>
@@ -512,37 +512,37 @@ const rowsFor = o => o ? [["Full model", o.full || o, "var(--ball)"], ["Without 
 const liveO = a.live ? { full: { brier: a.live.brier, hit: a.live.hit, mae_margin: a.live.mae_m, mae_total: a.live.mae_t }, no_mind: { brier: a.live.brier_nomind, mae_margin: a.live.mae_m_nomind }, plain_average: { brier: a.live.brier_base, mae_margin: a.live.mae_m_base, mae_total: a.live.mae_t_base } } : null;
 const chkO = a.checks ? { full: { brier: a.checks.brier, hit: a.checks.hit, mae_margin: a.checks.mae_m, mae_total: a.checks.mae_t }, no_mind: { brier: a.checks.brier_nomind, mae_margin: a.checks.mae_m_nomind }, plain_average: { brier: a.checks.brier_base, mae_margin: a.checks.mae_m_base, mae_total: a.checks.mae_t_base } } : null;
 const block = (title, o, n, note, cal) => o ? `<section class="section"><h2>${title} <span class="sub">${n} games</span></h2>${note ? `<p class="sub">${note}</p>` : ""}
-<div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small mt">Winners called (share of games where the favourite won)</p>${o.full && o.full.hit != null ? `<div class="duel"><div class="row"><span>Full model</span><span class="bar" style="width:${Math.round(o.full.hit*100)}%;background:var(--ball)"></span><span class="d">${n ? Math.round(o.full.hit * n) + "/" + n + " · " : ""}${pct(o.full.hit)}</span></div></div>` : ""}${o.full && o.no_mind && o.full.brier != null && o.no_mind.brier != null && Math.abs(o.full.brier - o.no_mind.brier) < 0.0015 ? `<p class="sub small mt">Without the mood-and-motivation layer the score is about the same (${fx(o.no_mind.brier, 4)} vs ${fx(o.full.brier, 4)}): that layer has not proven itself yet.</p>` : ""}</div>
+<div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Brier score, lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small mt">Winners called (share of games where the favourite won)</p>${o.full && o.full.hit != null ? `<div class="duel"><div class="row"><span>Full model</span><span class="bar" data-s="width:${Math.round(o.full.hit*100)}%;background:var(--ball)"></span><span class="d">${n ? Math.round(o.full.hit * n) + "/" + n + " · " : ""}${pct(o.full.hit)}</span></div></div>` : ""}${o.full && o.no_mind && o.full.brier != null && o.no_mind.brier != null && Math.abs(o.full.brier - o.no_mind.brier) < 0.0015 ? `<p class="sub small mt">Without the mood-and-motivation layer the score is about the same (${fx(o.no_mind.brier, 4)} vs ${fx(o.full.brier, 4)}): that layer has not proven itself yet.</p>` : ""}</div>
 <div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small mt">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
 ${cal ? `<div class="panel"><h3>Calibration</h3><p class="sub small">When the favourite was given X%, how often did it win? Dots on the line = honest chances.</p>${calibSvg(cal)}</div>` : ""}</div></section>` : "";
 let wk7 = "";
 { const rc = a.recent || [], last = rc.reduce((m, r) => r.day > m ? r.day : m, "");
 const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length, miss = w.reduce((s_, r) => s_ + Math.abs(r.margin - (r.home_pts - r.away_pts)), 0) / w.length;
-wk7 = `<section class="rec-tiles" style="margin-top:10px"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
-app.innerHTML = `<div class="wrap tn" style="padding-bottom:0"><section class="tn-hero" style="padding-bottom:28px"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
-${a.live && a.live.brier != null && a.live.brier_base != null ? `<p class="sublede" style="color:var(--text)"><b>How big is the edge?</b> Our win chances ${a.live.brier < a.live.brier_base ? "beat" : "do not beat"} plain season averages${a.live.brier < a.live.brier_base ? ", but only slightly" : ""}: Brier ${fx(a.live.brier, 3)} vs ${fx(a.live.brier_base, 3)} (lower is better).</p>` : ""}
-${a.live && a.live.n ? (() => { const c = a.checks && a.checks.calibration ? a.checks.calibration.filter(x => x.n >= 10) : [], n_ = c.reduce((s, x) => s + x.n, 0), sp = n_ ? c.reduce((s, x) => s + x.p * x.n, 0) / n_ : 0, sh = n_ ? c.reduce((s, x) => s + x.hit * x.n, 0) / n_ : 0; return `<p class="sublede" style="color:var(--text)">${Math.round(a.live.hit * a.live.n)} of ${a.live.n} winners called (${pct(a.live.hit)}).${n_ ? ` When we made a team the favourite at about ${pct(sp)}, they won ${pct(sh)}${sh > sp ? ": our chances were slightly cautious" : sh < sp - 0.01 ? ": our chances were slightly bold" : ": our chances matched"}.` : ""}</p>`; })() : ""}<p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
+wk7 = `<section class="mt12 rec-tiles"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
+app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
+${a.live && a.live.brier != null && a.live.brier_base != null ? `<p class="c-tx sublede"><b>How big is the edge?</b> Our win chances ${a.live.brier < a.live.brier_base ? "beat" : "do not beat"} plain season averages${a.live.brier < a.live.brier_base ? ", but only slightly" : ""}: Brier ${fx(a.live.brier, 3)} vs ${fx(a.live.brier_base, 3)} (lower is better).</p>` : ""}
+${a.live && a.live.n ? (() => { const c = a.checks && a.checks.calibration ? a.checks.calibration.filter(x => x.n >= 10) : [], n_ = c.reduce((s, x) => s + x.n, 0), sp = n_ ? c.reduce((s, x) => s + x.p * x.n, 0) / n_ : 0, sh = n_ ? c.reduce((s, x) => s + x.hit * x.n, 0) / n_ : 0; return `<p class="c-tx sublede">${Math.round(a.live.hit * a.live.n)} of ${a.live.n} winners called (${pct(a.live.hit)}).${n_ ? ` When we made a team the favourite at about ${pct(sp)}, they won ${pct(sh)}${sh > sp ? ": our chances were slightly cautious" : sh < sp - 0.01 ? ": our chances were slightly bold" : ": our chances matched"}.` : ""}</p>`; })() : ""}<p class="sublede">Four numbers first; the full detail is folded underneath. Every estimate is locked before the game and checked afterwards.</p></div></section>
 <section class="rec-tiles">
-<div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="v" style="font-size:30px;line-height:1.15">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
+<div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="fs30 v">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
 <div class="tile"><p class="k">Score estimates · average miss</p><p class="v num">${a.checks && a.checks.mae_m != null ? fx(a.checks.mae_m, 1) + " pts" : "–"}</p><p class="s">${a.checks && a.checks.mae_m_base != null ? `vs ${fx(a.checks.mae_m_base, 1)} for plain averages` : "margin of the final score"}</p></div>
 <div class="tile"><p class="k">Favourites: said vs won</p><p class="v num">${a.checks && a.checks.calibration ? (() => { const c = a.checks.calibration.filter(x => x.n >= 10); const p_ = c.reduce((s_, x) => s_ + x.p * x.n, 0), h_ = c.reduce((s_, x) => s_ + x.hit * x.n, 0), n_ = c.reduce((s_, x) => s_ + x.n, 0); return n_ ? `${pct(p_ / n_)} → ${pct(h_ / n_)}` : "–"; })() : "–"}</p><p class="s">favourites' stated chance → how often they won</p></div>
 <div class="tile"><p class="k">Player points miss</p><p class="v num">${a.players && a.players.track ? fx(a.players.track.mae_pts, 2) : "–"}</p><p class="s">${a.players && a.players.track ? `vs ${fx(a.players.track.mae_pts_base, 2)} for season averages` : ""}</p></div>
 </section>${wk7}</div>
 <div class="wrap">${demoBanner()}
-<div style="margin-bottom:14px">
+<div class="mb12">
 ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estimates frozen at tip-off with only what was known before the game, never changed afterwards.${a.live.n < 150 ? ` With only ${a.live.n} games, luck dominates: any method, even plain averages, can look better or worse than it really is. Judge it after a few hundred games.` : ""}`, a.live.calibration) : `<section><h2>Live record: the number that counts</h2><p class="note">No frozen estimates have been scored yet. The record starts with the first games after the site went live (9 November 2026); nothing is ever added afterwards. Everything below is research: made after the fact and, for the player-based checks, knowing who actually played, so it runs a little better than live estimates can.</p></section>`}
 </div>
-<details class="howto" style="margin-bottom:14px"><summary>Does mood and motivation help?</summary>
+<details class="mb12 howto"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>
 <p class="sub">Player projections blend our model with the bookmakers' consensus line before tip-off (points 25% ours, rebounds and assists 50%); threes are ours alone. Win chances, margins and totals blend our model (40%) with Pinnacle's price. Every comparison below scores our model alone, before any blend.</p>
 ${(t => t ? `<p>Top 3 tonight: over ${t.pts.n} nights, the night's leader was in our list for ${T3.map(([k, l]) => `${l.toLowerCase()} ${t[k].hits} times (our chances said ${fx(t[k].said, 1)})`).join(", ")}.</p>` : "")(a.top3)}
 ${(g => g ? `<p>Against Pinnacle's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
-<details class="howto" style="margin-bottom:14px"><summary>Player projections against Pinnacle, scored every night</summary>
+<details class="mb12 howto"><summary>Player projections against Pinnacle, scored every night</summary>
 ${vsMarketHtml(a.vs_market)}
 </details>
-${(b => b ? (mo => `<details class="howto" style="margin-bottom:14px"><summary>Our over/under chances against every bookmaker</summary>
+${(b => b ? (mo => `<details class="mb12 howto"><summary>Our over/under chances against every bookmaker</summary>
 <p class="sub small">Each book's last line before tip-off, this season, players who played. Log loss scores a chance (lower is better; 0.693 is a coin flip). The book's chance has its margin removed. "Ours" is the chance we publish (since 4 December our projection is blended with the bookmakers' consensus line; the model alone is shown once they differ). Our chances do not beat any bookmaker yet; we publish this so you can see by how much.</p>
 ${(() => { const mx = Math.max(0.005, ...b.map(r => r.ours - r.book_ll)); return `<div class="gapc" role="img" aria-label="How far our chances trail each bookmaker in log loss">${b.map(r => { const gp = r.ours - r.book_ll; return `<div class="gapr"><span>${h(r.name)}</span><svg class="gapb" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="10" class="bg"/><rect width="${Math.round(Math.min(Math.abs(gp) / mx, 1) * 100)}" height="10" class="${gp > 0 ? "d" : "u"}"/></svg><b class="num">${gp > 0 ? "+" : ""}${fx(gp, 3)}</b></div>`; }).join("")}<p class="tsub">Bars: our log loss minus the book's (longer red bar = further behind). Table below.</p></div>`; })()}<div class="tscroll"><table><tr><th>Bookmaker</th><th class="n">Lines</th><th class="n">Ours</th>${mo ? `<th class="n">Model alone</th>` : ""}<th class="n">Book</th><th class="n">Ours closer</th></tr>${b.map(r => `<tr><td>${h(r.name)}</td><td class="n">${r.n.toLocaleString("en-GB")}</td><td class="n">${fx(r.ours, 3)}</td>${mo ? `<td class="n">${r.model != null ? fx(r.model, 3) : "–"}</td>` : ""}<td class="n">${fx(r.book_ll, 3)}</td><td class="n">${pct(r.closer)}</td></tr>`).join("")}</table></div></details>`)(b.some(r => r.model != null && Math.abs(r.model - r.ours) >= 0.0005)) : "")(a.vs_books)}
 <section class="section"><details class="howto"><summary>Research details: how each part of the model is tested</summary>
@@ -551,7 +551,7 @@ ${a.checks ? block("This season's model checks", chkO, a.checks.n, "Research vie
 ${bt && bt.test ? block(`Backtest: ${bt.test_season - 1}-${String(bt.test_season).slice(2)} season`, bt.test, bt.test.n, `Settings tuned on ${bt.tune_season - 1}-${String(bt.tune_season).slice(2)}, tested once on the next season, walk-forward by week. Half-life ${bt.tuned.half_life} days, last-season weight ${bt.tuned.carry}.`) : ""}
 <section class="section"><h2>What each factor is worth <span class="sub">measured on ${a.effects_games.toLocaleString("en-GB")} games</span></h2>
 <p class="sub">Points on the margin for the team in that spot, from one penalised regression of what the base ratings missed on all factors together. ± is the standard error.</p>
-${factorTable(a.factors, "margin")}<h3 style="margin-top:22px">Effects on total points</h3>${factorTable(a.factors, "total")}</section>
+${factorTable(a.factors, "margin")}<h3 class="mt24">Effects on total points</h3>${factorTable(a.factors, "total")}</section>
 ${a.players ? `<section class="section"><h2>Player projections</h2>
 ${a.players.track ? `<p class="verdict"><b>This season's model checks:</b> projected points missed by <b>${fx(a.players.track.mae_pts, 2)}</b> on average across ${a.players.track.n.toLocaleString("en-GB")} player-games, versus <b>${fx(a.players.track.mae_pts_base, 2)}</b> for the player's season average so far.</p>` : ""}
 ${(() => {
@@ -560,19 +560,19 @@ const realHtml = r.n ? `<div class="adv"><div><b>${r.n.toLocaleString("en-GB")}<
 : `<p class="note">No real prop lines archived yet. With the odds key and ODDS_API_PROPS=1 the site records each game's opening and closing lines, and this test fills in by itself: model vs market chances (Brier score, lower is better), and the return and closing-line value of the bets the model would have made.</p>`;
 sizeBars(app);
 const pxHtml = Object.keys(px).length ? `<div class="tscroll"><table><tr><th>Stat</th><th class="n">Player-games</th><th class="n">Right side</th><th class="n">When 60%+ sure</th></tr>${Object.entries(px).map(([k, v]) => `<tr><td>${h({ pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes", pra: "Pts+Reb+Ast" }[k] || k)}</td><td class="n">${v.n.toLocaleString("en-GB")}</td><td class="n">${pct(v.hit)}</td><td class="n">${pct(v.strong_hit)} <span class="sub">(${v.strong_n})</span></td></tr>`).join("")}</table></div>` : "";
-return `<h3 style="margin-top:18px">Against real prop lines</h3>${realHtml}<h3 style="margin-top:18px">Against the season-average line (proxy, this season)</h3><p class="sub small">Books anchor main lines on the season average. When the projection disagreed with that line, how often was it on the right side? Break-even at standard prices is about 52.4%.</p>${pxHtml}`;
+return `<h3 class="mt16">Against real prop lines</h3>${realHtml}<h3 class="mt16">Against the season-average line (proxy, this season)</h3><p class="sub small">Books anchor main lines on the season average. When the projection disagreed with that line, how often was it on the right side? Break-even at standard prices is about 52.4%.</p>${pxHtml}`;
 })()}
 ${(() => {
 const ic = a.players.injury_status || {}, keys = Object.keys(ic);
 const lab = { "out": "Out", "ruled out (note)": "Ruled out in the report's note", "doubtful": "Doubtful", "questionable": "Questionable / game-time decision", "day-to-day": "Day-to-day (no more detail)", "probable": "Probable / expected to play" };
-return `<h3 style="margin-top:18px">Injury report check</h3><p class="sub small">Every run writes down each listed player's status before tip-off; after the game it checks whether he played. From 30 cases on, a status's measured rate replaces the default guess in the projections and in the missing-players factor.</p>` + (keys.length
+return `<h3 class="mt16">Injury report check</h3><p class="sub small">Every run writes down each listed player's status before tip-off; after the game it checks whether he played. From 30 cases on, a status's measured rate replaces the default guess in the projections and in the missing-players factor.</p>` + (keys.length
 ? `<div class="tscroll"><table><tr><th>Status before tip-off</th><th class="n">Cases</th><th class="n">Played</th><th class="n">Minutes vs usual, when he played</th></tr>${keys.map(k => `<tr><td>${h(lab[k] || k)}</td><td class="n">${ic[k].n}</td><td class="n">${pct(ic[k].play)}</td><td class="n">${ic[k].min_ratio == null ? "–" : pct(ic[k].min_ratio)}</td></tr>`).join("")}</table></div>`
 : `<p class="note">The log started on 9 November 2026; the first numbers appear once those games are played.</p>`);
 })()}
-<p class="sub" style="margin-top:18px">What each player spot is worth, in % of the projection (minutes and points), measured on every stored player-game.</p>
+<p class="mt16 sub">What each player spot is worth, in % of the projection (minutes and points), measured on every stored player-game.</p>
 <div class="tscroll"><table><tr><th>Factor</th><th>Means</th><th class="n">Minutes</th><th class="n">Points</th><th class="n">Rebounds</th><th class="n">Assists</th><th>Evidence (points)</th></tr>
 ${[...new Set(a.players.factors.map(r => r.key))].map(k => { const f = st => a.players.factors.find(r => r.key === k && r.stat === st) || {}; const P = f("pts");
-return `<tr><td><span class="mk" style="background:${P.layer === "mind" ? "var(--mind)" : "var(--body)"}"></span>${h(P.label)}</td><td class="sub small">${h(P.means)}</td>${["min", "pts", "reb", "ast"].map(st => `<td class="n ${effCls(f(st).pct)}">${f(st).pct == null ? "–" : sgn(f(st).pct) + "%"}</td>`).join("")}<td>${ev(P.evidence || "none")} <span class="sub small">${(P.n || 0).toLocaleString("en-GB")} games${P.applied === false ? " · measured, not applied" : ""}</span></td></tr>`; }).join("")}</table></div><p class="sub small">Applied only where a test on later seasons improved the projections. "Teammates out" is now handled by the minutes model; "Home floor" made projections worse when applied.</p></section>` : ""}
+return `<tr><td><span class="mk" data-s="background:${P.layer === "mind" ? "var(--mind)" : "var(--body)"}"></span>${h(P.label)}</td><td class="sub small">${h(P.means)}</td>${["min", "pts", "reb", "ast"].map(st => `<td class="n ${effCls(f(st).pct)}">${f(st).pct == null ? "–" : sgn(f(st).pct) + "%"}</td>`).join("")}<td>${ev(P.evidence || "none")} <span class="sub small">${(P.n || 0).toLocaleString("en-GB")} games${P.applied === false ? " · measured, not applied" : ""}</span></td></tr>`; }).join("")}</table></div><p class="sub small">Applied only where a test on later seasons improved the projections. "Teammates out" is now handled by the minutes model; "Home floor" made projections worse when applied.</p></section>` : ""}
 ${a.recent && a.recent.length ? `<section class="section"><h2>Latest scored</h2><div class="tscroll"><table><tr><th>Day</th><th>Game</th><th class="n">Estimate</th><th class="n">Result</th></tr>${a.recent.map(r => `<tr><td>${day(r.day)}</td><td><a href="#/game/${r.id}">${h(T(r.away).short)} at ${h(T(r.home).short)}</a></td><td class="n">${h(T(r.margin >= 0 ? r.home : r.away).abbr)} by ${fx(Math.abs(r.margin))}</td><td class="n">${r.away_pts}–${r.home_pts}</td></tr>`).join("")}</table></div></section>` : ""}
 </details></section>
 </div>`;
@@ -598,7 +598,7 @@ const [a, rp] = await Promise.all([get("accuracy.json"), get("replay.json").catc
 setTitle("How it works");
 const tuned = META.tuned || {};
 const step = (n, k, title, text) => `<div class="hw-step"><div class="hw-n"><span>${n}</span>${ic(k, 20)}</div><h3>${title}</h3><p>${text}</p></div>`;
-const card = (k, color, title, line, more) => `<details class="hw-card" style="--c:${color}"><summary><span class="hw-ic">${ic(k)}</span><span><b>${title}</b><span class="hw-line">${line}</span></span><span class="hw-plus" aria-hidden="true">+</span></summary><div class="hw-more">${more}</div></details>`;
+const card = (k, color, title, line, more) => `<details class="hw-card" data-s="--c:${color}"><summary><span class="hw-ic">${ic(k)}</span><span><b>${title}</b><span class="hw-line">${line}</span></span><span class="hw-plus" aria-hidden="true">+</span></summary><div class="hw-more">${more}</div></details>`;
 const spot = (name, what) => `<div class="hw-spot"><b>${name}</b><span>${what}</span></div>`;
 const proof = (big, label, note) => `<div class="hw-proof"><p class="v">${big}</p><p class="k">${label}</p><p class="s">${note}</p></div>`;
 app.innerHTML = `<div class="wrap tn">${demoBanner()}
@@ -646,7 +646,7 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 <li><span class="dot"></span><b>Tip-off</b><span>Every estimate is frozen and can never be changed afterwards.</span></li>
 <li><span class="dot"></span><b>After the buzzer</b><span>Everything is scored: winners, scores and every player projection, in public on the Track record page.</span></li>
 </ol></section>
-<section class="tn-sec duo2" style="align-items:start">
+<section class="ai-s tn-sec duo2">
 <div><h2 class="h28">Keeping it honest</h2><ul class="hw-checks">
 <li>${ic("check", 18)}<span>Estimates are frozen at tip-off; the public history of the site proves each one existed before the game.</span></li>
 <li>${ic("check", 18)}<span>The model is always compared with plain averages and with itself without mood and motivation.</span></li>

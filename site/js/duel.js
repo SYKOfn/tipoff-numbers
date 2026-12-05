@@ -34,7 +34,7 @@ function bars(p, k) {
   const mx = Math.max(...g.map(r => Math.max(r[k], r.proj[k])), 1);
   const beat = g.filter(r => r[k] > r.proj[k]).length;
   const v = p.log.map(r => r[k]).filter(x => x != null), l5 = avg(v.slice(0, 5)), pr = avg(v.slice(5, 30));
-  return `<div class="pxb" role="img" aria-label="${ST[k]} in his last ${g.length} games against our projection">${g.map(r => `<div class="${r[k] > r.proj[k] ? "up" : "dn"}" style="height:${r[k] / mx * 100}%" title="${day(r.day)} vs ${h(lab3(r.opp))}: ${r[k]} (we said ${fx(r.proj[k])})"><span class="num">${r[k]}</span><i style="bottom:${r.proj[k] / mx * 120}px"></i></div>`).join("")}</div>
+  return `<div class="pxb" role="img" aria-label="${ST[k]} in his last ${g.length} games against our projection">${g.map(r => `<div class="${r[k] > r.proj[k] ? "up" : "dn"}" data-s="height:${r[k] / mx * 100}%" title="${day(r.day)} vs ${h(lab3(r.opp))}: ${r[k]} (we said ${fx(r.proj[k])})"><span class="num">${r[k]}</span><i data-s="bottom:${r.proj[k] / mx * 120}px"></i></div>`).join("")}</div>
 <p class="sub small">Oldest on the left. Line: our projection before the game. Green: he beat it (${beat} of ${g.length}).</p>
 ${l5 != null && pr != null && v.length > 6 ? `<p>${fx(l5)} ${ST[k].toLowerCase()} a game in his last 5, ${l5 >= pr ? "above" : "below"} the ${fx(pr)} of the ${Math.min(v.length - 5, 25)} before.</p>` : ""}`;
 }
