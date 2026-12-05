@@ -192,3 +192,14 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   so "soft books' mechanical alt lines" cannot be scored. At main lines (test half) ours 0.690 vs soft books 0.684,
   Pinnacle 0.687 vs ours 0.687.
 - Needs alternate-line markets (The Odds API player_*_alternate, extra credits under the daily cap). Owner decision.
+
+## M2 role changes (cheap check 2026-12-05): CLOSED, below the bar
+- 3,516 frozen 2026-27 player-games who played, with 10+ earlier games. Start switch = started last game minus his
+  start rate over the 10 games before.
+- New starters (switch > +0.2, 389 games) were over-projected more than the rest: minutes bias -1.6 vs -0.7, points
+  -1.1 vs -0.2 (all games frozen before today's minutes-budget fix). Lost starts: no gap (-0.7). Correlation of the
+  minutes miss with the switch -0.02, with last game's minutes jump -0.05.
+- Half-split test (ratio fitted on one half, applied to the other): the ratio was 0.951 one way, 0.992 the other (not
+  stable). Points miss for all players 4.716 -> 4.705 and 4.558 -> 4.555; new starters' minutes miss -0.10 and -0.06.
+  Under both bars (0.02 points overall, 0.5 minutes for the group). Nothing ships.
+- Re-check on 2026-12-19 with the minutes budget re-judge, on games frozen after the fix only.
