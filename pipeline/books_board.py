@@ -1,7 +1,8 @@
 """Our over/under chances against every bookmaker's (plan A4/A8, 2026-12-04), for the accuracy page.
 
 For each frozen player projection this season and each book's last line before tip-off (players who played,
-pushes left out): our chance of the over (the same negative binomial as the site, from the raw model mean) and the
+pushes left out): our chance of the over as published (the site's negative binomial around the published mean, which
+blends points, rebounds and assists with the books' consensus line since 2026-12-04), the model alone, and the
 book's de-vigged chance, scored with log loss (lower is better; 0.693 is a coin flip). No picks, scoring only.
 """
 import math
@@ -53,21 +54,22 @@ def board(players, season, min_n=200):
             continue
         p, a = hit
         st = r.stat
-        mu = (p.get("model") or {}).get(st, p.get(st))
-        if mu is None or st not in p["disp"]:
+        mu, raw = p.get(st), (p.get("model") or {}).get(st, p.get(st))  # published mean (consensus blend) and model alone
+        if mu is None or raw is None or st not in p["disp"]:
             continue
         y = (a.pts + a.reb + a.ast) if st == "pra" else getattr(a, st, None)
         if y is None or pd.isna(y) or y == r.line:
             continue
-        q = over_prob(st, r.line, mu, p["disp"])
+        q, qr = over_prob(st, r.line, mu, p["disp"]), over_prob(st, r.line, raw, p["disp"])
         io, iu = 1 / float(r.over), 1 / float(r.under)
         b = io / (io + iu)
-        s = acc.setdefault(r.book, [0, 0.0, 0.0, 0])
+        s = acc.setdefault(r.book, [0, 0.0, 0.0, 0, 0.0])
         lq, lb = _ll(q, y > r.line), _ll(b, y > r.line)
         s[0] += 1
         s[1] += lq
         s[2] += lb
         s[3] += lq < lb
-    out = [{"book": k, "name": NAMES.get(k, k), "n": n, "ours": round(a / n, 4), "book_ll": round(b / n, 4),
-            "closer": round(c / n, 3)} for k, (n, a, b, c) in acc.items() if n >= min_n]
+        s[4] += _ll(qr, y > r.line)
+    out = [{"book": k, "name": NAMES.get(k, k), "n": n, "ours": round(a / n, 4), "model": round(m / n, 4),
+            "book_ll": round(b / n, 4), "closer": round(c / n, 3)} for k, (n, a, b, c, m) in acc.items() if n >= min_n]
     return sorted(out, key=lambda x: -x["n"]) or None

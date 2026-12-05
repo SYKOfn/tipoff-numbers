@@ -428,7 +428,12 @@ def main(demo=False, now=None, collect_data=True):
             continue
         em = engine.predict(c, g, ctx, rts)["base"]["margin"]  # results-only margin: blowout risk for minutes
         sig_ = NEWS.signals_for(g["day"]) if news else {}
-        proj_players = PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em, signals=sig_)
+        try:  # calibrated chance he plays for regulars, used for the team minutes budget too (pipeline/pplay_map.py)
+            pmap_ = pplay_map.load(now.date().isoformat(), cur)
+        except Exception as e:  # noqa: BLE001
+            pmap_ = ([], [])
+            health.note("pplay map", str(e))
+        proj_players = pplay_map.rescale(PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em, signals=sig_), *pmap_)
         try:
             from . import ours_at_lines
             ours_at_lines.log(g["game_id"], proj_players, now)
@@ -436,7 +441,7 @@ def main(demo=False, now=None, collect_data=True):
             print("ours_at_lines skipped:", e)
         if sig_ and any(x.get("news") for sd in ("home", "away") for x in proj_players.get(sd, [])):
             NEWS.log(g["day"], g["game_id"], proj_players,
-                     PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em))
+                     pplay_map.rescale(PE.project_game(pt, pe, pdisp, g, ctx, injuries, notes, news, exp_margin=em), *pmap_))
         try:  # points and rebounds blended with Pinnacle's latest line (pipeline/vsmarket.py BLEND_W); after the news log
             from .vsmarket import blend_market
             blend_market(proj_players, g["game_id"], now)
@@ -480,8 +485,8 @@ def main(demo=False, now=None, collect_data=True):
             est["total"] = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * est["total_market"]
         if est["margin"] != est["margin_model"] or est["total"] != est["total_model"]:
             est["home_pts"], est["away_pts"] = (est["total"] + est["margin"]) / 2, (est["total"] - est["margin"]) / 2
-        try:  # published chance he plays, calibrated for regulars (pipeline/pplay_map.py); projections unchanged
-            pplay_map.apply(proj_players, *pplay_map.load(now.date().isoformat(), cur))
+        try:  # published chance he plays, calibrated for regulars (pipeline/pplay_map.py)
+            pplay_map.apply(proj_players, *pmap_)
         except Exception as e:
             health.note("pplay map", str(e))
         payload = game_payload(g, ctx, est, "estimate", {t: injuries.get(t, []) for t in (g["home"], g["away"])} if news else None)

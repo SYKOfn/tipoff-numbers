@@ -103,10 +103,12 @@ def run(compare=True):
             rows = [p for p in pl.get(side, []) if not p.get("out")]
             if not rows:
                 continue
-            # the engine's own minute budget: projections use the raw chance he plays (p_play_model when pplay_map
-            # recalibrated the published p_play for regulars; that map leaves projections unchanged)
-            tot = sum(p.get("min", 0) * p.get("p_play_model", p.get("p_play", 1.0)) for p in rows)
-            if not 170 <= tot <= 265:
+            # the engine's minute budget: since 2026-12-05 each side is scaled with the calibrated chance he plays for
+            # regulars (pplay_map.rescale), which is the published p_play, so this sums to about 240 (at most)
+            # (live games frozen before that change budget with the raw chance, p_play_model: either sum may pass)
+            tot = sum(p.get("min", 0) * p.get("p_play", 1.0) for p in rows)
+            tot_raw = sum(p.get("min", 0) * p.get("p_play_model", p.get("p_play", 1.0)) for p in rows)
+            if not 170 <= tot <= 265 and not 170 <= tot_raw <= 265:
                 fails.append(f"{name} {side}: expected minutes add up to {tot:.0f} (should be about 240)")
             top = sorted((p.get("min", 0) for p in rows), reverse=True)[:5]
             if len(top) == 5 and (top[0] > 44 or top[-1] < 12):

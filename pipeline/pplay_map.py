@@ -86,6 +86,38 @@ def load(today, season):
     return x, y
 
 
+STATS = ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta")
+
+
+def rescale(proj_players, x, y):
+    """Team minutes budget with the calibrated chance he plays (plan A2, 2026-12-05). project_game scales each list
+    to 240 expected minutes with the raw p_play, which undercounts regulars who play, so the scale-up was too big and
+    regulars who played were projected about 1 minute high. Here each side's projections are scaled down by
+    min(1, 240 / expected minutes with the calibrated chance for its top RANKS). Walk-forward on 2,946 frozen
+    2026-27 player-games: minutes bias -1.0 -> +0.1 (regulars +0.19), average miss better on every stat in both halves
+    (points 4.53 -> 4.48, minutes 4.81 -> 4.70 / 4.39 -> 4.38). Runs before the market blend; win chances use
+    minute shares, so they are unchanged. Run before apply(): reads the raw p_play."""
+    if not x:
+        return proj_players
+    for side in ("home", "away"):
+        pl = sorted((p for p in proj_players.get(side, []) if not p.get("out")), key=lambda p: -(p.get("min") or 0))
+        tot = sum((p.get("min") or 0) * (calibrate(p.get("p_play", 1.0), x, y) if i < RANKS else p.get("p_play", 1.0))
+                  for i, p in enumerate(pl))
+        f = min(1.0, 240.0 / tot) if tot > 0 else 1.0
+        if f >= 0.999:
+            continue
+        from model import players as P
+        for p in pl:
+            for st in STATS:
+                if p.get(st) is not None:
+                    p[st] = round(p[st] * f, 1)
+            if p.get("disp"):
+                p["lines"] = {st: P.lines_for(st, p[st], p["disp"]) for st in ("pts", "reb", "ast", "tpm", "pra")}
+                p["rng"] = {st: P.quant_range(st, p[st], p["disp"]) for st in ("pts", "reb", "ast", "tpm", "pra")}
+            p["min_scale"] = round(f, 3)
+    return proj_players
+
+
 def apply(proj_players, x, y):
     """Calibrates p_play in place for each side's top RANKS by minutes (raw kept as p_play_model)."""
     for side in ("home", "away"):

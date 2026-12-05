@@ -162,3 +162,27 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   2025-26 (one point a minute, 10 bands of 3,400-9,500 points each). Worst band gap 2.8 points: pass (±3).
 - Brier 0.1495 vs 0.1511 at k=1. The chart now says so.
 - 2026-12-04 18:30Z: live site froze from about 16:00 because the safety check summed minutes with the recalibrated published p_play (pplay_map), up to 297 per side. Check now uses p_play_model (the engine's own budget; projections never used the map): failing sides back to 240.
+
+## Regulars' minutes budget with the calibrated chance he plays (2026-12-05): SHIPPED
+- The open item above. project_game scales each list to 240 expected minutes with the raw p_play, which undercounts
+  regulars who play, so the scale-up ran too big (regulars who played: 31.3 projected vs 30.2 played).
+- pipeline/pplay_map.rescale: each side x min(1, 240 / expected minutes with the calibrated chance for its top 9),
+  minutes and every stat, before the market blend. Win chances use minute shares, so they do not move.
+- Walk-forward (map fitted on earlier days only), 2,946 frozen 2026-27 player-games who played, raw model:
+  minutes bias -1.0 -> +0.1 (regulars +0.19, target ±0.3). Average miss with the stats scaled:
+  pts 4.533 -> 4.480, reb 1.898 -> 1.875, ast 1.346 -> 1.338, tpm 0.911 -> 0.903, PRA 5.920 -> 5.847; stat biases
+  all within ±0.12. Both halves better (minutes 4.81 -> 4.70 and 4.39 -> 4.38; points 4.59 -> 4.52 and 4.50 -> 4.45).
+  The earlier "over-corrects points" note came from one league-wide ratio; the per-side budget does not.
+- Safety check now sums minutes x published p_play (about 240 at most); games frozen before this may pass on the raw sum.
+- Re-judge on 2026-12-19 from frozen games after today (minutes bias by rank, points miss).
+
+## Prop chances at the books' lines (2026-12-05): no model fix exists; board scores what we publish
+- a4c (59k book rows, fit before 2026-11-22, test after): the published chance (consensus-blended mean) beats the model
+  alone (points 0.690 vs 0.697, rebounds 0.688 vs 0.693) but every book still wins (0.684 overall vs ours 0.690).
+- Shape fixes: a wider spread helps only PRA (x3: 0.700 -> 0.697); shrinking toward 50% helps a little but the best
+  shrink sits at the grid edge (0.5), i.e. our chance adds almost nothing near the line. Not shipped.
+- Mixing our chance with the book's own de-vigged chance: the best weight on ours is 0 for every stat but PRA (0.1).
+  Even the other books' consensus at the same line gives ours weight 0 (0.6873 vs each book 0.6876).
+- Verdict: at the bookmakers' own lines their price already holds everything our model knows. The only way to "match"
+  them would be to publish their number, which would not be a prediction of ours. The accuracy board now scores the
+  chance we publish, and shows the model alone once they differ.
