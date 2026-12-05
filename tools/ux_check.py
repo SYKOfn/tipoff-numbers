@@ -45,11 +45,9 @@ TAPS = """() => {
   return bad;
 }"""
 FIRST = """() => {
-  const vh = 844, q = s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 ? e : false; };
-  const st = document.querySelector('[data-storylines]');
-  const lines = st ? (st.querySelectorAll('li,p,[data-line]').length || st.innerText.split('\\n').filter(x => x.trim()).length) : 0;
-  const strip = document.querySelector('.gm2');
-  return {st: !!st && !!q('[data-storylines]'), lines, strip: !!strip && !!q('.gm2'), rec: !!q('[data-record]')};
+  // Tonight board (2026-12-05 redesign): the game ticker and the first board rows on the first phone screen, the record on the page
+  const vh = 844, q = s => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0; };
+  return {ticker: q('#ticker .tk'), board: q('#board tbody tr'), rec: !!document.querySelector('[data-record]')};
 }"""
 
 
@@ -104,12 +102,9 @@ def main(argv):
                         res["jargon"].append(f"{size} {h}: {miss} [data-term] without title")
                 if size == "phone" and h == "#/":
                     f = page.evaluate(FIRST)
-                    if not f["st"] or f["lines"] != 3:
-                        res["first screen"].append(f"[data-storylines] {'missing' if not f['st'] else str(f['lines']) + ' lines'}")
-                    if not f["strip"]:
-                        res["first screen"].append("no game strip")
-                    if not f["rec"]:
-                        res["first screen"].append("[data-record] missing")
+                    for k, msg in (("ticker", "no game ticker"), ("board", "no board rows"), ("rec", "[data-record] missing")):
+                        if not f[k]:
+                            res["first screen"].append(msg)
             res["console"] += [f"{size}: {e}" for e in errs[:3]]
             ctx.close()
         # bytes on home (desktop, fresh context)

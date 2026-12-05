@@ -192,6 +192,8 @@ def main(argv):
                 ax = []
                 try:
                     page.add_script_tag(url=AXE)
+                    # tabbed pages: scan every tab's content too (reveal the hidden panels after the layout fingerprint)
+                    page.evaluate("document.querySelectorAll('[role=tabpanel][hidden]').forEach(e => e.hidden = false)")
                     res = page.evaluate("() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })")
                     ax = [(v["impact"], v["id"], len(v["nodes"]), v["nodes"][0]["target"][0] if v["nodes"] else "") for v in res["violations"]]
                 except Exception as e:  # no network: skip the accessibility scan

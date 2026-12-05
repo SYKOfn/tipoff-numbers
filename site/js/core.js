@@ -144,3 +144,43 @@ g.players[String(a.athlete.id)] = r;
 }
 return g;
 }
+/* ---- terminal kit (2026-12-05): small SVG charts and the game ticker */
+const spark = (fl, w = 84, hh = 22) => {
+if (!fl || !fl.length) return "";
+const n = fl.length, bw = w / n, m = Math.max(8, ...fl.map(Math.abs)), up = fl.filter(v => v > 0).length;
+return `<svg class="spark" viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" role="img" aria-label="Beat our projection in ${up} of the last ${n} games"><line x1="0" x2="${w}" y1="${hh / 2}" y2="${hh / 2}"/>${fl.map((v, i) => `<rect x="${(i * bw + 1).toFixed(1)}" y="${(hh / 2 - Math.max(v, 0) / m * hh / 2).toFixed(1)}" width="${(bw - 2).toFixed(1)}" height="${Math.max(Math.abs(v) / m * hh / 2, 1).toFixed(1)}" class="${v > 0 ? "u" : "d"}"/>`).join("")}</svg>`;
+};
+const winBar = pa => `<span class="wbar"><i data-w="${Math.round(pa * 100)}"></i></span>`;
+const sizeBars = root => root.querySelectorAll("[data-w]").forEach(e => { e.style.width = e.dataset.w + "%"; });
+async function ticker() {
+const el = document.getElementById("ticker");
+if (!el) return;
+try {
+const up = ((await get("schedule.json")).upcoming || []).slice(0, 14);
+if (!up.length) return;
+const t = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+const lg = ab => T(ab).logo ? `<img src="${h(T(ab).logo)}" alt="" width="16" height="16" loading="lazy">` : "";
+el.innerHTML = up.map(c => `<a class="tk" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="${h(T(c.away).short)} at ${h(T(c.home).short)}, ${pct(1 - c.win_home)} to ${pct(c.win_home)}"><span>${lg(c.away)}${h(c.away)}<b class="num">${pct(1 - c.win_home)}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${pct(c.win_home)}</b></span><em>${c.day === up[0].day ? t(c.tip) : new Date(c.tip).toLocaleDateString("en-GB", { weekday: "short" })}</em></a>`).join("");
+el.querySelectorAll(".tk").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
+el.hidden = false;
+} catch (e) { /* no ticker */ }
+}
+const barsVsLine = (log, st, label) => {
+const g = log.filter(x => x.proj && x.proj[st] != null && x[st] != null).slice(0, 15).reverse();
+if (!g.length) return "";
+const w = 640, hh = 190, n = g.length, bw = w / n, top = Math.max(...g.map(x => Math.max(x[st], x.proj[st]))) * 1.15 || 1, sy = v => hh - 18 - v / top * (hh - 34);
+const beat = g.slice(-10).filter(x => x[st] > x.proj[st]).length;
+return `<svg class="bvl" viewBox="0 0 ${w} ${hh}" role="img" aria-label="${label}: last ${n} games against our projection; beat it in ${beat} of the last ${Math.min(10, n)}">${g.map((x, i) => { const v = x[st], pj = x.proj[st], X = i * bw;
+return `<rect class="${v > pj ? "u" : "d"}" x="${(X + 4).toFixed(0)}" y="${sy(v).toFixed(0)}" width="${Math.max(bw - 8, 2).toFixed(0)}" height="${Math.max(hh - 18 - sy(v), 1).toFixed(0)}" rx="3"/><text x="${(X + bw / 2).toFixed(0)}" y="${(sy(v) - 4).toFixed(0)}" class="bl">${fx(v, 0)}</text><line class="pj" x1="${(X + 2).toFixed(0)}" x2="${(X + bw - 2).toFixed(0)}" y1="${sy(pj).toFixed(0)}" y2="${sy(pj).toFixed(0)}"/><text x="${(X + bw / 2).toFixed(0)}" y="${hh - 4}" class="ax">${h(x.opp)}</text>`; }).join("")}</svg><p class="tsub">Beat our projection in ${beat} of the last ${Math.min(10, n)} games.</p>`;
+};
+const ladderHtml = (lines, st) => (lines || []).length ? lines.map(l => `<div class="ldr"><span>${Math.ceil(l.line)}+</span><span class="lb"><i data-w="${Math.round(l.over * 100)}"></i></span><b class="num">${pct(l.over)}</b></div>`).join("") : `<p class="tsub">No projection for the next game.</p>`;
+
+const LIVEWP = {};
+const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" onerror="this.remove()">` : "";
+
+const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
+const monoText = bg => { const n = parseInt(bg.slice(1), 16), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+const L = 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0A0B0F" : "#fff"; };
+const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
+return lg ? `<span class="mono lg ${cls}" style="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
+: `<span class="mono ${cls}" style="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };

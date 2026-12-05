@@ -83,9 +83,9 @@ def compact(css, words):
         # overridden declarations: walk backwards remembering (selector, property) -> important
         seen = {}
         for r in reversed(rules):
-            if r[0] != "r" or not r[1]:
+            if r[0] != "r" or not r[1] or r[1].startswith("@"):  # @font-face blocks are separate faces, not overrides
                 continue
-            key = re.sub(r"\s+", " ", r[1])
+            key = re(r"\s+", " ", r[1])
             kept = []
             for d in reversed(r[2]):
                 prop = d.split(":", 1)[0].strip().lower()

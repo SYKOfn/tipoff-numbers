@@ -90,6 +90,7 @@ more.parentElement.open = false;
 const render = async () => {
 stopLive();
 try {
+if (page && page !== "home") await Promise.all([need("js/views.js"), need("js/players.js")]);
 if (!page) await home();
 else if (page === "games") await games(arg);
 else if (page === "game") await game(arg);

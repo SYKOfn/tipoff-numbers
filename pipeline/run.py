@@ -1032,7 +1032,7 @@ def main(demo=False, now=None, collect_data=True):
                 next_proj[pl["id"]] = {"game": gid, "tip": g["date"], "opp": opp, "home": side == "home", "out": pl.get("out"),
                                        "status": pl.get("status"), "detail": pl.get("detail"), "news": pl.get("news"),
                                        "proj": {k: pl.get(k) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra")},
-                                       "lines": pl.get("lines"), "spots": pl.get("spots", [])}
+                                       "lines": pl.get("lines"), "spots": pl.get("spots", []), "rng": pl.get("rng"), "p_play": pl.get("p_play")}
     pindex, ppages = player_pages.build(players, games, cur, plogs, next_proj, pt, notes, c.ctxs)
     try:
         acc_ = depth.accuracy(ep_d, str(PRED / str(cur) / "*.json"))
@@ -1058,6 +1058,11 @@ def main(demo=False, now=None, collect_data=True):
         if str(x.get("id")) in sim_lines:
             x["sim_lines"] = sim_lines[str(x["id"])]
     write_json(SITE / "players.json", pindex)
+    try:  # last-10 form on the slim game files (Tonight board)
+        from .lite import add_form
+        add_form(SITE / "lite", pindex)
+    except Exception as e:  # noqa: BLE001
+        health.note("lite form", str(e))
 
     # playoff chances from the rest of the regular season
     rest = [(g["home"], g["away"]) for g in upcoming if int(g.get("stype", 2)) == 2 and g.get("state") != "post"]

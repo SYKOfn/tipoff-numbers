@@ -92,6 +92,7 @@ document.getElementById("freshness").textContent = `Updated ${ago(META.updated)}
 statusLine();
 } catch (e) { /* pages show their own error */ }
 setupSearch();
+ticker();
 document.addEventListener("click", async e => {
 const b = e.target.closest("[data-copy]");
 if (!b) return;
@@ -103,11 +104,11 @@ route();
 /* colour theme: System (follows the device), Light or Dark; kept in this browser */
 (() => {
 const btns = document.querySelectorAll("[data-theme-set]");
-const cur = () => { try { return localStorage.getItem("tipoff-theme") || "system"; } catch (e) { return "system"; } };
+const cur = () => { try { return localStorage.getItem("tipoff-theme") || "dark"; } catch (e) { return "dark"; } };
 const sync = () => btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.themeSet === cur()));
 btns.forEach(b => b.addEventListener("click", () => {
   const t = b.dataset.themeSet;
-  try { if (t === "system") localStorage.removeItem("tipoff-theme"); else localStorage.setItem("tipoff-theme", t); } catch (e) { /* not kept */ }
+  try { localStorage.setItem("tipoff-theme", t); } catch (e) { /* not kept */ }
   if (t === "system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
   sync();
   if (typeof route === "function") route();  // redraw team colours for the new theme
