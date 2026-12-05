@@ -1,0 +1,17 @@
+import pandas as pd
+
+from pipeline import dvp
+
+
+def test_dvp_ranks_what_each_defence_allows_by_position():
+    games = pd.DataFrame([{"game_id": "1", "day": "2026-12-01", "home": "AAA", "away": "BBB"},
+                          {"game_id": "2", "day": "2026-12-02", "home": "CCC", "away": "AAA"}])
+    box = pd.DataFrame([
+        {"game_id": "1", "team": "BBB", "name": "G1", "pos": "G", "min": 30, "pts": 30, "reb": 4, "ast": 6, "tpm": 4},
+        {"game_id": "1", "team": "AAA", "name": "G2", "pos": "PG", "min": 30, "pts": 10, "reb": 2, "ast": 3, "tpm": 1},
+        {"game_id": "2", "team": "CCC", "name": "C1", "pos": "C", "min": 25, "pts": 12, "reb": 11, "ast": 1, "tpm": 0},
+        {"game_id": "2", "team": "AAA", "name": "F1", "pos": "SF", "min": 0, "pts": 0, "reb": 0, "ast": 0, "tpm": 0}])
+    d = dvp.build(box, games, 2027)
+    assert d["teams"]["AAA"]["G"]["pts"] == [30.0, 1] and d["teams"]["BBB"]["G"]["pts"] == [10.0, 2]
+    assert d["teams"]["AAA"]["C"]["reb"] == [11.0, 1] and "F" not in d["teams"].get("CCC", {})  # 0-minute rows ignored
+    assert d["recent"]["AAA"]["G"][0][:4] == ["G1", "BBB", "2026-12-01", 30]

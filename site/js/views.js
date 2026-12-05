@@ -324,6 +324,7 @@ ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_marg
 ${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
 <div role="tabpanel" id="p-pl" aria-labelledby="t-pl" class="tgrid" hidden>${playersSection(g)}</div>
 <div role="tabpanel" id="p-mu" aria-labelledby="t-mu" class="tgrid" hidden>${sec("Player matchups: likely starters paired by role", matchupSection(g))}
+<section class="panel2" id="gdvp" hidden></section>
 <section class="panel2"><h2 class="h2t">Rest, travel and availability</h2>${news}<div class="body grid2">${bodyCol("away", A)}${bodyCol("home", H)}</div></section>
 <section class="panel2"><h2 class="h2t">Mood and motivation</h2><div class="mind grid2">${mindCol("away", A)}${mindCol("home", H)}</div></section>${sec("Head to head: recent meetings", h2hSection(g))}</div>
 <div role="tabpanel" id="p-rc" aria-labelledby="t-rc" class="tgrid" hidden><div id="howdoing"></div>${sec("Quarters and halves", quartersSection(g, res))}${sec("Simulations: how tonight could play out", simSection(g))}
@@ -333,6 +334,10 @@ ${others ? sec("Other numbers", `<div class="grid">${others}</div>`) : ""}
 ${g.analyst ? sec("Analyst view", `<p class="call">${h(g.analyst.text || g.analyst.overall || "")}</p>`) : ""}
 ${g.made_at ? `<p class="tsub">Estimate made ${ago(g.made_at)}.</p>` : ""}</div>
 </div></div>`;
+{ const gd = document.getElementById("gdvp"); if (gd && !res) get("dvp.json").then(d => { const tb = ab => { const t = d.teams && d.teams[ab]; if (!t) return "";
+const cell = x => { if (!x) return `<td class="n">–</td>`; const c = x[1] <= 12 ? "up" : x[1] >= 19 ? "dn" : ""; return `<td class="n ${c}">${fx(x[0])} <span class="tsub">${ordn(x[1])}</span></td>`; };
+return `<div><h3 class="h2t">${h(T(ab).short)} allow, a game</h3><div class="tw" tabindex="0" role="region" aria-label="${h(T(ab).short)} defence by position"><table class="dt"><thead><tr><th>To</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>${["G", "F", "C"].map(q => t[q] ? `<tr><td>${MU_N[q]}</td>${MU_S.map(([k]) => cell(t[q][k])).join("")}</tr>` : "").join("")}</tbody></table></div></div>`; };
+const x = tb(A) + tb(H); if (!x) return; gd.innerHTML = `<h2 class="h2t">Defence by position <span class="tsub">last ${d.n} games, rank of 30 (1st allows the most)</span></h2><div class="grid2">${x}</div><p class="tsub mt8">Green: among the 12 that allow the most. Red: among the 12 that allow the least. Our projections already account for this.</p>`; gd.hidden = false; }).catch(() => {}); }
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);
 const tl = app.querySelector(".tabs2"); tl.addEventListener("click", ev => { const b = ev.target.closest("[role=tab]"); if (!b) return;
 tl.querySelectorAll("[role=tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); });

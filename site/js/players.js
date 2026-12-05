@@ -127,7 +127,7 @@ ${n ? `<p class="pnx">Next: ${n.home ? "vs" : "at"} <a href="#/team/${n.opp}">${
 <div class="ptiles">${tiles}</div></section>
 <div class="tabs2" role="tablist" aria-label="Stat" id="ptabs">${SW.map(([k, l], i) => `<button type="button" role="tab" data-k="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
 <div class="tgrid tg2p"><section class="panel2"><h2 class="h2t">Last games against our projection <span class="lgd"><i class="u"></i>beat it <i class="d"></i>missed <i class="pj"></i>our number</span></h2><div id="pbars"></div></section>
-<section class="panel2"><h2 class="h2t" id="plh">Chance of at least, next game</h2><div id="pladder"></div>${np ? `<p class="tsub" id="prng"></p>` : ""}</section></div></div></div>
+<section class="panel2"><h2 class="h2t" id="plh">Chance of at least, next game</h2><div id="pladder"></div>${np ? `<p class="tsub" id="prng"></p>` : ""}</section></div>${n && !n.out ? `<section class="panel2 mt16" id="pmu"></section>` : ""}</div></div>
 <div class="wrap">${demoBanner()}
 ${(() => { const x = p.ctx || {}, l = x.l5 || [], a = p.acc || {}; return l.length || a.n ? `<div class="panel pxf">${l.length ? `<div><p class="k">Points, last ${l.length} games</p><div class="px5">${l.map(v => `<span class="num ${v >= x.szn ? "up" : "down"}">${v}</span>`).join("")}</div><p class="sub small">Newest on the right. Season average ${fx(x.szn, 1)}${x.vs && p.next_opp ? `; ${fx(x.vs[0], 0)} against ${h(T(p.next_opp).short)} (${x.vs[1]} games)` : ""}</p></div>` : ""}${a.n ? `<div><p class="k">Our points projections miss him by</p><p class="v num">${fx(a.pts_mae, 1)}</p><p class="sub small">on average over ${a.n} games${a.rng_hit != null ? `; ${Math.round(a.rng_hit * 100)}% landed in our range` : ""}</p></div>` : ""}</div>` : ""; })()}
 <div id="px"></div>
@@ -143,6 +143,7 @@ const show = k => { const L = SW.find(x => x[0] === k)[1]; document.getElementBy
 document.getElementById("pladder").innerHTML = ladderHtml(n && n.lines && n.lines[k], k); sizeBars(document.getElementById("pladder"));
 const r = np && n.rng && n.rng[k], pr = document.getElementById("prng"); if (pr) pr.textContent = r ? `Likely range ${r[0]}–${r[1]}: about 9 in 10 games land inside.` : ""; };
 const tb = document.getElementById("ptabs"); tb.onclick = e => { const b = e.target.closest("[role=tab]"); if (!b) return; tb.querySelectorAll("[role=tab]").forEach(x => x.setAttribute("aria-selected", x === b)); show(b.dataset.k); }; show("pts"); }
+{ const mu = document.getElementById("pmu"); if (mu) get("dvp.json").then(d => { const x = muHtml(d, p, n); if (x) { mu.innerHTML = x; sizeBars(mu); } else mu.remove(); }).catch(() => mu.remove()); }
 const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
 if (px && window.pxHtml) go();
 need("js/extras.js").then(() => { const x = document.getElementById("xact"); if (x && window.xActions) xActions(x, p); });
@@ -167,4 +168,25 @@ const bar = r.score >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:
 return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub small">${h(r.record)}</span><b class="medge num ${effCls(r.edge)}">Edge ${sgn(r.edge)}</b><span class="mwhy">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</span></td><td>${catTag(r.cat)}</td><td class="mw130"><span class="mtrack"><span data-s="${bar}"></span></span><span class="sub small">${sgn(r.score)}</span></td><td class="sub small">${r.why.length ? r.why.map(x => h(x)).join(" · ") : "nothing unusual"}</td><td class="n ${effCls(r.edge)}">${sgn(r.edge)}</td></tr>`;
 }).join("")}</table></div>
 <details class="mt16 howto"><summary>How to read this ranking</summary><p class="note">Momentum describes; it doesn't predict. Whether hot or cold streaks carry over is measured separately — see "Streak" and "Confidence" on the <a href="#/accuracy">track record</a>.</p></details></div>`;
+}
+
+/* Matchup panel (2026-12-05): what tonight's opponent allows to his position, recent players at that position against
+   it next to the books' main line, and our chance of going over tonight's main line. Descriptive: the projection
+   already accounts for the opponent. */
+const MU_G = pos => { const q = String(pos || "").toUpperCase(); return q.startsWith("C") ? "C" : q.includes("F") ? "F" : q.includes("G") ? "G" : null; };
+const MU_N = { G: "guards", F: "forwards", C: "centres" }, MU_S = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"]];
+const muLab = rk => rk <= 6 ? ["Very easy", "up"] : rk <= 12 ? ["Easy", "up"] : rk <= 18 ? ["Average", "mu"] : rk <= 24 ? ["Hard", "dn"] : ["Very hard", "dn"];
+const ordn = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
+function muHtml(d, p, n) {
+  const g = MU_G(p.pos), tm = d && d.teams && d.teams[n.opp], dv = tm && g && tm[g];
+  if (!dv) return "";
+  const bl = n.bl || {}, opp = T(n.opp).short, rows = MU_S.filter(([k]) => dv[k]).map(([k, l]) => {
+    const [v, rk] = dv[k], [lab, c] = muLab(rk), b = bl[k];
+    return `<div class="mur"><span class="mus">${l}</span><span class="mub"><i class="${c}" data-w="${Math.round((31 - rk) / 30 * 100)}"></i></span><b class="mul ${c}">${lab}</b>
+<span class="tsub">allows ${fx(v)} a game to ${MU_N[g]} · ${ordn(rk)} most of 30</span><span class="muc">${b ? `Over ${fx(b[0])}: <b>${pct(b[1])}</b>` : `<span class="tsub">no line yet</span>`}</span></div>`; }).join("");
+  const rec = ((d.recent || {})[n.opp] || {})[g] || [], cell = (v, ln) => ln == null ? `<td class="n">${v}</td>` : `<td class="n ${v > ln ? "up" : "dn"}">${v > ln ? "▲" : "▼"} ${v} <span class="tsub">${fx(ln)}</span></td>`;
+  const tbl = rec.length ? `<h3 class="h2t mt16">Recent ${MU_N[g]} against ${h(opp)} <span class="tsub">result, then the books' line</span></h3><div class="tw" tabindex="0" role="region" aria-label="Recent ${MU_N[g]} against ${h(opp)}"><table class="dt"><thead><tr><th>Player</th><th>Date</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>
+${rec.map(r => `<tr><td>${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></td><td>${day(r[2])}</td>${cell(r[3], r[7].pts)}${cell(r[4], r[7].reb)}${cell(r[5], r[7].ast)}${cell(r[6], r[7].tpm)}</tr>`).join("")}</tbody></table></div>` : "";
+  return `<h2 class="h2t">Matchup: ${h(opp)} against ${MU_N[g]} <span class="tsub">their last ${d.n} games</span></h2>${rows}${tbl}
+<p class="tsub mt8">How the matchup looks, not a prediction: our projection already accounts for the opponent. The chance is ours of going over the books' main line tonight.</p>`;
 }

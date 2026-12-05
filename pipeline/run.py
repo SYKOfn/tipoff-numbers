@@ -1033,6 +1033,21 @@ def main(demo=False, now=None, collect_data=True):
                                        "status": pl.get("status"), "detail": pl.get("detail"), "news": pl.get("news"),
                                        "proj": {k: pl.get(k) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra")},
                                        "lines": pl.get("lines"), "spots": pl.get("spots", []), "rng": pl.get("rng"), "p_play": pl.get("p_play")}
+    try:  # matchup panel: what each defence allows by position, and our chance at tonight's books' main line
+        from . import dvp as dvp_mod
+        from model.players import over_prob
+        from .oddsapi import norm_name
+        write_json(SITE / "dvp.json", dvp_mod.build(players, games, cur))
+        ml_ = dvp_mod.main_lines({x["game"] for x in next_proj.values()})
+        for gid, (g, payload, state) in upcoming_payloads.items():
+            for side in ("home", "away"):
+                for pl in (payload.get("players") or {}).get(side, []):
+                    n_, bl_ = next_proj.get(pl["id"]), ml_.get((str(gid), norm_name(pl["name"])))
+                    if n_ and bl_ and n_["game"] == gid and pl.get("disp") and not pl.get("out"):
+                        n_["bl"] = {st: [ln, round(over_prob(st, ln, pl[st], pl["disp"]), 3)] for st, ln in bl_.items()
+                                    if st in ("pts", "reb", "ast", "tpm") and pl.get(st) is not None}
+    except Exception as e:  # noqa: BLE001
+        health.note("matchup panel", str(e))
     pindex, ppages = player_pages.build(players, games, cur, plogs, next_proj, pt, notes, c.ctxs)
     try:
         acc_ = depth.accuracy(ep_d, str(PRED / str(cur) / "*.json"))
