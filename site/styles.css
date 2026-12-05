@@ -998,3 +998,43 @@ body .brand{display:flex;align-items:center;gap:8px;color:var(--tx);font:600 18p
 svg.gapb{width:100%;height:10px;background:none}.gapb .bg{fill:var(--s3)}.gapb .d{fill:var(--dn)}.gapb .u{fill:var(--up)}
 svg.gapb{border-radius:5px;overflow:hidden}
 .mt0{margin-top:0}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt36{margin-top:36px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb32{margin-bottom:32px}.pb0{padding-bottom:0}.pb24{padding-bottom:24px}.pt40{padding-top:40px}.pt72{padding-top:72px}.p8{padding:8px}.h18{height:18px}.h14{height:14px}.fs16{font-size:16px}.fs30{font-size:30px;line-height:1.15}.c-tx{color:var(--text)}.ai-s{align-items:start}.mw130{min-width:130px}.bg-up{background:var(--pos)}.bg-body{background:var(--body)}.gfill{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:48px}
+/* terminal scale for the long-form pages: same compact page header as Tonight */
+:root .tn-hero,:root .hero:not(.tn-hero){padding:22px 0 12px !important;margin-bottom:8px}
+:root .tn-hero h1,:root .hero:not(.tn-hero) h1{font:600 30px/1.1 var(--display),Inter,sans-serif;letter-spacing:-.01em;color:var(--tx)}
+:root .tn-hero .eyebrow{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:none}
+:root .tn-hero .sublede,:root .hero:not(.tn-hero) .sub{margin:8px 0 0;font-size:15px;line-height:1.5;max-width:720px;color:var(--muted)}
+:root .tn-hero .sub,:root .tn-hero p{font-size:15px}
+:root .hero:not(.tn-hero) h1+.sub{margin-top:8px}
+:root .teamgrid a{color:var(--tx);font-weight:600;border-radius:8px}
+:root .teamgrid a:hover{border-color:var(--accent)}
+@media (max-width:640px){:root .tn-hero h1,:root .hero:not(.tn-hero) h1{font-size:26px}}
+:root .gp .tile,:root .gp .tile.big,:root .gp .rec-tiles .tile.big{border:1px solid var(--line) !important;border-radius:10px;padding:16px 18px}
+:root .gp .rec-tiles .tile.big .v{font-size:44px}
+:root .rec-tiles{margin-bottom:28px}
+:root .gp .tscroll{border:1px solid var(--line);border-radius:10px}
+:root .mtable td:nth-child(2) .sub{margin-left:8px}
+:root .mtable td:nth-child(2) br{display:none}
+:root .mtable th{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+:root .catsum div{border-radius:10px;min-width:120px}
+:root .gp .gm,:root .gp .panel,:root .gp .hw-card,:root .gp .cmp{border:1px solid var(--line);border-radius:10px}
+:root .mtable td:nth-child(2) .sub{white-space:nowrap}
+:root .mtable td:nth-child(2) a{color:var(--tx)}
+:root .mtable td .mtrack{vertical-align:middle}
+:root :is(.daytabs a,.filters button,.fpills button,.ltabs button){border-radius:8px;padding:0 14px;font-size:13px;min-height:36px}
+@media (max-width:640px){:root :is(.daytabs a,.filters button,.fpills button,.ltabs button){min-height:44px}}
+:root :is(.tscroll,.cmp) :is(td,th,.num,b){font-family:Inter,system-ui,sans-serif;font-stretch:normal;font-variant-numeric:tabular-nums;letter-spacing:0}
+:root .tscroll th{font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+:root .tscroll td a{color:var(--tx);font-weight:600}
+:root .tn-hero.pb24{padding-bottom:12px !important}
+:root .tn-hero .lead:only-child{flex:1 1 100%}
+:root .cmp th{text-transform:none;letter-spacing:0;font:600 14px Inter,sans-serif;color:var(--tx)}
+:root .tn-hero + .section{margin-top:16px}
+:root .thero{padding:24px 0 20px;margin-bottom:20px}
+:root .thero h1{font:600 30px/1.1 var(--display),Inter,sans-serif;letter-spacing:-.01em}
+:root .gp .thero .disc.lg{width:72px;height:72px;border-width:2px}
+@media (max-width:640px){:root .thero h1{font-size:26px}}
+:root .brand{color:var(--tx)}
+:root .hsearch input{background:var(--s2);color:var(--tx);border:1px solid var(--ln);border-radius:8px}
+:root .hsearch input::placeholder,:root .hq-key{color:var(--mu)}
+:root .brand b{color:var(--br)}
+:root .statuspill{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}
