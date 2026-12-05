@@ -203,3 +203,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   stable). Points miss for all players 4.716 -> 4.705 and 4.558 -> 4.555; new starters' minutes miss -0.10 and -0.06.
   Under both bars (0.02 points overall, 0.5 minutes for the group). Nothing ships.
 - Re-check on 2026-12-19 with the minutes budget re-judge, on games frozen after the fix only.
+
+## M3 alternate lines: archive started 2026-12-05
+- The alt fetch was already on (settings.json odds_api_alt, ceiling 15,000 credits a month), but only alt_latest.json
+  (3 days, cross-book median) was kept. Now every fetch appends one row per rung to data/props/alt/<day>.csv.gz:
+  median, lowest and highest over price, number of books, best-paying book, phase.
+- Test when 3+ weeks are stored (about 2026-12-28): our over_prob at each rung vs the books' no-vig median and vs the
+  best price, split by distance from the main line. Ship nothing; publish only if we beat the soft books on 300+ rungs.

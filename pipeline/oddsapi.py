@@ -239,6 +239,7 @@ def collect(upcoming, now=None):
             done.setdefault(gid, []).append(phase)
             if isinstance(data, dict) and data.get("bookmakers"):
                 alt[gid] = {"at": now.isoformat(), "rows": parse_alt(data)}
+                archive_alt(data, g, now, phase)
         cutoff = (now - timedelta(days=3)).isoformat()
         write_json(ALT_JSON, {k: v for k, v in alt.items() if v.get("at", "") >= cutoff})
     # the betting book's full menu (default Winamax): which markets it lists for each game, then every line it offers
@@ -331,6 +332,37 @@ def parse_alt(ev):
                     continue
                 by.setdefault((oc.get("description"), st, float(oc["point"])), []).append(1 / float(oc["price"]))
     return [[pl, st, line, round(sorted(v)[len(v) // 2], 4)] for (pl, st, line), v in by.items()]
+
+
+ALT_DIR = DATA / "props" / "alt"
+
+
+def archive_alt(ev, g, now, phase):
+    """One row per "X+" rung, appended to props/alt/<day>.csv.gz (2026-12-05): the history the alternate-line test
+    (model plan M3) needs. Cross-book median, lowest and highest over price, how many books, the best-paying book.
+    alt_latest.json keeps only the median for 3 days; every book's price would add ~4 MB a day to the repository."""
+    import csv, gzip, io
+    by = {}
+    for bk in ev.get("bookmakers") or []:
+        for m in bk.get("markets") or []:
+            st = STAT_OF.get(m.get("key"))
+            if not st or m.get("key") not in ALT_MARKETS:
+                continue
+            for oc in m.get("outcomes") or []:
+                if (oc.get("name") or "").lower() == "over" and oc.get("price") and oc.get("point") is not None:
+                    by.setdefault((oc.get("description"), st, float(oc["point"])), []).append((float(oc["price"]), bk.get("key")))
+    if not by:
+        return
+    f = ALT_DIR / f"{g.get('day') or now.date().isoformat()}.csv.gz"
+    buf = io.StringIO(); w = csv.writer(buf)
+    if not f.exists():
+        w.writerow(["fetched_at", "game_id", "player", "stat", "line", "median", "low", "high", "books", "best_book", "phase"])
+    for (pl, st, line), v in by.items():
+        pr = sorted(x[0] for x in v)
+        w.writerow([now.isoformat(timespec="seconds"), g["game_id"], pl, st, line, pr[len(pr) // 2], pr[0], pr[-1], len(pr), max(v)[1], phase])
+    ALT_DIR.mkdir(parents=True, exist_ok=True)
+    with gzip.open(f, "at") as fh:  # one gzip member per append; readers see one file
+        fh.write(buf.getvalue())
 
 
 def alt_latest():
