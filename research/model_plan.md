@@ -186,3 +186,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - Verdict: at the bookmakers' own lines their price already holds everything our model knows. The only way to "match"
   them would be to publish their number, which would not be a prediction of ours. The accuracy board now scores the
   chance we publish, and shows the model alone once they differ.
+
+## M3 prop shape at alternate lines (cheap check 2026-12-05): BLOCKED on data
+- The stored book lines (data/props/lines.csv) hold one main line per book and player; there are no alternate lines,
+  so "soft books' mechanical alt lines" cannot be scored. At main lines (test half) ours 0.690 vs soft books 0.684,
+  Pinnacle 0.687 vs ours 0.687.
+- Needs alternate-line markets (The Odds API player_*_alternate, extra credits under the daily cap). Owner decision.
