@@ -8,6 +8,7 @@ ratings AND for the size of every physical and psychological factor.
 import itertools
 import json
 import math
+import os
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -98,6 +99,9 @@ def evaluate(c, season, lam_eff, stype=None, pinnacle=None):
         out["hw"].append(1.0 if am > 0 else 0.0)
         out["am"].append(am)
         out["at"].append(at)
+        if os.environ.get("BT_DUMP"):  # per-game raw margin and total, for the market blend re-fit (model plan M5)
+            with open(os.environ["BT_DUMP"], "a") as fh:
+                fh.write(f"{gid},{day},{season},{p['margin']:.3f},{p['total']:.3f},{am},{at}\n")
     a = {k: np.array(v) for k, v in out.items()}
     brier = lambda w: float(np.mean((a[w] - a["hw"]) ** 2))
     mae = lambda m, y: float(np.mean(np.abs(a[m] - a[y])))

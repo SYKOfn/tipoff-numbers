@@ -210,3 +210,17 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   median, lowest and highest over price, number of books, best-paying book, phase.
 - Test when 3+ weeks are stored (about 2026-12-28): our over_prob at each rung vs the books' no-vig median and vs the
   best price, split by distance from the main line. Ship nothing; publish only if we beat the soft books on 300+ rungs.
+
+## M5 margin and total blend re-fit on Pinnacle's past lines (2026-12-05): no change
+- Pinnacle spread and total backfilled (tools.market_history --lines, ~5,100 credits): 1,543 games with a walk-forward
+  replay margin/total (backtest.run, BT_DUMP), 1,236 in 2025-26 and 307 this season. One snapshot 30 min before each
+  day's first tip, so Pinnacle is if anything understated for later games.
+- Rule written before the run: change a weight only if the weight fitted on one season beats 0.4 on the other, in both
+  directions, by 0.03+ points, in 80%+ of day-block resamples.
+- Margin (average miss): 2025-26 model 10.98, Pinnacle 10.94, blend 0.4 10.92 (best); this season model 10.88,
+  Pinnacle 10.62, blend 0.4 10.67. Fitted weights 0.4 and 0.0 do not beat 0.4 on the other season. MARGIN_BLEND_W stays 0.4.
+- Total: 2025-26 model 14.96, Pinnacle 14.61, blend 0.4 14.64 (best 0.1); this season model 15.14, Pinnacle 14.59,
+  blend 0.4 14.73 (best 0.0). 0.1 tested on this season: 14.73 -> 14.61 (97% of resamples); 0.0 tested on 2025-26:
+  14.64 -> 14.61 (71%). Fails the 80% half of the rule in one direction: TOTAL_BLEND_W stays 0.4.
+  The pattern is the same in both seasons (our total adds nothing over Pinnacle's), so re-judge on 2026-12-19 with
+  ~100 more games this season; if 0.1 or lower again wins in both directions, it ships.
