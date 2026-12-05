@@ -2,7 +2,8 @@
 
 One snapshot per game day, 30 minutes before that day's first tip-off: 10 credits a day.
 Resumable: days already stored are skipped.
-Usage: python -m tools.market_history MAX_CREDITS SEASON [SEASON ...]
+Usage: python -m tools.market_history MAX_CREDITS SEASON [SEASON ...] [--lines]
+--lines (2026-12-05, model plan M5): Pinnacle's spread and total instead (20 credits a day) into pinnacle_lines_history.csv.
 It never spends more than MAX_CREDITS (and never more than the site's ODDS_API_DAILY cap, if set).
 """
 import csv
@@ -17,12 +18,14 @@ import pandas as pd
 
 from pipeline import oddsapi
 
-OUT = Path("data/odds/pinnacle_history.csv")
+LINES = "--lines" in sys.argv
+OUT = Path("data/odds/pinnacle_lines_history.csv" if LINES else "data/odds/pinnacle_history.csv")
+COST = 20 if LINES else 10
 URL = "https://api.the-odds-api.com/v4/historical/sports/basketball_nba/odds"
 
 
 def snap(ts):
-    q = {"apiKey": oddsapi.key(), "regions": "eu", "markets": "h2h", "bookmakers": "pinnacle",
+    q = {"apiKey": oddsapi.key(), "regions": "eu", "markets": "spreads,totals" if LINES else "h2h", "bookmakers": "pinnacle",
          "oddsFormat": "decimal", "date": ts}
     with urllib.request.urlopen(f"{URL}?{urllib.parse.urlencode(q)}", timeout=60) as r:
         return json.loads(r.read().decode()), r.headers.get("x-requests-remaining")
@@ -43,7 +46,8 @@ def main(max_credits, seasons):
     f = open(OUT, "a", newline="")
     w = csv.writer(f)
     if new:
-        w.writerow(["game_id", "snapshot", "ml_home", "ml_away"])
+        w.writerow(["game_id", "snapshot", "spread_home", "spread_price_home", "spread_price_away", "total", "over", "under"] if LINES
+                   else ["game_id", "snapshot", "ml_home", "ml_away"])
     left = None
     for day, d in g.groupby("day"):
         d = d[~d["game_id"].isin(have)]
@@ -51,11 +55,11 @@ def main(max_credits, seasons):
             continue
         first = min(datetime.fromisoformat(x.replace("Z", "+00:00")) for x in d["date"])
         ts = (first - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if spent + 10 > max_credits:
+        if spent + COST > max_credits:
             print(f"stopping: credit limit {max_credits} reached")
             break
         try:
-            spent += 10
+            spent += COST
             data, left = snap(ts)
         except Exception as e:
             print(day, "error", e)
@@ -67,7 +71,10 @@ def main(max_credits, seasons):
             if not len(row):
                 continue
             m = oddsapi.parse_game_markets(ev, h, a).get("pinnacle") or {}
-            if m.get("ml_home") and m.get("ml_away"):
+            if LINES and m.get("spread_home") is not None and m.get("total") is not None:
+                w.writerow([row["game_id"].iloc[0], data.get("timestamp")] + [m.get(k) for k in ("spread_home", "spread_price_home", "spread_price_away", "total", "over", "under")])
+                found += 1
+            elif not LINES and m.get("ml_home") and m.get("ml_away"):
                 w.writerow([row["game_id"].iloc[0], data.get("timestamp"), m["ml_home"], m["ml_away"]])
                 found += 1
         f.flush()
@@ -81,4 +88,4 @@ def main(max_credits, seasons):
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit("usage: python -m tools.market_history MAX_CREDITS SEASON [SEASON ...]")
-    main(int(sys.argv[1]), [int(x) for x in sys.argv[2:]])
+    main(int(sys.argv[1]), [int(x) for x in sys.argv[2:] if x != "--lines"])
