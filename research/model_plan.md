@@ -241,3 +241,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   noise sd 11.8 at 48 min, K = 70 min). Shooting luck is large (BOS most-used +17.6 -> +4.7, CHA -17.9 -> +5.0,
   NO +2.6 -> -16.8); after it, only SA and DEN most-used units have 90% ranges above zero. Re-test with this feature:
   -0.012 / -0.012 points (37% / 16%); starting-five upper bound +0.006 / -0.000. Still fails; stays closed.
+- Luck-free player ratings (owner, 2026-12-06): both plus-minus ratings (game RAPM from box scores, stint RAPM from
+  play-by-play 2024+) fitted on scores with 3P and FT luck removed; everything else on real scores. Rule set before the
+  run: margin miss 0.03+ better in 2025-26 and 2026-27, 80%+ resamples, Brier not worse. Replay: 2024-25 10.783 -> 10.840
+  (worse, 7%), 2025-26 11.090 -> 11.071 (+0.019, 65%), 2026-27 10.853 -> 10.885 (worse, 35%). Fails; the ratings
+  already average luck out over many games, and removing it also strips real shooting skill. Closed (script:
+  scratch lr.py, not kept).
