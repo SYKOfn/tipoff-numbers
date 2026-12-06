@@ -224,3 +224,15 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   14.64 -> 14.61 (71%). Fails the 80% half of the rule in one direction: TOTAL_BLEND_W stays 0.4.
   The pattern is the same in both seasons (our total adds nothing over Pinnacle's), so re-judge on 2026-12-19 with
   ~100 more games this season; if 0.1 or lower again wins in both directions, it ships.
+
+## Lineups, most-used vs most efficient (owner idea, 2026-12-06): no gain, closed
+- Table (drafts/lineups_2027.csv, tools/lineup_check.py): each team's most-used 5-man unit this season holds only 5-32% of
+  team minutes (median ~10%); "most efficient" units (40+ min) are mostly noise (e.g. POR +44.7 per 48 in 50 min).
+- Cheap check, rule set before the run (M5 style: fit on one season, test on the other, 0.03+ points and 80%+ resamples
+  both ways). Feature = home minus away shrunk net per 48 of the most-used lineup so far (earlier games only, K=250 min),
+  added to the replay margin. 2025-26 n=1,270, 2026-27 n=323.
+  - Most-used lineup: corr with our margin miss +0.05 / -0.02; fit 25-26 -> test 26-27 10.862 -> 10.866 (47%);
+    fit 26-27 -> test 25-26 11.084 -> 11.097 (8%). Fails.
+  - Upper bound with the actual starting five (leaks starters): +0.005 / -0.010. Fails too.
+- Why: player ratings (RAPM + per-minute game score, x expected minutes) already carry what lineups carry; lineup-level
+  "synergy" is too thin to measure. Not re-tested unless confirmed starters (M1) change the minutes input.
