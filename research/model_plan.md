@@ -236,3 +236,8 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   - Upper bound with the actual starting five (leaks starters): +0.005 / -0.010. Fails too.
 - Why: player ratings (RAPM + per-minute game score, x expected minutes) already carry what lineups carry; lineup-level
   "synergy" is too thin to measure. Not re-tested unless confirmed starters (M1) change the minutes input.
+- Follow-up, luck removed (owner question, tools/lineup_luck.py, drafts/lineups_2027_luck.csv): 3-point attempts valued at
+  league 3P%, free throws at the shooter's season FT%, then empirical-Bayes shrink (true lineup spread sd 9.7 per 48,
+  noise sd 11.8 at 48 min, K = 70 min). Shooting luck is large (BOS most-used +17.6 -> +4.7, CHA -17.9 -> +5.0,
+  NO +2.6 -> -16.8); after it, only SA and DEN most-used units have 90% ranges above zero. Re-test with this feature:
+  -0.012 / -0.012 points (37% / 16%); starting-five upper bound +0.006 / -0.000. Still fails; stays closed.
