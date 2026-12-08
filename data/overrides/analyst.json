@@ -2,7 +2,7 @@
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
   "401937079": {
-   "text": "A Cup semifinal rematch of Atlanta's 87-86 win on Nov. 27, with a place in Thursday's final at Hinkle Fieldhouse at stake. Boston arrive with nobody on the injury report, a three-game win streak and their first Cup semifinal after rallying past Detroit. Atlanta are confirmed without defensive stopper Lu Dort (left shoulder AC joint sprain, re-evaluation in 7-10 days) as well as CJ McCollum, so they lose their best perimeter defender against Jayson Tatum. Health and momentum lean Boston; home court and the narrow first meeting keep it competitive.",
+   "text": "A Cup semifinal rematch of Atlanta's 87-86 win on Nov. 27, with a place in Friday's final at Hinkle Fieldhouse at stake. Boston arrive with nobody on the injury report, a three-game win streak and their first Cup semifinal after rallying past Detroit. Atlanta are confirmed without defensive stopper Lu Dort (left shoulder AC joint sprain, re-evaluation in 7-10 days) as well as CJ McCollum, so they lose their best perimeter defender against Jayson Tatum. Health and momentum lean Boston; home court and the narrow first meeting keep it competitive.",
    "sources": [
     "https://nesn.com/boston-celtics/news/celtics-nba-cup-opponent-injury-update/923fb27ff8ac29f9bc512404",
     "https://particle.news/story/celtics-head-to-atlanta-healthy-for-nba-cup-semifinal-rematch-with-hawks"
