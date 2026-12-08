@@ -1,49 +1,22 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401937103": {
-   "text": "Miami arrive on a four-game winning streak (11 of their last 12), but Giannis Antetokounmpo is questionable with a sore left toe and Pelle Larsson with an ankle sprain. Indiana expect Tyrese Haliburton back after a 16-game hamstring absence (he played only 15 first-half minutes at Cleveland) and chase their first three-game win streak of the season, after a 145-125 Cup loss in Miami on Oct. 30. With Giannis, form leans Miami; without him, Haliburton's return and home court make it close to even.",
-   "sources": [
-    "https://www.nba.com/pacers/news/preview-pacers-heat-261207",
-    "https://www.cbssports.com/fantasy/basketball/news/heats-giannis-antetokounmpo-iffy-for-monday/"
-   ],
-   "written_at": "2026-12-07T06:30:00Z"
-  },
-  "401937104": {
-   "text": "Toronto used a rare five-day break to reset after a 3-7 stretch: Scottie Barnes (elbow), Immanuel Quickley and Collin Murray-Boyles are cleared, RJ Barrett is questionable after seven games out, and Kawhi Leonard (knee) stays out, with TSN calling Dec. 14 a likelier return. Charlotte have lost eight of nine and Coby White, who scored 25, 32 and 37 in his last three, is questionable with a back problem, though Dennis Schroder is off the report. Health and form lean Toronto.",
-   "sources": [
-    "https://heavy.com/sports/nba/toronto-raptors/major-boost-key-players-hornets-game",
-    "https://www.tsn.ca/nba/article/barrett-progressing-for-raptors-still-no-update-on-leonard/",
-    "https://www.cbssports.com/fantasy/basketball/news/hornets-coby-white-might-not-play-monday/",
-    "https://www.1075thegame.com/2026/12/06/hornets-raptors-return-from-break-rejuvenated/"
-   ],
-   "written_at": "2026-12-07T06:30:00Z"
-  },
-  "401937106": {
-   "text": "Stephen Curry is a game-time decision to return from his torn oblique, with Steve Kerr saying he will likely be capped around 30 minutes; Golden State went 3-6 without him and last lost at home to Utah. New Orleans, beaten by 51 by Curry's Warriors in November but 21-point winners in the rematch, have Trey Murphy III back in form and Jamahl Mosley asking for more urgency ('I don't like losing'). If Curry plays, the angle leans Golden State; if he sits, the Pelicans' home court makes it a coin flip.",
-   "sources": [
-    "https://www.cbssports.com/nba/news/stephen-curry-targets-return-as-warriors-visit-pelicans/",
-    "https://heavy.com/sports/nba/golden-state-warriors/restriction-plan-steph-curry-pelicans-revealed/"
-   ],
-   "written_at": "2026-12-07T06:30:00Z"
-  },
   "401937079": {
-   "text": "An NBA Cup semifinal at State Farm Arena (semis are at team arenas this year; the final is Friday at Hinkle Fieldhouse). Boston reached their first Cup semifinal by outscoring Detroit 66-44 after halftime behind Jayson Tatum (27) and a confident Payton Pritchard (23), and have won three straight. Atlanta beat Philadelphia on Aaron Wiggins' 18 fourth-quarter points, but defensive stopper Lu Dort left with a shoulder contusion and his status is unclear, with CJ McCollum already out. Momentum leans Boston; Atlanta's home crowd and the one-point win in the first meeting keep it tight, and Dort's status is the swing factor.",
+   "text": "A Cup semifinal rematch of Atlanta's 87-86 win on Nov. 27, with a place in Thursday's final at Hinkle Fieldhouse at stake. Boston arrive with nobody on the injury report, a three-game win streak and their first Cup semifinal after rallying past Detroit. Atlanta are confirmed without defensive stopper Lu Dort (left shoulder AC joint sprain, re-evaluation in 7-10 days) as well as CJ McCollum, so they lose their best perimeter defender against Jayson Tatum. Health and momentum lean Boston; home court and the narrow first meeting keep it competitive.",
    "sources": [
-    "https://www.atlantanewsfirst.com/2026/12/06/hawks-face-celtics-state-farm-arena-nba-cup-semifinals/",
-    "https://bytewire.news/celtics-rally-past-pistons-117-103-to-reach-first-nba-cup-semifinal/",
-    "https://soaringdownsouth.com/hawks-need-dort-important-game-season"
+    "https://nesn.com/boston-celtics/news/celtics-nba-cup-opponent-injury-update/923fb27ff8ac29f9bc512404",
+    "https://particle.news/story/celtics-head-to-atlanta-healthy-for-nba-cup-semifinal-rematch-with-hawks"
    ],
-   "written_at": "2026-12-07T06:30:00Z"
+   "written_at": "2026-12-08T06:45:00Z"
   },
   "401937080": {
-   "text": "A Cup semifinal in Memphis with a trip to Friday's final in Indianapolis at stake; San Antonio lost last year's final to New York and Victor Wembanyama has called this Spurs starting five the league's best. Memphis are a star-less 16-8 surprise built on depth and chemistry (Stephon Castle: 'their chemistry is through the roof'), led by Ty Jerome and NBA-best 49% three-point shooter Cam Spencer, but rookie Cameron Boozer is still out. Tobias Harris practised fully for San Antonio but needs conditioning first. Talent leans San Antonio; a loud home crowd gives Memphis a real chance.",
+   "text": "Memphis host the Cup semifinal looking to copy last season's surprise Spurs run, but their injury list is long: Ty Jerome (21.9 ppg, sore right hamstring), Jerami Grant, Cedric Coward and Scotty Pippen Jr. are all questionable, and Cameron Boozer and GG Jackson are out. If Jerome sits, NBA-best 49% three-point shooter Cam Spencer moves into the starting five. San Antonio, the consensus No. 1 in power rankings and motivated after losing last year's final, are without Tobias Harris (calf) but otherwise intact. The angle leans San Antonio, more clearly if Jerome cannot go.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/spurs-ready-cup-showdown-against-214814316.html",
-    "https://www.espn.com/nba/story/_/id/50700189/grizzlies-beat-blazers-face-spurs-nba-cup-semifinals",
-    "https://www.espn.com/nba/story/_/id/50690481/victor-wembanyama-calls-spurs-starting-five-nba-best-nba-cup-win"
+    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-07/ty-jerome-hamstring-questionable-tuesday-vs-sas",
+    "https://airalamo.com/spurs-grizzlies-injury-report-ty-jerome-questionable-and-memphis-chasing-last-year-s-spurs-story",
+    "https://www.newsminimalist.com/articles/grizzlies-list-four-players-questionable-for-nba-cup-semifinal-vs-spurs-8046b29f"
    ],
-   "written_at": "2026-12-07T06:30:00Z"
+   "written_at": "2026-12-08T06:45:00Z"
   }
  }
 }
