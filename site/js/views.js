@@ -541,9 +541,9 @@ ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estima
 <details class="mb12 howto"><summary>Does mood and motivation help?</summary>
 ${verdict}
 </details>
-<p class="sub">Player projections blend our model with the bookmakers' consensus line before tip-off (points 25% ours, rebounds and assists 50%); threes are ours alone. Win chances, margins and totals blend our model (40%) with Pinnacle's price. Every comparison below scores our model alone, before any blend.</p>
+<p class="sub">Player projections blend our model with the bookmakers' consensus line before tip-off (points 25% ours, rebounds and assists 50%); threes are ours alone. Win chances, margins and totals blend our model (40%) with the betting market's line (Pinnacle's, or DraftKings' via ESPN when Pinnacle is missing). Every comparison below scores our model alone, before any blend.</p>
 ${(t => t ? `<p>Top 3 tonight: over ${t.pts.n} nights, the night's leader was in our list for ${T3.map(([k, l]) => `${l.toLowerCase()} ${t[k].hits} times (our chances said ${fx(t[k].said, 1)})`).join(", ")}.</p>` : "")(a.top3)}
-${(g => g ? `<p>Against Pinnacle's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
+${(g => g ? `<p>Against the market's last line: our margin was closer in ${g.margin.closer} of ${g.margin.n} games (avg miss ${fx(g.margin.miss, 1)} vs ${fx(g.margin.miss_pin, 1)}), our total in ${g.total.closer} of ${g.total.n} (${fx(g.total.miss, 1)} vs ${fx(g.total.miss_pin, 1)}).</p>` : "")(a.games_vs_pin?.total && a.games_vs_pin)}
 <details class="mb12 howto"><summary>Player projections against Pinnacle, scored every night</summary>
 ${vsMarketHtml(a.vs_market)}
 </details>
@@ -610,10 +610,10 @@ app.innerHTML = `<div class="wrap tn">${demoBanner()}
 <section class="tn-hero"><div class="lead"><p class="eyebrow">How it works</p><h1>From box scores<br>to tonight's chances.</h1>
 <p class="sublede">Every game goes through the same four steps. Everything that moves a number has been measured on past games, and the model only keeps an idea when it improves results on games it has never seen.</p></div></section>
 <section class="hw-steps" aria-label="The four steps">
-${step(1, "data", "Collect", "Every result and box score of the last six seasons, tonight's injury report, starting fives, referee crews, and Pinnacle prices, refreshed up to every 15 minutes before tip-off.")}
+${step(1, "data", "Collect", "Every result and box score of the last six seasons, tonight's injury report, starting fives, referee crews, and betting-market lines, refreshed up to every 15 minutes before tip-off.")}
 ${step(2, "rate", "Rate", "How good each team is from its results, and how good the players who will actually play are, each rated alongside his teammates and opponents.")}
 ${step(3, "adjust", "Adjust", "Rest, travel, missing players, shooting luck and the psychological spots that have actually mattered in the past, each sized by the data.")}
-${step(4, "lock", "Decide", "Blend with Pinnacle's price, simulate every game thousands of times, then publish the chances and player projections.")}
+${step(4, "lock", "Decide", "Blend with the betting market's line, simulate every game thousands of times, then publish the chances and player projections.")}
 </section>
 <section class="tn-sec"><div class="hd"><div><h2>What goes into a game</h2><p class="sub2">Tap any card for the detail.</p></div></div>
 <div class="hw-grid">
@@ -627,8 +627,8 @@ ${card("body", "#FF8A7A", "Rest and travel", "Back-to-backs, time zones, distanc
 `<p>Back-to-backs and three games in four nights, days of rest, time zones crossed heading east, distance travelled since the last game, and the share of the team's regular production that is missing tonight.</p>`)}
 ${card("mind", "#B79CFF", "The mind", "Momentum, letdowns, revenge and stakes, sized by what actually happened.",
 `<p>Every story basketball people tell becomes a precise condition, and its size comes from what happened in thousands of past games. A story the data doesn't support ends up worth almost nothing. See the spots below.</p>`)}
-${card("market", "#5AA9FF", "The market", "Pinnacle's price, the sharpest in the world, blended in.",
-`<p>Pinnacle often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own, so every game with a Pinnacle price shows the blend. Winamax's prices are compared with Pinnacle's fair price on the Tonight page: when Winamax pays more, it's marked as value.</p>`)}
+${card("market", "#5AA9FF", "The market", "The betting market's line, blended in.",
+`<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from DraftKings via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p>`)}
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>The mental game</h2><p class="sub2">The psychological spots the model checks before every game. Each one's size is measured, not assumed.</p></div></div>
 <div class="hw-spots">

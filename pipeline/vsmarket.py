@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .espn_odds import market
 from .oddsapi import norm_name
 from .store import PRED, ROOT
 
@@ -81,7 +82,7 @@ def games_vs_pinnacle(scored):
         n = closer = tie = 0
         m_us = m_pin = 0.0
         for p in scored:
-            pin = ((p.get("books_last") or {}).get("pinnacle") or {})
+            pin = market(p.get("books_last"))
             try:
                 a, b, y = ours(p["payload"]["est"]), theirs(pin), actual(p["result"])
             except (KeyError, TypeError):

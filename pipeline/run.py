@@ -22,7 +22,7 @@ from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
 from . import depth, pplay_map
 from . import health, ladder
-from . import espn
+from . import espn, espn_odds
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_games, load_players, load_stints, read_json, write_json)
 from .teams import TEAMS, info
 
@@ -469,7 +469,7 @@ def main(demo=False, now=None, collect_data=True):
                 sg_ = None if s1 is None or s2 is None else s1 - s2
             lf = engine.player_features((sh_[0] - sa_[0], sh_[1] - sa_[1], rh_ - ra_), sg_)
         est = engine.predict(c, g, ctx, rts, lineup_feat=lf)
-        pin = ((g.get("odds_books") or {}).get("pinnacle") or {})
+        pin = espn_odds.market(g.get("odds_books"))
         p_mkt = parlay.novig(pin.get("ml_home"), pin.get("ml_away"))
         est["win_home_model"] = est["win_home"]
         est["win_home_market"] = p_mkt
@@ -902,7 +902,7 @@ def main(demo=False, now=None, collect_data=True):
                     hw = gr["home_pts"] > gr["away_pts"]
                     v["won"] = bool(hw if v["side"] == "home" else not hw)
                     pf = read_json(PRED / str(gr["season"]) / f"{v['game']}.json") or {}
-                    pc = ((pf.get("books_last") or {}).get("pinnacle") or {})
+                    pc = espn_odds.market(pf.get("books_last"))
                     fc = parlay.novig(pc.get("ml_home"), pc.get("ml_away"))
                     if fc is not None:
                         fc = fc if v["side"] == "home" else 1 - fc
@@ -1001,7 +1001,7 @@ def main(demo=False, now=None, collect_data=True):
                     continue
                 gr = c.meta.get(l["game"])
                 pf = read_json(PRED / str(gr["season"]) / f"{l['game']}.json") if gr is not None else None
-                pc = (((pf or {}).get("books_last") or {}).get("pinnacle") or {})
+                pc = espn_odds.market((pf or {}).get("books_last"))
                 fh = parlay.novig(pc.get("ml_home"), pc.get("ml_away"))
                 if fh is not None:
                     leg_close[l["id"]] = {**leg_close[l["id"]], "pin_fair": round(fh if l.get("team") == gr["home"] else 1 - fh, 4)}

@@ -430,7 +430,7 @@ def attach(upcoming):
         except (KeyError, TypeError, ValueError):
             continue
         g["odds_books"] = s["books"]
-        for b in pref:
+        for b in pref + ["draftkings"]:  # ESPN's free book when the Odds API has nothing (pipeline/espn_odds.py)
             o = s["books"].get(b)
             if o and o.get("ml_home"):
                 g["odds"] = {"provider": b, **o}

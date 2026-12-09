@@ -244,6 +244,11 @@ def collect(today=None):
         if c_:
             g["refs"] = c_
     odds_status = oddsapi.collect(ups)
+    try:  # free game lines from ESPN's book (replaces the paid Odds API, owner 2026-12-09)
+        from . import espn_odds
+        odds_status = {**(odds_status or {}), "espn": espn_odds.collect(ups)}
+    except Exception as e:  # noqa: BLE001
+        espn.CALLS["errors"].append(f"espn odds: {e}")
     write_json(STATE / "upcoming.json", ups)
 
     # rest of the regular season (for playoff chances): refreshed twice a day, it barely changes

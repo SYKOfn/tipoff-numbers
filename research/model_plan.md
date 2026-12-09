@@ -247,3 +247,16 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   (worse, 7%), 2025-26 11.090 -> 11.071 (+0.019, 65%), 2026-27 10.853 -> 10.885 (worse, 35%). Fails; the ratings
   already average luck out over many games, and removing it also strips real shooting skill. Closed (script:
   scratch lr.py, not kept).
+
+## Free game lines from ESPN (owner cancelling the Odds API, 2026-12-09): switched
+- Check: ESPN's partner-book closing lines (DraftKings; ESPN BET in Oct-Nov 2025), fetched free for 1,647 replay games,
+  against the replay's raw margin and total. 2025-26 (n=1,320): margin model 11.09 / book 11.01 / blend 0.4 11.00
+  (beats model in 99% of resamples); total 14.88 / 14.51 / 14.53 (100%). 2026-27 (n=327): margin 10.85 / 10.65 / 10.68
+  (97%); total 15.07 / 14.25 / 14.50 (100%). Same games as Pinnacle's history, blend 0.4: margin 10.90 vs 10.92 and
+  10.68 vs 10.67, total 14.60 vs 14.64 and 14.62 vs 14.73. Win Brier (model chance approximated from its margin):
+  blend 0.1960 vs model 0.1974, 0.2051 vs 0.2087. DraftKings' close does as well as Pinnacle's snapshot.
+- Live: pipeline/espn_odds.py reads each pre-game game's ESPN line every 30 min (8 min in the last 75 min), stores it as
+  book "draftkings" in the same snapshot; the blend (win, margin, total, weights unchanged) uses the freshest of
+  Pinnacle and DraftKings. Lost with the Odds API: player lines (books board, our chance at the line, player
+  projections vs Pinnacle, market share in player chances), the alt-line archive (M3) and the line-movement test (M4).
+  The 12-19 total-weight re-judge can use the ESPN close instead.
