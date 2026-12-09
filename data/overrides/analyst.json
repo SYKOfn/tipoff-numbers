@@ -1,22 +1,108 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401937079": {
-   "text": "A Cup semifinal rematch of Atlanta's 87-86 win on Nov. 27, with a place in Friday's final at Hinkle Fieldhouse at stake. Boston arrive with nobody on the injury report, a three-game win streak and their first Cup semifinal after rallying past Detroit. Atlanta are confirmed without defensive stopper Lu Dort (left shoulder AC joint sprain, re-evaluation in 7-10 days) as well as CJ McCollum, so they lose their best perimeter defender against Jayson Tatum. Health and momentum lean Boston; home court and the narrow first meeting keep it competitive.",
+  "401937107": {
+   "text": "New York arrive in Charlotte on a five-game losing streak, the last a 115-112 home loss to Washington, and Mike Brown said his team 'might be feeling a little sorry for ourselves.' Karl-Anthony Towns is back from his Achilles soreness and Jalen Brunson scored 37 in that loss, so the talent is there; the question is mood. Three days off and a 5-16 opponent give the Knicks a natural reset spot, so the news angle leans New York, with a slumping favourite always carrying some risk.",
    "sources": [
-    "https://nesn.com/boston-celtics/news/celtics-nba-cup-opponent-injury-update/923fb27ff8ac29f9bc512404",
-    "https://particle.news/story/celtics-head-to-atlanta-healthy-for-nba-cup-semifinal-rematch-with-hawks"
+    "https://sports.yahoo.com/nba/articles/mike-brown-issues-challenge-knicks-020209457.html",
+    "https://www.dazn.com/en-US/news/basketball/wizards-aj-dybantsa-anthony-davis-open-interim-head-coach-adam-caporn-after-win-knicks-brian-keefe/1a9x9uh8ar5bn1wc5wfj43kno3"
    ],
-   "written_at": "2026-12-08T06:45:00Z"
+   "written_at": "2026-12-09T08:00:00Z"
   },
-  "401937080": {
-   "text": "Memphis host the Cup semifinal looking to copy last season's surprise Spurs run, but their injury list is long: Ty Jerome (21.9 ppg, sore right hamstring), Jerami Grant, Cedric Coward and Scotty Pippen Jr. are all questionable, and Cameron Boozer and GG Jackson are out. If Jerome sits, NBA-best 49% three-point shooter Cam Spencer moves into the starting five. San Antonio, the consensus No. 1 in power rankings and motivated after losing last year's final, are without Tobias Harris (calf) but otherwise intact. The angle leans San Antonio, more clearly if Jerome cannot go.",
+  "401937108": {
+   "text": "Chicago come in off a 118-91 loss in Brooklyn after trailing by 37, and Tiago Splitter called his team 'soft' at the rim. Norman Powell (hamstring, seven games out) is close and expected to travel, while Josh Giddey is day-to-day with hamstring tightness. Orlando have won four straight even with Paolo Banchero still out (high ankle sprain, limited practice). Form and mood lean Orlando, although the Magic have been oddly poor at home.",
    "sources": [
-    "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-07/ty-jerome-hamstring-questionable-tuesday-vs-sas",
-    "https://airalamo.com/spurs-grizzlies-injury-report-ty-jerome-questionable-and-memphis-chasing-last-year-s-spurs-story",
-    "https://www.newsminimalist.com/articles/grizzlies-list-four-players-questionable-for-nba-cup-semifinal-vs-spurs-8046b29f"
+    "https://www.yardbarker.com/nba/articles/bulls_notebook_norman_powell_nears_return_splitter_calls_bulls_soft_after_nets_loss/s1_16931_44684273"
    ],
-   "written_at": "2026-12-08T06:45:00Z"
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937109": {
+   "text": "Washington's interim coach Adam Caporn got his first win on Dec. 7, 115-112 at Madison Square Garden. Anthony Davis said Caporn 'holds guys accountable,' and AJ Dybantsa credited better chemistry and defence. A new-coach bounce at home against a 9-14 Indiana team missing Quenton Jackson leans slightly Washington, but the bounce rests on one result so far.",
+   "sources": [
+    "https://www.dazn.com/en-US/news/basketball/wizards-aj-dybantsa-anthony-davis-open-interim-head-coach-adam-caporn-after-win-knicks-brian-keefe/1a9x9uh8ar5bn1wc5wfj43kno3"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401938680": {
+   "text": "Detroit have had a five-day break since their Cup exit to Boston, but they are still banged up. Cade Cunningham has missed six straight games (right knee tendonitis), and Javonte Green (groin) and Paul Reed (ankle) both missed Tuesday's practice. Jalen Duren is also still out. Fatigue isn't an issue, but the absences lean toward the 18-6 Sixers at home.",
+   "sources": [
+    "https://wisevoter.com/world/us/mi/detroit/2026/12/08/pistons-javonte-green-paul-reed-miss-practice"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937110": {
+   "text": "New Orleans just swapped Dejounte Murray for Jalen Green, who scored 19 on 7-of-12 in his debut. That night ended in a one-point collapse at Golden State, with Green admitting he and Zion 'went flat' late. Brooklyn are coming off a 27-point home rout of Chicago. A new piece can spark a team, but the Pelicans are 7-17 and on a second straight road game, so the angle leans gently Brooklyn.",
+   "sources": [
+    "https://heavy.com/sports/nba/new-orleans-pelicans/jalen-green-debut-reaction/",
+    "https://www.yardbarker.com/nba/articles/bulls_notebook_norman_powell_nears_return_splitter_calls_bulls_soft_after_nets_loss/s1_16931_44684273"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937111": {
+   "text": "Miami have ruled Giannis Antetokounmpo out again with his sore left toe, his second straight miss, and Klay Thompson is out too. Cleveland have been in crisis, with a long losing run, open talk of Kenny Atkinson's hot seat (Windhorst reports no change is planned), and Donovan Mitchell and Peyton Watson calling their effort unacceptable. Giannis' absence narrows the gap, but the Cavs' mood is the weaker of the two, so the lean stays mild Miami at home.",
+   "sources": [
+    "https://www.fanduel.com/research/nba/player-news/injuries/giannis-antetokounmpo-out-december-10-2026-against-cavaliers-toe",
+    "https://particle.news/story/cavaliers-fall-to-9-12-as-losing-streak-deepens",
+    "https://bleacherreport.com/articles/25542647-donovan-mitchell-takes-blame-amid-nba-rumors-cavs-hc-kenny-atkinsons-hot-seat"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937112": {
+   "text": "Toronto are still without Kawhi Leonard (left knee). He calls the recovery 'very frustrating' and won't promise a Christmas return even after a reported clearance for contact. Scottie Barnes (29.1 ppg) carries the offence. Milwaukee, without Myles Turner, were routed 136-109 in Utah in their last game. Neither side has a strong mental edge, so the news leans only mildly Toronto.",
+   "sources": [
+    "https://heavy.com/sports/nba/toronto-raptors/kawhi-leonard-injury-update-raptors-return",
+    "https://hoopsnightly.com/teams/bucks/season"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401938765": {
+   "text": "This is a fill-in game the league scheduled for two Cup losers. Portland went out to Memphis 102-88, and Dallas lost 129-122 to San Antonio despite 38 points from Cooper Flagg. Portland are still without Damian Lillard (calf) and Jrue Holiday. Neither team has much to play for beyond the standings, and Portland's absences lean Dallas at home.",
+   "sources": [
+    "https://www.yardbarker.com/nba/articles/dallas_mavericks_draw_trail_blazers_after_nba_cup_exit/s1_17810_44670743",
+    "https://statz.ai/nba/news/blazers-short-handed-lillard-fifth-game-out-mavericks"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937113": {
+   "text": "Dejounte Murray is set to make his Suns debut after the trade that sent Jalen Green to New Orleans. He hasn't played since mid-November, so expect rust and a new rotation to settle in. Oklahoma City fell below .500 for the first time since 2023 after the loss to the Lakers, with Holmgren, Jalen Williams and Wallace out. Shai Gilgeous-Alexander calls it 'the cards we were dealt.' The Thunder's slump and depleted roster lean slightly Phoenix at home, but Murray's debut adds uncertainty.",
+   "sources": [
+    "https://arizonasports.com/nba/phoenix-suns/dejounte-murray-debut-suns",
+    "https://sports.yahoo.com/nba/articles/thunder-shai-gilgeous-alexander-acknowledges-060407058.html",
+    "https://sports.yahoo.com/nba/breaking-news/article/alex-caruso-fumbles-away-game-tying-gimme-vs-lakers-as-thunder-fall-below-500-for-first-time-since-2023-031419010.html"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937114": {
+   "text": "Stephen Curry returned from his oblique strain with 47 points in 31 minutes at New Orleans. This will be his first home game back. Golden State went 3-6 without him, and he may be allowed 30 to 35 minutes. Nikola Jokic's Denver are a tougher test, but a returning star in front of the home crowd gives a lift that the numbers may understate. That leans a little toward Golden State.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/stephen-currys-real-warriors-test-203500830.html"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937115": {
+   "text": "Luka Doncic (right calf contusion, kneed at Oklahoma City) and Austin Reaves (left heel soreness) both sat out Tuesday's practice. Their status will be decided after Wednesday's practice, and JJ Redick sees no long-term concern. At 18-5 and facing a 6-18 Jazz team, the Lakers have every reason to be cautious. If either sits, the gap shrinks, so check the late injury report before leaning on the Lakers.",
+   "sources": [
+    "https://particle.news/story/lakers-sit-luka-doni-and-austin-reaves-from-practice-ahead-of-thursdays-jazz-game",
+    "https://sports.yahoo.com/nba/articles/lakers-concerning-luka-doncic-austin-001035337.html"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937116": {
+   "text": "Sacramento fired Doug Christie after a 2-19 start. Mike Woodson is the interim coach while GM Scott Perry runs a wider search, with Tom Thibodeau linked. The Kings have also made Sabonis, LaVine and Monk available, though rival interest is reported to be thin. A long break between games gives Woodson practice time, but an unsettled locker room against an 18-6 Minnesota leans clearly Minnesota.",
+   "sources": [
+    "https://aroyalpain.com/kings-long-gap-between-games-good-mike-woodson",
+    "https://nbcsports.com/nba/news/2026-27-nba-news-injury-updates-dec-7-dejounte-murray-traded-coach-doug-christie-fired",
+    "https://www.yardbarker.com/nba/articles/kings_expected_to_make_domantas_sabonis_zach_lavine_malik_monk_available/s1_17038_44659519"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
+  },
+  "401937117": {
+   "text": "The Clippers have lost nine of their last ten and sit 5.5 games out of the play-in. Fans are turning on Tyronn Lue after another blown lead to Minnesota, and the next homestand is framed as the point where trade talk grows. Houston have won six straight. The Clippers' fading morale and the Rockets' momentum lean Houston, even on the road.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/clippers-face-big-test-vs-221814113.html",
+    "https://clutchpoints.com/nba/los-angeles-clippers/clippers-news-defeat-again-vs-timberwolves-fans-fed-up-tyronn-lue"
+   ],
+   "written_at": "2026-12-09T08:00:00Z"
   }
  }
 }

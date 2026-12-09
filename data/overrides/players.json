@@ -55,7 +55,7 @@
    "note": "Led Portland with 26 against Memphis, his former team, in the Dec 5 Cup quarterfinal loss."
   },
   "Anthony Davis": {
-   "note": "Back from illness for interim coach Adam Caporn's debut after Brian Keefe's firing; Washington say they are not trading him."
+   "note": "On interim coach Adam Caporn after the win at New York: 'He holds guys accountable.' Washington say they are not trading him."
   },
   "Domantas Sabonis": {
    "note": "Kings fired Doug Christie on Dec 3 and are expected to make Sabonis available in trades (Shams Charania)."
@@ -80,7 +80,7 @@
    "note": "Off the injury report for Dec 2 after resting the second night of a back-to-back."
   },
   "Karl-Anthony Towns": {
-   "note": "Off the injury report for Dec 6 vs Washington after missing a game with right Achilles soreness; turned down an extension in the summer."
+   "note": "Back from Achilles soreness with 20 and 13 in the Dec 7 loss to Washington; turned down an extension in the summer."
   },
   "Kyrie Irving": {
    "note": "Expected back from knee soreness to face his former team, Boston, on Nov 30."
@@ -96,21 +96,22 @@
    "note": "Day-to-day in concussion protocol."
   },
   "Kawhi Leonard": {
-   "note": "Still out Dec 7 (left knee); TSN says a Dec 14 return is likelier."
+   "note": "Out (left knee); reportedly cleared for contact but 'won't promise' a Christmas return."
   },
   "RJ Barrett": {
    "contract_year": true,
    "note": "Questionable Dec 7 vs Charlotte after seven games out (hamstring). Final year of his deal."
   },
   "Paul Reed": {
-   "contract_year": true
+   "contract_year": true,
+   "note": "Rolled his right ankle Dec 5; missed Dec 8 practice."
   },
   "Moussa Diabate": {
    "contract_year": true,
    "note": "Contract year; double-digit rebounds in four straight games."
   },
   "Stephen Curry": {
-   "note": "Game-time decision Dec 7 at New Orleans after a torn oblique (out since Nov 11); Kerr says likely capped around 30 minutes."
+   "note": "47 points in 31 minutes in his Dec 7 return from an oblique strain; first home game back Dec 10 vs Denver."
   },
   "James Harden": {
    "note": "Questionable (illness) for Dec 3 at Chicago after missing the loss to Indiana."
@@ -122,13 +123,13 @@
    "note": "30.5 points and 7 assists over his last two games with LaMelo Ball and Anthony Edwards out."
   },
   "Cooper Flagg": {
-   "note": "34 points, 8 assists, 5 steals and 4 blocks in the 21-point comeback over Phoenix; Dallas have won five straight."
+   "note": "38 points, 8 assists in the 129-122 Cup quarterfinal loss to San Antonio."
   },
   "Caleb Wilson": {
    "note": "Broken right hand."
   },
   "Cade Cunningham": {
-   "note": "Out (right knee) again for the Dec 5 Cup quarterfinal vs Boston."
+   "note": "Six straight games missed (right knee tendonitis); no return date."
   },
   "Zion Williamson": {
    "note": "Season-best 34 points on 14-of-19 in the win at Sacramento after saying he needs to shoot more."
@@ -141,13 +142,13 @@
    "note": "Left big toe sprain; out again Dec 6 vs Orlando."
   },
   "Dejounte Murray": {
-   "note": "Questionable for a possible Suns debut Dec 6 at Houston (reconditioning); hasn't played since Nov 11."
+   "note": "Expected Suns debut Dec 10 vs Oklahoma City after the trade from New Orleans."
   },
   "Mikal Bridges": {
    "note": "Hit the buzzer-beating three to beat Portland on Nov 21 after a long slump."
   },
   "Jalen Green": {
-   "note": "Expected to make his Pelicans debut Dec 7 vs Golden State after the trade from Phoenix."
+   "note": "19 points on 7-of-12 in his Pelicans debut (Dec 7) after the trade from Phoenix."
   },
   "Santi Aldama": {
    "note": "Back from knee surgery; minutes limit lifted, calls it an \"in-season training camp\"."
@@ -172,7 +173,7 @@
    "note": "Broke out of a 3-point slump with 26 points vs Charlotte."
   },
   "Scottie Barnes": {
-   "note": "30+ points in four straight before an elbow contusion; cleared for Dec 7 vs Charlotte."
+   "note": "29.1 ppg as Toronto's focal point with Kawhi Leonard out."
   },
   "Fred VanVleet": {
    "note": "Reported as expected to sit Dec 1 against his former team, Toronto (second night of a back-to-back).",
@@ -191,10 +192,10 @@
    "note": "Off the injury report for the Dec 4 Cup quarterfinal at Atlanta after sitting Dec 2 (right foot plantar fascia management)."
   },
   "Paolo Banchero": {
-   "note": "Out with a high right ankle sprain (18 straight games missed); doing individual work, no timetable."
+   "note": "Out with a high right ankle sprain; back to limited practice."
   },
   "Austin Reaves": {
-   "note": "Lakers face OKC, who swept them in last season's West semifinals; says he doesn't dwell on it."
+   "note": "Left heel soreness; held out of live work Dec 8 before the Utah game."
   },
   "Dylan Harper": {
    "note": "31 points (16 in the fourth) in the comeback win over Toronto on Dec 2."
@@ -280,14 +281,14 @@
    "note": "Rounding into form after missing eight games in November: 25.3 ppg in three of New Orleans' last four games."
   },
   "Shai Gilgeous-Alexander": {
-   "note": "Says his leadership is being tested as the Thunder have lost six of seven without Holmgren, J. Williams and Wallace."
+   "note": "Thunder below .500 for the first time since 2023 without Holmgren, J. Williams and Wallace: 'the cards we were dealt'."
   },
   "DeMar DeRozan": {
    "note": "Former Bull returning to Chicago on a one-year deal with Denver.",
    "contract_year": true
   },
   "Luka Doncic": {
-   "note": "Leads the NBA at 36.3 ppg; 45-12-11 vs New Orleans; missed last spring's sweep by OKC with a hamstring strain."
+   "note": "Right calf contusion (kneed at OKC Dec 6); missed Dec 8 practice, status vs Utah Dec 10 decided late."
   },
   "Josh Hart": {
    "note": "Missed two straight games with left calf tightness; extension talks tabled."
@@ -316,7 +317,7 @@
    "note": "Out with illness on Nov 29 at San Antonio."
   },
   "Josh Giddey": {
-   "note": "Calls it the worst 20-game stretch of his career (career-low 10.3 ppg): 'No one is coming to save me.'"
+   "note": "Day-to-day with right hamstring tightness."
   },
   "T.J. McConnell": {
    "note": "Ruled out again with the hamstring."
@@ -328,7 +329,7 @@
    "note": "26 points and the clinching three as Chicago came back from 17 down vs New York (fourth straight win)."
   },
   "Norman Powell": {
-   "note": "Right hamstring strain; six straight games missed, estimated return Dec 10."
+   "note": "Right hamstring; seven straight games out but close, expected to travel to Orlando Dec 10."
   },
   "Pascal Siakam": {
    "note": "Questionable with a left hip issue."
@@ -358,7 +359,7 @@
    "note": "Hasn't signed the supermax extension offered in June; could be a free agent in 2027, though Denver believe he will stay."
   },
   "Giannis Antetokounmpo": {
-   "note": "Questionable Dec 7 at Indiana with a sore left toe; 28.5 ppg and 12.9 rpg in his first Miami season as the Heat won 11 of 12."
+   "note": "Out Dec 10 vs Cleveland (left toe), second straight miss."
   },
   "OG Anunoby": {
    "note": "Questionable Dec 6 with a tight right hamstring."
@@ -370,7 +371,7 @@
    "note": "Sprained right MCL on Nov 28; to be re-evaluated in six weeks."
   },
   "Jalen Brunson": {
-   "note": "Questionable with an illness on Nov 25."
+   "note": "37 points in the Dec 7 loss to Washington, New York's fifth straight defeat."
   },
   "Jalen Duren": {
    "note": "Hurt his left ankle in a rehab workout after a hamstring strain; re-evaluation in about a week."
@@ -488,6 +489,9 @@
   },
   "Aaron Wiggins": {
    "note": "18 fourth-quarter points to beat Philadelphia in the Cup quarterfinal."
+  },
+  "Javonte Green": {
+   "note": "Left groin tightness; missed Dec 8 practice."
   }
  }
 }
