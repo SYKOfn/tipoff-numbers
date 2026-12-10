@@ -234,6 +234,23 @@ class PlayerTracker:
         gap0 = self.team_games[team] - q["last_team_game"].get(team, self.team_games[team])
         return bool(gap0 >= 3 or q.get("b3", 0) > 0)
 
+    def apply_rosters(self, rosters):
+        """Trades (owner, 2026-12-10): a player's team is the last one he played for, so a traded player who has not
+        yet played for his new team stayed on the old one (projected for a team he had left). ESPN's current roster
+        wins: he moves to the new team, keeping how many team games ago he last played. Live path only.
+        rosters: {player_id: {"team": ABBR, ...}}. Returns [(pid, old, new)]."""
+        moved = []
+        for pid, q in self.p.items():
+            new = ((rosters or {}).get(str(pid)) or {}).get("team")
+            old = q.get("team")
+            if not new or not old or new == old or new not in self.team_games or old not in self.team_games:
+                continue
+            gap = self.team_games[old] - q["last_team_game"].get(old, self.team_games[old])
+            q["team"] = new
+            q["last_team_game"][new] = self.team_games[new] - gap
+            moved.append((pid, old, new))
+        return moved
+
     def rotation(self, team):
         """Players currently on the team with recent minutes."""
         out = {}

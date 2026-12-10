@@ -42,3 +42,12 @@ def test_collect_merges_into_snapshot_and_refetches_only_when_due(tmp_path, monk
     assert calls == ["1"]
     E.collect(ups, now + timedelta(minutes=31))
     assert calls == ["1", "1"]
+
+
+def test_traded_player_moves_to_espn_roster_team():
+    from model.players import PlayerTracker
+    pt = PlayerTracker.__new__(PlayerTracker)
+    pt.team_games = {"NO": 24, "PHX": 25}
+    pt.p = {"7": {"team": "NO", "last_team_game": {"NO": 22}}, "8": {"team": "PHX", "last_team_game": {"PHX": 25}}}
+    assert pt.apply_rosters({"7": {"team": "PHX"}, "8": {"team": "PHX"}}) == [("7", "NO", "PHX")]
+    assert pt.p["7"]["team"] == "PHX" and pt.p["7"]["last_team_game"]["PHX"] == 23  # still 2 team games since he played

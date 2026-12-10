@@ -223,6 +223,13 @@ def main(demo=False, now=None, collect_data=True):
             notes[pid] = v
     if notes != raw_notes:
         pt, pe, pdisp, plogs, ptrack, byg = PE.walk(c, players, notes, cur)
+    try:  # trades: ESPN's current rosters (refreshed daily) beat the last team a player appeared for
+        ro_ = read_json(STATE / "rosters.json", {}) or {}
+        if ro_.get("as_of") and datetime.now(timezone.utc) - datetime.fromisoformat(ro_["as_of"]) < timedelta(days=3):
+            for pid_, a_, b_ in pt.apply_rosters(ro_.get("players")):
+                print(f"roster move: {pt.p[pid_]['name']} {a_} -> {b_}")
+    except Exception as e:  # noqa: BLE001
+        health.note("rosters", str(e))
     calib = parlay.fit_prop_calibration(plogs, byg, pdisp, pt.dsp_log)
     qshares = extras.quarter_shares(games)
     adv = extras.advanced(games, cur)
