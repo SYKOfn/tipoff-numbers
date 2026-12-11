@@ -191,7 +191,7 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   them would be to publish their number, which would not be a prediction of ours. The accuracy board now scores the
   chance we publish, and shows the model alone once they differ.
 
-## M3 prop shape at alternate lines (cheap check 2026-12-05): BLOCKED on data
+## M3 prop shape at alternate lines (cheap check 2026-12-05): CLOSED 2026-12-11 (no alt-line data; see the archive entry below)
 - The stored book lines (data/props/lines.csv) hold one main line per book and player; there are no alternate lines,
   so "soft books' mechanical alt lines" cannot be scored. At main lines (test half) ours 0.690 vs soft books 0.684,
   Pinnacle 0.687 vs ours 0.687.
@@ -212,7 +212,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   0.979 (fit n=20) / 0.930 (fit n=35), not stable; points miss 4.359 -> 4.354 and 4.231 -> 4.257, new starters' minutes
   miss -0.06 and +0.64. Under both bars; nothing ships. Too small to judge: re-check 2026-12-19.
 
-## M3 alternate lines: archive started 2026-12-05
+## M3 alternate lines: archive started 2026-12-05 — CLOSED 2026-12-11
+- Closed by the owner 2026-12-11: the Odds API subscription that supplied alt lines was cancelled, so the archive
+  stops at about 6 days, far short of the 3 weeks and 300+ rungs the test needs. Reopen only if a paid odds feed returns.
 - The alt fetch was already on (settings.json odds_api_alt, ceiling 15,000 credits a month), but only alt_latest.json
   (3 days, cross-book median) was kept. Now every fetch appends one row per rung to data/props/alt/<day>.csv.gz:
   median, lowest and highest over price, number of books, best-paying book, phase.
