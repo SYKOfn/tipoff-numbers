@@ -77,11 +77,11 @@ def main(argv):
                 load(page, url, h)
                 t = page.evaluate(TEXT)
                 fams = set(t["fams"])
-                if len(fams) > 2 or not fams <= {"Oswald", "Inter"}:
+                if len(fams) > 2 or not fams <= {"Inter", "ui-monospace"}:  # v2 (2026-12-11): Inter plus the system mono for labels
                     res["fonts"].append(f"{size} {h}: {sorted(fams)}")
                 if t["wide"]:
                     res["fonts"].append(f"{size} {h}: font-stretch {t['wide']}")
-                if t["loaded"] and not {"Oswald", "Inter"} <= set(t["loaded"]):
+                if t["loaded"] and "Inter" not in set(t["loaded"]):
                     res["fonts"].append(f"{size} {h}: web fonts not loaded {t['loaded']}")
                 if t["nsmall"]:
                     res["min text"].append(f"{size} {h}: {t['nsmall']}x {t['small'][0]}")

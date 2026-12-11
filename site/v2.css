@@ -1,0 +1,123 @@
+/* Tip-Off Numbers v2 (2026-12-11): the approved template (drafts/zrk) applied over the old component styles.
+   Flat and precise: hairline rules instead of boxes, square edges, one family (Inter) with tight large headings,
+   small mono labels, a faint court grid, orange only for the brand and the line. Loaded after styles.css. */
+:root{--v-bg:#f3f4f5;--v-panel:#ffffff;--v-raise:#eceef0;--v-rule:#dfe2e6;--v-grid:rgba(0,0,0,.035);--v-ink:#0d0e10;--v-mid:#3f444b;--v-dim:#5b6169;--v-hot:#c2410c;
+--display:Inter,system-ui,-apple-system,sans-serif;--text:Inter,system-ui,-apple-system,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--s0:var(--v-bg);--s1:var(--v-panel);--s2:var(--v-raise);--ln:var(--v-rule);--tx:var(--v-ink);--mu:var(--v-dim);--br:var(--v-hot);--r:0px;--rr:0px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--v-bg:#060607;--v-panel:#0d0e10;--v-raise:#15171a;--v-rule:#22252a;--v-grid:rgba(255,255,255,.028);--v-ink:#eeeff1;--v-mid:#b4b9c0;--v-dim:#8f959d;--v-hot:#ff6a2b;color-scheme:dark}}
+:root[data-theme="dark"]{--v-bg:#060607;--v-panel:#0d0e10;--v-raise:#15171a;--v-rule:#22252a;--v-grid:rgba(255,255,255,.028);--v-ink:#eeeff1;--v-mid:#b4b9c0;--v-dim:#8f959d;--v-hot:#ff6a2b;color-scheme:dark}
+
+/* ground: flat surface with the faint grid */
+html,body,body.gp{background-color:var(--v-bg)}
+:root body.gp div.gp,:root body.gp main{background:transparent}
+body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-nums;
+background-image:linear-gradient(var(--v-grid) 1px,transparent 1px),linear-gradient(90deg,var(--v-grid) 1px,transparent 1px);background-size:100% 96px,96px 100%;background-attachment:fixed}
+
+/* square edges, no shadows, no glow anywhere (round things stay round) */
+:root body.gp *,:root body.gp *::before,:root body.gp *::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+:root body.gp .dot,:root body.gp .ball,:root body.gp .av,:root body.gp .disc,:root body.gp .lgd i,:root body.gp .disc img{border-radius:50%!important}
+
+/* type: one family, tight large headings, mono labels */
+:root body.gp h1,:root body.gp h2,:root body.gp h3,:root body.gp h4,:root body.gp .h2t,:root body.gp .tph h1,:root body.gp .thero h1,:root body.gp .slab h1,:root body.gp .pid h1,:root body.gp .section h2{font-family:var(--display);text-transform:none;font-stretch:normal;color:var(--v-ink)}
+:root body.gp h1,:root body.gp .tph h1,:root body.gp .thero h1{font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.04em}
+:root .gp .slab h1,:root .gp .pslab:has(.phero) .pid h1{font-weight:650;letter-spacing:-.04em}
+:root body.gp h2,:root body.gp .section h2{font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em}
+:root body.gp .h2t{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--v-dim);margin:0 0 14px}
+:root body.gp .h2t .lgd{font-family:var(--text);letter-spacing:0;text-transform:none}
+:root body.gp h3,:root body.gp .panel h3{font-weight:600;font-size:17px;letter-spacing:-.01em}
+:root body.gp th,:root body.gp .ptile small,:root body.gp .tile small,:root body.gp .gc-t,:root body.gp .drop-h,:root body.gp .mm-h,:root body.gp .rs-k,:root body.gp .tk em,:root body.gp .lab,:root body.gp .k{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim)}
+:root body.gp .num,:root body.gp .big,:root body.gp b.num,:root body.gp .ptile b,:root body.gp .tile b,:root body.gp .pctb,:root body.gp .facts b,:root body.gp .rs-v b{font-family:var(--text);font-weight:600;letter-spacing:-.02em}
+:root body.gp .sub,:root body.gp .tsub,:root body.gp .small,:root body.gp .note,:root body.gp .tph p,:root body.gp .meta{color:var(--v-dim)}
+:root body.gp a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px}
+
+/* header: thin bar, blurred, hairline under it */
+:root body.gp .top{background:color-mix(in srgb,var(--v-bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--v-rule)}
+:root body.gp .brand{font:650 16px var(--text);letter-spacing:-.01em;color:var(--v-ink)}:root body.gp .brand b{color:var(--v-hot);font-weight:650}
+:root body.gp .brand .ball{background:var(--v-hot)}
+:root body.gp .nav a{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim)}
+:root body.gp .nav a[aria-current="page"],:root body.gp .nav a:hover{color:var(--v-ink);background:none}
+:root body.gp .more summary{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim);background:none;border:1px solid var(--v-rule)}
+:root body.gp .more-menu,:root body.gp .drop{background:var(--v-panel);border:1px solid var(--v-rule)}
+:root body.gp .hsearch input{background:var(--v-panel);border:1px solid var(--v-rule);color:var(--v-ink)}
+:root body.gp .hsearch input:focus{border-color:var(--v-ink)}
+:root body.gp .statuspill{font:500 12px var(--mono);letter-spacing:.04em;background:none;border:1px solid var(--v-rule);color:var(--v-dim)}
+
+/* scoreboard strip */
+:root body.gp .ticker{background:var(--v-rule);border-bottom:1px solid var(--v-rule)}
+:root body.gp .tk{background:var(--v-bg)}:root body.gp .tk:hover{background:var(--v-panel)}
+
+/* containers become ruled sections, not boxes */
+:root body.gp .panel,:root body.gp .panel2,:root body.gp .tn-rec,:root body.gp .tile,:root body.gp .card,:root body.gp .fcard,:root body.gp .grid2>div,:root body.gp .thero{background:transparent;border:0;border-top:1px solid var(--v-rule);padding-left:0;padding-right:0}
+:root body.gp .panel,:root body.gp .panel2{padding-top:18px}
+:root body.gp .ptile,:root body.gp .gc{background:var(--v-panel);border:1px solid var(--v-rule)}
+:root body.gp .gcs{gap:0}:root body.gp .gc+.gc{border-top:0}
+:root body.gp .gc:hover,:root body.gp .ptile:hover{border-color:var(--v-dim)}
+:root body.gp .thero{background:transparent;padding-top:40px;padding-bottom:28px}
+
+/* controls: square outline, pressed = ink fill */
+:root body.gp button,:root body.gp .seg button,:root body.gp .tabs2 button,:root body.gp .ltabs button,:root body.gp .chip,:root body.gp .pill,:root body.gp .tgl,:root body.gp .mm-theme button{border-radius:0;font-family:var(--text)}
+:root body.gp .seg,:root body.gp .tabs2,:root body.gp .ltabs{background:none;border:0;gap:6px}
+:root body.gp .seg button,:root body.gp .tabs2 button,:root body.gp .ltabs button{background:none;border:1px solid var(--v-rule);color:var(--v-mid);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 12px}
+:root body.gp .seg button[aria-pressed="true"],:root body.gp .tabs2 button[aria-selected="true"],:root body.gp .ltabs button[aria-pressed="true"],:root body.gp .mm-theme button[aria-pressed="true"]{background:var(--v-ink);color:var(--v-bg);border-color:var(--v-ink)}
+:root .ltabs button[aria-pressed="true"]{color:var(--v-bg)}
+:root body.gp .hero-q{background:var(--v-panel);border:1px solid var(--v-ink);padding:18px 20px}
+:root body.gp .hero-q span{font-size:20px;font-weight:500;letter-spacing:-.01em}
+
+/* tables: mono heads, hairline rows, large key numbers */
+:root body.gp table,:root body.gp .dt{border-collapse:collapse;background:transparent}
+:root body.gp th{border-bottom:1px solid var(--v-rule);background:transparent}
+:root body.gp th button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0}
+:root body.gp td{border-top:1px solid var(--v-rule);border-bottom:0}
+:root body.gp tr:hover td{background:color-mix(in srgb,var(--v-ink) 4%,transparent)}
+:root body.gp .dt td.big,:root body.gp td.big{font-size:20px;font-weight:600;letter-spacing:-.02em}
+:root body.gp .tw,:root body.gp .tscroll{border:0;background:transparent}
+
+/* bars and meters: flat, ink on rule */
+:root body.gp .rb,:root body.gp .share,:root body.gp .bar-bg{background:var(--v-rule)}
+:root body.gp .rb i,:root body.gp .share span{background:var(--v-mid)}
+:root body.gp .rb b{background:var(--v-ink)}
+
+/* footer */
+:root body.gp .foot{border-top:1px solid var(--v-rule);background:transparent;color:var(--v-dim)}
+
+/* phones: the bottom tab bar is a flat strip */
+@media (max-width:700px){.nav{background:color-mix(in srgb,var(--v-bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--v-rule)}
+:root body.gp .nav a{font-size:11px}}
+
+/* tables sit on the page, sticky first column stays opaque */
+:root body.gp .dt td,:root body.gp .dt th,:root body.gp table td,:root body.gp table th{background:transparent}
+:root body.gp .dt td:first-child,:root body.gp .dt th:first-child{background:var(--v-bg)}
+:root body.gp .hs{background:transparent}
+:root body.gp .dt tr:hover td{background:var(--v-panel)}
+:root body.gp .dt td.hl{background:var(--v-panel)}
+
+/* phone fixes from the strict pass */
+:root body.gp .seg{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+:root body.gp .seg button{flex:0 0 auto;white-space:nowrap;width:auto;min-width:0}
+:root body.gp .search-toggle,:root body.gp .search-toggle svg{color:var(--v-ink);stroke:var(--v-ink);background:none}
+:root body.gp .dt .tpl b{white-space:normal;line-height:1.2}
+@media (max-width:700px){:root body.gp .dt td:first-child,:root body.gp .dt th:first-child{max-width:168px;min-width:150px}
+:root body.gp .dt td:first-child{box-shadow:none;border-right:1px solid var(--v-rule)}}
+:root body.gp .dt .tpl b{overflow-wrap:anywhere}
+
+/* every tab, pill and filter in the page: square outline, the chosen one filled with ink (no orange fills) */
+:root body.gp #app .daytabs a,:root body.gp #app .fpills button,:root body.gp #app .fpills a,:root body.gp #app [role=tab]{background:none;border:1px solid var(--v-rule);color:var(--v-mid);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;text-decoration:none}
+:root body.gp #app .daytabs a[aria-current="page"],:root body.gp #app [aria-pressed="true"]:is(button,a),:root body.gp #app [role=tab][aria-selected="true"]{background:var(--v-ink);color:var(--v-bg);border-color:var(--v-ink)}
+:root body.gp #app input[type=search],:root body.gp #app input[type=text],:root body.gp #app select{background:var(--v-panel);border:1px solid var(--v-rule);color:var(--v-ink)}
+/* player cards: flat tiles on hairlines */
+:root body.gp .pc-grid{gap:0;border-top:1px solid var(--v-rule);border-left:1px solid var(--v-rule)}
+:root body.gp .pc{background:transparent;border:0;border-right:1px solid var(--v-rule);border-bottom:1px solid var(--v-rule)}
+:root body.gp .pc:hover{background:var(--v-panel)}
+:root body.gp .pc-leg{background:transparent;border:0;border-top:1px solid var(--v-rule)}
+/* every page title the same size and weight */
+:root body.gp #app h1{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.04em;text-transform:none}
+:root body.gp #app .slab h1,:root body.gp #app .sl-t h1{font-size:clamp(18px,2vw,24px);letter-spacing:-.02em}
+:root body.gp #app .pslab .pid h1{font-size:clamp(34px,4.6vw,64px)}
+/* Oswald retired: every element that named it directly */
+:root body.gp h1,:root body.gp h2,:root body.gp h3,:root body.gp td.n,:root body.gp .num,:root body.gp .v,:root body.gp .stat-big,:root body.gp .projgrid b,:root body.gp .brand,:root body.gp .live-badge{font-family:var(--text)}
+:root body.gp th,:root body.gp th.n,:root body.gp .nav a,:root body.gp .more summary{font-family:var(--mono)}
+/* tap targets: 44px everywhere */
+:root body.gp #app button,:root body.gp #app .daytabs a,:root body.gp #app [role=tab],:root body.gp .seg button,:root body.gp .tabs2 button{min-height:44px}
+/* meters: ink on a hairline track; orange is kept for the brand and the betting line only */
+:root body.gp .lb{background:var(--v-rule)}
+:root body.gp .lb i{background:var(--v-ink)}
