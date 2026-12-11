@@ -50,3 +50,16 @@ def test_book_view_counts_last_ten_over_the_line():
     v = book_view({"bl": {"pts": [20.5, 0.55]}, "proj": {"pts": 21.3}}, log)["bl"]["pts"]
     assert v == [20.5, 0.55, 7, 10, 21.3]
     assert book_view({"bl": {"pts": [20.5, 0.5]}, "out": True}, log) == {}
+
+
+def test_free_espn_lines_feed_the_prop_blend(tmp_path, monkeypatch):
+    from pipeline import oddsapi, espn_odds
+    f = tmp_path / "espn.csv"
+    f.write_text("fetched_at,game_id,player,stat,line,book\n2026-12-11T10:00,9,A B,pts,20.5,draftkings\n"
+                 "2026-12-11T18:00,9,A B,pts,21.5,draftkings\n")
+    monkeypatch.setattr(espn_odds, "PROPS_CSV", f)
+    monkeypatch.setattr(oddsapi, "PROPS_CSV", tmp_path / "none.csv")
+    lp = oddsapi.latest_props()[("9", oddsapi.norm_name("A B"), "pts")]
+    assert float(lp["line"]) == 21.5 and lp["over"] == lp["under"]
+    op, cl = oddsapi.first_last_props()[("9", oddsapi.norm_name("A B"), "pts")]
+    assert (float(op["line"]), float(cl["line"])) == (20.5, 21.5)

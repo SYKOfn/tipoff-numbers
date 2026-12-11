@@ -275,3 +275,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   Pinnacle and DraftKings. Lost with the Odds API: player lines (books board, our chance at the line, player
   projections vs Pinnacle, market share in player chances), the alt-line archive (M3) and the line-movement test (M4).
   The 12-19 total-weight re-judge can use the ESPN close instead.
+
+## Player-line blend on free DraftKings lines (2026-12-11): SHIPPED (a fix, not a new idea)
+- The projection blend, our chance at the line and the weekly settled-lines test read only the paid feed's
+  data/props/lines.csv, which stopped with the Odds API (2026-12-11). They now also read data/props/espn_lines.csv
+  (free ESPN/DraftKings main lines, taken at even money; first fetch = open, last = close).
+- Check on 345 settled lines in both sources: same line 67%, within 1 94%, mean gap +0.05; miss against the result
+  3.49 (DraftKings) vs 3.50 (paid feed). No loss. Pinnacle stays preferred where its older rows exist.

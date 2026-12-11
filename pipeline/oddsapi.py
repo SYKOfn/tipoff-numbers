@@ -450,14 +450,40 @@ def _one_book(rows):
     return [r for r in rows if r.get("book") == best]
 
 
+def _espn_rows():
+    """The free ESPN (DraftKings) main lines in this file's row shape. They carry no labelled prices (see
+    espn_odds.props), so the main line is taken at even money (1.91 both sides). Phase: the first fetch of each player
+    and stat is the open, the last the close. Checked 2026-12-11 on 345 settled lines also in the paid feed: same line
+    67%, within 1 94%, miss against the result 3.49 vs the paid feed's 3.50."""
+    from .espn_odds import PROPS_CSV as ESPN_CSV
+    if not ESPN_CSV.exists():
+        return []
+    with open(ESPN_CSV) as f:
+        rows = sorted(csv.DictReader(f), key=lambda r: r["fetched_at"])
+    first, last = {}, {}
+    for r in rows:
+        k = (r["game_id"], r["player"], r["stat"])
+        first.setdefault(k, r["fetched_at"])
+        last[k] = r["fetched_at"]
+    return [{**r, "day": "", "over": "1.91", "under": "1.91",
+             "phase": "open" if r["fetched_at"] == first[(r["game_id"], r["player"], r["stat"])]
+             else "close" if r["fetched_at"] == last[(r["game_id"], r["player"], r["stat"])] else "mid"} for r in rows]
+
+
+def _prop_rows():
+    """Paid-feed rows (until the Odds API was cancelled, 2026-12-11) plus the free ESPN rows."""
+    out = []
+    if PROPS_CSV.exists():
+        with open(PROPS_CSV) as f:
+            out = list(csv.DictReader(f))
+    return out + _espn_rows()
+
+
 def latest_props():
     """{(game_id, normalised player, stat): {line, over, under, book, phase}} - latest snapshot, median line."""
-    if not PROPS_CSV.exists():
-        return {}
     groups = {}
-    with open(PROPS_CSV) as f:
-        for r in csv.DictReader(f):
-            groups.setdefault((r["game_id"], norm_name(r["player"]), r["stat"]), []).append(r)
+    for r in _prop_rows():
+        groups.setdefault((r["game_id"], norm_name(r["player"]), r["stat"]), []).append(r)
     out = {}
     for k, rows in groups.items():
         rows = _one_book(rows)
@@ -470,12 +496,9 @@ def latest_props():
 
 def first_last_props():
     """{(game_id, player, stat): (open row, close row)} for the model test and prop CLV."""
-    if not PROPS_CSV.exists():
-        return {}
     groups = {}
-    with open(PROPS_CSV) as f:
-        for r in csv.DictReader(f):
-            groups.setdefault((r["game_id"], norm_name(r["player"]), r["stat"]), []).append(r)
+    for r in _prop_rows():
+        groups.setdefault((r["game_id"], norm_name(r["player"]), r["stat"]), []).append(r)
     out = {}
     for k, rows in groups.items():
         rows = _one_book(rows)
