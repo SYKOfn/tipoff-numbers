@@ -175,6 +175,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   The earlier "over-corrects points" note came from one league-wide ratio; the per-side budget does not.
 - Safety check now sums minutes x published p_play (about 240 at most); games frozen before this may pass on the raw sum.
 - Re-judge on 2026-12-19 from frozen games after today (minutes bias by rank, points miss).
+- Re-judge 2026-12-11 (early, interim): 593 frozen player-games who played, 5 game days after 2026-12-05 (published
+  numbers). Minutes bias -0.33 overall (before: -0.91 on 3,786), regulars (top 9) +0.01 (target ±0.3): by rank 1-5 +0.51,
+  6-9 -0.63, 10+ -1.94. Points miss 4.34 published / 4.43 model (before 4.56 / 4.56), points bias -0.10 (before -0.35).
+  No regression: keep. Watch the top-5 vs 6-9 split (+0.5 / -0.6) at the 2026-12-19 re-judge.
 
 ## Prop chances at the books' lines (2026-12-05): no model fix exists; board scores what we publish
 - a4c (59k book rows, fit before 2026-11-22, test after): the published chance (consensus-blended mean) beats the model
@@ -203,6 +207,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   stable). Points miss for all players 4.716 -> 4.705 and 4.558 -> 4.555; new starters' minutes miss -0.10 and -0.06.
   Under both bars (0.02 points overall, 0.5 minutes for the group). Nothing ships.
 - Re-check on 2026-12-19 with the minutes budget re-judge, on games frozen after the fix only.
+- Re-check 2026-12-11 (early, interim): games frozen after the fix only, 531 player-games with 10+ earlier games. New
+  starters (switch > +0.2, n=55) minutes bias -1.29, points -0.54; rest (n=476) -0.21 and -0.13. Half-split ratio
+  0.979 (fit n=20) / 0.930 (fit n=35), not stable; points miss 4.359 -> 4.354 and 4.231 -> 4.257, new starters' minutes
+  miss -0.06 and +0.64. Under both bars; nothing ships. Too small to judge: re-check 2026-12-19.
 
 ## M3 alternate lines: archive started 2026-12-05
 - The alt fetch was already on (settings.json odds_api_alt, ceiling 15,000 credits a month), but only alt_latest.json
@@ -224,6 +232,11 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   14.64 -> 14.61 (71%). Fails the 80% half of the rule in one direction: TOTAL_BLEND_W stays 0.4.
   The pattern is the same in both seasons (our total adds nothing over Pinnacle's), so re-judge on 2026-12-19 with
   ~100 more games this season; if 0.1 or lower again wins in both directions, it ships.
+- Re-judge 2026-12-11 (early, interim): the Pinnacle backfill was not extended, so the replay+backfill test cannot
+  be re-run. Proxy from frozen live games (est.total_model vs est.total_market = Pinnacle at freeze): after 2026-12-05
+  n=26 total miss w0.0 12.73, 0.1 12.86, 0.2 12.99, 0.4 13.25, 1.0 14.08; all frozen this season n=190: 14.47 / 14.52 /
+  14.58 / 14.71 / 15.21. 0.1 and 0.0 beat 0.4 by 0.03+ in 100% of day resamples (5 days only). Same direction as before
+  but 26 games, not ~100, and only one direction can be tested: TOTAL_BLEND_W stays 0.4. Re-judge 2026-12-19.
 
 ## Lineups, most-used vs most efficient (owner idea, 2026-12-06): no gain, closed
 - Table (drafts/lineups_2027.csv, tools/lineup_check.py): each team's most-used 5-man unit this season holds only 5-32% of
