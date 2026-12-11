@@ -31,7 +31,7 @@ return [x, d < 120 ? (T(H).alt || "#006BB6") : y].map(safeBg);
 const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${t} ${d.toLocaleDateString("en-GB", { weekday: "short" })}` : t; };
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
 async function home() {
-const [sch, acc, hn] = await Promise.all([get("schedule.json"), get("accuracy.json"), need("js/news.js").then(() => newsArt()).catch(() => null)]);
+const [sch, acc, plist, hn] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("players.json").catch(() => []), need("js/news.js").then(() => newsArt()).catch(() => null)]);
 setTitle("");
 const days = byDay(sch.upcoming);
 const d1 = [...days.keys()][0];
@@ -79,7 +79,7 @@ app.innerHTML = `<div class="gp">${hero}<div class="wrap tn">${demoBanner()}
 <section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
 <button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
 <div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
-<aside class="rail" aria-label="Record and storylines">${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>
+<aside class="rail" aria-label="Props, record and storylines">${propsStrip(plist)}${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>
 ${arts.length > 6 ? newsSection(arts.slice(6, 9), hn.nba, "More news") : ""}${stand}</div></div>`;
 if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
@@ -116,3 +116,14 @@ draw();
 }
 /* the News tab appears once the owner has approved at least one story */
 get("news.json").then(n => { if ((n.articles || []).length) document.querySelectorAll("[data-news]").forEach(e => { e.hidden = false; }); }).catch(() => {});
+
+/* Home rail: tonight's five biggest gaps between our number and the DraftKings main line (2026-12-11). Neutral. */
+function propsStrip(list) {
+  const L = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes" }, rows = [];
+  for (const p of list || []) for (const [k, b] of Object.entries(p.bl || {})) if (L[k] && b[4] != null) rows.push([p, k, b]);
+  rows.sort((a, b) => Math.abs(b[2][4] - b[2][0]) - Math.abs(a[2][4] - a[2][0]));
+  if (!rows.length) return "";
+  return `<section class="panel2 h-props" aria-labelledby="hph"><div class="n-sh"><h2 id="hph" class="h2t">Tonight's props</h2><a class="n-all" href="#/props">All props</a></div>
+${rows.slice(0, 5).map(([p, k, b]) => { const g = b[4] - b[0]; return `<a class="kv" href="#/player/${h(p.id)}"><span>${h(p.name)} <span class="tsub">${L[k]} · line ${fx(b[0])}</span></span><b class="num ${g > 0 ? "up" : "dn"}">ours ${fx(b[4])}</b></a>`; }).join("")}
+<p class="tsub mt8">Our number against the DraftKings main line. Predictions, not betting advice.</p></section>`;
+}
