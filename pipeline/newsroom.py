@@ -142,6 +142,7 @@ def release(site=SITE):
             keep.append(a)
         else:
             a = {k: v for k, v in a.items() if k != "words"}
+            a.setdefault("at", __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds"))  # exact release time for the news sitemap and RSS
             live.append(a)
             known.add(a["id"])
             done.append(a["id"])

@@ -11,6 +11,7 @@ from .store import ROOT, SITE
 WEB = ROOT / "site"
 BASE = "https://sykofn.github.io/tipoff-numbers/"
 IMG = BASE + "icons/icon-512.png"
+INDEXNOW_KEY = "3f99999f61a786a396e25b4c341825f3"  # site/<key>.txt holds it; IndexNow engines (Bing, Yandex, Seznam) check it before accepting pings
 
 
 def _page(title, desc, route, path, body, img=None):
@@ -20,7 +21,7 @@ def _page(title, desc, route, path, body, img=None):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}">
-<link rel="canonical" href="{BASE}{path}">
+<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tip-Off Numbers">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{img}"><meta name="twitter:image" content="{img}">
@@ -109,7 +110,13 @@ def write(now=None):
                 p["name"], f"{'vs' if p.get('next_home') else 'at'} {sh(p['next_opp'])} · our projection for the next game", rows))
         _write(WEB / "s" / "p" / f"{p['id']}.html", _page(title, desc, f"player/{p['id']}", f"s/p/{p['id']}.html", body, img), keep)
         urls.append(f"{BASE}s/p/{p['id']}.html")
-    urls += news_pages(keep, teams)
+    fresh = []
+    urls += news_pages(keep, teams, fresh)
+    arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
+    _write(WEB / "news-sitemap.xml", news_sitemap(arts, now), set())
+    _write(WEB / "feed.xml", rss(arts), set())
+    if fresh:
+        indexnow(fresh + [BASE + "news-sitemap.xml"])
     for sub in ("g", "p", "n"):  # games played, players who left the list, stories no longer listed
         for f in [*(WEB / "s" / sub).glob("*.html"), *(WEB / "s" / sub).glob("*.png")]:
             if f.name not in keep:
@@ -117,7 +124,7 @@ def write(now=None):
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{html.escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     _write(WEB / "sitemap.xml", sm, set())
-    _write(WEB / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", set())
+    _write(WEB / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\nSitemap: {BASE}news-sitemap.xml\n", set())
     return len(urls)
 
 
@@ -178,7 +185,7 @@ NEWS_CSS = ("body{font:19px/1.6 Inter,system-ui,sans-serif;margin:0;color:#0d0e1
             "@media (prefers-color-scheme:dark){body{background:#060607;color:#eeeff1}.dek{color:#b4b9c0}.k,footer{color:#8f959d}.go{background:#eeeff1;color:#0d0e10}a{color:#ff6a2b}}")
 
 
-def news_pages(keep, teams):
+def news_pages(keep, teams, new=None):
     """Each published story as a real, readable page (full text, no redirect) so search engines index it, with a
     NewsArticle schema and its own preview image. The app page stays the main reading place for visitors."""
     arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
@@ -212,7 +219,7 @@ def news_pages(keep, teams):
         page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t} · Tip-Off Numbers</title><meta name="description" content="{d}">
-<link rel="canonical" href="{BASE}{path}">
+<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large"><link rel="alternate" type="application/rss+xml" title="Tip-Off Numbers news" href="{BASE}feed.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Tip-Off Numbers">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -226,6 +233,53 @@ def news_pages(keep, teams):
 <footer>By Tip-Off Numbers. AI-assisted, from our published numbers{f'; facts from <a href="{html.escape(link)}" rel="noopener">{html.escape(sname)}</a>' if link else ''}. Predictions, not betting advice.</footer>
 </body></html>
 """
+        if new is not None and not (WEB / "s" / "n" / f"{sid}.html").exists():
+            new.append(BASE + path)
         _write(WEB / "s" / "n" / f"{sid}.html", page, keep)
         urls.append(BASE + path)
     return urls
+
+
+def news_sitemap(arts, now):
+    """Google News sitemap: stories from the last 2 days only (Google's rule), with title and publication date."""
+    from datetime import timedelta
+    cut = (now.date() - timedelta(days=2)).isoformat()
+    e = html.escape
+    items = "".join(f"<url><loc>{BASE}s/n/{e(a['id'])}.html</loc><news:news><news:publication><news:name>Tip-Off Numbers</news:name>"
+                    f"<news:language>en</news:language></news:publication><news:publication_date>{e(a.get('at') or a['date'])}"
+                    f"</news:publication_date><news:title>{e(a['title'])}</news:title></news:news></url>\n"
+                    for a in arts if str(a.get("date", "")) >= cut)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + items + "</urlset>\n")
+
+
+def rss(arts):
+    """RSS 2.0 feed of the latest 30 stories for news readers and aggregators."""
+    from email.utils import format_datetime
+    e = html.escape
+
+    def when(a):
+        try:
+            return format_datetime(datetime.fromisoformat(str(a.get("at") or a["date"] + "T08:00:00+00:00")))
+        except ValueError:
+            return ""
+    items = "".join(f"<item><title>{e(a['title'])}</title><link>{BASE}s/n/{e(a['id'])}.html</link>"
+                    f"<guid isPermaLink=\"true\">{BASE}s/n/{e(a['id'])}.html</guid><pubDate>{when(a)}</pubDate>"
+                    f"<description>{e(a.get('dek') or '')}</description></item>\n" for a in arts[:30])
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Tip-Off Numbers news</title>'
+            f"<link>{BASE}#/news</link><description>NBA stories built on our published numbers. AI-assisted. "
+            "Predictions, not betting advice.</description><language>en</language>\n" + items + "</channel></rss>\n")
+
+
+def indexnow(urls):
+    """Tells IndexNow search engines (Bing, Yandex, Seznam, Naver) about new pages at once. Google does not take part.
+    Best effort: a failure only means they find the pages through the sitemap later."""
+    import urllib.request
+    body = json.dumps({"host": "sykofn.github.io", "key": INDEXNOW_KEY, "keyLocation": f"{BASE}{INDEXNOW_KEY}.txt",
+                       "urlList": urls[:100]}).encode()
+    try:
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        urllib.request.urlopen(req, timeout=20).close()
+    except Exception:  # noqa: BLE001
+        pass

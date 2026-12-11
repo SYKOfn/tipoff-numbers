@@ -60,3 +60,17 @@ def test_game_and_player_pages_are_real_pages():
         {"log": [{"day": "2026-12-01", "opp": "BOS", "home": True, "min": 30, "pts": 22, "reb": 5, "ast": 4, "proj": {"pts": 20.1}}]},
         lambda a: a))
     assert 'http-equiv="refresh"' not in page and "<table>" in page and "6/10" in page and "vs BOS" in page
+
+
+def test_news_sitemap_keeps_two_days_and_rss_is_valid():
+    import xml.dom.minidom
+    from datetime import datetime, timezone
+    from pipeline import seo
+    arts = [{"id": "new", "date": "2026-12-11", "at": "2026-12-11T08:01:00+00:00", "title": "A & B", "dek": "d"},
+            {"id": "old", "date": "2026-12-01", "title": "Old", "dek": "d"}]
+    sm = seo.news_sitemap(arts, datetime(2026, 12, 12, tzinfo=timezone.utc))
+    xml.dom.minidom.parseString(sm)
+    assert "s/n/new.html" in sm and "s/n/old.html" not in sm and "2026-12-11T08:01:00+00:00" in sm
+    feed = seo.rss(arts)
+    xml.dom.minidom.parseString(feed)
+    assert feed.count("<item>") == 2 and "A &amp; B" in feed
