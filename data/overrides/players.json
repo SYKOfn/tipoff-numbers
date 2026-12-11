@@ -20,7 +20,8 @@
    "note": "35 points in the win at Oklahoma City; expiring deal, widely expected to be traded by the deadline."
   },
   "Draymond Green": {
-   "contract_year": true
+   "contract_year": true,
+   "note": "Late scratch Dec 10 with a neck issue, his fourth missed game this season."
   },
   "Anthony Black": {
    "contract_year": true
@@ -71,7 +72,7 @@
    "note": "Away from the team on a break from basketball; Warriors looking for a trade partner."
   },
   "Victor Wembanyama": {
-   "note": "Called the Spurs' starting five the NBA's best after the Cup quarterfinal win at Dallas; semifinal at Memphis Dec 8."
+   "note": "Questionable for the Dec 11 NBA Cup final (left knee contusion) but practised: 'I intend to play every game in my career.'"
   },
   "Trae Young": {
    "note": "Brian Keefe was fired Nov 28; called the 30-point deficit in Adam Caporn's debut 'unacceptable'."
@@ -80,7 +81,7 @@
    "note": "Off the injury report for Dec 2 after resting the second night of a back-to-back."
   },
   "Karl-Anthony Towns": {
-   "note": "Back from Achilles soreness with 20 and 13 in the Dec 7 loss to Washington; turned down an extension in the summer."
+   "note": "33 points to end the Knicks' five-game skid at Charlotte (Dec 10); turned down an extension in the summer."
   },
   "Kyrie Irving": {
    "note": "Expected back from knee soreness to face his former team, Boston, on Nov 30."
@@ -139,7 +140,7 @@
    "contract_year": true
   },
   "Evan Mobley": {
-   "note": "Left big toe sprain; out again Dec 6 vs Orlando."
+   "note": "Returned Dec 10 after 11 games out (left toe); 1-of-8 in the 50-point loss at Miami."
   },
   "Dejounte Murray": {
    "note": "Suns debut Dec 10 vs Oklahoma City after about four weeks out during his trade request; 'needs basketball rhythm' (Ott)."
@@ -154,7 +155,7 @@
    "note": "Back from knee surgery; minutes limit lifted, calls it an \"in-season training camp\"."
   },
   "Lauri Markkanen": {
-   "note": "Out with a right hand injury; estimated return early January."
+   "note": "Back Dec 10 from two hand fractures (out since Nov 11), on a minutes restriction."
   },
   "Gary Trent Jr.": {
    "note": "The NBA is investigating whether his Milwaukee deal circumvents the salary cap."
@@ -180,13 +181,13 @@
    "contract_year": true
   },
   "Damian Lillard": {
-   "note": "Out a fifth straight game (right calf) for the Dec 5 Cup quarterfinal vs Memphis."
+   "note": "Out six straight games (right calf injury management)."
   },
   "Tyrese Haliburton": {
    "note": "Back from his hamstring strain with 33 in 21 minutes vs Miami; Indiana easing him in, three straight wins."
   },
   "Kon Knueppel": {
-   "note": "Re-strained his left hamstring; out at least four more weeks."
+   "note": "Hamstring strain; back to individual work, no return date (ESPN estimate Dec 16)."
   },
   "Joel Embiid": {
    "note": "Off the injury report for the Dec 4 Cup quarterfinal at Atlanta after sitting Dec 2 (right foot plantar fascia management)."
@@ -198,7 +199,7 @@
    "note": "Off the injury report for Dec 10 after a bruised left heel; main scorer with Doncic out."
   },
   "Dylan Harper": {
-   "note": "Rolled his right ankle in the Cup semifinal; X-rays negative but in doubt for the Cup final vs Boston, where his brother plays."
+   "note": "Right ankle sprain in the Cup semifinal; questionable for the final but says he plans to play."
   },
   "Jonathan Kuminga": {
    "note": "Right shoulder contusion, no timetable; holds a $6.4M player option for 2027.",
@@ -257,7 +258,8 @@
    "contract_year": true
   },
   "Keldon Johnson": {
-   "contract_year": true
+   "contract_year": true,
+   "note": "Hamstring injury in the Cup semifinal; out for several weeks."
   },
   "Bilal Coulibaly": {
    "contract_year": true
@@ -356,13 +358,13 @@
    "note": "Career-high 47 vs Charlotte while starting for the injured Austin Reaves."
   },
   "Nikola Jokic": {
-   "note": "Hasn't signed the supermax extension offered in June; could be a free agent in 2027, though Denver believe he will stay."
+   "note": "Turned down a four-year extension in July; reports say he's frustrated after Denver's blowout losses."
   },
   "Giannis Antetokounmpo": {
-   "note": "Out Dec 10 vs Cleveland (left toe), second straight miss."
+   "note": "Back from a toe injury with 21 points in Miami's 139-89 rout of Cleveland (Dec 10)."
   },
   "OG Anunoby": {
-   "note": "Doubtful Dec 10 at Charlotte (right hamstring tightness)."
+   "note": "Out Dec 10 (right hamstring tightness); Mike Brown calls him day-to-day."
   },
   "Devin Booker": {
    "note": "Called the blown 21-point lead vs Dallas 'a meltdown... our worst loss of the year'."
@@ -380,7 +382,7 @@
    "note": "Small tear in the patellar tendon; return expected around New Year."
   },
   "LaMelo Ball": {
-   "note": "Ruled out Dec 6 (left ankle sprain, fifth straight miss); only light practice, no definite timeline."
+   "note": "Left ankle sprain, six straight games missed; working out at full speed, no return date."
   },
   "LeBron James": {
    "note": "Off the injury report for the Dec 4 Cup quarterfinal at Atlanta after sitting Dec 2 (low back/sciatica)."
@@ -492,6 +494,15 @@
   },
   "Javonte Green": {
    "note": "Left adductor strain ended his 104-game appearance streak (out Dec 10 at Philadelphia)."
+  },
+  "De'Anthony Melton": {
+   "note": "Late scratch Dec 10 (lower back spasms), his first missed game this season."
+  },
+  "Aaron Gordon": {
+   "note": "Slow start (10.8 ppg); coach David Adelman says he will stay in the starting lineup."
+  },
+  "Jrue Holiday": {
+   "note": "Day-to-day with left shoulder inflammation; no firm return timeline."
   }
  }
 }
