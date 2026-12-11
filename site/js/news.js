@@ -39,7 +39,7 @@ const more = arts.filter(x => x.id !== a.id).slice(0, 3);
 app.innerHTML = `<div class="gp news"><article>
 <header class="n-lead n-art">${nPic(a, nba, true)}<div class="n-lead-t wrap">${nMeta(a)}<h1>${h(a.title)}</h1><p class="n-dek">${h(a.dek)}</p></div></header>
 <div class="wrap n-body">${a.body.map(p => `<p>${h(p)}</p>`).join("")}
-<p class="n-foot">By Tip-Off Numbers. AI-assisted, from our published numbers${a.source ? `; game facts from <a href="${h(a.source)}" target="_blank" rel="noopener">the ESPN recap</a>` : ""}. Predictions, not betting advice.</p>
+<p class="n-foot">By Tip-Off Numbers. AI-assisted, from our published numbers${(() => { const s = a.source, link = typeof s === "string" ? s : s && s.link; if (!link) return ""; const name = typeof s === "string" ? "the ESPN recap" : `the report by ${s.name || "ESPN"}`; return `; ${a.kind === "trade" ? "trade details from" : "game facts from"} <a href="${h(link)}" target="_blank" rel="noopener">${h(name)}</a>`; })()}. Predictions, not betting advice.</p>
 <p class="n-links">${a.player ? `<a href="#/player/${h(a.player)}">Player page</a>` : ""}${a.game ? `<a href="#/game/${h(a.game)}">Game page</a>` : ""}<a href="#/team/${h(a.team)}">${h(T(a.team).name || a.team)}</a></p></div></article>
 ${more.length ? `<div class="wrap"><div class="n-sh"><h2>More stories</h2></div><div class="n-grid">${more.map(x => `<a class="n-card" href="#/news/${h(x.id)}">${nPic(x, nba)}<div>${nMeta(x)}<h3>${h(x.title)}</h3></div></a>`).join("")}</div></div>` : ""}</div>`;
 nPaint(app);

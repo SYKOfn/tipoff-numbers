@@ -103,6 +103,11 @@ def reported(limit=50):
     return out
 
 
+def _link(a):
+    s = a.get("source")
+    return s if isinstance(s, str) else (s or {}).get("link")
+
+
 NEED = ("id", "date", "kind", "team", "title", "dek", "body")
 
 
@@ -116,9 +121,9 @@ def check(a, known=()):
     words = sum(len(p.split()) for p in a["body"])
     if words < 450:
         return f"too short ({words} words)"
-    if a["kind"] == "trade" and not (a.get("source") or {}).get("link"):
+    if a["kind"] == "trade" and not _link(a):
         return "trade story without a linked report"
-    if any(QUOTE.search(p) for p in a["body"]) and not (a.get("source") or {}).get("link"):
+    if any(QUOTE.search(p) for p in a["body"]) and not _link(a):
         return "quote without a linked source"
     if re.search(r"\b(bet on|lock of|take the over|take the under|hammer)\b", " ".join(a["body"]), re.I):
         return "reads as betting advice"
