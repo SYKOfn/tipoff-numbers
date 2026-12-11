@@ -23,8 +23,9 @@ def _grp(pos):
     return "C" if p.startswith("C") else "F" if "F" in p else "G" if "G" in p else None
 
 
-def main_lines(gids=None, before=None):
-    """{(game_id, norm name): {stat: the main line most books offer}} from the latest fetch of each book."""
+def main_lines(gids=None, before=None, keep="last"):
+    """{(game_id, norm name): {stat: the main line most books offer}} from the latest fetch of each book
+    (keep="first": from each book's first fetch, the opening line)."""
     from .espn_odds import PROPS_CSV  # free ESPN (DraftKings) main lines since the Odds API was cancelled (2026-12-11)
     parts = [pd.read_csv(f, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "book"])
              for f in (LINES, PROPS_CSV) if f.exists()]
@@ -35,7 +36,7 @@ def main_lines(gids=None, before=None):
         L = L[L.game_id.isin(set(gids))]
     if before:
         L = L[[f < before.get(g, "9") for f, g in zip(L.fetched_at, L.game_id)]]
-    L = L.dropna(subset=["line"]).sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat", "book"], keep="last")
+    L = L.dropna(subset=["line"]).sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat", "book"], keep=keep)
     out = {}
     for (g, p, s), v in L.groupby(["game_id", "player", "stat"]).line:
         out.setdefault((g, norm_name(p)), {})[s] = float(v.mode().min())  # the line most books offer

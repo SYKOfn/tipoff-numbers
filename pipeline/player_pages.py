@@ -68,18 +68,26 @@ def line(df):
     }
 
 
-def book_view(nxt, glog):
+def book_view(nxt, glog, gp=0):
     """Tonight's books' main lines for the props screener: {stat: [line, our over chance, games over it in his last
-    10 played, games counted, our projection]}. Descriptive; no picks."""
+    10 played, games counted, our projection, over/count in the last 5, over/count in the last 20, over/count this
+    season, over/count against tonight's opponent, the opening line]}. Descriptive; no picks."""
     bl = (nxt or {}).get("bl") or {}
     if not bl or nxt.get("out"):
         return {}
-    g10 = [g for g in glog if g.get("min")][:10]
+    played = [g for g in glog if g.get("min")]
+    opp = nxt.get("opp")
     out = {}
-    for st, (ln, ov) in bl.items():
-        v = [g[st] for g in g10 if g.get(st) is not None]
-        out[st] = [ln, ov, sum(x > ln for x in v), len(v), ((nxt.get("proj") or {}).get(st))]
-    return {"bl": out}
+    for st, b in bl.items():
+        ln, ov = b[0], b[1]
+
+        def hit(gs):
+            v = [g[st] for g in gs if g.get(st) is not None]
+            return [sum(x > ln for x in v), len(v)]
+        out[st] = [ln, ov, *hit(played[:10]), ((nxt.get("proj") or {}).get(st)), *hit(played[:5]), *hit(played[:20]),
+                   *hit(played[:gp] if gp else played), *hit([g for g in played if opp and g.get("opp") == opp]),
+                   b[2] if len(b) > 2 else None]
+    return out and {"bl": out}
 
 
 def next_summary(nxt):
@@ -169,6 +177,30 @@ def ratings(rows, cur=None):
     return out
 
 
+def teammates_missed(rows, top=4, min_missed=2):
+    """{(team, pid): [[teammate, [games this season he missed while the team played]], ...]} for each player's
+    teammates with the most minutes, so the hit-rate panel can split by "with" and "without" him."""
+    r = rows[rows["min"].fillna(0) > 0]
+    out = {}
+    for tm, d in r.groupby("team"):
+        tg = set(d["game_id"].astype(str))
+        mins = d.groupby("pid")["min"].sum().sort_values(ascending=False)
+        names = d.drop_duplicates("pid").set_index("pid")["name"]
+        played = {k: set(v.astype(str)) for k, v in d.groupby("pid")["game_id"]}
+        for pid in mins.index:
+            m = []
+            for o in mins.index:
+                if o == pid:
+                    continue
+                miss = sorted(tg - played[o])
+                if len(miss) >= min_missed and len(miss) < len(tg):
+                    m.append([names[o], miss])
+                if len(m) == top:
+                    break
+            out[(tm, pid)] = m
+    return out
+
+
 def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
     """Returns (index list, {pid: page})."""
     ep = enrich(players, games)
@@ -183,6 +215,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
     cur_rows = ep[ep["season"] == cur]
     rates = ratings(ep, cur)
     active = set(cur_rows["pid"]) | set(next_proj)
+    mates_of = teammates_missed(cur_rows)
     index, pages = [], {}
     for pid, df in ep[ep["pid"].isin(active)].groupby("pid"):
         df = df.sort_values("day")
@@ -241,7 +274,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                 "jersey": None if pd.isna(last.get("jersey")) else str(last.get("jersey")).split(".")[0],
                 "team": team, "seasons": seasons, "current": cur_line, "splits": splits, "vs": vs[:12], "log": glog[:82],
                 "next": nxt, "story": story, "former": former, "contract_year": bool(nt.get("contract_year")),
-                "ratings": rates.get(pid)}
+                "ratings": rates.get(pid), "mates": mates_of.get((team, pid), [])}
         pages[pid] = page
         cl = cur_line or {}
         index.append({"id": pid, "name": page["name"], "team": team, "pos": page["pos"], "jersey": page["jersey"], "gp": cl.get("gp", 0), "mpg": cl.get("mpg"),
@@ -251,6 +284,6 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_pts": nxt["proj"]["pts"] if nxt and not nxt.get("out") else None,
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
-                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog)})
+                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog, cl.get("gp") or 0)})
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages

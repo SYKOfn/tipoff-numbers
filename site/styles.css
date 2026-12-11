@@ -1335,7 +1335,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .pr-t td:first-child{min-width:190px}
 @media (max-width:700px){:root body.gp .pr-t thead{display:none}
 :root body.gp .pr-t,:root body.gp .pr-t tbody{display:block}
-:root body.gp .pr-t tr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;padding:12px 0;border-bottom:1px solid var(--v-rule)}
+:root body.gp .pr-t tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;padding:12px 0;border-bottom:1px solid var(--v-rule)}
 :root body.gp .pr-t td{border:0!important;padding:0!important;position:static!important;background:none!important;text-align:left}
 :root body.gp .pr-t td:first-child{grid-column:1/-1;min-width:0;font-weight:600}
 :root body.gp .pr-t td.pr-st{grid-column:1/-1;color:var(--v-mid);font-size:14px}
@@ -1353,3 +1353,31 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 
 :root body.gp .brand .mk{width:40px;height:35px;flex:none;display:block;margin:-6px 0}
 @media (max-width:640px){:root body.gp .brand .mk{width:34px;height:30px}}
+/* props screener 2: filters, chips, grades, hit tints; frozen first column in wide tables (2026-12-12) */
+:root body.gp .pr-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:12px}
+:root body.gp .pr-sel{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--v-dim)}
+:root body.gp .pr-sel select,:root body.gp .pr-sel input,:root body.gp .hr-m select{min-height:44px;padding:0 10px;font:inherit;font-size:15px;color:var(--v-ink);background:var(--v-panel);border:1px solid var(--v-rule);border-radius:8px;max-width:100%}
+:root body.gp .pr-sel input{width:200px}
+:root body.gp .hr-m{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px;color:var(--v-dim);flex-wrap:wrap}
+:root body.gp .pr-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+:root body.gp .pr-chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--v-rule);background:var(--v-panel);color:var(--v-ink);font:inherit;font-size:14px;cursor:pointer}
+:root body.gp .pr-chip.clr{background:none;color:var(--v-hot);border-color:transparent}
+:root body.gp .pr-g{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-weight:700;font-size:13px;border:1px solid var(--v-rule)}
+:root body.gp .pr-g.gA{background:color-mix(in srgb,var(--pos,#3DDC97) 28%,transparent)}
+:root body.gp .pr-g.gB{background:color-mix(in srgb,var(--pos,#3DDC97) 14%,transparent)}
+:root body.gp .pr-g.gD{background:color-mix(in srgb,#FF6B6B 14%,transparent)}
+:root body.gp .pr-g.gF{background:color-mix(in srgb,#FF6B6B 28%,transparent)}
+:root body.gp .pr-h{font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:4px}
+:root body.gp .pr-h.hi{background:color-mix(in srgb,var(--pos,#3DDC97) 20%,transparent)}
+:root body.gp .pr-h.lo{background:color-mix(in srgb,#FF6B6B 20%,transparent)}
+:root body.gp .panel2{--stk:var(--v-panel)}
+:root body.gp .tw>table th:first-child,:root body.gp .tw>table td:first-child{position:sticky;left:0;z-index:1;background:var(--stk,var(--v-bg));box-shadow:1px 0 0 var(--v-rule)}
+@media (min-width:701px){:root body.gp .pr-w{max-height:75vh;overflow:auto}:root body.gp .pr-w thead th{position:sticky;top:0;z-index:2;background:var(--stk,var(--v-bg))}:root body.gp .pr-w thead th:first-child{z-index:3}}
+@media (max-width:700px){:root body.gp .pr-t td:first-child{position:static;box-shadow:none}:root body.gp .pr-sel{flex:1 1 140px}:root body.gp .pr-sel input{width:100%}}
+:root body.gp .gchg{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--v-hot);background:var(--v-panel);font-size:15px}
+/* Tonight board on phones: player, main stat, range, chance he plays and form; "All columns" brings the rest back */
+:root body.gp .bd-all{display:none}
+@media (max-width:600px){:root body.gp .bd-all{display:inline-flex;align-items:center;margin-top:8px;min-height:44px;padding:0 12px;border:1px solid var(--v-rule);border-radius:8px;background:var(--v-panel);color:var(--v-ink);font:inherit;font-size:14px}
+:root body.gp .bd-all[aria-pressed="true"]{border-color:var(--v-hot)}
+:root body.gp table.bd-c th:nth-child(n+4):nth-child(-n+8),:root body.gp table.bd-c td:nth-child(n+4):nth-child(-n+8),:root body.gp table.bd-c th:nth-child(10),:root body.gp table.bd-c td:nth-child(10){display:none}}
+:root body.gp .pr-t th,:root body.gp .pr-t td{padding-left:12px;padding-right:12px}:root body.gp .pr-t th{white-space:nowrap}

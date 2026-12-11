@@ -614,9 +614,17 @@ def main(demo=False, now=None, collect_data=True):
     from model import sim as SIM
     sim_lines = {}  # player -> his simulated chances to clear tonight's bookmaker lines (players page)
     sim_rng = np.random.default_rng(11)
+    fe_path = STATE / "first_est.json"  # each game's first published win chance, for the "what changed" line
+    try:
+        first_est = read_json(fe_path, {}) or {}
+    except ValueError:
+        first_est = {}
     for gid, (g, payload, state) in upcoming_payloads.items():
         out = dict(payload)
         out["state"] = state
+        wh_ = (payload.get("est") or {}).get("win_home")
+        if state == "pre" and wh_ is not None:
+            out["first_est"] = first_est.setdefault(str(gid), {"win_home": wh_, "at": now.strftime("%Y-%m-%dT%H:%MZ")})
         out["detail"] = g.get("detail")
         try:  # "How tonight plays out": the game simulated before tip-off (games in the next 36 hours)
             tip_ = datetime.fromisoformat(str(payload.get("tip")).replace("Z", "+00:00"))
@@ -653,6 +661,8 @@ def main(demo=False, now=None, collect_data=True):
         except Exception as e_:  # noqa: BLE001
             health.note("home lite", f"{gid}: {e_}")
         cards_up.append(card(payload, live=out.get("live")))
+    keep_fe = {str(k) for k in upcoming_payloads}
+    write_json(fe_path, {k: v for k, v in first_est.items() if k in keep_fe})
     for gid, (g, payload) in result_payloads.items():
         recent = g["day"] >= recent_from
         out = dict(payload)
@@ -1062,13 +1072,15 @@ def main(demo=False, now=None, collect_data=True):
         from model.players import over_prob
         from .oddsapi import norm_name
         write_json(SITE / "dvp.json", dvp_mod.build(players, games, cur))
-        ml_ = dvp_mod.main_lines({x["game"] for x in next_proj.values()})
+        gids_ = {x["game"] for x in next_proj.values()}
+        ml_, op_ = dvp_mod.main_lines(gids_), dvp_mod.main_lines(gids_, keep="first")
         for gid, (g, payload, state) in upcoming_payloads.items():
             for side in ("home", "away"):
                 for pl in (payload.get("players") or {}).get(side, []):
-                    n_, bl_ = next_proj.get(pl["id"]), ml_.get((str(gid), norm_name(pl["name"])))
+                    key_ = (str(gid), norm_name(pl["name"]))
+                    n_, bl_, o_ = next_proj.get(pl["id"]), ml_.get(key_), op_.get(key_) or {}
                     if n_ and bl_ and n_["game"] == gid and pl.get("disp") and not pl.get("out"):
-                        n_["bl"] = {st: [ln, round(over_prob(st, ln, pl[st], pl["disp"]), 3)] for st, ln in bl_.items()
+                        n_["bl"] = {st: [ln, round(over_prob(st, ln, pl[st], pl["disp"]), 3), o_.get(st)] for st, ln in bl_.items()
                                     if st in ("pts", "reb", "ast", "tpm") and pl.get(st) is not None}
     except Exception as e:  # noqa: BLE001
         health.note("matchup panel", str(e))

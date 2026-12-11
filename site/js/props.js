@@ -1,19 +1,51 @@
-/* Props screener (2026-12-11): tonight's books' main lines next to our number, our chance over the line and how
-   often each player cleared it in his last 10. Descriptive and neutral: no picks, no betting advice. */
+/* Props screener: tonight's DraftKings main lines next to our number, our chance over the line, how often each player
+   cleared it (last 5, 10, 20, season, against tonight's opponent), how the line moved since it opened, and a matchup
+   grade from what tonight's defence allows his position. Descriptive and neutral: no picks, no betting advice. */
 const PR_S = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" };
-let PR_ST = "all", PR_SORT = "gap";
+const PR_F = { st: "all", sort: "gap", game: "", q: "" };
+const PR_G = r => r == null ? "" : r <= 6 ? "A" : r <= 12 ? "B" : r <= 18 ? "C" : r <= 24 ? "D" : "F";
+const PR_POS = { G: "guards", F: "forwards", C: "centres" };
 async function props() {
-  const list = await get("players.json");
+  const [list, dvp] = await Promise.all([get("players.json"), get("dvp.json").catch(() => null)]);
   setTitle("Props");
   const rows = [];
-  for (const p of list) for (const [k, b] of Object.entries(p.bl || {})) if (PR_S[k] && b[4] != null) rows.push({ p, k, line: b[0], over: b[1], hit: b[2], n: b[3], ours: b[4], gap: b[4] - b[0] });
-  const show = rows.filter(r => PR_ST === "all" || r.k === PR_ST).sort((a, b) => PR_SORT === "chance" ? Math.abs(b.over - .5) - Math.abs(a.over - .5) : PR_SORT === "hit" ? Math.abs(b.hit / (b.n || 1) - .5) - Math.abs(a.hit / (a.n || 1) - .5) : Math.abs(b.gap) - Math.abs(a.gap));
-  const seg = (id, opts, cur) => `<div class="seg" role="group" aria-label="${id}">${opts.map(([k, l]) => `<button type="button" data-${id}="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>`;
+  for (const p of list) for (const [k, b] of Object.entries(p.bl || {})) {
+    if (!PR_S[k] || b[4] == null) continue;
+    const ps = (p.pos || "").charAt(0), dv = dvp && dvp.teams && dvp.teams[p.next_opp] && dvp.teams[p.next_opp][ps];
+    const rk = dv && dv[k] ? dv[k][1] : null, hr = (c, n) => n ? c / n : null;
+    const game = p.next_home ? `${p.next_opp} at ${p.team}` : `${p.team} at ${p.next_opp}`;
+    rows.push({ p, k, line: b[0], over: b[1], ours: b[4], gap: b[4] - b[0], game, rk, grade: PR_G(rk), allow: dv && dv[k] ? dv[k][0] : null, pos: PR_POS[ps],
+      w: [[b[5], b[6]], [b[2], b[3]], [b[7], b[8]], [b[9], b[10]], [b[11], b[12]]], r10: hr(b[2], b[3]), open: b[13] });
+  }
+  const games = [...new Set(rows.map(r => r.game))].sort();
+  if (PR_F.game && !games.includes(PR_F.game)) PR_F.game = "";
+  const q = PR_F.q.trim().toLowerCase();
+  const show = rows.filter(r => (PR_F.st === "all" || r.k === PR_F.st) && (!PR_F.game || r.game === PR_F.game)
+    && (!q || r.p.name.toLowerCase().includes(q) || r.p.team.toLowerCase() === q || (T(r.p.team).short || "").toLowerCase().includes(q)))
+    .sort((a, b) => PR_F.sort === "chance" ? Math.abs(b.over - .5) - Math.abs(a.over - .5)
+      : PR_F.sort === "hit" ? Math.abs((b.r10 ?? .5) - .5) - Math.abs((a.r10 ?? .5) - .5)
+      : PR_F.sort === "mu" ? (a.rk ?? 99) - (b.rk ?? 99)
+      : PR_F.sort === "move" ? Math.abs((b.open != null ? b.line - b.open : 0)) - Math.abs((a.open != null ? a.line - a.open : 0))
+      : Math.abs(b.gap) - Math.abs(a.gap));
+  const seg = (id, opts, cur) => `<div class="seg" role="group" aria-label="${id === "st" ? "Stat" : "Sort by"}">${opts.map(([k, l]) => `<button type="button" data-${id}="${k}" aria-pressed="${k === cur}">${l}</button>`).join("")}</div>`;
+  const hit = ([c, n]) => n ? `<span class="pr-h ${c / n >= .7 ? "hi" : c / n <= .3 ? "lo" : ""}">${c}/${n}</span>` : `<span class="tsub">–</span>`;
+  const mv = r => r.open == null || r.open === r.line ? `<span class="tsub">–</span>` : `<span class="num">${r.line > r.open ? "▲" : "▼"} from ${fx(r.open)}</span>`;
+  const chips = [PR_F.st !== "all" && ["st", PR_S[PR_F.st]], PR_F.game && ["game", PR_F.game], q && ["q", `“${PR_F.q.trim()}”`]].filter(Boolean);
   app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Props</h1>
-<p class="sub">Tonight's DraftKings main lines next to our number, our chance of going over, and how often each player cleared the line in his last 10 games. Predictions, not betting advice.</p>
-<div class="pr-bar">${seg("st", [["all", "All"], ...Object.entries(PR_S)], PR_ST)}${seg("sort", [["gap", "Biggest gap"], ["chance", "Strongest chance"], ["hit", "Most one-sided last 10"]], PR_SORT)}</div>
-${show.length ? `<div class="tw" tabindex="0" role="region" aria-label="Tonight's lines"><table class="dt pr-t"><thead><tr><th>Player</th><th>Stat</th><th class="n">Line</th><th class="n">Our number</th><th class="n">Gap</th><th class="n">Our chance over</th><th class="n">Last 10 over</th></tr></thead><tbody>
-${show.slice(0, 150).map(r => `<tr><td><a href="#/player/${h(r.p.id)}">${h(r.p.name)}</a> <span class="tsub">${h(r.p.team)} ${r.p.next_home ? "vs" : "at"} ${h(r.p.next_opp || "")}</span></td><td class="pr-st">${PR_S[r.k]}</td><td class="n num" data-l="Line">${fx(r.line)}</td><td class="n num" data-l="Ours">${fx(r.ours)}</td><td data-l="Gap" class="n num ${r.gap > 0 ? "up" : r.gap < 0 ? "dn" : ""}">${r.gap > 0 ? "+" : ""}${fx(r.gap)}</td><td class="n num" data-l="Chance over">${pct(r.over)}</td><td class="n num" data-l="Last 10">${r.hit}/${r.n}</td></tr>`).join("")}</tbody></table></div>
-<p class="tsub mt8">${show.length} lines${show.length > 150 ? ", the first 150 shown" : ""}. Gap is our number minus the line. Our chance comes from the same projection; it does not yet beat the bookmakers' own chances on our record page.</p>` : `<p class="empty">No books' lines yet for tonight. They usually appear on the morning of game day.</p>`}</div>`;
-  app.querySelector(".pr-bar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.st) PR_ST = b.dataset.st; if (b.dataset.sort) PR_SORT = b.dataset.sort; props(); };
+<p class="sub">Tonight's DraftKings main lines next to our number, our chance of going over, how often each player cleared the line, and how tonight's defence treats his position. Predictions, not betting advice.</p>
+<div class="pr-bar">${seg("st", [["all", "All"], ...Object.entries(PR_S)], PR_F.st)}
+<label class="pr-sel">Game <select id="prg"><option value="">All games</option>${games.map(g => `<option${g === PR_F.game ? " selected" : ""}>${h(g)}</option>`).join("")}</select></label>
+<label class="pr-sel">Player or team <input id="prq" type="search" value="${h(PR_F.q)}" placeholder="e.g. Tatum or BOS" autocomplete="off"></label></div>
+<div class="pr-bar">${seg("sort", [["gap", "Biggest gap"], ["chance", "Strongest chance"], ["hit", "Most one-sided last 10"], ["mu", "Easiest matchup"], ["move", "Line moved most"]], PR_F.sort)}</div>
+${chips.length ? `<div class="pr-chips" aria-label="Active filters">${chips.map(([k, l]) => `<button type="button" class="pr-chip" data-x="${k}" aria-label="Remove filter ${h(l)}">${h(l)} ✕</button>`).join("")}<button type="button" class="pr-chip clr" data-x="all">Clear all</button><span class="tsub">${show.length} of ${rows.length} lines</span></div>` : ""}
+${show.length ? `<div class="tw pr-w" tabindex="0" role="region" aria-label="Tonight's lines"><table class="dt pr-t"><thead><tr><th>Player</th><th>Stat</th><th class="n">Line</th><th class="n">Moved</th><th class="n">Ours</th><th class="n">Gap</th><th class="n">Chance over</th><th class="n" title="How tonight's defence ranks against his position for this stat this season: A allows the most, F the least">Matchup</th><th class="n">L5</th><th class="n">L10</th><th class="n">L20</th><th class="n">Season</th><th class="n">Vs opp</th></tr></thead><tbody>
+${show.slice(0, 150).map(r => `<tr><td><a href="#/player/${h(r.p.id)}">${h(r.p.name)}</a> <span class="tsub">${h(r.p.team)} ${r.p.next_home ? "vs" : "at"} ${h(r.p.next_opp || "")}</span></td><td class="pr-st">${PR_S[r.k]}</td><td class="n num" data-l="Line">${fx(r.line)}</td><td class="n" data-l="Moved">${mv(r)}</td><td class="n num" data-l="Ours">${fx(r.ours)}</td><td data-l="Gap" class="n num ${r.gap > 0 ? "up" : r.gap < 0 ? "dn" : ""}">${r.gap > 0 ? "+" : ""}${fx(r.gap)}</td><td class="n num" data-l="Chance over">${pct(r.over)}</td><td class="n" data-l="Matchup">${r.grade ? `<span class="pr-g g${r.grade}" title="${h(r.p.next_opp)} allow ${fx(r.allow)} ${h(PR_S[r.k].toLowerCase())} a game to ${h(r.pos || "this position")}, rank ${r.rk} of 30 (1 allows the most)">${r.grade}</span>` : `<span class="tsub">–</span>`}</td>${r.w.map((x, i) => `<td class="n" data-l="${["L5", "L10", "L20", "Season", "Vs " + (r.p.next_opp || "opp")][i]}">${hit(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+<p class="tsub mt8">${show.length} lines${show.length > 150 ? ", the first 150 shown" : ""}. Gap is our number minus the line. Hit counts are games over tonight's line among the games he played. Matchup: A means tonight's defence allows the most of this stat to his position (ranks 1–6 of 30), F the least. Our chance comes from the same projection; it does not yet beat the bookmakers' own chances on our record page.</p>` : `<p class="empty">${rows.length ? "No lines match these filters." : "No books' lines yet for tonight. They usually appear on the morning of game day."}</p>`}</div>`;
+  const redraw = () => { props().then(() => { const f = document.getElementById(redraw.focus); if (f) { f.focus(); if (f.type === "search") f.setSelectionRange(f.value.length, f.value.length); } }); };
+  app.querySelectorAll(".pr-bar, .pr-chips").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.st) PR_F.st = b.dataset.st; else if (b.dataset.sort) PR_F.sort = b.dataset.sort;
+    else if (b.dataset.x) { if (b.dataset.x === "all") Object.assign(PR_F, { st: "all", game: "", q: "" }); else PR_F[b.dataset.x] = b.dataset.x === "st" ? "all" : ""; }
+    else return; redraw.focus = null; redraw(); }));
+  document.getElementById("prg").onchange = e => { PR_F.game = e.target.value; redraw.focus = "prg"; redraw(); };
+  let tq; document.getElementById("prq").oninput = e => { clearTimeout(tq); tq = setTimeout(() => { PR_F.q = e.target.value; redraw.focus = "prq"; redraw(); }, 250); };
 }

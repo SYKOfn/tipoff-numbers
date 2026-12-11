@@ -325,7 +325,9 @@ app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}
 <div class="sl-t">${lg(A)}<div><h1><a href="#/team/${A}">${h(T(A).name || T(A).short)}</a></h1><small>${h(g.away.record || "")}${g.away.seed ? ` · ${h(g.away.conf)} #${g.away.seed}` : ""}</small></div><b class="pctb num">${pct(pa)}</b></div>
 <div class="sl-m">${mid}${winBar(pa)}<small>${meta}</small></div>
 <div class="sl-t r"><b class="pctb num">${pct(e.win_home)}</b><div><h1><a href="#/team/${H}">${h(T(H).name || T(H).short)}</a></h1><small>${h(g.home.record || "")}${g.home.seed ? ` · ${h(g.home.conf)} #${g.home.seed}` : ""}</small></div>${lg(H)}</div></section>
-${storyTxt ? `<p class="tsub">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}
+${storyTxt ? `<p class="tsub">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}${(() => { const f = g.first_est, now = e && e.win_home; if (res || !f || now == null || Math.abs(now - f.win_home) < 0.02) return "";
+const fh = now >= 0.5, tm = T(fh ? H : A).short || (fh ? H : A), a0 = fh ? f.win_home : 1 - f.win_home, a1 = fh ? now : 1 - now, t0 = new Date(f.at.replace(/Z$/, ":00Z"));
+return `<p class="gchg"><b>What changed:</b> our chance for the ${h(tm)} ${a1 > a0 ? "rose" : "fell"} from ${pct(a0)} (${t0.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}) to <b>${pct(a1)}</b> as injury news and bookmaker prices came in. Details are under Matchup.</p>`; })()}
 <div class="tabs2" role="tablist" aria-label="Game sections">${TABS.map(([k, l], i) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
 <div role="tabpanel" id="p-ov" aria-labelledby="t-ov" class="tgrid">${scored}
 <div class="tgrid tg2e"><section class="panel2"><h2 class="h2t">Score estimate</h2><div class="teampts"><div>${disc(A, "sm")}<b>${fx(e.away_pts, 0)}</b></div><div>${disc(H, "sm")}<b>${fx(e.home_pts, 0)}</b></div></div>

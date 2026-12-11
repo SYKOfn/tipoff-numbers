@@ -3,7 +3,7 @@
    the last good copy is used only when there is no signal.
    The app shell (HTML, CSS, JS, icons) opens straight from the cache and is refreshed in the background, so a return
    visit paints without waiting for the network; a new version shows on the next open. */
-const CACHE = "tipoff-v20";
+const CACHE = "tipoff-v21";
 const SHELL = ["./", "./index.html", "./styles.css", "./js/core.js", "./js/pages.js", "./js/nav.js", "./js/players.js", "./js/views.js", "./js/boot.js", "./js/duel.js", "./js/extras.js", "./js/news.js", "./js/props.js", "./fonts/inter-latin.woff2", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/mark.svg", "./favicon.svg"];
 
 self.addEventListener("install", e => {

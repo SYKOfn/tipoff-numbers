@@ -47,8 +47,10 @@ def test_book_view_counts_last_ten_over_the_line():
     from pipeline.player_pages import book_view
     log = [{"min": 30, "pts": p} for p in (30, 10, 25, 22, 19, 21, 0, 18, 26, 24, 40)] 
     log[6]["min"] = 0  # did not play: not counted
-    v = book_view({"bl": {"pts": [20.5, 0.55]}, "proj": {"pts": 21.3}}, log)["bl"]["pts"]
-    assert v == [20.5, 0.55, 7, 10, 21.3]
+    log[0]["opp"] = log[1]["opp"] = "BOS"
+    v = book_view({"bl": {"pts": [20.5, 0.55, 19.5]}, "proj": {"pts": 21.3}, "opp": "BOS"}, log, gp=4)["bl"]["pts"]
+    # last 10, projection, last 5, last 20, season (first 4 played), vs BOS, opening line
+    assert v == [20.5, 0.55, 7, 10, 21.3, 3, 5, 7, 10, 3, 4, 1, 2, 19.5]
     assert book_view({"bl": {"pts": [20.5, 0.5]}, "out": True}, log) == {}
 
 

@@ -106,10 +106,10 @@ return `<tr><td><a class="tpl" href="#/player/${h(r.id)}">${shot(r.id)}<span><b>
 el.innerHTML = `<div class="fbar"><div class="seg" role="group" aria-label="Stat">${BSTATS.map(([k, l]) => `<button type="button" data-stat="${k}" aria-pressed="${BST.stat === k}">${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Game"><button type="button" data-game="all" aria-pressed="${BST.game === "all"}">All games</button>${tonight.map(c => `<button type="button" data-game="${h(c.id)}" aria-pressed="${BST.game === c.id}">${h(c.away)}–${h(c.home)}</button>`).join("")}</div>
 <label class="tgl"><input type="checkbox" id="blikely"${BST.likely ? " checked" : ""}> Likely to play</label></div>
-${list.length ? `<div class="tw"><table class="dt"><caption class="sr">Tonight's player projections, sorted by ${h(BST.sort)}</caption><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>` : `<p class="tsub">No projections yet for tonight's games. They appear about a day before tip-off.</p>`}`;
+${list.length ? `<div class="tw"><table class="dt${BST.all ? "" : " bd-c"}"><caption class="sr">Tonight's player projections, sorted by ${h(BST.sort)}</caption><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div><button type="button" class="bd-all" data-cols aria-pressed="${!!BST.all}">${BST.all ? "Fewer columns" : "All columns: every stat, minutes and last 10"}</button>` : `<p class="tsub">No projections yet for tonight's games. They appear about a day before tip-off.</p>`}`;
 };
 el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
+if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.cols != null) BST.all = !BST.all; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
 draw(); });
 el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; draw(); } });
 draw();
