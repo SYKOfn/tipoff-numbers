@@ -62,9 +62,10 @@ const bar = v >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 -
 return `<li><span>${label}<br><small>${help} · ${p.n} game${p.n > 1 ? "s" : ""}${p.n < 15 ? " (small sample)" : ""}</small></span><span class="track"><span data-s="${bar}"></span></span><span class="v ${effCls(v)}">${sgn(v)}</span></li>`;
 }
 async function team(ab) {
-const t = await get(`team/${ab}.json`);
+const [t, phs] = await Promise.all([get(`team/${ab}.json`), get("photos.json").catch(() => ({ photos: {} }))]);
 setTitle(t.name);
 const col = readable(t.color);
+requestAnimationFrame(() => app.querySelectorAll(".rgrid").forEach(g => { g.style.setProperty("--rbg", g.dataset.bg); g.style.setProperty("--rnum", g.dataset.num); }));
 const form = t.form.map(r => `<i class="${r.win ? "W" : "L"}" title="${r.home ? "vs" : "at"} ${h(T(r.opp).short)} ${sgn(r.margin, 0)}">${r.win ? "W" : "L"}</i>`).join("");
 const m = t.mind;
 const inj = t.injuries.length ? `<ul class="spots">${t.injuries.map(i => `<li><div class="sh"><b>${h(i.name)}</b><span class="pill ${i.weight >= 1 ? "weak" : "none"}">${h(i.status)}</span></div>${i.detail ? `<p>${h(i.detail)}</p>` : ""}</li>`).join("")}</ul>` : `<p class="sub">Nobody listed.</p>`;
@@ -75,6 +76,12 @@ app.innerHTML = `<section class="thero" data-s="--tc:${col}"><div class="wrap">$
 <div class="facts"><div><b>${h(t.record)}</b>record</div><div><b>${t.seed ?? "–"}</b>seed</div><div><b>${sgn(t.net)}</b>net rating (#${t.net_rank})</div>
 <div><b>#${t.off_rank}</b>offence</div><div><b>#${t.def_rank}</b>defence</div><div><b>${t.streak ? (t.streak > 0 ? "W" : "L") + Math.abs(t.streak) : "–"}</b>streak</div></div></div></div></section>
 <div class="wrap">${demoBanner()}
+${(() => { const ps = [...(t.players || [])].sort((a, b) => (b.mpg || 0) - (a.mpg || 0)), ts = teamSet(t.abbr);
+if (!ps.length) return "";
+return `<section class="section"><h2>Roster</h2><div class="rgrid" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${ps.map(p => { const ph = (phs.nba || {})[p.id];
+return `<article class="rcard"><span class="rnum" aria-hidden="true">${h(p.jersey ?? "")}</span>
+<img class="rimg" src="${h(cutout(p.id, ph))}" alt="${h(p.name)}" loading="lazy" onerror="${h(cutoutErr(p.id))}">
+<a class="rname" href="#/player/${h(p.id)}"><b class="num">${h(p.jersey ?? "")}</b><span>${h(p.name)}<small>${h(p.pos || "")}${p.out ? " · out" : p.next_pts != null ? ` · next game ${fx(p.next_pts)} pts` : ""}</small></span></a></article>`; }).join("")}</div></section>`; })()}
 <section class="grid2">
 <div class="panel mind"><h3>How they respond</h3><p class="sub small">Average points versus what the ratings expected, in each situation over the stored seasons. Descriptive only — small samples are noisy, and the estimates use league-wide effects, not these.</p>
 <ul class="resp">${respRow("After a loss", m.after_loss, "next game")}${respRow("After a 20+ point loss", m.after_blowout, "next game")}${respRow("After a win", m.after_win, "next game")}

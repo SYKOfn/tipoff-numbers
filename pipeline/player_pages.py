@@ -230,7 +230,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                 "ratings": rates.get(pid)}
         pages[pid] = page
         cl = cur_line or {}
-        index.append({"id": pid, "name": page["name"], "team": team, "pos": page["pos"], "gp": cl.get("gp", 0), "mpg": cl.get("mpg"),
+        index.append({"id": pid, "name": page["name"], "team": team, "pos": page["pos"], "jersey": page["jersey"], "gp": cl.get("gp", 0), "mpg": cl.get("mpg"),
                       "ppg": cl.get("ppg"), "rpg": cl.get("rpg"), "apg": cl.get("apg"), "tpm": cl.get("tpm"), "spg": cl.get("spg"),
                       "bpg": cl.get("bpg"), "ts": cl.get("ts"), "usg": cl.get("usg"), "pm": cl.get("pm"),
                       "l5": next((s["ppg"] for s in splits if s["name"] == "Last 5"), None),

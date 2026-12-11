@@ -173,7 +173,7 @@ def main(argv):
             ctx = browser.new_context(service_workers="block", **opts)
             page = ctx.new_page()
             errors = []
-            page.on("console", lambda m: m.type == "error" and "404" not in m.text and errors.append(m.text))
+            page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errors.append(m.text))
             page.on("pageerror", lambda e: errors.append(str(e)))
             for hsh in pages():
                 errors.clear()

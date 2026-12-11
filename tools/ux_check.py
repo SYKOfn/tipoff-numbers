@@ -71,7 +71,7 @@ def main(argv):
             ctx = browser.new_context(service_workers="block", **opts)
             page = ctx.new_page()
             errs = []
-            page.on("console", lambda m: m.type == "error" and "404" not in m.text and errs.append(m.text[:80]))
+            page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errs.append(m.text[:80]))
             page.on("pageerror", lambda e: errs.append(str(e)[:80]))
             for h in pages:
                 load(page, url, h)

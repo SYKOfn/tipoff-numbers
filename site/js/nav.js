@@ -52,6 +52,7 @@ drop.addEventListener("click", e => { const a = e.target.closest("[role=option]"
 f.addEventListener("submit", e => { e.preventDefault(); go(act >= 0 ? act : 0); });
 document.addEventListener("click", e => { if (!f.contains(e.target) && !e.target.closest(".search-toggle")) close(); });
 window.addEventListener("hashchange", close);
+document.addEventListener("click", e => { if (e.target.closest("[data-open-search]")) { f.classList.add("open"); input.focus(); } });
 document.addEventListener("keydown", e => {
 if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable) return;
 e.preventDefault(); f.classList.add("open"); input.focus();

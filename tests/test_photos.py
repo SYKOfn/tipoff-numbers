@@ -1,0 +1,28 @@
+"""Wikimedia photos: only clearly free licences, always with a credit; current-team photo preferred."""
+from pipeline import photos
+
+
+def _info(lic, artist='<a href="x">Jane Doe</a>'):
+    return {"imageinfo": [{"thumburl": "https://upload.wikimedia.org/a.jpg?utm=1", "thumbwidth": 640, "thumbheight": 800,
+                           "descriptionurl": "https://commons.wikimedia.org/wiki/File:A.jpg",
+                           "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": artist}}}]}
+
+
+def test_entry_keeps_free_licences_with_credit():
+    e = photos.entry(_info("CC BY-SA 4.0"))
+    assert e["by"] == "Jane Doe" and e["lic"] == "CC BY-SA 4.0" and e["src"].endswith("a.jpg") and e["page"]
+    assert photos.entry(_info("Public domain"))
+    assert photos.entry(_info("CC0"))
+
+
+def test_entry_drops_unclear_or_non_free():
+    assert photos.entry(_info("Fair use")) is None
+    assert photos.entry(_info("")) is None
+    assert photos.entry({"imageinfo": [{}]}) is None
+
+
+def test_rank_puts_current_team_first():
+    a = {"page": "https://commons.wikimedia.org/wiki/File:Ant_college.jpg"}
+    b = {"page": "https://commons.wikimedia.org/wiki/File:Anthony_Edwards_Timberwolves_2025.jpg"}
+    assert photos.rank([a, b], ["Timberwolves"]) == [b, a]
+    assert photos.rank([a, b], [""]) == [a, b]

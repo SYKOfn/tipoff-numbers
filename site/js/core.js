@@ -156,11 +156,13 @@ async function ticker() {
 const el = document.getElementById("ticker");
 if (!el) return;
 try {
-const up = ((await get("schedule.json")).upcoming || []).slice(0, 14);
-if (!up.length) return;
+const sch = await get("schedule.json"), up = (sch.upcoming || []).slice(0, 14);
+const fin = (sch.results || []).filter(c => c.home_pts != null && c.day === (sch.results[0] || {}).day).slice(0, 8);
+if (!up.length && !fin.length) return;
 const t = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
 const lg = ab => T(ab).logo ? `<img src="${h(T(ab).logo)}" alt="" width="16" height="16" loading="lazy">` : "";
-el.innerHTML = up.map(c => `<a class="tk" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="${h(T(c.away).short)} at ${h(T(c.home).short)}, ${pct(1 - c.win_home)} to ${pct(c.win_home)}"><span>${lg(c.away)}${h(c.away)}<b class="num">${pct(1 - c.win_home)}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${pct(c.win_home)}</b></span><em>${c.day === up[0].day ? t(c.tip) : new Date(c.tip).toLocaleDateString("en-GB", { weekday: "short" })}</em></a>`).join("");
+const fv = c => c.win_home >= .5 ? c.home : c.away;
+el.innerHTML = fin.map(c => `<a class="tk fin" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="Final: ${h(T(c.away).short)} ${c.away_pts}, ${h(T(c.home).short)} ${c.home_pts}. We gave ${h(T(fv(c)).short)} ${pct(Math.max(c.win_home, 1 - c.win_home))}: ${c.hit ? "called right" : "missed"}"><span>${lg(c.away)}${h(c.away)}<b class="num">${c.away_pts}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${c.home_pts}</b></span><em class="${c.hit ? "ok" : "no"}">${c.hit ? "Called" : "Missed"}</em></a>`).join("") + up.map(c => `<a class="tk" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="${h(T(c.away).short)} at ${h(T(c.home).short)}, ${pct(1 - c.win_home)} to ${pct(c.win_home)}"><span>${lg(c.away)}${h(c.away)}<b class="num">${pct(1 - c.win_home)}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${pct(c.win_home)}</b></span><em>${c.day === up[0].day ? t(c.tip) : new Date(c.tip).toLocaleDateString("en-GB", { weekday: "short" })}</em></a>`).join("");
 el.querySelectorAll(".tk").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 el.hidden = false;
 } catch (e) { /* no ticker */ }
@@ -176,6 +178,19 @@ return `<rect class="${v > pj ? "u" : "d"}" x="${(X + 4).toFixed(0)}" y="${sy(v)
 const ladderHtml = (lines, st) => (lines || []).length ? lines.map(l => `<div class="ldr"><span>${Math.ceil(l.line)}+</span><span class="lb"><i data-w="${Math.round(l.over * 100)}"></i></span><b class="num">${pct(l.over)}</b></div>`).join("") : `<p class="tsub">No projection for the next game.</p>`;
 
 const LIVEWP = {};
+/* free Wikimedia Commons photos (pipeline/photos.py): always shown with author and licence */
+/* official cutout in the current team kit: NBA.com 1040x760 when we know the NBA id, else ESPN 600x436 */
+const cutout = (id, nba) => nba ? `https://cdn.nba.com/headshots/nba/latest/1040x760/${encodeURIComponent(nba)}.png` : `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
+const cutoutErr = id => `if(!this.dataset.f){this.dataset.f=1;this.src='https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png'}else{this.remove()}`;
+const credit = ph => ph ? `<a class="pcred" href="${h(ph.page)}" target="_blank" rel="noopener">Photo: ${h(ph.by)}, ${h(ph.lic)}</a>` : "";
+function teamSet(ab) {
+const t = T(ab), lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, n = parseInt((c || "#555555").slice(1), 16); return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+let bg = t.color || "#33415C", n = parseInt(bg.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255;
+for (let i = 0; i < 14 && 1.05 / (lum("#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)) + .05) < 4.6; i++) { r = r * .88 | 0; g = g * .88 | 0; b = b * .88 | 0; }
+bg = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+const a = t.alt || "#FFFFFF", k = (Math.max(lum(a), lum(bg)) + .05) / (Math.min(lum(a), lum(bg)) + .05);
+return { bg, num: k >= 1.6 ? a : "rgba(255,255,255,.22)" };
+}
 const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" onerror="this.remove()">` : "";
 
 const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
