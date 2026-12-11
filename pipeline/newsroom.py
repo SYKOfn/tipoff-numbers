@@ -85,6 +85,24 @@ def facts(site=SITE, recaps=True):
     return out
 
 
+RUMOUR = re.compile(r"trade|rumou?r|sources|reportedly|deal|request|interest|intel|buzz|front office", re.I)
+
+
+def reported(limit=50):
+    """Trade news and rumours as REPORTED by ESPN (headline, summary, byline, link). The writer may only repeat what
+    these say, attributed and linked; our own view is labelled as opinion. Never invent a rumour."""
+    req = urllib.request.Request(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit={limit}",
+                                 headers={"User-Agent": "tipoff-numbers-site/1.0 (NBA statistics site)"})
+    out = []
+    for x in json.load(urllib.request.urlopen(req, timeout=20)).get("articles", []):
+        t = f"{x.get('headline', '')} {x.get('description', '')}"
+        link = ((x.get("links") or {}).get("web") or {}).get("href")
+        if RUMOUR.search(t) and link and "/video/" not in link:
+            out.append({"headline": x.get("headline"), "summary": x.get("description"), "by": x.get("byline"),
+                        "date": (x.get("published") or "")[:10], "link": link})
+    return out
+
+
 NEED = ("id", "date", "kind", "team", "title", "dek", "body")
 
 
@@ -98,6 +116,8 @@ def check(a, known=()):
     words = sum(len(p.split()) for p in a["body"])
     if words < 450:
         return f"too short ({words} words)"
+    if a["kind"] == "trade" and not (a.get("source") or {}).get("link"):
+        return "trade story without a linked report"
     if any(QUOTE.search(p) for p in a["body"]) and not (a.get("source") or {}).get("link"):
         return "quote without a linked source"
     if re.search(r"\b(bet on|lock of|take the over|take the under|hammer)\b", " ".join(a["body"]), re.I):
@@ -129,7 +149,8 @@ def release(site=SITE):
 def publish(site=SITE):
     """Copy the approved articles to the site. Drafts never reach site/."""
     arts = read_json(APPROVED, []) or []
-    write_json(Path(site) / "news.json", {"articles": sorted(arts, key=lambda a: a["date"], reverse=True)[:40]})
+    order = sorted(range(len(arts)), key=lambda i: (arts[i]["date"], i), reverse=True)  # newest day, latest released first
+    write_json(Path(site) / "news.json", {"articles": [arts[i] for i in order][:40]})
     return len(arts)
 
 
