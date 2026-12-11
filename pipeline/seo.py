@@ -10,22 +10,21 @@ from .store import ROOT, SITE
 
 WEB = ROOT / "site"
 BASE = "https://sykofn.github.io/tipoff-numbers/"
-IMG = BASE + "icons/icon-512.png"
+IMG = BASE + "icons/og.png"
 INDEXNOW_KEY = "3f99999f61a786a396e25b4c341825f3"  # site/<key>.txt holds it; IndexNow engines (Bing, Yandex, Seznam) check it before accepting pings
 
 
 def _page(title, desc, route, path, body, img=None):
     t, d = html.escape(title), html.escape(desc)
-    card = "summary_large_image" if img else "summary"
     img = img or IMG
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}">
-<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large"><link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Tip-Off Numbers">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{img}"><meta name="twitter:image" content="{img}">
-<meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
 <style>{NEWS_CSS}{TABLE_CSS}</style>
 </head><body><header><a class="k" href="../../">Tip-Off Numbers</a><h1>{t}</h1></header><main>{body}
 <a class="go" href="../../#/{route}">Open with live numbers</a></main>
@@ -229,7 +228,7 @@ def news_pages(keep, teams, new=None):
         page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t} · Tip-Off Numbers</title><meta name="description" content="{d}">
-<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large"><link rel="alternate" type="application/rss+xml" title="Tip-Off Numbers news" href="{BASE}feed.xml">
+<link rel="canonical" href="{BASE}{path}"><meta name="robots" content="max-image-preview:large"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Tip-Off Numbers news" href="{BASE}feed.xml">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Tip-Off Numbers">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">

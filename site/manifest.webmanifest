@@ -1,7 +1,7 @@
 {
   "name": "Tip-Off Numbers",
   "short_name": "Tip-Off",
-  "description": "Tonight's NBA tickets, win chances and player projections.",
+  "description": "NBA win chances and player projections, scored after every game.",
   "start_url": "./#/",
   "scope": "./",
   "display": "standalone",
@@ -14,7 +14,7 @@
     {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Tonight's tickets", "url": "./#/parlay", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Tonight's props", "url": "./#/props", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Games", "url": "./#/games", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }

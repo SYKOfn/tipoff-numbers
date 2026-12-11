@@ -1350,3 +1350,6 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .hr-b .tsub{font-size:11px}
 :root body.gp .hr-ln{position:absolute;left:0;right:0;bottom:calc(var(--y,0) * 1.3px + 20px);border-top:2px dashed var(--v-ink);pointer-events:none;z-index:1}
 :root body.gp .hr-ch+.hr-grid{margin-top:4px}@media (max-width:700px){:root body.gp .hr-b:nth-of-type(-n+5){display:none}}
+
+:root body.gp .brand .mk{width:40px;height:35px;flex:none;display:block;margin:-6px 0}
+@media (max-width:640px){:root body.gp .brand .mk{width:34px;height:30px}}

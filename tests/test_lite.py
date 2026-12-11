@@ -31,7 +31,8 @@ def test_seo_page_large_image_card():
     from pipeline import seo
     t = seo._page("T", "D", "game/1", "s/g/1.html", "<p>x</p>", "https://x/s/g/1.png?v=1")
     assert 'twitter:card" content="summary_large_image"' in t and 'og:image" content="https://x/s/g/1.png?v=1"' in t
-    assert 'twitter:card" content="summary"' in seo._page("T", "D", "game/1", "s/g/1.html", "")
+    plain = seo._page("T", "D", "game/1", "s/g/1.html", "")  # falls back to the 1200x630 brand card
+    assert 'twitter:card" content="summary_large_image"' in plain and "icons/og.png" in plain
 
 
 def test_add_form_annotates_lite(tmp_path):
