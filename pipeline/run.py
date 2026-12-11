@@ -60,7 +60,8 @@ def card_story(p):
     bits = []
     for side in ("away", "home"):
         t = p.get(side) or {}
-        miss = [m["name"] for m in (t.get("missing_list") or [])][:2]
+        # "without" only for players likely to miss it (weight >= 0.5); a day-to-day star who will probably play is not "missing"
+        miss = [m["name"] for m in (t.get("missing_list") or []) if (m.get("weight") or 0) >= 0.5][:2]
         if miss and (t.get("missing") or 0) >= 0.06:
             bits.append(f"{t['short']} without {' and '.join(miss)}")
     for side in ("away", "home"):

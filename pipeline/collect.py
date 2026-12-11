@@ -259,6 +259,11 @@ def collect(today=None):
             photos.galleries({i: [sh_.get(p.get("team"), ""), sh_.get(p.get("team"), "").split(" ")[-1]] for i, p in ro_.items()}, batch=40)
     except Exception as e:  # noqa: BLE001
         espn.CALLS["errors"].append(f"photos: {e}")
+    try:  # owner-approved stories only (data/news/approved.json); drafts never reach the site
+        from . import newsroom
+        newsroom.publish()
+    except Exception as e:  # noqa: BLE001
+        espn.CALLS["errors"].append(f"news: {e}")
     write_json(STATE / "upcoming.json", ups)
 
     # rest of the regular season (for playoff chances): refreshed twice a day, it barely changes

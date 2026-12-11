@@ -74,6 +74,9 @@ def pages():
         out.append(f"#/player/{pl[0]}")
     if len(pl) > 1:
         out.append(f"#/compare/{pl[0]}/{pl[1]}")
+    arts = (json.loads((SITE / "data" / "news.json").read_text()) if (SITE / "data" / "news.json").exists() else {}).get("articles") or []
+    if arts:
+        out += ["#/news", f"#/news/{arts[0]['id']}"]
     return out
 
 

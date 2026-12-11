@@ -31,7 +31,7 @@ return [x, d < 120 ? (T(H).alt || "#006BB6") : y].map(safeBg);
 const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${t} ${d.toLocaleDateString("en-GB", { weekday: "short" })}` : t; };
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
 async function home() {
-const [sch, acc] = await Promise.all([get("schedule.json"), get("accuracy.json")]);
+const [sch, acc, hn] = await Promise.all([get("schedule.json"), get("accuracy.json"), need("js/news.js").then(() => newsArt()).catch(() => null)]);
 setTitle("");
 const days = byDay(sch.upcoming);
 const d1 = [...days.keys()][0];
@@ -70,8 +70,18 @@ tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"
 const gcards = tonight.map(c => { const done = c.home_pts != null, lw = LIVEWP[c.id], ph = lw && lw.length ? lw[lw.length - 1][1] : c.win_home, isLive = !done && (c.live || Date.parse(c.tip) <= now);
 const row = sd => `<div class="gc-r">${T(c[sd]).logo ? `<img src="${h(T(c[sd]).logo)}" alt="" loading="lazy">` : "<span></span>"}<b>${h(c[sd])}</b><small>${h(T(c[sd]).record || "")}</small><span class="num">${done ? c[sd + "_pts"] : isLive && c.live && c.live[sd + "_pts"] != null ? c.live[sd + "_pts"] : fx(c[sd + "_pts_proj"] ?? (sd === "home" ? (c.total + c.margin) / 2 : (c.total - c.margin) / 2), 0)}</span></div>`;
 return `<a class="gc" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}"><div class="gc-t"><span>${done ? "Final" : isLive ? '<b class="live-badge">LIVE</b>' : tipTime(c.tip)}</span><span>${c.tv ? "National TV" : done ? "" : "projected"}</span></div>${row("away")}${row("home")}${winBar(1 - ph)}<div class="gc-p"><span>${pct(1 - ph)}</span><span>${pct(ph)}</span></div></a>`; }).join("");
-app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}<button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button><div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
-<aside class="rail" aria-label="Games and record"><h2 class="h2t">Games</h2><div class="gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div>${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div></div></div>`;
+const arts = hn ? hn.arts : [], lead = arts[0];
+const hero = lead ? `<div class="news"><section class="h-top wrap" aria-label="Top stories"><a class="n-lead h-lead" href="#/news/${h(lead.id)}">${nPic(lead, hn.nba, true)}<div class="n-lead-t">${nMeta(lead)}<h2 class="h-h">${h(lead.title)}</h2><p class="n-dek">${h(lead.dek)}</p></div></a>
+<aside class="h-stories"><h2 class="h2t">Top stories</h2><ol>${arts.slice(1, 6).map(a => `<li><a href="#/news/${h(a.id)}"><span class="n-meta">${NKIND(a.kind)}</span><b>${h(a.title)}</b></a></li>`).join("")}</ol><a class="n-all" href="#/news">All news</a></aside></section></div>` : "";
+const conf = cf => Object.values(TEAMS).filter(t => t.conf === cf && t.seed).sort((a, b) => a.seed - b.seed).slice(0, 8);
+const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a class="n-all" href="#/standings">Full standings</a></div><div class="h-confs">${["East", "West"].map(cf => `<div><h3 class="h2t">${cf}</h3><ol>${conf(cf).map(t => `<li><a href="#/team/${h(t.abbr)}"><span class="num">${t.seed}</span>${t.logo ? `<img src="${h(t.logo)}" alt="" width="24" height="24" loading="lazy">` : ""}<b>${h(t.short || t.name)}</b><span class="num">${h(t.record || "")}</span></a></li>`).join("")}</ol></div>`).join("")}</div></section>`;
+app.innerHTML = `<div class="gp">${hero}<div class="wrap tn">${demoBanner()}
+<section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
+<button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
+<div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
+<aside class="rail" aria-label="Record and storylines">${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>
+${arts.length > 6 ? newsSection(arts.slice(6, 9), hn.nba, "More news") : ""}${stand}</div></div>`;
+if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 sizeBars(app);
 board(document.getElementById("board"), rows, tonight);
@@ -104,3 +114,5 @@ draw(); });
 el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; draw(); } });
 draw();
 }
+/* the News tab appears once the owner has approved at least one story */
+get("news.json").then(n => { if ((n.articles || []).length) document.querySelectorAll("[data-news]").forEach(e => { e.hidden = false; }); }).catch(() => {});

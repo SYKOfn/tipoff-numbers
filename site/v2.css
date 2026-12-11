@@ -121,3 +121,80 @@ background-image:linear-gradient(var(--v-grid) 1px,transparent 1px),linear-gradi
 /* meters: ink on a hairline track; orange is kept for the brand and the betting line only */
 :root body.gp .lb{background:var(--v-rule)}
 :root body.gp .lb i{background:var(--v-ink)}
+
+/* News (2026-12-11): lead story on the team colour, cutout on top, headline over it; ruled grid of the latest */
+:root body.gp .news .n-lead{position:relative;display:grid;grid-template-columns:1fr;min-height:460px;color:#fff;text-decoration:none;overflow:hidden;border-bottom:1px solid var(--v-rule)}
+:root body.gp .news .n-lead .n-pic{position:absolute;inset:0}
+:root body.gp .n-pic{position:relative;background:var(--rbg);overflow:hidden}
+:root body.gp .n-pic .n-cut{position:absolute;right:4%;bottom:0;height:100%;max-height:520px;width:auto;object-fit:contain}
+:root body.gp .n-pic .n-logo{position:absolute;right:-60px;top:-60px;width:340px;height:340px;opacity:.12}
+:root body.gp .n-pic .n-score{position:absolute;right:5%;bottom:6%;font:800 clamp(80px,12vw,180px)/.85 var(--text);letter-spacing:-.05em;color:var(--rnum)}
+:root body.gp .news .n-lead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0,rgba(0,0,0,.35) 45%,transparent 70%);pointer-events:none}
+:root body.gp .news .n-lead-t{position:relative;z-index:1;align-self:end;padding-top:64px;padding-bottom:40px;max-width:min(900px,100%)}
+:root body.gp .news .n-lead h1{color:#fff;font-size:clamp(40px,6.2vw,88px);line-height:.95;letter-spacing:-.045em;max-width:13ch;text-wrap:balance;margin:10px 0 14px}
+:root body.gp .news .n-lead .n-dek{color:rgba(255,255,255,.9);font-size:clamp(17px,1.6vw,21px);max-width:46ch}
+:root body.gp .news .n-lead .n-meta{color:rgba(255,255,255,.86)}
+:root body.gp .n-meta{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim);margin:0}
+:root body.gp .n-dek{color:var(--v-mid);margin:6px 0 0}
+:root body.gp .n-sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:48px 0 18px}
+:root body.gp .n-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));border-top:1px solid var(--v-rule);border-left:1px solid var(--v-rule)}
+:root body.gp .n-card{display:grid;grid-template-rows:220px auto;color:var(--v-ink);text-decoration:none;border-right:1px solid var(--v-rule);border-bottom:1px solid var(--v-rule)}
+:root body.gp .n-card>div:last-child{padding:16px 18px 22px}
+:root body.gp .n-card h3{font-size:22px;line-height:1.12;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
+:root body.gp .n-card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+:root body.gp .n-card .n-pic .n-cut{right:50%;transform:translateX(50%);height:100%}
+:root body.gp .n-card .n-pic .n-score{font-size:84px;left:18px;right:auto}
+:root body.gp .n-card .n-pic .n-logo{width:220px;height:220px;right:-40px;top:-40px}
+:root body.gp .n-body{max-width:68ch;padding-top:36px;padding-bottom:8px}
+:root body.gp .n-body p{font-size:19px;line-height:1.62;margin:0 0 20px;color:var(--v-ink)}
+:root body.gp .n-body .n-foot{font-size:14px;line-height:1.5;color:var(--v-dim);border-top:1px solid var(--v-rule);padding-top:16px;margin-top:28px}
+:root body.gp .n-body .n-foot a{color:var(--v-ink)}
+:root body.gp .n-links{display:flex;gap:10px;flex-wrap:wrap}
+:root body.gp .n-body .n-links a{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--v-rule);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--v-ink)}
+:root body.gp .n-body .n-links a:hover{border-color:var(--v-ink)}
+@media (max-width:700px){:root body.gp .news .n-lead{min-height:520px}:root body.gp .n-pic .n-cut{right:-12%;height:62%;top:0;bottom:auto}
+:root body.gp .news .n-lead::after{background:linear-gradient(0deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.4) 45%,transparent 70%)}
+:root body.gp .n-grid{grid-template-columns:1fr}:root body.gp .n-card{grid-template-rows:200px auto}:root body.gp .n-body p{font-size:18px}}
+:root body.gp .news .n-lead-t{max-width:min(640px,52vw)}
+:root body.gp .n-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+:root body.gp .n-pic .n-score{color:#fff}
+@media (max-width:700px){:root body.gp .news .n-lead-t{max-width:100%}}
+@media (max-width:700px){:root body.gp .nav{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
+:root body.gp .nav a{min-width:0;padding-left:2px;padding-right:2px}}
+
+/* Home, like nba.com: lead story + top stories, tonight's games strip, then the board, then standings */
+:root body.gp .h-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:0;padding-top:24px}
+:root body.gp .news .h-lead{min-height:420px;border:1px solid var(--v-rule)}
+:root body.gp .news .h-lead .n-lead-t{padding:28px;max-width:min(560px,60%)}
+:root body.gp .news .h-lead .h-h{color:#fff;font-size:clamp(32px,3.8vw,56px);line-height:.98;letter-spacing:-.04em;margin:10px 0 12px;text-wrap:balance}
+:root body.gp .h-stories{border:1px solid var(--v-rule);border-left:0;padding:22px 24px;display:flex;flex-direction:column;background:var(--v-panel)}
+:root body.gp .h-stories ol{list-style:none;margin:0;padding:0;flex:1}
+:root body.gp .h-stories li a{display:block;padding:14px 0;border-top:1px solid var(--v-rule);text-decoration:none;color:var(--v-ink)}
+:root body.gp .h-stories li a b{display:block;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.015em;margin-top:4px}
+:root body.gp .h-stories li a:hover b{text-decoration:underline;text-underline-offset:3px}
+:root body.gp .n-all{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-ink);text-decoration:none;border:1px solid var(--v-rule);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
+:root body.gp .n-all:hover{border-color:var(--v-ink)}
+:root body.gp .h-gcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;gap:0;border-left:1px solid var(--v-rule)}
+:root body.gp .h-gcs .gc{border-left:0}
+:root body.gp .h-games .n-sh,:root body.gp .h-stand .n-sh,:root body.gp .n-sec .n-sh{padding-top:40px}
+:root body.gp .h-confs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+:root body.gp .h-confs ol{list-style:none;margin:0;padding:0}
+:root body.gp .h-confs li a{display:grid;grid-template-columns:28px 24px 1fr auto;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--v-rule);text-decoration:none;color:var(--v-ink)}
+:root body.gp .h-confs li a:hover b{text-decoration:underline}
+:root body.gp .h-confs li .num:first-child{color:var(--v-dim)}
+/* Teams directory, like nba.com/teams */
+:root body.gp .tm-page{padding-top:32px}
+:root body.gp .tm-confs{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;margin-top:24px}
+:root body.gp .tm-div{margin-top:22px}
+:root body.gp .tm-div ul{list-style:none;margin:0;padding:0}
+:root body.gp .tm-row{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--v-rule);text-decoration:none;color:var(--v-ink)}
+:root body.gp .tm-row b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em}
+:root body.gp .tm-row small{color:var(--v-dim);font-size:13px}
+:root body.gp .tm-go{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim)}
+:root body.gp .tm-row:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){:root body.gp .h-top{grid-template-columns:1fr}:root body.gp .h-stories{border-left:1px solid var(--v-rule);border-top:0}
+:root body.gp .news .h-lead .n-lead-t{max-width:100%}:root body.gp .h-confs,:root body.gp .tm-confs{grid-template-columns:1fr}:root body.gp .tm-go{display:none}}
+:root body.gp .news .h-lead .n-lead-t{max-width:min(500px,52%)}
+:root body.gp .news .h-lead .n-pic .n-cut{right:-6%;height:96%}
+@media (max-width:860px){:root body.gp .news .h-lead .n-lead-t{max-width:100%}:root body.gp .news .h-lead .n-pic .n-cut{right:-14%;height:60%;top:0;bottom:auto}:root body.gp .news .h-lead{min-height:500px}}
+:root body.gp .news .h-lead .n-pic .n-cut{right:-12%}

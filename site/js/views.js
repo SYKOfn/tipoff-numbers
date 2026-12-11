@@ -51,9 +51,10 @@ app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Standings</h1
 async function teams() {
 const list = await get("teams.json");
 setTitle("Teams");
-const conf = cf => list.filter(t => t.conf === cf).sort((a, b) => a.name.localeCompare(b.name));
-app.innerHTML = `<section class="hero court"><div class="wrap"><h1>Teams</h1></div></section><div class="wrap">${demoBanner()}
-${["East", "West"].map(cf => `<section class="mb32"><h2>${cf}</h2><ul class="teamgrid">${conf(cf).map(t => `<li><a href="#/team/${t.abbr}" data-s="--tc:${readable(t.color)}">${disc(t.abbr, "sm")}${h(t.name)}<span class="sub">${h(t.record)}</span></a></li>`).join("")}</ul></section>`).join("")}</div>`;
+const div = (cf, dv) => list.filter(t => t.conf === cf && t.div === dv).sort((a, b) => a.name.localeCompare(b.name));
+const D = { East: ["Atlantic", "Central", "Southeast"], West: ["Northwest", "Pacific", "Southwest"] };
+app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Teams</h1><p class="sub">All 30 teams by division. Each team page has its roster, form, next games and stories.</p>
+<div class="tm-confs">${["East", "West"].map(cf => `<section><h2>${cf}ern Conference</h2>${D[cf].map(dv => `<div class="tm-div"><h3 class="h2t">${dv}</h3><ul>${div(cf, dv).map(t => `<li><a class="tm-row" href="#/team/${t.abbr}">${t.logo ? `<img src="${h(t.logo)}" alt="" width="44" height="44" loading="lazy">` : disc(t.abbr, "sm")}<span><b>${h(t.name)}</b><small>${h(t.record)}${t.seed ? ` · ${t.seed}${["th", "st", "nd", "rd"][t.seed % 10 > 3 || [11, 12, 13].includes(t.seed % 100) ? 0 : t.seed % 10]} in the ${cf}` : ""}</small></span><span class="tm-go">Roster, games, news</span></a></li>`).join("")}</ul></div>`).join("")}</section>`).join("")}</div></div>`;
 }
 function respRow(label, p, help) {
 if (!p || !p.n) return `<li><span>${label}<br><small>${help}</small></span><span class="sub">no games</span><span></span></li>`;
@@ -62,10 +63,10 @@ const bar = v >= 0 ? `left:50%;width:${w}%;background:var(--pos)` : `left:${50 -
 return `<li><span>${label}<br><small>${help} · ${p.n} game${p.n > 1 ? "s" : ""}${p.n < 15 ? " (small sample)" : ""}</small></span><span class="track"><span data-s="${bar}"></span></span><span class="v ${effCls(v)}">${sgn(v)}</span></li>`;
 }
 async function team(ab) {
-const [t, phs] = await Promise.all([get(`team/${ab}.json`), get("photos.json").catch(() => ({ photos: {} }))]);
+const [t, phs, tnews] = await Promise.all([get(`team/${ab}.json`), get("photos.json").catch(() => ({ photos: {} })), need("js/news.js").then(() => newsFor(a => (a.teams || [a.team]).includes(ab))).catch(() => null)]);
 setTitle(t.name);
 const col = readable(t.color);
-requestAnimationFrame(() => app.querySelectorAll(".rgrid").forEach(g => { g.style.setProperty("--rbg", g.dataset.bg); g.style.setProperty("--rnum", g.dataset.num); }));
+requestAnimationFrame(() => { if (window.nPaint) nPaint(app); }); requestAnimationFrame(() => app.querySelectorAll(".rgrid").forEach(g => { g.style.setProperty("--rbg", g.dataset.bg); g.style.setProperty("--rnum", g.dataset.num); }));
 const form = t.form.map(r => `<i class="${r.win ? "W" : "L"}" title="${r.home ? "vs" : "at"} ${h(T(r.opp).short)} ${sgn(r.margin, 0)}">${r.win ? "W" : "L"}</i>`).join("");
 const m = t.mind;
 const inj = t.injuries.length ? `<ul class="spots">${t.injuries.map(i => `<li><div class="sh"><b>${h(i.name)}</b><span class="pill ${i.weight >= 1 ? "weak" : "none"}">${h(i.status)}</span></div>${i.detail ? `<p>${h(i.detail)}</p>` : ""}</li>`).join("")}</ul>` : `<p class="sub">Nobody listed.</p>`;
@@ -82,6 +83,7 @@ return `<section class="section"><h2>Roster</h2><div class="rgrid" data-bg="${h(
 return `<article class="rcard"><span class="rnum" aria-hidden="true">${h(p.jersey ?? "")}</span>
 <img class="rimg" src="${h(cutout(p.id, ph))}" alt="${h(p.name)}" loading="lazy" onerror="${h(cutoutErr(p.id))}">
 <a class="rname" href="#/player/${h(p.id)}"><b class="num">${h(p.jersey ?? "")}</b><span>${h(p.name)}<small>${h(p.pos || "")}${p.out ? " · out" : p.next_pts != null ? ` · next game ${fx(p.next_pts)} pts` : ""}</small></span></a></article>`; }).join("")}</div></section>`; })()}
+${tnews ? newsSection(tnews.list.slice(0, 3), tnews.nba, `${t.short || t.name} news`) : ""}
 <section class="grid2">
 <div class="panel mind"><h3>How they respond</h3><p class="sub small">Average points versus what the ratings expected, in each situation over the stored seasons. Descriptive only — small samples are noisy, and the estimates use league-wide effects, not these.</p>
 <ul class="resp">${respRow("After a loss", m.after_loss, "next game")}${respRow("After a 20+ point loss", m.after_blowout, "next game")}${respRow("After a win", m.after_win, "next game")}

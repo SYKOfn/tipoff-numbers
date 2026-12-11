@@ -26,3 +26,11 @@ def test_rank_puts_current_team_first():
     b = {"page": "https://commons.wikimedia.org/wiki/File:Anthony_Edwards_Timberwolves_2025.jpg"}
     assert photos.rank([a, b], ["Timberwolves"]) == [b, a]
     assert photos.rank([a, b], [""]) == [a, b]
+
+
+def test_card_story_names_only_likely_absentees():
+    from pipeline.run import card_story
+    side = {"short": "Spurs", "missing": 0.2, "missing_list": [
+        {"name": "Keldon Johnson", "weight": 1.0}, {"name": "Victor Wembanyama", "weight": 0.07}, {"name": "Luke Kornet", "weight": 1.0}]}
+    s = card_story({"away": side, "home": {"short": "Celtics"}})
+    assert "Keldon Johnson and Luke Kornet" in s and "Wembanyama" not in s

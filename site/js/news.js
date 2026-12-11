@@ -1,0 +1,46 @@
+/* Tip-Off Numbers: News. Short AI-assisted stories, approved by the owner before they appear (pipeline/newsroom.py).
+   #/news: the lead story on its team colour, then the latest. #/news/{id}: one story. Loaded on demand. */
+"use strict";
+const NKIND = k => h(k || "Story");
+const ndate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+async function newsArt() {
+const [n, phs] = await Promise.all([get("news.json").catch(() => ({ articles: [] })), get("photos.json").catch(() => ({}))]);
+return { arts: n.articles || [], nba: phs.nba || {} };
+}
+/* the picture: the player's cutout on his team colour, or the final score for a team story */
+function nPic(a, nba, big) {
+const ts = teamSet(a.team);
+const img = a.player ? `<img class="n-cut" src="${h(cutout(a.player, nba[a.player]))}" alt="" ${big ? "" : 'loading="lazy"'} onerror="${h(cutoutErr(a.player))}">`
+  : a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "";
+return `<div class="n-pic" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${T(a.team).logo ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
+}
+const nMeta = a => `<p class="n-meta">${NKIND(a.kind)} · ${ndate(a.date)} · AI-assisted</p>`;
+function nPaint(root) { root.querySelectorAll("[data-bg]").forEach(e => { e.style.setProperty("--rbg", e.dataset.bg); e.style.setProperty("--rnum", e.dataset.num); }); }
+const nCard = (a, nba) => `<a class="n-card" href="#/news/${h(a.id)}">${nPic(a, nba)}<div>${nMeta(a)}<h3>${h(a.title)}</h3><p class="n-dek">${h(a.dek)}</p></div></a>`;
+/* stories about a team or a player, for their pages and the home page */
+async function newsFor(f) { const { arts, nba } = await newsArt(); return { list: arts.filter(f), nba }; }
+const newsSection = (list, nba, title) => list.length ? `<section class="n-sec"><div class="n-sh"><h2>${h(title)}</h2><a class="n-all" href="#/news">All news</a></div><div class="n-grid">${list.map(a => nCard(a, nba)).join("")}</div></section>` : "";
+async function news(id) {
+const { arts, nba } = await newsArt();
+if (id) return newsOne(arts.find(a => a.id === id), arts, nba);
+setTitle("News");
+if (!arts.length) { app.innerHTML = `<div class="wrap pt40"><h1>News</h1><p class="sub">The first stories appear here after tonight's games.</p></div>`; return; }
+const [lead, ...rest] = arts;
+app.innerHTML = `<div class="gp news">
+<a class="n-lead" href="#/news/${h(lead.id)}">${nPic(lead, nba, true)}<div class="n-lead-t wrap">${nMeta(lead)}<h1>${h(lead.title)}</h1><p class="n-dek">${h(lead.dek)}</p></div></a>
+<div class="wrap"><div class="n-sh"><h2>Latest</h2><span class="n-meta">Written with AI from our numbers and linked sources</span></div>
+<div class="n-grid">${rest.map(a => nCard(a, nba)).join("")}</div></div></div>`;
+nPaint(app);
+}
+function newsOne(a, arts, nba) {
+if (!a) { app.innerHTML = `<div class="wrap pt40"><p class="empty">This story is not available.</p><p><a href="#/news">All news</a></p></div>`; return; }
+setTitle(a.title);
+const more = arts.filter(x => x.id !== a.id).slice(0, 3);
+app.innerHTML = `<div class="gp news"><article>
+<header class="n-lead n-art">${nPic(a, nba, true)}<div class="n-lead-t wrap">${nMeta(a)}<h1>${h(a.title)}</h1><p class="n-dek">${h(a.dek)}</p></div></header>
+<div class="wrap n-body">${a.body.map(p => `<p>${h(p)}</p>`).join("")}
+<p class="n-foot">By Tip-Off Numbers. AI-assisted, from our published numbers${a.source ? `; game facts from <a href="${h(a.source)}" target="_blank" rel="noopener">the ESPN recap</a>` : ""}. Predictions, not betting advice.</p>
+<p class="n-links">${a.player ? `<a href="#/player/${h(a.player)}">Player page</a>` : ""}${a.game ? `<a href="#/game/${h(a.game)}">Game page</a>` : ""}<a href="#/team/${h(a.team)}">${h(T(a.team).name || a.team)}</a></p></div></article>
+${more.length ? `<div class="wrap"><div class="n-sh"><h2>More stories</h2></div><div class="n-grid">${more.map(x => `<a class="n-card" href="#/news/${h(x.id)}">${nPic(x, nba)}<div>${nMeta(x)}<h3>${h(x.title)}</h3></div></a>`).join("")}</div></div>` : ""}</div>`;
+nPaint(app);
+}
