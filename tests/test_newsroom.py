@@ -35,3 +35,19 @@ def test_release_moves_only_checked_drafts(tmp_path, monkeypatch):
     assert done == ["g"] and set(bad) == {"s", "q"}
     assert [a["id"] for a in json.loads((tmp_path / "news.json").read_text())["articles"]] == ["g"]
     assert {a["id"] for a in json.loads((tmp_path / "drafts.json").read_text())} == {"s", "q"}
+
+
+def test_news_pages_are_full_and_indexable(tmp_path, monkeypatch):
+    from pipeline import seo
+    monkeypatch.setattr(seo, "SITE", tmp_path)
+    monkeypatch.setattr(seo, "WEB", tmp_path / "web")
+    art = {"id": "2026-12-11-x", "date": "2026-12-11", "kind": "player", "team": "SA", "title": "A <b> title",
+           "dek": "Dek", "body": ["First para.", "Second para."], "stat": {"n": "33", "of": "points", "vs": "17.8"},
+           "source": {"name": "ESPN", "link": "https://www.espn.com/x"}}
+    (tmp_path / "news.json").write_text(json.dumps({"articles": [art]}))
+    keep = set()
+    assert seo.news_pages(keep, {"SA": {"color": "#c4ced4"}}) == [seo.BASE + "s/n/2026-12-11-x.html"]
+    page = (tmp_path / "web" / "s" / "n" / "2026-12-11-x.html").read_text()
+    assert "http-equiv=\"refresh\"" not in page and "<p>Second para.</p>" in page and "A &lt;b&gt; title" in page
+    assert '"@type": "NewsArticle"' in page and "AI-assisted" in page and "https://www.espn.com/x" in page
+    assert (tmp_path / "web" / "s" / "n" / "2026-12-11-x.png").stat().st_size > 10000

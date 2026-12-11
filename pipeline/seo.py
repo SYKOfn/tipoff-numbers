@@ -105,7 +105,8 @@ def write(now=None):
                 p["name"], f"{'vs' if p.get('next_home') else 'at'} {sh(p['next_opp'])} · our projection for the next game", rows))
         _write(WEB / "s" / "p" / f"{p['id']}.html", _page(title, desc, f"player/{p['id']}", f"s/p/{p['id']}.html", body, img), keep)
         urls.append(f"{BASE}s/p/{p['id']}.html")
-    for sub in ("g", "p"):  # games that have been played and players who left the list
+    urls += news_pages(keep, teams)
+    for sub in ("g", "p", "n"):  # games played, players who left the list, stories no longer listed
         for f in [*(WEB / "s" / sub).glob("*.html"), *(WEB / "s" / sub).glob("*.png")]:
             if f.name not in keep:
                 f.unlink()
@@ -114,3 +115,65 @@ def write(now=None):
     _write(WEB / "sitemap.xml", sm, set())
     _write(WEB / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", set())
     return len(urls)
+
+
+NEWS_CSS = ("body{font:19px/1.6 Inter,system-ui,sans-serif;margin:0;color:#0d0e10;background:#f3f4f5}"
+            "header,main,footer{max-width:68ch;margin:0 auto;padding:0 20px}header{padding-top:28px}"
+            "a{color:#c2410c}.k{font:500 13px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5b6169}"
+            "h1{font-size:clamp(34px,6vw,56px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 14px}"
+            ".dek{font-size:21px;color:#3f444b}.go{display:inline-block;margin:18px 0;padding:12px 18px;background:#0d0e10;color:#fff;text-decoration:none}"
+            "footer{padding:24px 20px 48px;color:#5b6169;font-size:15px;border-top:1px solid #dfe2e6;margin-top:32px}"
+            "@media (prefers-color-scheme:dark){body{background:#060607;color:#eeeff1}.dek{color:#b4b9c0}.k,footer{color:#8f959d}.go{background:#eeeff1;color:#0d0e10}a{color:#ff6a2b}}")
+
+
+def news_pages(keep, teams):
+    """Each published story as a real, readable page (full text, no redirect) so search engines index it, with a
+    NewsArticle schema and its own preview image. The app page stays the main reading place for visitors."""
+    arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
+    urls = []
+    for a in arts:
+        sid = a["id"]
+        path = f"s/n/{sid}.html"
+        kind = {"night": "Last night"}.get(a.get("kind"), str(a.get("kind") or "Story").capitalize())
+        st = a.get("stat") or {}
+        f = WEB / "s" / "n" / f"{sid}.png"
+        keep.add(f.name)
+        if not f.exists():  # stories never change after release: draw once
+            try:
+                b = _xc().news_card(f"{kind} · {a['date']}", a["title"], (teams.get(a.get("team")) or {}).get("color"),
+                                    st.get("n"), (st.get("of") or "") + (f" · our number {st['vs']}" if st.get("vs") else ""))
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_bytes(b)
+            except Exception:  # noqa: BLE001
+                pass
+        img = f"{BASE}s/n/{sid}.png" if f.exists() else IMG
+        src = a.get("source")
+        link = src if isinstance(src, str) else (src or {}).get("link")
+        sname = "the ESPN recap" if isinstance(src, str) else f"the report by {(src or {}).get('name', 'ESPN')}"
+        t, d = html.escape(a["title"]), html.escape(a.get("dek") or "")
+        ld = json.dumps({"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"][:110],
+                         "description": a.get("dek"), "image": [img], "datePublished": a["date"],
+                         "author": {"@type": "Organization", "name": "Tip-Off Numbers"},
+                         "publisher": {"@type": "Organization", "name": "Tip-Off Numbers"},
+                         "mainEntityOfPage": BASE + path}).replace("</", "<\\/")
+        body = "".join(f"<p>{html.escape(p)}</p>" for p in a.get("body") or [])
+        page = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t} · Tip-Off Numbers</title><meta name="description" content="{d}">
+<link rel="canonical" href="{BASE}{path}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Tip-Off Numbers">
+<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{BASE}{path}">
+<meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}">
+<script type="application/ld+json">{ld}</script>
+<style>{NEWS_CSS}</style></head><body>
+<header><a href="../../#/news">Tip-Off Numbers · News</a></header>
+<main><article><p class="k">{html.escape(kind)} · {html.escape(a['date'])} · AI-assisted</p><h1>{t}</h1><p class="dek">{d}</p>
+<a class="go" href="../../#/news/{html.escape(sid)}">Read with our live numbers</a>
+{body}</article></main>
+<footer>By Tip-Off Numbers. AI-assisted, from our published numbers{f'; facts from <a href="{html.escape(link)}" rel="noopener">{html.escape(sname)}</a>' if link else ''}. Predictions, not betting advice.</footer>
+</body></html>
+"""
+        _write(WEB / "s" / "n" / f"{sid}.html", page, keep)
+        urls.append(BASE + path)
+    return urls

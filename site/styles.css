@@ -1322,3 +1322,4 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .st-confs{display:grid;gap:8px}
 :root body.gp .st-confs h2{margin-top:28px}
 :root body.gp .st-std td:nth-child(2){min-width:170px}
+:root body.gp .n-share{min-height:44px;padding:0 16px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--v-ink);color:var(--v-bg);border:1px solid var(--v-ink);cursor:pointer}

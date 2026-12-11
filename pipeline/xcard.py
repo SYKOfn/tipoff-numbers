@@ -120,3 +120,63 @@ def team_split(away, home, aw_pct, hm_pct, colours, when="", proj=None, rows=(),
     _strips(d, list(rows), top + hgt + 78, H - (top + hgt + 78) - 50)
     d.text((W - 48, 56), foot, font=_f(22, b"Medium"), fill=BROWN, anchor="rm")
     return _out(im)
+
+
+def _fi(size, wt=b"Bold"):
+    f = ImageFont.truetype(str(ASSETS / "Inter.ttf"), size)
+    try:
+        f.set_variation_by_name(wt)
+    except Exception:
+        pass
+    return f
+
+
+def _wrap(d, text, font, width, lines):
+    out, cur = [], ""
+    for w in text.split():
+        t = f"{cur} {w}".strip()
+        if d.textlength(t, font=font) <= width or not cur:
+            cur = t
+        else:
+            out.append(cur)
+            cur = w
+    out.append(cur)
+    if len(out) > lines:
+        out = out[:lines]
+        out[-1] = out[-1].rstrip(".,;:") + "…"
+    return out
+
+
+def news_card(kicker, title, colour, stat=None, stat_label=""):
+    """1200x630 link preview for a news story, in the site's v2 look: team colour (darkened so white text reads),
+    Inter type, the story's big number on the right. No player photos (no rights to put them in our own images)."""
+    W_, H_ = 1200, 630
+    r, g, b = _rgb(colour or "#333333")
+    k = 1.0
+    while k > 0.2 and (0.2126 * r * k + 0.7152 * g * k + 0.0722 * b * k) > 70:
+        k -= 0.05
+    bg = (int(r * k), int(g * k), int(b * k))
+    im = Image.new("RGB", (W_, H_), bg)
+    d = ImageDraw.Draw(im)
+    white, dim = (255, 255, 255), (205, 208, 214)
+    d.rectangle((0, 0, 14, H_), fill=(255, 106, 43))
+    d.text((64, 58), "TIP-OFF NUMBERS", font=_fi(26), fill=white)
+    d.text((64, 104), kicker.upper(), font=_fi(24, b"Medium"), fill=dim)
+    tw = 700 if stat else 1070
+    f = _fi(66)
+    lines = _wrap(d, title, f, tw, 5)
+    if len(lines) > 4:
+        f = _fi(54)
+        lines = _wrap(d, title, f, tw, 5)
+    y = 170
+    for ln in lines:
+        d.text((64, y), ln, font=f, fill=white)
+        y += int(f.size * 1.12)
+    if stat:
+        sf = _fi(200 if len(stat) <= 3 else 150)
+        d.text((1140, 380), stat, font=sf, fill=white, anchor="rs")
+        if stat_label:
+            for i, ln in enumerate(_wrap(d, stat_label, _fi(26, b"Medium"), 420, 2)):
+                d.text((1140, 420 + i * 34), ln, font=_fi(26, b"Medium"), fill=dim, anchor="ra")
+    d.text((64, H_ - 56), "Predictions, not betting advice · AI-assisted", font=_fi(22, b"Medium"), fill=dim)
+    return _out(im)
