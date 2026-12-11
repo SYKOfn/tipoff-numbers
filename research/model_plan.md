@@ -282,3 +282,9 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   (free ESPN/DraftKings main lines, taken at even money; first fetch = open, last = close).
 - Check on 345 settled lines in both sources: same line 67%, within 1 94%, mean gap +0.05; miss against the result
   3.49 (DraftKings) vs 3.50 (paid feed). No loss. Pinnacle stays preferred where its older rows exist.
+
+## Confirmed starters from NBA.com (probe 2026-12-11): CLOSED
+- ESPN posts the starting five after our freeze (0 of 150 frozen games had it; backlog item 13). Probe of NBA.com's
+  live feed as an earlier source: cdn.nba.com liveData scoreboard and schedule JSON return HTTP 403 to automated
+  requests (headshot images still load). We do not get around access refusals, and RotoWire is off limits, so no free
+  earlier lineup source exists. Item 13's switch (STARTERS_ROLE) stays off; live role changes keep using role_minutes().
