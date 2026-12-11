@@ -602,6 +602,10 @@ def main(demo=False, now=None, collect_data=True):
     (SITE / "game").mkdir(parents=True, exist_ok=True)
     (SITE / "team").mkdir(parents=True, exist_ok=True)
     (SITE / "player").mkdir(parents=True, exist_ok=True)
+    if (STATE / "photos.json").exists():  # NBA.com cutout ids (pipeline.photos)
+        shutil.copy(STATE / "photos.json", SITE / "photos.json")
+    from . import newsroom
+    newsroom.publish(SITE)  # owner-approved stories only; drafts never reach the site
     # the replay of past seasons (written by hand from backtest/tickets.py runs; shown on the Record and How it works pages)
     if (ROOT / "data" / "replay.json").exists():
         shutil.copy(ROOT / "data" / "replay.json", SITE / "replay.json")

@@ -17,9 +17,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from .store import SITE, read_json, write_json
+from .store import SITE, STATE, read_json, write_json
 
-OUT = SITE / "photos.json"
+OUT = STATE / "photos.json"  # copied into site/data by pipeline.run
 GAL = SITE / "gallery"
 UA = {"User-Agent": "tipoff-numbers-site/1.0 (NBA statistics site)"}
 NBAQ = "SELECT ?espn ?nba WHERE { ?p wdt:P3685 ?espn . ?p wdt:P3647 ?nba }"

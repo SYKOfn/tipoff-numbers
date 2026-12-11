@@ -249,21 +249,13 @@ def collect(today=None):
         odds_status = {**(odds_status or {}), "espn": espn_odds.collect(ups)}
     except Exception as e:  # noqa: BLE001
         espn.CALLS["errors"].append(f"espn odds: {e}")
-    try:  # free player photos (Wikimedia Commons, credited): weekly, at most 40 galleries a run
+    try:  # NBA.com cutout ids (official headshots), weekly; site/data is rebuilt each run, so this lives in data/state
         from . import photos
-        from .store import SITE
         ro_ = (read_json(STATE / "rosters.json", {}) or {}).get("players") or {}
         if ro_:
             photos.collect(ro_)
-            sh_ = {t["abbr"]: t.get("short") or "" for t in (read_json(SITE / "teams.json", []) or [])}
-            photos.galleries({i: [sh_.get(p.get("team"), ""), sh_.get(p.get("team"), "").split(" ")[-1]] for i, p in ro_.items()}, batch=40)
     except Exception as e:  # noqa: BLE001
         espn.CALLS["errors"].append(f"photos: {e}")
-    try:  # owner-approved stories only (data/news/approved.json); drafts never reach the site
-        from . import newsroom
-        newsroom.publish()
-    except Exception as e:  # noqa: BLE001
-        espn.CALLS["errors"].append(f"news: {e}")
     write_json(STATE / "upcoming.json", ups)
 
     # rest of the regular season (for playoff chances): refreshed twice a day, it barely changes
