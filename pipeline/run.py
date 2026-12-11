@@ -730,7 +730,19 @@ def main(demo=False, now=None, collect_data=True):
         e = p["payload"]["est"]
         recent_scored.append({"id": p["game_id"], "day": p["payload"]["day"], "home": p["home"], "away": p["away"],
                               "win_home": e["win_home"], "margin": e["margin"], "total": e["total"], **p["result"]})
+    by_month = {}  # monthly report card pages (pipeline/seo.py): the same scores per calendar month, plus notable games
+    for p in live_scored:
+        by_month.setdefault(str(p["payload"]["day"])[:7], []).append(p)
+    months = {}
+    for mo, ps in by_month.items():
+        sm = summarise([(p["payload"]["est"], p["result"]["home_pts"], p["result"]["away_pts"]) for p in ps])
+        g = [{"id": p["game_id"], "day": p["payload"]["day"], "home": p["home"], "away": p["away"], "win_home": p["payload"]["est"]["win_home"],
+              "home_pts": p["result"]["home_pts"], "away_pts": p["result"]["away_pts"]} for p in ps]
+        right = lambda x: (x["win_home"] >= 0.5) == (x["home_pts"] > x["away_pts"])
+        fav = lambda x: max(x["win_home"], 1 - x["win_home"])
+        months[mo] = {**sm, "misses": sorted([x for x in g if not right(x)], key=fav, reverse=True)[:5]}
     write_json(SITE / "accuracy.json", {
+        "months": months,
         "live": summarise(live_items), "checks": summarise(check_items), "recent": recent_scored,
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},

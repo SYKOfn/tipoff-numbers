@@ -74,3 +74,8 @@ def test_news_sitemap_keeps_two_days_and_rss_is_valid():
     feed = seo.rss(arts)
     xml.dom.minidom.parseString(feed)
     assert feed.count("<item>") == 2 and "A &amp; B" in feed
+
+
+def test_chances_never_read_as_certain():
+    from pipeline.seo import _pc
+    assert [_pc(1.0), _pc(0.997), _pc(0.5), _pc(0.003), _pc(0.0), _pc(None)] == [">99%", ">99%", "50%", "<1%", "<1%", "–"]

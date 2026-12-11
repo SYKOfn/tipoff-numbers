@@ -69,6 +69,7 @@ def write(now=None):
     sh = lambda a: (teams.get(a) or {}).get("short", a)
     col = lambda a: (teams.get(a) or {}).get("color", "#555555")
     sched = json.loads((SITE / "schedule.json").read_text())
+    gday_of = {str(g["id"]): str(g.get("day") or "") for g in sched.get("upcoming") or []}
     urls = [BASE]
     keep = set()
     for g in sched.get("upcoming") or []:
@@ -92,15 +93,20 @@ def write(now=None):
         if (p.get("gp") or 0) < 5:
             continue
         team = name(p["team"])
-        title = f"{p['name']} projections and stats, {team}"
+        opp_ = name(p["next_opp"]) if p.get("next_opp") else ""
+        gday = gday_of.get(str(p.get("next_game")), "")
+        title = (f"{p['name']} points projection vs {sh(p['next_opp'])}, {_md(gday)}" if p.get("next_pts") is not None and not p.get("out")
+                 and p.get("next_opp") else f"{p['name']} stats and projections, {team}")
         nxt = ""
         if p.get("next_pts") is not None and not p.get("out") and p.get("next_opp"):
-            nxt = (f" Next game {'vs' if p.get('next_home') else 'at'} {name(p['next_opp'])}: {p['next_pts']:.0f} points,"
-                   f" {p.get('next_reb') or 0:.0f} rebounds, {p.get('next_ast') or 0:.0f} assists projected.")
+            nxt = (f" Next game {'vs' if p.get('next_home') else 'at'} {name(p['next_opp'])}: {p['next_pts']:.1f} points,"
+                   f" {p.get('next_reb') or 0:.1f} rebounds, {p.get('next_ast') or 0:.1f} assists projected.")
         desc = (f"{p['name']} averages {p.get('ppg') or 0:.1f} points, {p.get('rpg') or 0:.1f} rebounds and"
                 f" {p.get('apg') or 0:.1f} assists in {p['gp']} games this season.{nxt}")
         pp_ = SITE / "player" / f"{p['id']}.json"
-        body = f"<p class=\"dek\">{html.escape(desc)}</p>" + player_body(p, json.loads(pp_.read_text()) if pp_.exists() else None, name)
+        body = (f"<p class=\"dek\">{html.escape(desc)}</p>" + player_qa(p, json.loads(pp_.read_text()) if pp_.exists() else None, name, gday)
+                + player_body(p, json.loads(pp_.read_text()) if pp_.exists() else None, name)
+                + f'<p><a href="../t/{html.escape(p["team"])}.html">{html.escape(team)}: playoff chances and projected wins</a></p>')
         img = None
         soon = p.get("next_tip") and (datetime.fromisoformat(str(p["next_tip"]).replace("Z", "+00:00")) - now).total_seconds() < 30 * 3600
         if nxt and soon:  # images only for players with a game in the next 30 hours (keeps the 15-minute run quick)
@@ -112,12 +118,14 @@ def write(now=None):
         urls.append(f"{BASE}s/p/{p['id']}.html")
     fresh = []
     urls += news_pages(keep, teams, fresh)
+    urls += team_pages(keep, teams, sched)
+    urls += report_pages(keep)
     arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
     _write(WEB / "news-sitemap.xml", news_sitemap(arts, now), set())
     _write(WEB / "feed.xml", rss(arts), set())
     if fresh:
         indexnow(fresh + [BASE + "news-sitemap.xml"])
-    for sub in ("g", "p", "n"):  # games played, players who left the list, stories no longer listed
+    for sub in ("g", "p", "n", "t", "r"):  # games played, players who left the list, stories no longer listed
         for f in [*(WEB / "s" / sub).glob("*.html"), *(WEB / "s" / sub).glob("*.png")]:
             if f.name not in keep:
                 f.unlink()
@@ -128,7 +136,9 @@ def write(now=None):
     return len(urls)
 
 
-TABLE_CSS = ("table{border-collapse:collapse;width:100%;font-size:16px;margin:16px 0;font-variant-numeric:tabular-nums}"
+TABLE_CSS = (".tw{overflow-x:auto;margin:16px 0}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}"
+             "td{white-space:nowrap}td:first-child,td:nth-child(2){white-space:normal}"
+             "@media (max-width:600px){table{font-size:14px}th,td{padding:7px 4px;white-space:normal}}"
              "th,td{padding:8px 6px;border-bottom:1px solid #dfe2e6;text-align:right}th:first-child,td:first-child{text-align:left}"
              "th{font:500 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:#5b6169}"
              "h2{font-size:24px;letter-spacing:-.02em;margin:28px 0 4px}"
@@ -137,8 +147,8 @@ TABLE_CSS = ("table{border-collapse:collapse;width:100%;font-size:16px;margin:16
 
 def _table(head, rows):
     e = lambda v: html.escape(str(v))
-    return ("<table><thead><tr>" + "".join(f"<th>{e(x)}</th>" for x in head) + "</tr></thead><tbody>"
-            + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in rows) + "</tbody></table>")
+    return ('<div class="tw"><table><thead><tr>' + "".join(f"<th>{e(x)}</th>" for x in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in rows) + "</tbody></table></div>")
 
 
 def _f(x, d=1):
@@ -152,7 +162,7 @@ def game_body(g, payload, name):
         pl = [x for x in ((payload or {}).get("players") or {}).get(side, []) if not x.get("out") and x.get("pts") is not None]
         pl.sort(key=lambda x: -(x.get("pts") or 0))
         if pl:
-            out += f"<h2>{html.escape(name(g[side]))}: projected players</h2>" + _table(
+            out += f'<h2><a href="../t/{html.escape(g[side])}.html">{html.escape(name(g[side]))}</a>: projected players</h2>' + _table(
                 ["Player", "Min", "Pts", "Reb", "Ast", "3PM"],
                 [[x["name"], _f(x.get("min"), 0), _f(x.get("pts")), _f(x.get("reb")), _f(x.get("ast")), _f(x.get("tpm"))] for x in pl[:8]])
     return out
@@ -283,3 +293,146 @@ def indexnow(urls):
         urllib.request.urlopen(req, timeout=20).close()
     except Exception:  # noqa: BLE001
         pass
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def _md(day):
+    """'2026-12-11' -> 'Dec 11' (the US game date)."""
+    try:
+        return f"{MONTHS[int(day[5:7]) - 1][:3]} {int(day[8:10])}"
+    except (ValueError, IndexError):
+        return day
+
+
+def _pc(x):
+    """A chance as a percentage; simulated near-certainties read >99% / <1%, never a flat 100% or 0%."""
+    if x is None:
+        return "–"
+    return ">99%" if x >= 0.995 and x < 1 or x == 1 else "<1%" if 0 < x <= 0.005 or x == 0 else f"{round(x * 100)}%"
+
+
+def player_qa(p, page, name, gday):
+    """Plain questions and answers in the words people search with, answered from our published numbers."""
+    e, out = html.escape, []
+    nx = (page or {}).get("next") or {}
+    if p.get("next_pts") is not None and not p.get("out") and p.get("next_opp"):
+        opp, rng = name(p["next_opp"]), (nx.get("rng") or {}).get("pts")
+        a = f"Our projection is {p['next_pts']:.1f} points against the {opp} on {_md(gday)}"
+        a += f", with a likely range of {rng[0]} to {rng[1]}." if rng else "."
+        b = (p.get("bl") or {}).get("pts")
+        if b:
+            a += (f" DraftKings' main line is {b[0]:g}; our chance of him going over it is {round(b[1] * 100)}%."
+                  f" He scored more than {b[0]:g} in {b[2]} of his last {b[3]} games.")
+        out.append((f"How many points will {p['name']} score against the {opp}?", a))
+        st, pp = nx.get("status"), nx.get("p_play")
+        out.append((f"Is {p['name']} playing against the {opp}?",
+                    (f"He is listed as {st}" if st else "He is not on the injury report")
+                    + (f"; we give him a {round(pp * 100)}% chance to play." if pp is not None else ".")))
+    if p.get("l5") is not None and p.get("ppg") is not None:
+        d = p["l5"] - p["ppg"]
+        out.append((f"How has {p['name']} played lately?",
+                    f"{p['l5']:.1f} points a game over his last 5, against {p['ppg']:.1f} for the season"
+                    + (" (hotter than usual)." if d >= 3 else " (cooler than usual)." if d <= -3 else ".")))
+    return "".join(f"<h2>{e(q)}</h2><p>{e(a)}</p>" for q, a in out)
+
+
+def team_pages(keep, teams, sched):
+    """One page per team in the words people search with: playoff chances, projected wins, seed, next games."""
+    if not (SITE / "standings.json").exists():
+        return []
+    st = json.loads((SITE / "standings.json").read_text())
+    players = json.loads((SITE / "players.json").read_text())
+    arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
+    months = sorted((json.loads((SITE / "accuracy.json").read_text()).get("months") or {}) if (SITE / "accuracy.json").exists() else [])
+    name = lambda a: (teams.get(a) or {}).get("name", a)
+    e, season, urls = html.escape, st.get("season", ""), []
+    for conf in ("East", "West"):
+        for r in st.get(conf) or []:
+            ab, o = r["abbr"], r.get("odds") or {}
+            nm = name(ab)
+            title = f"{nm} playoff chances {season}: projected wins and seed"
+            desc = (f"The {nm} are {r['w']}-{r['l']}, {_ord(r['seed'])} in the {conf}. Our model gives them a {_pc(o.get('playoffs'))} chance"
+                    f" of reaching the playoffs (top six {_pc(o.get('top6'))}, play-in {_pc(o.get('playin'))}) and projects"
+                    f" {o.get('wins', 0):.0f} wins.")
+            body = (f"<p class=\"dek\">{e(desc)}</p>"
+                    + _table(["Record", "Seed", "Last 10", "Streak"], [[f"{r['w']}-{r['l']}", r["seed"], r.get("l10", ""), r.get("streak", "")]])
+                    + _table(["Projected wins", "Playoffs", "Top six", "Play-in", "1st seed"],
+                             [[f"{o.get('wins', 0):.1f}", _pc(o.get("playoffs")), _pc(o.get("top6")), _pc(o.get("playin")), _pc(o.get("seed1"))]]))
+            body += ("<p>Chances come from simulating the rest of the season thousands of times with our team ratings."
+                     " Playoffs includes getting in through the play-in.</p>")
+            nxt = [g for g in sched.get("upcoming") or [] if ab in (g["home"], g["away"]) and g.get("win_home") is not None][:5]
+            if nxt:
+                body += "<h2>Next games</h2>" + _table(["Date", "Opponent", "Win chance"], [[
+                    _md(str(g["day"])), ("vs " if g["home"] == ab else "at ") + name(g["away"] if g["home"] == ab else g["home"]),
+                    _pc(g["win_home"] if g["home"] == ab else 1 - g["win_home"])] for g in nxt])
+            top = sorted([x for x in players if x["team"] == ab and (x.get("gp") or 0) >= 5], key=lambda x: -(x.get("ppg") or 0))[:8]
+            if top:
+                body += ('<h2>Top scorers</h2><div class="tw"><table><thead><tr><th>Player</th><th>Pts</th><th>Reb</th><th>Ast</th></tr></thead><tbody>'
+                         + "".join(f'<tr><td><a href="../p/{e(x["id"])}.html">{e(x["name"])}</a></td><td>{_f(x.get("ppg"))}</td>'
+                                   f'<td>{_f(x.get("rpg"))}</td><td>{_f(x.get("apg"))}</td></tr>' for x in top) + "</tbody></table></div>")
+            st_ = [a for a in arts if ab in (a.get("teams") or [a.get("team")])][:5]
+            if st_:
+                body += "<h2>Stories</h2><ul>" + "".join(f'<li><a href="../n/{e(a["id"])}.html">{e(a["title"])}</a></li>' for a in st_) + "</ul>"
+            if months:
+                body += f'<p><a href="../r/{months[-1]}.html">How our model has done this month</a></p>'
+            _write(WEB / "s" / "t" / f"{ab}.html", _page(title, desc, f"team/{ab}", f"s/t/{ab}.html", body), keep)
+            urls.append(f"{BASE}s/t/{ab}.html")
+    return urls
+
+
+def _ord(k):
+    k = int(k)
+    return f"{k}{'th' if 11 <= k % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+
+
+def report_pages(keep):
+    """Monthly report card: how our game predictions did that month, misses included."""
+    acc = json.loads((SITE / "accuracy.json").read_text()) if (SITE / "accuracy.json").exists() else {}
+    teams = {t["abbr"]: t for t in json.loads((SITE / "teams.json").read_text())}
+    name = lambda a: (teams.get(a) or {}).get("name", a)
+    gp, e, urls = acc.get("games_vs_pin") or {}, html.escape, []
+    mos = sorted(acc.get("months") or {})
+    for mo in mos:
+        m = acc["months"][mo]
+        if (m.get("n") or 0) < 10:
+            continue
+        label = f"{MONTHS[int(mo[5:7]) - 1]} {mo[:4]}"
+        right = round(m["hit"] * m["n"])
+        so_far = " so far" if mo == mos[-1] else ""
+        title = f"How our NBA model did in {label}{so_far}: {right} of {m['n']} games called right"
+        desc = (f"Every win chance was frozen at tip-off and scored afterwards. In {label}{so_far} our favourite won {right} of"
+                f" {m['n']} games ({round(m['hit'] * 100)}%). Misses included.")
+        body = f"<p class=\"dek\">{e(desc)}</p>" + _table(["Measure", "Our model", "Simple baseline"], [
+            ["Games called right", f"{round(m['hit'] * 100)}%", "–"],
+            ["Win-chance score (Brier, lower is better)", f"{m['brier']:.3f}", f"{m['brier_base']:.3f}"],
+            ["Margin miss, points", f"{m['mae_m']:.1f}", f"{m['mae_m_base']:.1f}"],
+            ["Total points miss", f"{m['mae_t']:.1f}", f"{m['mae_t_base']:.1f}"]])
+        lose = [lab for lab, a, b in (("the win-chance score", m["brier"], m["brier_base"]), ("the margin", m["mae_m"], m["mae_m_base"]),
+                                      ("total points", m["mae_t"], m["mae_t_base"])) if a >= b]
+        body += ("<p>The baseline uses only each team's season point difference and home court. A useful model should beat it on"
+                 " every line. " + (f"This month it did not on {' and '.join(lose)}: the baseline was closer." if lose
+                                    else "This month it did on all three.") + "</p>")
+        body += "<h2>Did our chances come true?</h2>" + _table(["Our favourite's chance", "Came true", "Games"], [
+            [f"{round(c['p'] * 100)}%", f"{round(c['hit'] * 100)}%", c["n"]] for c in m.get("calibration") or []])
+        body += "<p>A well-calibrated model's 70% favourites win about 70% of the time. Small groups swing a lot.</p>"
+        if m.get("misses"):
+            short = lambda a: (teams.get(a) or {}).get("short", a)
+            body += "<h2>Biggest misses</h2>" + _table(["Game", "Our favourite", "Result"], [[
+                f"{_md(str(x['day']))}: {short(x['away'])} at {short(x['home'])}",
+                f"{short(x['home'] if x['win_home'] >= 0.5 else x['away'])} {_pc(max(x['win_home'], 1 - x['win_home']))}",
+                f"{short(x['home'] if x['home_pts'] > x['away_pts'] else x['away'])} won"
+                f" {max(x['home_pts'], x['away_pts'])}-{min(x['home_pts'], x['away_pts'])}"] for x in m["misses"]])
+        if (gp.get("margin") or {}).get("n"):
+            g = gp["margin"]
+            t_ = gp.get("total") or {}
+            verdict = ("The bookmakers are still more accurate, and we publish that rather than hide it."
+                       if g["miss_pin"] < g["miss"] or (t_.get("miss_pin") or 99) < (t_.get("miss") or 0) else "We matched or beat them.")
+            body += (f"<h2>Against the bookmakers (season)</h2><p>Over {g['n']} games our margin missed by {g['miss']:.2f} points a game,"
+                     f" Pinnacle's spread by {g['miss_pin']:.2f}"
+                     + (f"; our total missed by {t_['miss']:.2f}, Pinnacle's by {t_['miss_pin']:.2f}" if t_.get("n") else "")
+                     + f". {verdict}</p>")
+        _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body), keep)
+        urls.append(f"{BASE}s/r/{mo}.html")
+    return urls
