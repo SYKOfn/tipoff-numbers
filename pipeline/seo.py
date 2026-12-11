@@ -1,6 +1,6 @@
-"""Findable, shareable pages (plan B7, 2026-12-04). The app lives on hash routes (#/game/ID), which search engines
+"""Findable, shareable pages (plan B7, 2026-12-04; real pages without a redirect since 2026-12-11). The app lives on hash routes (#/game/ID), which search engines
 and link previews do not read, so each upcoming game and each regular player also gets a small static page with a
-real title, description and preview tags. It sends readers on to the app page. Plus sitemap.xml and robots.txt.
+real title, description and preview tags. They carry the numbers as plain HTML and link to the app page. Plus sitemap.xml and robots.txt.
 Files are only rewritten when their text changes, so the 15-minute data commits stay small."""
 import html
 import json
@@ -25,9 +25,10 @@ def _page(title, desc, route, path, body, img=None):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{img}"><meta name="twitter:image" content="{img}">
 <meta name="twitter:card" content="{card}"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
-<meta http-equiv="refresh" content="0; url=../../#/{route}">
-<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1b1209;background:#f6efe2}}a{{color:#8a4b14}}</style>
-</head><body><h1>{t}</h1>{body}<p><a href="../../#/{route}">Open in Tip-Off Numbers</a></p></body></html>
+<style>{NEWS_CSS}{TABLE_CSS}</style>
+</head><body><header><a class="k" href="../../">Tip-Off Numbers</a><h1>{t}</h1></header><main>{body}
+<a class="go" href="../../#/{route}">Open with live numbers</a></main>
+<footer>Predictions, not betting advice. Estimates are frozen at tip-off and scored afterwards on our public track record.</footer></body></html>
 """
 
 
@@ -78,7 +79,9 @@ def write(now=None):
         title = f"{a} at {h_}, {g['day']}: win chances and projected score"
         desc = (f"{fav} win {round(p * 100)}% of the time in our model. Projected score {a} {ap:.0f}, {h_} {hp:.0f}"
                 f" (total {g['total']:.1f}).{' ' + g['story'] if g.get('story') else ''}")
-        body = f"<p>{html.escape(desc)}</p><p>Estimates from team ratings, rest, travel and availability, frozen at tip-off and scored afterwards.</p>"
+        gp_ = SITE / "game" / f"{g['id']}.json"
+        body = (f"<p class=\"dek\">{html.escape(desc)}</p><p>Estimates from team ratings, rest, travel and availability, frozen at tip-off and scored afterwards.</p>"
+                + game_body(g, json.loads(gp_.read_text()) if gp_.exists() else None, name))
         img = _img(f"g/{g['id']}", keep, lambda: _xc().team_split(
             sh(g["away"]), sh(g["home"]), 1 - g["win_home"], g["win_home"], (col(g["away"]), col(g["home"])),
             when=str(g["day"]), proj=(round(ap), round(hp))))
@@ -95,7 +98,8 @@ def write(now=None):
                    f" {p.get('next_reb') or 0:.0f} rebounds, {p.get('next_ast') or 0:.0f} assists projected.")
         desc = (f"{p['name']} averages {p.get('ppg') or 0:.1f} points, {p.get('rpg') or 0:.1f} rebounds and"
                 f" {p.get('apg') or 0:.1f} assists in {p['gp']} games this season.{nxt}")
-        body = f"<p>{html.escape(desc)}</p><p>Projections with likely ranges, the last 10 games against our numbers, shot zones and the next matchup.</p>"
+        pp_ = SITE / "player" / f"{p['id']}.json"
+        body = f"<p class=\"dek\">{html.escape(desc)}</p>" + player_body(p, json.loads(pp_.read_text()) if pp_.exists() else None, name)
         img = None
         soon = p.get("next_tip") and (datetime.fromisoformat(str(p["next_tip"]).replace("Z", "+00:00")) - now).total_seconds() < 30 * 3600
         if nxt and soon:  # images only for players with a game in the next 30 hours (keeps the 15-minute run quick)
@@ -115,6 +119,54 @@ def write(now=None):
     _write(WEB / "sitemap.xml", sm, set())
     _write(WEB / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", set())
     return len(urls)
+
+
+TABLE_CSS = ("table{border-collapse:collapse;width:100%;font-size:16px;margin:16px 0;font-variant-numeric:tabular-nums}"
+             "th,td{padding:8px 6px;border-bottom:1px solid #dfe2e6;text-align:right}th:first-child,td:first-child{text-align:left}"
+             "th{font:500 12px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.05em;color:#5b6169}"
+             "h2{font-size:24px;letter-spacing:-.02em;margin:28px 0 4px}"
+             "@media (prefers-color-scheme:dark){th,td{border-color:#26282c}th{color:#8f959d}}")
+
+
+def _table(head, rows):
+    e = lambda v: html.escape(str(v))
+    return ("<table><thead><tr>" + "".join(f"<th>{e(x)}</th>" for x in head) + "</tr></thead><tbody>"
+            + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in rows) + "</tbody></table>")
+
+
+def _f(x, d=1):
+    return "–" if x is None else f"{x:.{d}f}"
+
+
+def game_body(g, payload, name):
+    """Readable content for a game page: the estimate plus each side's projected players."""
+    out = ""
+    for side in ("away", "home"):
+        pl = [x for x in ((payload or {}).get("players") or {}).get(side, []) if not x.get("out") and x.get("pts") is not None]
+        pl.sort(key=lambda x: -(x.get("pts") or 0))
+        if pl:
+            out += f"<h2>{html.escape(name(g[side]))}: projected players</h2>" + _table(
+                ["Player", "Min", "Pts", "Reb", "Ast", "3PM"],
+                [[x["name"], _f(x.get("min"), 0), _f(x.get("pts")), _f(x.get("reb")), _f(x.get("ast")), _f(x.get("tpm"))] for x in pl[:8]])
+    return out
+
+
+def player_body(p, page, name):
+    """Readable content for a player page: season averages, tonight's lines and his last 10 games against our numbers."""
+    out = "<h2>This season</h2>" + _table(["Games", "Min", "Pts", "Reb", "Ast", "3PM"],
+                                          [[p.get("gp"), _f(p.get("mpg")), _f(p.get("ppg")), _f(p.get("rpg")), _f(p.get("apg")), _f(p.get("tpm"))]])
+    lab = {"pts": "Points", "reb": "Rebounds", "ast": "Assists", "tpm": "Threes"}
+    if p.get("bl"):
+        out += "<h2>Next game: the books' main lines</h2>" + _table(
+            ["Stat", "Line", "Our number", "Our chance over", "Last 10 over"],
+            [[lab.get(k, k), _f(b[0]), _f(b[4]), f"{round(b[1] * 100)}%", f"{b[2]}/{b[3]}"] for k, b in p["bl"].items()])
+    log = [x for x in (page or {}).get("log") or [] if x.get("min")][:10]
+    if log:
+        out += "<h2>Last 10 games against our numbers</h2>" + _table(
+            ["Date", "Opponent", "Min", "Pts", "Our pts", "Reb", "Ast"],
+            [[x["day"], ("vs " if x.get("home") else "at ") + name(x["opp"]), x["min"], x["pts"], _f((x.get("proj") or {}).get("pts")),
+              x["reb"], x["ast"]] for x in log])
+    return out
 
 
 NEWS_CSS = ("body{font:19px/1.6 Inter,system-ui,sans-serif;margin:0;color:#0d0e10;background:#f3f4f5}"

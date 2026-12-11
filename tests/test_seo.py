@@ -17,7 +17,7 @@ def test_share_pages_sitemap_and_cleanup(tmp_path, monkeypatch):
     (tmp_path / "s" / "g" / "old.html").write_text("x")
     assert seo.write() == 3
     g = (tmp_path / "s" / "g" / "9.html").read_text()
-    assert "Atlanta Hawks win 64%" in g and 'url=../../#/game/9' in g and "og:title" in g
+    assert "Atlanta Hawks win 64%" in g and 'href="../../#/game/9"' in g and "og:title" in g
     assert "A &lt;B&gt;" in (tmp_path / "s" / "p" / "1.html").read_text() and not (tmp_path / "s" / "p" / "2.html").exists()
     assert not (tmp_path / "s" / "g" / "old.html").exists()
     assert "s/p/1.html" in (tmp_path / "sitemap.xml").read_text() and "Sitemap:" in (tmp_path / "robots.txt").read_text()

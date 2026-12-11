@@ -51,3 +51,12 @@ def test_news_pages_are_full_and_indexable(tmp_path, monkeypatch):
     assert "http-equiv=\"refresh\"" not in page and "<p>Second para.</p>" in page and "A &lt;b&gt; title" in page
     assert '"@type": "NewsArticle"' in page and "AI-assisted" in page and "https://www.espn.com/x" in page
     assert (tmp_path / "web" / "s" / "n" / "2026-12-11-x.png").stat().st_size > 10000
+
+
+def test_game_and_player_pages_are_real_pages():
+    from pipeline import seo
+    page = seo._page("T", "D", "player/1", "s/p/1.html", seo.player_body(
+        {"gp": 9, "ppg": 20.0, "bl": {"pts": [19.5, 0.55, 6, 10, 21.0]}},
+        {"log": [{"day": "2026-12-01", "opp": "BOS", "home": True, "min": 30, "pts": 22, "reb": 5, "ast": 4, "proj": {"pts": 20.1}}]},
+        lambda a: a))
+    assert 'http-equiv="refresh"' not in page and "<table>" in page and "6/10" in page and "vs BOS" in page

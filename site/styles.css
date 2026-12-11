@@ -1341,3 +1341,12 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .pr-t td.pr-st{grid-column:1/-1;color:var(--v-mid);font-size:14px}
 :root body.gp .pr-t td[data-l]::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--v-dim)}
 :root body.gp .pr-bar .seg{max-width:100%;overflow-x:auto}}
+:root body.gp .hr-ch{position:relative;display:flex;gap:4px;height:190px;margin:8px 0 18px;padding-top:20px}
+:root body.gp .hr-b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}
+:root body.gp .hr-b i{display:block;width:100%;max-width:34px;height:calc(var(--y,0) * 1.3px)}
+:root body.gp .hr-b i.up{background:var(--pos)}
+:root body.gp .hr-b i.dn{background:var(--v-rule)}
+:root body.gp .hr-b b{font-size:13px}
+:root body.gp .hr-b .tsub{font-size:11px}
+:root body.gp .hr-ln{position:absolute;left:0;right:0;bottom:calc(var(--y,0) * 1.3px + 20px);border-top:2px dashed var(--v-ink);pointer-events:none;z-index:1}
+:root body.gp .hr-ch+.hr-grid{margin-top:4px}@media (max-width:700px){:root body.gp .hr-b:nth-of-type(-n+5){display:none}}

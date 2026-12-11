@@ -204,15 +204,22 @@ function hrPanel(p) {
   const start = k => bl[k] ? bl[k][0] : Math.max(0.5, Math.floor(((n.proj || {})[k] ?? season.slice(0, 10).reduce((s, g) => s + (v(g, k) || 0), 0) / Math.min(10, season.length)) - 0.5) + 0.5);
   let st = HR_S.some(x => x[0] === LS.get("hrStat")) ? LS.get("hrStat") : "pts", line = start(st);
   const chip = (lab, gs) => { const c = gs.filter(g => v(g, st) > line).length, t = gs.length; return `<div class="hr-c"><span class="tsub">${lab}</span><b class="num">${t ? `${c}/${t}` : "–"}</b><span class="hr-bar"><i data-w="${t ? Math.round(c / t * 100) : 0}"></i></span><span class="tsub">${t ? pct(c / t) : "no games"}</span></div>`; };
+  const bars = () => {
+    const g = season.slice(0, 15).reverse(), top = Math.max(line, ...g.map(x => v(x, st) || 0)) * 1.15 || 1;
+    return `<div class="hr-ch" role="img" aria-label="Last ${g.length} games against ${fx(line)}: ${g.filter(x => v(x, st) > line).length} over">
+<i class="hr-ln" data-y="${Math.round(line / top * 100)}"></i>${g.map(x => { const y = v(x, st) || 0, up = y > line;
+      return `<div class="hr-b"><b class="num">${y}</b><i class="${up ? "up" : "dn"}" data-y="${Math.max(2, Math.round(y / top * 100))}"></i><span class="tsub">${h(lab3(x.opp))}</span></div>`; }).join("")}</div>`;
+  };
   const draw = () => {
     const vs = n.opp ? season.filter(g => g.opp === n.opp) : [], b = bl[st];
     el.innerHTML = `<h2 class="h2t" id="phrh">Hit rate against a line</h2>
 <div class="seg" role="group" aria-label="Stat">${HR_S.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === st}">${l}</button>`).join("")}</div>
 <div class="hr-line"><button type="button" data-d="-1" aria-label="Lower the line by one">−</button><label>Over <input id="hrl" type="number" inputmode="decimal" step="0.5" min="0" value="${line}"></label><button type="button" data-d="1" aria-label="Raise the line by one">+</button>
 ${b ? `<span class="tsub">DraftKings main line tonight: ${fx(b[0])}${line === b[0] ? ` · our chance over it <b>${pct(b[1])}</b>` : ""}</span>` : `<span class="tsub">No books' line yet for tonight</span>`}</div>
-<div class="hr-grid" aria-live="polite">${chip("Last 5", season.slice(0, 5))}${chip("Last 10", season.slice(0, 10))}${chip("This season", season)}${n.opp ? chip(`Against ${T(n.opp).short || n.opp}`, vs) : ""}</div>
+${bars()}<div class="hr-grid" aria-live="polite">${chip("Last 5", season.slice(0, 5))}${chip("Last 10", season.slice(0, 10))}${chip("This season", season)}${n.opp ? chip(`Against ${T(n.opp).short || n.opp}`, vs) : ""}</div>
 <p class="tsub mt8">Games he played, newest first. Past results, not a prediction; our projection already uses them.</p>`;
     el.querySelectorAll(".hr-bar i").forEach(i => i.style.setProperty("--w", i.dataset.w + "%"));
+    el.querySelectorAll(".hr-ch [data-y]").forEach(i => i.style.setProperty("--y", i.dataset.y));
   };
   el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.k) { st = b.dataset.k; LS.set("hrStat", st); line = start(st); } else if (b.dataset.d) line = Math.max(0.5, line + +b.dataset.d);
