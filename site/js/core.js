@@ -108,9 +108,14 @@ for (const c of cards) { if (!m.has(c.day)) m.set(c.day, []); m.get(c.day).push(
 return m;
 }
 function standingsTable(rows, short = false) {
+if (short === "std") {
+const hd = `<tr><th></th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n" title="Games behind the leader">Behind</th><th class="n">Last 10</th><th class="n">Streak</th><th class="n" title="Projected wins from 4,000 simulations">Proj. wins</th><th>Playoff chance</th></tr>`;
+const bd = rows.map(r => `<tr class="z-${r.zone}${r.seed === 6 || r.seed === 10 ? " cut" : ""}"><td class="pos">${r.seed}</td><td>${tlink(r.abbr)}</td><td class="n">${r.w}</td><td class="n">${r.l}</td><td class="n">${r.gb ? fx(r.gb, 1) : "–"}</td><td class="n">${r.l10}</td><td class="n">${h(r.streak)}</td><td class="n">${r.odds ? fx(r.odds.wins, 0) : "–"}</td><td>${r.odds ? `<span class="oddsbar"><span data-s="width:${r.odds.playoffs * 100}%"></span></span>${pct(r.odds.playoffs)}` : "–"}</td></tr>`).join("");
+return `<div class="tscroll"><table class="st-std">${hd}${bd}</table></div>`;
+}
 const cols = short
 ? `<tr><th></th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">GB</th><th class="n">Net</th><th class="n">Playoffs</th></tr>`
-: `<tr><th></th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">Pct</th><th class="n">GB</th><th class="n">Home</th><th class="n">Away</th><th class="n">Conf</th><th class="n">L10</th><th class="n">Strk</th><th class="n">Pt diff</th><th class="n" title="Wins above what point differential predicts">Luck</th><th class="n" title="Rating: points better than an average team per game">Net</th><th class="n" title="Last 5 games versus expectation">Conf.</th><th class="n" title="Projected wins">Proj W</th><th title="Chance to make the playoffs (incl. via the play-in)">Playoffs</th><th class="n" title="Chance of a top-6 seed">Top 6</th></tr>`;
+: `<tr><th></th><th>Team</th><th class="n">W</th><th class="n">L</th><th class="n">Pct</th><th class="n">GB</th><th class="n">Home</th><th class="n">Away</th><th class="n">Conf</th><th class="n">L10</th><th class="n">Strk</th><th class="n">Pt diff</th><th class="n" title="Wins above what point differential predicts">Wins vs points</th><th class="n" title="Rating: points better than an average team per game">Rating</th><th class="n" title="Last 5 games versus expectation">Form</th><th class="n" title="Projected wins">Proj W</th><th title="Chance to make the playoffs (incl. via the play-in)">Playoffs</th><th class="n" title="Chance of a top-6 seed">Top 6</th></tr>`;
 const body = rows.map(r => {
 const cut = r.seed === 6 || r.seed === 10 ? " cut" : "";
 const base = `<td class="pos">${r.seed}</td><td>${tlink(r.abbr)}</td><td class="n">${r.w}</td><td class="n">${r.l}</td>`;
