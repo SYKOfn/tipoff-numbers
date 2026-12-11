@@ -68,6 +68,20 @@ def line(df):
     }
 
 
+def book_view(nxt, glog):
+    """Tonight's books' main lines for the props screener: {stat: [line, our over chance, games over it in his last
+    10 played, games counted, our projection]}. Descriptive; no picks."""
+    bl = (nxt or {}).get("bl") or {}
+    if not bl or nxt.get("out"):
+        return {}
+    g10 = [g for g in glog if g.get("min")][:10]
+    out = {}
+    for st, (ln, ov) in bl.items():
+        v = [g[st] for g in g10 if g.get(st) is not None]
+        out[st] = [ln, ov, sum(x > ln for x in v), len(v), ((nxt.get("proj") or {}).get(st))]
+    return {"bl": out}
+
+
 def next_summary(nxt):
     """Compact next-game view for the players list: projections, the likeliest overs, the spots."""
     if not nxt or nxt.get("out") or not nxt.get("proj"):
@@ -237,6 +251,6 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_pts": nxt["proj"]["pts"] if nxt and not nxt.get("out") else None,
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
-                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt)})
+                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog)})
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages

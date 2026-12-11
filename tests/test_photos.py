@@ -41,3 +41,12 @@ def test_missing_text_does_not_call_a_likely_player_out():
     f = {"missing": 0.16, "missing_list": [{"name": "Keldon Johnson", "weight": 1.0}, {"name": "Victor Wembanyama", "weight": 0.07}]}
     s = spot_text("missing", f, "SA", "BOS")
     assert "Keldon Johnson out" in s and "Victor Wembanyama likely to play" in s
+
+
+def test_book_view_counts_last_ten_over_the_line():
+    from pipeline.player_pages import book_view
+    log = [{"min": 30, "pts": p} for p in (30, 10, 25, 22, 19, 21, 0, 18, 26, 24, 40)] 
+    log[6]["min"] = 0  # did not play: not counted
+    v = book_view({"bl": {"pts": [20.5, 0.55]}, "proj": {"pts": 21.3}}, log)["bl"]["pts"]
+    assert v == [20.5, 0.55, 7, 10, 21.3]
+    assert book_view({"bl": {"pts": [20.5, 0.5]}, "out": True}, log) == {}

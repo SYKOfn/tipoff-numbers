@@ -104,6 +104,7 @@ else if (page === "mind") await mind();
 else if (page === "compare") { await need("js/extras.js"); await comparePage(arg, parts[2]); }
 else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash = "#/"; return; }  // predictions only since Nov 2026
 else if (page === "news") { await need("js/news.js"); await news(arg); }
+else if (page === "props") { await need("js/props.js"); await props(); }
 else if (page === "accuracy") await accuracy();
 else if (page === "about") await about();
 else await home();

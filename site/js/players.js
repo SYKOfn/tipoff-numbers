@@ -127,7 +127,7 @@ ${n ? `<p class="pnx">Next: ${n.home ? "vs" : "at"} <a href="#/team/${n.opp}">${
 <div class="ptiles">${tiles}</div></section>
 <div class="tabs2" role="tablist" aria-label="Stat" id="ptabs">${SW.map(([k, l], i) => `<button type="button" role="tab" data-k="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
 <div class="tgrid tg2p"><section class="panel2"><h2 class="h2t">Last games against our projection <span class="lgd"><i class="u"></i>beat it <i class="d"></i>missed <i class="pj"></i>our number</span></h2><div id="pbars"></div></section>
-<section class="panel2"><h2 class="h2t" id="plh">Chance of at least, next game</h2><div id="pladder"></div>${np ? `<p class="tsub" id="prng"></p>` : ""}</section></div>${n && !n.out ? `<section class="panel2 mt16" id="pmu"></section>` : ""}${pnews ? newsSection(pnews.list.slice(0, 3), pnews.nba, "Stories about him") : ""}</div></div>
+<section class="panel2"><h2 class="h2t" id="plh">Chance of at least, next game</h2><div id="pladder"></div>${np ? `<p class="tsub" id="prng"></p>` : ""}</section></div><section class="panel2 mt16" id="phr" aria-labelledby="phrh"></section>${n && !n.out ? `<section class="panel2 mt16" id="pmu"></section>` : ""}${pnews ? newsSection(pnews.list.slice(0, 3), pnews.nba, "Stories about him") : ""}</div></div>
 <div class="wrap">${demoBanner()}
 ${(() => { const x = p.ctx || {}, l = x.l5 || [], a = p.acc || {}; return l.length || a.n ? `<div class="panel pxf">${l.length ? `<div><p class="k">Points, last ${l.length} games</p><div class="px5">${l.map(v => `<span class="num ${v >= x.szn ? "up" : "down"}">${v}</span>`).join("")}</div><p class="sub small">Newest on the right. Season average ${fx(x.szn, 1)}${x.vs && p.next_opp ? `; ${fx(x.vs[0], 0)} against ${h(T(p.next_opp).short)} (${x.vs[1]} games)` : ""}</p></div>` : ""}${a.n ? `<div><p class="k">Our points projections miss him by</p><p class="v num">${fx(a.pts_mae, 1)}</p><p class="sub small">on average over ${a.n} games${a.rng_hit != null ? `; ${Math.round(a.rng_hit * 100)}% landed in our range` : ""}</p></div>` : ""}</div>` : ""; })()}
 <div id="px"></div>
@@ -139,6 +139,7 @@ ${splits ? `<section class="section grid2"><div><h2>Splits</h2>${splits}</div><d
 <section class="section"><h2>Season by season</h2><div class="tscroll"><table><tr><th>Season</th><th>Team</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">FG%</th><th class="n">3P%</th><th class="n">FT%</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">Pts/36</th><th class="n">+/-</th></tr>${seasonRows}</table></div></section>
 <section class="section"><h2>Game log</h2>${glog}</section></div>`;
 if (window.nPaint) nPaint(app);
+hrPanel(p);
 { const sl = document.getElementById("pslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); { const ts = teamSet(p.team); sl.style.setProperty("--rbg", ts.bg); sl.style.setProperty("--rnum", ts.num); }
 const show = k => { const L = SW.find(x => x[0] === k)[1]; document.getElementById("pbars").innerHTML = barsVsLine(p.log, k, L) || `<p class="tsub">No projected games yet.</p>`;
 document.getElementById("pladder").innerHTML = ladderHtml(n && n.lines && n.lines[k], k); sizeBars(document.getElementById("pladder"));
@@ -190,4 +191,32 @@ function muHtml(d, p, n) {
 ${rec.map(r => `<tr><td>${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></td><td>${day(r[2])}</td>${cell(r[3], r[7].pts)}${cell(r[4], r[7].reb)}${cell(r[5], r[7].ast)}${cell(r[6], r[7].tpm)}</tr>`).join("")}</tbody></table></div>` : "";
   return `<h2 class="h2t">Matchup: ${h(opp)} against ${MU_N[g]} <span class="tsub">their last ${d.n} games</span></h2>${rows}${tbl}
 <p class="tsub mt8">How the matchup looks, not a prediction: our projection already accounts for the opponent. The chance is ours of going over the books' main line tonight.</p>`;
+}
+
+/* Hit rate against any line (2026-12-11): how often he cleared a line in his last 5 and 10 games, this season and
+   against tonight's opponent. Starts at the books' main line when there is one, else just under our projection. */
+const HR_S = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"], ["pra", "PRA"]];
+function hrPanel(p) {
+  const el = document.getElementById("phr"); if (!el) return;
+  const n = p.next || {}, bl = n.bl || {}, all = (p.log || []).filter(g => g.min > 0), season = all.slice(0, (p.current || {}).gp || all.length);
+  if (!season.length) { el.remove(); return; }
+  const v = (g, k) => k === "pra" ? (g.pts || 0) + (g.reb || 0) + (g.ast || 0) : g[k];
+  const start = k => bl[k] ? bl[k][0] : Math.max(0.5, Math.floor(((n.proj || {})[k] ?? season.slice(0, 10).reduce((s, g) => s + (v(g, k) || 0), 0) / Math.min(10, season.length)) - 0.5) + 0.5);
+  let st = HR_S.some(x => x[0] === LS.get("hrStat")) ? LS.get("hrStat") : "pts", line = start(st);
+  const chip = (lab, gs) => { const c = gs.filter(g => v(g, st) > line).length, t = gs.length; return `<div class="hr-c"><span class="tsub">${lab}</span><b class="num">${t ? `${c}/${t}` : "–"}</b><span class="hr-bar"><i data-w="${t ? Math.round(c / t * 100) : 0}"></i></span><span class="tsub">${t ? pct(c / t) : "no games"}</span></div>`; };
+  const draw = () => {
+    const vs = n.opp ? season.filter(g => g.opp === n.opp) : [], b = bl[st];
+    el.innerHTML = `<h2 class="h2t" id="phrh">Hit rate against a line</h2>
+<div class="seg" role="group" aria-label="Stat">${HR_S.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === st}">${l}</button>`).join("")}</div>
+<div class="hr-line"><button type="button" data-d="-1" aria-label="Lower the line by one">−</button><label>Over <input id="hrl" type="number" inputmode="decimal" step="0.5" min="0" value="${line}"></label><button type="button" data-d="1" aria-label="Raise the line by one">+</button>
+${b ? `<span class="tsub">DraftKings main line tonight: ${fx(b[0])}${line === b[0] ? ` · our chance over it <b>${pct(b[1])}</b>` : ""}</span>` : `<span class="tsub">No books' line yet for tonight</span>`}</div>
+<div class="hr-grid" aria-live="polite">${chip("Last 5", season.slice(0, 5))}${chip("Last 10", season.slice(0, 10))}${chip("This season", season)}${n.opp ? chip(`Against ${T(n.opp).short || n.opp}`, vs) : ""}</div>
+<p class="tsub mt8">Games he played, newest first. Past results, not a prediction; our projection already uses them.</p>`;
+    el.querySelectorAll(".hr-bar i").forEach(i => i.style.setProperty("--w", i.dataset.w + "%"));
+  };
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.k) { st = b.dataset.k; LS.set("hrStat", st); line = start(st); } else if (b.dataset.d) line = Math.max(0.5, line + +b.dataset.d);
+    draw(); });
+  el.addEventListener("change", e => { if (e.target.id === "hrl") { const x = parseFloat(e.target.value); if (x >= 0) { line = x; draw(); document.getElementById("hrl").focus(); } } });
+  draw();
 }
