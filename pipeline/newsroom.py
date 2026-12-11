@@ -4,8 +4,11 @@ checked numbers and never invents one.
 
     python -m pipeline.newsroom [site_data_dir] > facts.json
 
-Step 2 (the writer) turns these facts into short AI-assisted articles; they go live only after the owner approves
-them (data/news/approved.json -> site/data/news.json via publish()).
+Step 2 (the writer, a daily scheduled Claude task) turns these facts into ~600-word AI-assisted articles in
+data/news/drafts.json. Step 3, `python -m pipeline.newsroom release`, checks each draft and moves the ones that pass to
+data/news/approved.json (owner, 2026-12-11: publish automatically, no approval step), then publish() writes the site file.
+
+    python -m pipeline.newsroom release
 """
 import html
 import json
@@ -82,12 +85,56 @@ def facts(site=SITE, recaps=True):
     return out
 
 
+NEED = ("id", "date", "kind", "team", "title", "dek", "body")
+
+
+def check(a, known=()):
+    """Why a draft cannot go live, or "" if it can. Quotes only with a source link (never invented)."""
+    miss = [k for k in NEED if not a.get(k)]
+    if miss:
+        return f"missing {miss}"
+    if a["id"] in known:
+        return "duplicate id"
+    words = sum(len(p.split()) for p in a["body"])
+    if words < 450:
+        return f"too short ({words} words)"
+    if any(QUOTE.search(p) for p in a["body"]) and not (a.get("source") or {}).get("link"):
+        return "quote without a linked source"
+    if re.search(r"\b(bet on|lock of|take the over|take the under|hammer)\b", " ".join(a["body"]), re.I):
+        return "reads as betting advice"
+    return ""
+
+
+def release(site=SITE):
+    """Move every draft that passes check() to approved.json and publish. Returns (released ids, rejected {id: why})."""
+    drafts_f = APPROVED.parent / "drafts.json"
+    drafts, live = read_json(drafts_f, []) or [], read_json(APPROVED, []) or []
+    known, done, bad, keep = {a["id"] for a in live}, [], {}, []
+    for a in drafts:
+        why = check(a, known)
+        if why:
+            bad[a.get("id", "?")] = why
+            keep.append(a)
+        else:
+            a = {k: v for k, v in a.items() if k != "words"}
+            live.append(a)
+            known.add(a["id"])
+            done.append(a["id"])
+    write_json(APPROVED, live)
+    write_json(drafts_f, keep)
+    publish(site)
+    return done, bad
+
+
 def publish(site=SITE):
-    """Copy the owner-approved articles to the site. Drafts never reach site/."""
+    """Copy the approved articles to the site. Drafts never reach site/."""
     arts = read_json(APPROVED, []) or []
     write_json(Path(site) / "news.json", {"articles": sorted(arts, key=lambda a: a["date"], reverse=True)[:40]})
     return len(arts)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["release"]:
+        print(json.dumps(dict(zip(("released", "rejected"), release())), indent=1))
+        raise SystemExit
     print(json.dumps(facts(sys.argv[1] if len(sys.argv) > 1 else SITE), indent=1))
