@@ -10,7 +10,11 @@ return { arts: n.articles || [], nba: phs.nba || {} };
 /* the picture: the player's cutout on his team colour, or the final score for a team story */
 function nPic(a, nba, big) {
 const ts = teamSet(a.team);
-const img = a.player ? `<img class="n-cut" src="${h(cutout(a.player, nba[a.player]))}" alt="" ${big ? "" : 'loading="lazy"'} onerror="${h(cutoutErr(a.player))}">`
+const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} onerror="${h(cutoutErr(id))}">`;
+/* card variety: trade = two players face to face; player/preview = a big number beside the cutout */
+const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>our number ${h(a.stat.vs)}` : ""}</small></span>` : "";
+const img = a.player && a.player2 ? `<span class="n-duo">${cut(a.player, "n-cut")}${cut(a.player2, "n-cut n-cut2")}</span>`
+  : a.player ? cut(a.player, "n-cut") + st
   : a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "";
 return `<div class="n-pic" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${T(a.team).logo ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
 }

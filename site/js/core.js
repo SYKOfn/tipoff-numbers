@@ -180,7 +180,7 @@ const ladderHtml = (lines, st) => (lines || []).length ? lines.map(l => `<div cl
 const LIVEWP = {};
 /* free Wikimedia Commons photos (pipeline/photos.py): always shown with author and licence */
 /* official cutout in the current team kit: NBA.com 1040x760 when we know the NBA id, else ESPN 600x436 */
-const cutout = (id, nba) => nba ? `https://cdn.nba.com/headshots/nba/latest/1040x760/${encodeURIComponent(nba)}.png` : `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
+const cutout = (id, nba, big) => nba ? `https://cdn.nba.com/headshots/nba/latest/${big ? "1040x760" : "520x380"}/${encodeURIComponent(nba)}.png` : `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
 const cutoutErr = id => `if(!this.dataset.f){this.dataset.f=1;this.src='https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png'}else{this.remove()}`;
 const credit = ph => ph ? `<a class="pcred" href="${h(ph.page)}" target="_blank" rel="noopener">Photo: ${h(ph.by)}, ${h(ph.lic)}</a>` : "";
 function teamSet(ab) {

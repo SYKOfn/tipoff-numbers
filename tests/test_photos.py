@@ -34,3 +34,10 @@ def test_card_story_names_only_likely_absentees():
         {"name": "Keldon Johnson", "weight": 1.0}, {"name": "Victor Wembanyama", "weight": 0.07}, {"name": "Luke Kornet", "weight": 1.0}]}
     s = card_story({"away": side, "home": {"short": "Celtics"}})
     assert "Keldon Johnson and Luke Kornet" in s and "Wembanyama" not in s
+
+
+def test_missing_text_does_not_call_a_likely_player_out():
+    from model.explain import spot_text
+    f = {"missing": 0.16, "missing_list": [{"name": "Keldon Johnson", "weight": 1.0}, {"name": "Victor Wembanyama", "weight": 0.07}]}
+    s = spot_text("missing", f, "SA", "BOS")
+    assert "Keldon Johnson out" in s and "Victor Wembanyama likely to play" in s

@@ -25,8 +25,11 @@ def spot_text(key, f, team, opp):
         return (f"{t} have been {'lucky' if f['luck'] > 0 else 'unlucky'} from three lately: about "
                 f"{abs(f['luck']):.1f} points a game {'above' if f['luck'] > 0 else 'below'} league-average shooting (theirs and their opponents').")
     if key == "missing" and f["missing"] > 0.04:
-        names = ", ".join(x["name"] for x in f["missing_list"][:3])
-        return f"{t} are without about {round(f['missing'] * 100)}% of their regular production ({names})."
+        ml = f["missing_list"]
+        out = [x["name"] for x in ml if (x.get("weight") or 0) >= 0.5][:3]
+        maybe = [x["name"] for x in ml if 0 < (x.get("weight") or 0) < 0.5][:2]
+        who = "; ".join(s for s in (", ".join(out) + " out" if out else "", ", ".join(maybe) + " likely to play" if maybe else "") if s)
+        return f"{t} expect to miss about {round(f['missing'] * 100)}% of their regular production ({who})."
     if key == "streak" and abs(f["streak"]) >= 3:
         return f"{t} have {'won' if f['streak'] > 0 else 'lost'} {abs(f['streak'])} straight."
     if key == "confidence" and abs(f["confidence"]) >= 4:
