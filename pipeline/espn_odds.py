@@ -18,6 +18,10 @@ from .store import DATA, STATE, read_json, write_json
 B = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events"
 BOOK = "draftkings"
 REFRESH_MIN, NEAR_MIN = 30, 8
+PROPS_MIN = 120  # player lines: every 2 h, every 30 min in the last 75 min before tip-off
+PROPS_CSV = DATA / "props" / "espn_lines.csv"
+PROP_TYPES = {"Total Points": "pts", "Total Rebounds": "reb", "Total Assists": "ast", "Total 3-Point Field Goals": "tpm",
+              "Total Points, Rebounds, and Assists": "pra"}
 
 
 def _ts(o):
@@ -69,9 +73,35 @@ def parse(od):
     return None
 
 
-def _get(gid):
+def props(reply, names):
+    """ESPN propBets reply -> [(player, stat, line)]: the main line of each player and stat. DraftKings entries carry
+    no over/under label (checked 2026-12-11), so prices are not used: the main line is the one offered as a pair
+    (both sides) whose two prices are closest. Our own chance at that line comes from our model."""
+    groups = {}
+    for it in (reply or {}).get("items", []):
+        st = PROP_TYPES.get((it.get("type") or {}).get("name"))
+        o = it.get("odds") or {}
+        line = _num(((o.get("total") or {}).get("value")))
+        try:
+            ath = it["athlete"]["$ref"].split("/athletes/")[1].split("?")[0]
+            dec = float((o.get("decimal") or {}).get("value"))
+        except (KeyError, IndexError, TypeError, ValueError):
+            continue
+        if st and line is not None:
+            groups.setdefault((ath, st, line), []).append(dec)
+    best = {}
+    for (ath, st, line), d in groups.items():
+        if len(d) != 2:
+            continue  # milestones and one-sided alternates
+        gap = abs(d[0] - d[1])
+        if (ath, st) not in best or gap < best[(ath, st)][0]:
+            best[(ath, st)] = (gap, line)
+    return [(names.get(a, a), st, ln) for (a, st), (_, ln) in best.items()]
+
+
+def _get(gid, path="odds"):
     try:
-        with urllib.request.urlopen(f"{B}/{gid}/competitions/{gid}/odds", timeout=20) as r:
+        with urllib.request.urlopen(f"{B}/{gid}/competitions/{gid}/{path}", timeout=20) as r:
             return json.load(r)
     except Exception:  # noqa: BLE001  never let the odds feed break the site
         return None
@@ -106,10 +136,13 @@ def collect(upcoming, now=None):
         st[gid] = {"at": now.isoformat(), "line": o}
         status["fetched"] += 1
         rows.append({"at": now.isoformat(), "game_id": gid, "books": {BOOK: o}})
+    status["props"] = _props(upcoming, now, st)
     keep = {str(g["game_id"]) for g in upcoming}
-    st = {k: v for k, v in st.items() if k in keep}
+    st = {k: v for k, v in st.items() if k in keep or k.startswith("props:") and k[6:] in keep}
     # merge the freshest ESPN line of every upcoming game into the shared snapshot
     for gid, v in st.items():
+        if gid.startswith("props:"):
+            continue
         e = snap.setdefault(gid, {"at": v["at"], "books": {}})
         e.setdefault("books", {})[BOOK] = v["line"]
         if v["at"] > (e.get("at") or ""):
@@ -122,3 +155,39 @@ def collect(upcoming, now=None):
             for r in rows:
                 f.write(json.dumps(r) + "\n")
     return status
+
+
+def _props(upcoming, now, st):
+    """Append each pre-game game's main player lines to data/props/espn_lines.csv (fetched_at, game_id, player, stat,
+    line, book) when due. Returns the number of lines written."""
+    import csv
+    names = {k: v.get("name") for k, v in ((read_json(STATE / "rosters.json", {}) or {}).get("players") or {}).items()}
+    n = 0
+    for g in upcoming:
+        if g.get("state") != "pre":
+            continue
+        try:
+            tip = datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        if tip - now > timedelta(hours=30):
+            continue
+        gid, k = str(g["game_id"]), "props:" + str(g["game_id"])
+        gap = 30 if tip - now <= timedelta(minutes=75) else PROPS_MIN
+        last = (st.get(k) or {}).get("at")
+        if last and now - datetime.fromisoformat(last) < timedelta(minutes=gap):
+            continue
+        rows = props(_get(gid, "odds/100/propBets?limit=1000"), names)
+        st[k] = {"at": now.isoformat()}
+        if not rows:
+            continue
+        new = not PROPS_CSV.exists()
+        PROPS_CSV.parent.mkdir(parents=True, exist_ok=True)
+        with open(PROPS_CSV, "a", newline="") as f:
+            w = csv.writer(f)
+            if new:
+                w.writerow(["fetched_at", "game_id", "player", "stat", "line", "book"])
+            for name, stat, line in rows:
+                w.writerow([now.isoformat(), gid, name, stat, line, BOOK])
+                n += 1
+    return n

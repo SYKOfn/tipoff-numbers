@@ -25,9 +25,12 @@ def _grp(pos):
 
 def main_lines(gids=None, before=None):
     """{(game_id, norm name): {stat: the main line most books offer}} from the latest fetch of each book."""
-    if not LINES.exists():
+    from .espn_odds import PROPS_CSV  # free ESPN (DraftKings) main lines since the Odds API was cancelled (2026-12-11)
+    parts = [pd.read_csv(f, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "book"])
+             for f in (LINES, PROPS_CSV) if f.exists()]
+    if not parts:
         return {}
-    L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "book"])
+    L = pd.concat(parts, ignore_index=True)
     if gids is not None:
         L = L[L.game_id.isin(set(gids))]
     if before:
