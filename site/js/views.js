@@ -336,7 +336,7 @@ ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_marg
 <details class="more mlines"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span data-s="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
 <p class="sub small mt">Base ${fx(e.base.total, 0)} · rest, travel and injuries ${sgn(e.physical.total)} · mood and motivation ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></details></section>
 <section class="panel2"><h2 class="h2t">Why</h2>${(() => { const li = r => `<li>${h(r.replace(/, in a game of about \d+ points\./, ", before tonight's adjustments."))}</li>`, bl = g.reasoning.filter(r => /^Bottom line/.test(r)), rest = g.reasoning.filter(r => !/^Bottom line/.test(r)), top = [...bl, ...rest].slice(0, 3), more = [...bl, ...rest].slice(3); return `<ul class="why">${top.map(li).join("")}</ul>${more.length ? `<details class="why-more"><summary>${more.length} more reason${more.length > 1 ? "s" : ""}</summary><ul class="why">${more.map(li).join("")}</ul></details>` : ""}`; })()}</section></div>
-${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
+${simStory(g)}${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
 <div role="tabpanel" id="p-pl" aria-labelledby="t-pl" class="tgrid" hidden>${playersSection(g)}</div>
 <div role="tabpanel" id="p-mu" aria-labelledby="t-mu" class="tgrid" hidden>${sec("Player matchups: likely starters paired by role", matchupSection(g))}
 <section class="panel2" id="gdvp" hidden></section>
@@ -353,6 +353,7 @@ ${g.made_at ? `<p class="tsub">Estimate made ${ago(g.made_at)}.</p>` : ""}</div>
 const cell = x => { if (!x) return `<td class="n">–</td>`; const c = x[1] <= 12 ? "up" : x[1] >= 19 ? "dn" : ""; return `<td class="n ${c}">${fx(x[0])} <span class="tsub">${ordn(x[1])}</span></td>`; };
 return `<div><h3 class="h2t">${h(T(ab).short)} allow, a game</h3><div class="tw" tabindex="0" role="region" aria-label="${h(T(ab).short)} defence by position"><table class="dt"><thead><tr><th>To</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>${["G", "F", "C"].map(q => t[q] ? `<tr><td>${MU_N[q]}</td>${MU_S.map(([k]) => cell(t[q][k])).join("")}</tr>` : "").join("")}</tbody></table></div></div>`; };
 const x = tb(A) + tb(H); if (!x) return; gd.innerHTML = `<h2 class="h2t">Defence by position <span class="tsub">last ${d.n} games, rank of 30 (1st allows the most)</span></h2><div class="grid2">${x}</div><p class="tsub mt8">Green: among the 12 that allow the most. Red: among the 12 that allow the least. Our projections already account for this.</p>`; gd.hidden = false; }).catch(() => {}); }
+app.querySelectorAll(".ss-e").forEach(x => { x.style.setProperty("--pw", x.dataset.pw + "%"); x.style.setProperty("--c", x.dataset.c); });
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);
 const tl = app.querySelector(".tabs2"); tl.addEventListener("click", ev => { const b = ev.target.closest("[role=tab]"); if (!b) return;
 tl.querySelectorAll("[role=tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); });
@@ -371,6 +372,23 @@ document.getElementById("gslab").insertAdjacentHTML("afterend", `<div><section c
 liveTickGame(g);
 liveTimer = setInterval(() => liveTickGame(g), 45000);
 }
+}
+/* What decides it (2026-12-12): plain buckets from the same pre-game simulations - how it ends, each side's win
+   chance when a key player has a big night, and the single most typical run. Shares of runs, not picks. */
+function simStory(g) {
+const S = g.sim; if (!S || !S.ends) return "";
+const H = g.home.abbr, A = g.away.abbr, nm = {};
+for (const sd of ["home", "away"]) for (const x of (g.players || {})[sd] || []) nm[x.id] = x.name;
+const last = n => (n || "").split(" ").slice(1).join(" ") || n;
+const E = S.ends, end = [[`${T(A).short} by 10+`, E.away10, A], [`${T(A).short} by 1–9`, E.away1, A], [`${T(H).short} by 1–9`, E.home1, H], [`${T(H).short} by 10+`, E.home10, H]];
+const ends = `<div class="ss-ends">${end.map(([l, p, ab]) => `<div class="ss-e" data-pw="${Math.round(p * 100)}" data-c="${h(teamInk(ab))}"><span>${h(l)}</span><b class="num">${pct(p)}</b><i></i></div>`).join("")}</div>`;
+const SL = { pts: "scores", tpm: "makes" }, SU = { pts: "", tpm: " threes" };
+const cond = ["away", "home"].map(sd => { const ab = sd === "home" ? H : A, cs = (S.cond || []).filter(c => c.side === sd && nm[c.id] && Math.abs(c.win_if - c.win) >= 0.03).sort((x, y) => Math.abs(y.win_if - y.win) - Math.abs(x.win_if - x.win)).slice(0, 3);
+  if (!cs.length) return ""; return `<li><b>${h(T(ab).short)}: ${pct(cs[0].win)} overall</b><ul>${cs.map(c => `<li><b class="num">${pct(c.win_if)}</b> when ${h(last(nm[c.id]))} ${SL[c.stat]} ${c.thr}+${SU[c.stat]} <span class="tsub">(happens in ${pct(c.p)} of runs)</span></li>`).join("")}</ul></li>`; }).join("");
+const ty = S.typical, line = r => `<li><a href="#/player/${h(r.id)}">${h(nm[r.id] || "")}</a> <span class="num">${r.pts} pts, ${r.reb} reb, ${r.ast} ast</span></li>`;
+const typ = ty && ty.box ? `<div class="ss-ty"><p class="ss-fs num">${h(T(A).short)} ${ty.away} – ${ty.home} ${h(T(H).short)}${ty.ot ? " (OT)" : ""}</p><div class="grid2"><ul class="ss-bx">${ty.box.filter(r => r.side === "away" && nm[r.id]).map(line).join("")}</ul><ul class="ss-bx">${ty.box.filter(r => r.side === "home" && nm[r.id]).map(line).join("")}</ul></div><p class="tsub">One run, the one closest to the middle margin and total. Not a forecast of exact lines; the shares above are the signal.</p></div>` : "";
+return `<section class="panel2" id="sstory"><h2 class="h2t">What decides it <span class="tsub">from ${S.n.toLocaleString("en-GB")} simulations before tip-off</span></h2>
+<h3 class="ss-h">How it ends</h3>${ends}${cond ? `<h3 class="ss-h">Win chance by what happens</h3><ul class="ss-c">${cond}</ul>` : ""}${typ ? `<h3 class="ss-h">The most typical game</h3>${typ}` : ""}</section>`;
 }
 function simSection(g) {
 const S = g.sim;
