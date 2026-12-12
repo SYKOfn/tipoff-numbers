@@ -1434,3 +1434,5 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .plotbox svg{max-width:100%;height:auto;overflow:visible}
 .plotbox [aria-label=tip] path{fill:var(--paper);stroke:var(--line)}
 .plotbox [aria-label=tip] text{fill:var(--ink)}
+.fn-call{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:700px){:root body.gp .pr-t td:is([data-l="L5"],[data-l="L20"],[data-l="Season"],[data-l="Moved"],[data-l="Gap"],[data-l^="Vs "]){display:none}}

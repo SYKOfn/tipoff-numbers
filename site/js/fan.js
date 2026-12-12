@@ -19,7 +19,7 @@ window.fanCall = (el, g, res) => {
   if (e.win_home == null) return;
   const open = !res && new Date(g.tip) > new Date();
   if (!open && !mine) return;
-  const box = inner => { el.innerHTML = `<section class="panel2 fn-call" aria-labelledby="fnh"><h2 class="h2t" id="fnh">Your call</h2>${inner}</section>`; };
+  const box = inner => { el.innerHTML = `<div class="fn-call" role="group" aria-labelledby="fnh"><h3 class="h2t" id="fnh">Your call</h3>${inner}</div>`; };
   if (res && mine) {
     const y = res.home_pts > res.away_pts ? 1 : 0, you = pts(mine.p, y), us = pts(e.win_home, y);
     box(`<p>You gave ${h(H.short)} <b>${pct(mine.p)}</b>, we gave <b>${pct(e.win_home)}</b>. ${h((y ? H : A).short)} won.</p>
