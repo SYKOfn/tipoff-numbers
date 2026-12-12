@@ -119,9 +119,9 @@ def check(a, known=()):
     if a["id"] in known:
         return "duplicate id"
     words = sum(len(p.split()) for p in a["body"])
-    if words < 450:
+    if words < (300 if a["kind"] in SHORT else 450):
         return f"too short ({words} words)"
-    if a["kind"] == "trade" and not _link(a):
+    if a["kind"] in ("trade", "news") and not _link(a):
         return "trade story without a linked report"
     if any(QUOTE.search(p) for p in a["body"]) and not _link(a):
         return "quote without a linked source"
@@ -160,7 +160,84 @@ def publish(site=SITE):
     return len(arts)
 
 
+DESK = DATA / "news" / "desk.json"
+NEWSY = re.compile(r"trade|rumou?r|sources|reportedly|deal|request|interest|injur|surgery|out for|return|suspend|fine[ds]?\b|"
+                   r"sign|waive|extension|fired|hire|record|milestone", re.I)
+SHORT = {"recap", "news"}  # quick desk stories (300+ words); the rest stay 450+
+
+
+def desk(site=SITE, now=None, cap=2):
+    """Story leads not covered yet, for the 30-minute news desk (owner, 2026-12-12: "newspapers don't publish once a
+    day"). Cheap by design: no leads -> the writer is never started. Each lead is marked taken when handed out, so a
+    lead the writer skips does not come back every half hour. Order: ESPN reports, notable finished games, the night
+    wrap, players far off our projection, the day's best preview."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    site = Path(site)
+    st = read_json(DESK, {}) or {}
+    taken = st.setdefault("taken", {})
+    live = read_json(APPROVED, []) or []
+    used_links = {_link(a) for a in live if _link(a)}
+    used = {(a["kind"], a.get("game")) for a in live} | {("player", a.get("player")) for a in live if a.get("kind") == "player"}
+    f = facts(site, recaps=False)
+    leads = []
+    try:
+        req = urllib.request.Request("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=40",
+                                     headers={"User-Agent": "tipoff-numbers-site/1.0 (NBA statistics site)"})
+        arts = json.load(urllib.request.urlopen(req, timeout=20)).get("articles", [])
+    except Exception:  # noqa: BLE001
+        arts = []
+    for x in arts:
+        link = ((x.get("links") or {}).get("web") or {}).get("href")
+        t = f"{x.get('headline', '')} {x.get('description', '')}"
+        pub = x.get("published") or ""
+        if not link or "/video/" in link or link in used_links or not NEWSY.search(t) or re.search(r"live updates|buzz:", t, re.I):
+            continue
+        try:
+            if now - datetime.fromisoformat(pub.replace("Z", "+00:00")) > timedelta(hours=18):
+                continue
+        except ValueError:
+            continue
+        kind = "trade" if RUMOUR.search(t) else "news"
+        leads.append({"key": f"report:{link}", "kind": kind, "report": {"headline": x.get("headline"), "summary": x.get("description"),
+                      "by": x.get("byline"), "published": pub, "link": link}})
+    n = f.get("night")
+    if n:
+        notable = {r["id"] for r in n["upsets"]} | {s["game"] for s in f["standouts"] if abs(s["diff"]) >= 10}
+        for r in n["results"]:
+            if r["id"] in notable and ("recap", r["id"]) not in used and ("night", r["id"]) not in used:
+                leads.append({"key": f"recap:{r['id']}", "kind": "recap", "game": r,
+                              "standouts": [s for s in f["standouts"] if s["game"] == r["id"]], "espn_recap": None})
+        still = [g for g in f.get("tonight", []) if g.get("tip", "")[:10] <= n["day"]]
+        if not still and not any(a["kind"] == "night" and a["date"] >= n["day"] for a in live):
+            leads.append({"key": f"night:{n['day']}", "kind": "night", "night": n, "standouts": f["standouts"]})
+        for s in f["standouts"][:3]:
+            if abs(s["diff"]) >= 12 and ("player", s["id"]) not in used:
+                leads.append({"key": f"player:{s['id']}:{n['day']}", "kind": "player", "standout": s})
+    for g in sorted(f.get("tonight", []), key=lambda g: abs(g["chance"] - .5))[:2]:
+        try:
+            left = datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) - now
+        except (KeyError, ValueError):
+            continue
+        if timedelta(hours=1) <= left <= timedelta(hours=10) and ("preview", g["id"]) not in used:
+            leads.append({"key": f"preview:{g['id']}", "kind": "preview", "game": g})
+    out = [l for l in leads if l["key"] not in taken][:cap]
+    for l in out:
+        taken[l["key"]] = now.isoformat(timespec="minutes")
+        gid = (l.get("game") or {}).get("id") or (l.get("standout") or {}).get("game")
+        if l["kind"] in ("recap", "player") and gid:
+            l["espn_recap"] = recap(gid)
+    cut = (now - timedelta(days=4)).isoformat()
+    st["taken"] = {k: v for k, v in taken.items() if v >= cut}
+    write_json(DESK, st)
+    return out
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["desk"]:
+        ls = desk()
+        print(json.dumps(ls, indent=1) if ls else "NONE")
+        raise SystemExit
     if sys.argv[1:2] == ["release"]:
         print(json.dumps(dict(zip(("released", "rejected"), release())), indent=1))
         raise SystemExit
