@@ -1412,3 +1412,20 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .fn-czr i{display:block;height:10px;border-radius:5px;background:var(--line)}
 .fn-czr i::after{content:"";display:block;height:100%;width:var(--pw,0%);border-radius:5px;background:#e2b676}
 .fn-czr b{text-align:right}
+/* Feed (#/feed) and YouTube boxes */
+.f-wrap{max-width:680px}
+.f-flt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.f-flt button{font:600 14px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.f-flt button[aria-pressed="true"]{background:#e2b676;color:#1b1209;border-color:#e2b676}
+.f-list{list-style:none;margin:0;padding:0}
+.f-post{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.f-av{width:40px;height:40px;object-fit:contain}
+.f-meta{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.f-meta b{color:var(--ink);margin-right:6px}
+.f-txt{margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.f-txt a{color:inherit}
+.yt{margin:10px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.yt-play{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+.yt-src{font-size:13px;color:var(--muted)}
+.yt.on{display:block;aspect-ratio:16/9;max-width:100%}
+.yt.on iframe{width:100%;height:100%;border:0}

@@ -1,7 +1,7 @@
 /* Tip-Off Numbers: News. Short AI-assisted stories, approved by the owner before they appear (pipeline/newsroom.py).
    #/news: the lead story on its team colour, then the latest. #/news/{id}: one story. Loaded on demand. */
 "use strict";
-const NKIND = k => h(k || "Story");
+const NKIND = k => h({ take: "Our take", video: "Video" }[k] || k || "Story");
 const ndate = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 async function newsArt() {
 const [n, phs] = await Promise.all([get("news.json").catch(() => ({ articles: [] })), get("photos.json").catch(() => ({}))]);
@@ -42,7 +42,7 @@ setTitle(a.title);
 const more = arts.filter(x => x.id !== a.id).slice(0, 3);
 app.innerHTML = `<div class="gp news"><article>
 <header class="n-lead n-art">${nPic(a, nba, true)}<div class="n-lead-t wrap">${nMeta(a)}<h1>${h(a.title)}</h1><p class="n-dek">${h(a.dek)}</p></div></header>
-<div class="wrap n-body">${a.body.map(p => `<p>${h(p)}</p>`).join("")}
+<div class="wrap n-body">${a.video && typeof ytBox === "function" ? ytBox(a.video, a.video.title || a.title) : ""}${a.body.map(p => `<p>${h(p)}</p>`).join("")}
 <p class="n-foot">By Tip-Off Numbers. AI-assisted, from our published numbers${(() => { const s = a.source, link = typeof s === "string" ? s : s && s.link; if (!link) return ""; const name = typeof s === "string" ? "the ESPN recap" : `the report by ${s.name || "ESPN"}`; return `; ${a.kind === "trade" ? "trade details from" : "game facts from"} <a href="${h(link)}" target="_blank" rel="noopener">${h(name)}</a>`; })()}. Predictions, not betting advice.</p>
 <p class="n-links">${a.player ? `<a href="#/player/${h(a.player)}">Player page</a>` : ""}${a.game ? `<a href="#/game/${h(a.game)}">Game page</a>` : ""}<a href="#/team/${h(a.team)}">${h(T(a.team).name || a.team)}</a><button type="button" class="n-share" data-url="${h(new URL(`s/n/${a.id}.html`, location.href.split("#")[0]).href)}">Share</button></p></div></article>
 ${more.length ? `<div class="wrap"><div class="n-sh"><h2>More stories</h2></div><div class="n-grid">${more.map(x => `<a class="n-card" href="#/news/${h(x.id)}">${nPic(x, nba)}<div>${nMeta(x)}<h3>${h(x.title)}</h3></div></a>`).join("")}</div></div>` : ""}</div>`;

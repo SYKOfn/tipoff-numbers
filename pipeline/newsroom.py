@@ -123,6 +123,8 @@ def check(a, known=()):
         return f"too short ({words} words)"
     if a["kind"] in ("trade", "news") and not _link(a):
         return "trade story without a linked report"
+    if a["kind"] == "video" and not (a.get("video") or {}).get("id"):
+        return "video story without its video"
     if any(QUOTE.search(p) for p in a["body"]) and not _link(a):
         return "quote without a linked source"
     if re.search(r"\b(bet on|lock of|take the over|take the under|hammer)\b", " ".join(a["body"]), re.I):
@@ -163,7 +165,7 @@ def publish(site=SITE):
 DESK = DATA / "news" / "desk.json"
 NEWSY = re.compile(r"trade|rumou?r|sources|reportedly|deal|request|interest|injur|surgery|out for|return|suspend|fine[ds]?\b|"
                    r"sign|waive|extension|fired|hire|record|milestone", re.I)
-SHORT = {"recap", "news"}  # quick desk stories (300+ words); the rest stay 450+
+SHORT = {"recap", "news", "video"}  # quick desk stories (300+ words); the rest stay 450+
 
 
 def desk(site=SITE, now=None, cap=2):
@@ -221,6 +223,22 @@ def desk(site=SITE, now=None, cap=2):
             continue
         if timedelta(hours=1) <= left <= timedelta(hours=10) and ("preview", g["id"]) not in used:
             leads.append({"key": f"preview:{g['id']}", "kind": "preview", "game": g})
+    day = now.date().isoformat()
+    try:  # one video story a day: the newest NBA-channel clip about a player we track (title and link only)
+        from pipeline import youtube
+        pl = read_json(site / "players.json", []) or []
+        names = {p["name"]: p for p in pl if (p.get("mpg") or 0) >= 24}
+        for v in youtube.videos(list(names), ()):
+            if v["channel"] == "NBA" and v["players"] and not any(a["kind"] == "video" and a["date"] == day for a in live):
+                p = names[v["players"][0]]
+                leads.append({"key": f"video:{v['id']}", "kind": "video", "video": v,
+                              "player": {k: p.get(k) for k in ("id", "name", "team", "ppg", "l5", "next_pts", "next_opp",
+                                                               "next_tip", "next_game", "status", "next_best")}})
+                break
+    except Exception:  # noqa: BLE001
+        pass
+    if now.hour >= 12 and not any(a["kind"] == "take" and a["date"] == day for a in live):
+        leads.append({"key": f"take:{day}", "kind": "take", "facts": {k: f.get(k) for k in ("tonight", "standouts", "night")}})
     out = [l for l in leads if l["key"] not in taken][:cap]
     for l in out:
         taken[l["key"]] = now.isoformat(timespec="minutes")

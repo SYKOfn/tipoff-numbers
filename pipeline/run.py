@@ -1183,6 +1183,11 @@ def main(demo=False, now=None, collect_data=True):
             seo.write(now)
         except Exception as e:
             health.note("seo pages", e)
+    try:  # the Feed page: what changed since the last run (pipeline/feed.py)
+        from pipeline import feed as FEED
+        FEED.build(SITE, now, fetch_videos=not demo)
+    except Exception as e:
+        health.note("feed", f"{type(e).__name__}: {e}")
     cs = read_json(STATE / "collect.json", {}) or {}
     write_json(SITE / "meta.json", {"updated": now.isoformat(), "mode": "demo" if demo else "live", "season": season_label(cur),
                                     "games": int(len(games)), "box_games": int(games["box"].sum()) if len(games) else 0,
