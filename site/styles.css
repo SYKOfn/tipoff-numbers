@@ -1395,3 +1395,20 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .ss-c ul{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}:root body.gp .ss-c ul li{padding:0;border:0}
 @media (max-width:600px){:root body.gp #board .fbar .seg[aria-label="Game"]{flex:1 1 0;min-width:0}}
 @media (max-width:600px){:root body.gp .tph{margin-bottom:6px}:root body.gp .tph h1{font-size:26px}}
+/* fan features (js/fan.js) */
+.fn-lk{margin:0 0 12px}
+.fn-lab{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:10px}
+.fn-r{width:100%;min-height:44px;accent-color:var(--brand,#e2b676)}
+.fn-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.fn-b{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
+.fn-b[aria-pressed="true"]{background:#e2b676;color:#1b1209;border-color:#e2b676}
+.fn-sc{display:flex;flex-wrap:wrap;gap:24px;margin:10px 0}
+.fn-sc div{font-size:13px;color:var(--muted)}.fn-sc b{display:block;font:700 28px/1.1 Oswald,sans-serif;color:var(--ink)}
+.fn-al ul{margin:6px 0 10px;padding-left:20px}.fn-al li{margin:4px 0}
+.fn-h3{font-size:15px;margin:12px 0 6px}
+.fn-gl{margin:0;padding-left:20px}.fn-gl li{margin:4px 0}.fn-x{color:var(--neg)}
+.fn-cz{display:grid;gap:8px;max-width:560px}
+.fn-czr{display:grid;grid-template-columns:110px 1fr 32px;align-items:center;gap:10px;font-size:14px}
+.fn-czr i{display:block;height:10px;border-radius:5px;background:var(--line)}
+.fn-czr i::after{content:"";display:block;height:100%;width:var(--pw,0%);border-radius:5px;background:#e2b676}
+.fn-czr b{text-align:right}

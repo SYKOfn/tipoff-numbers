@@ -82,7 +82,7 @@ LAST_HASH = HERE;
 app.oninput = app.onchange = app.onclick = null;
 const parts = location.hash.replace(/^#\/?/, "").split("/");
 const [page, arg] = parts;
-document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === (page || "home") || (page === "game" && a.dataset.nav === "games") || (page === "team" && a.dataset.nav === "teams") || ((page === "player" || page === "compare") && a.dataset.nav === "players") || (page === "you" && a.dataset.nav === "accuracy") ? "page" : "false"));
+document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === (page || "home") || (page === "game" && a.dataset.nav === "games") || (page === "team" && a.dataset.nav === "teams") || ((page === "player" || page === "compare") && a.dataset.nav === "players") || ((page === "you" || page === "misses") && a.dataset.nav === "accuracy") ? "page" : "false"));
 const more = document.querySelector("[data-nav-more]");
 if (more) {
 more.setAttribute("aria-current", document.querySelector(".more-menu [aria-current='page']") && !document.querySelector(".nav > a[aria-current='page']") ? "page" : "false");
@@ -106,6 +106,7 @@ else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash 
 else if (page === "news") { await need("js/news.js"); await news(arg); }
 else if (page === "props") { await need("js/props.js"); await props(); }
 else if (page === "accuracy") await accuracy();
+else if (page === "misses") { await need("js/fan.js"); await missesPage(); }
 else if (page === "about") await about();
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });

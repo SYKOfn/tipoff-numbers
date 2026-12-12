@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
 
+from pipeline import misses as MS
 from pipeline import news as NEWS
 
 from model import effects, engine, explain, extras, parlay, prop_test, ratings
@@ -752,7 +753,7 @@ def main(demo=False, now=None, collect_data=True):
         fav = lambda x: max(x["win_home"], 1 - x["win_home"])
         months[mo] = {**sm, "misses": sorted([x for x in g if not right(x)], key=fav, reverse=True)[:5]}
     write_json(SITE / "accuracy.json", {
-        "months": months,
+        "months": months, "misses": MS.build(live_scored, byg),
         "live": summarise(live_items), "checks": summarise(check_items), "recent": recent_scored,
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},

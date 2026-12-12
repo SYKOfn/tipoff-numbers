@@ -336,7 +336,7 @@ ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_marg
 <details class="more mlines"><summary>Margin and total lines</summary><ul class="lines">${e.spread_lines.map(l => `<li class="${am == null ? "" : ((am > l.line) === (l.home_cover >= 0.5) ? "hit" : "miss")}"><span>${h(T(H).abbr)} by ${l.line}+</span><span class="bar"><span data-s="width:${l.home_cover * 100}%"></span></span><span class="pct">${pct(l.home_cover)}</span></li>`).join("")}</ul>${linesList(e.total_lines, at, "Over")}
 <p class="sub small mt">Base ${fx(e.base.total, 0)} · rest, travel and injuries ${sgn(e.physical.total)} · mood and motivation ${sgn(e.mind.total)}${e.level_total ? ` · league scoring this season ${sgn(e.level_total)}` : ""}</p></details></section>
 <section class="panel2"><h2 class="h2t">Why</h2>${(() => { const li = r => `<li>${h(r.replace(/, in a game of about \d+ points\./, ", before tonight's adjustments."))}</li>`, bl = g.reasoning.filter(r => /^Bottom line/.test(r)), rest = g.reasoning.filter(r => !/^Bottom line/.test(r)), top = [...bl, ...rest].slice(0, 3), more = [...bl, ...rest].slice(3); return `<ul class="why">${top.map(li).join("")}</ul>${more.length ? `<details class="why-more"><summary>${more.length} more reason${more.length > 1 ? "s" : ""}</summary><ul class="why">${more.map(li).join("")}</ul></details>` : ""}`; })()}</section></div>
-${simStory(g)}${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
+<div id="fcall"></div>${simStory(g)}${box ? sec("Box score", box) : ""}${tops ? sec("Top scorers", tops) : ""}${topPlayers(g)}</div>
 <div role="tabpanel" id="p-pl" aria-labelledby="t-pl" class="tgrid" hidden>${playersSection(g)}</div>
 <div role="tabpanel" id="p-mu" aria-labelledby="t-mu" class="tgrid" hidden>${sec("Player matchups: likely starters paired by role", matchupSection(g))}
 <section class="panel2" id="gdvp" hidden></section>
@@ -353,6 +353,7 @@ ${g.made_at ? `<p class="tsub">Estimate made ${ago(g.made_at)}.</p>` : ""}</div>
 const cell = x => { if (!x) return `<td class="n">–</td>`; const c = x[1] <= 12 ? "up" : x[1] >= 19 ? "dn" : ""; return `<td class="n ${c}">${fx(x[0])} <span class="tsub">${ordn(x[1])}</span></td>`; };
 return `<div><h3 class="h2t">${h(T(ab).short)} allow, a game</h3><div class="tw" tabindex="0" role="region" aria-label="${h(T(ab).short)} defence by position"><table class="dt"><thead><tr><th>To</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>${["G", "F", "C"].map(q => t[q] ? `<tr><td>${MU_N[q]}</td>${MU_S.map(([k]) => cell(t[q][k])).join("")}</tr>` : "").join("")}</tbody></table></div></div>`; };
 const x = tb(A) + tb(H); if (!x) return; gd.innerHTML = `<h2 class="h2t">Defence by position <span class="tsub">last ${d.n} games, rank of 30 (1st allows the most)</span></h2><div class="grid2">${x}</div><p class="tsub mt8">Green: among the 12 that allow the most. Red: among the 12 that allow the least. Our projections already account for this.</p>`; gd.hidden = false; }).catch(() => {}); }
+need("js/fan.js").then(() => { const x = document.getElementById("fcall"); if (x && window.fanCall) fanCall(x, g, res); }).catch(() => {});
 app.querySelectorAll(".ss-e").forEach(x => { x.style.setProperty("--pw", x.dataset.pw + "%"); x.style.setProperty("--c", x.dataset.c); });
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);
 const tl = app.querySelector(".tabs2"); tl.addEventListener("click", ev => { const b = ev.target.closest("[role=tab]"); if (!b) return;
@@ -560,6 +561,7 @@ if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.aw
 wk7 = `<section class="mt12 rec-tiles"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
 app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
 <p class="sublede">Every estimate is locked at tip-off and scored after the game. Nothing is changed afterwards.</p></div></section>
+<div id="fanrec"></div><p class="fn-lk"><a href="#/misses">Our biggest misses, and why</a></p>
 <section class="rec-tiles">
 <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="fs30 v">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>
 <div class="tile"><p class="k">Score estimates · average miss</p><p class="v num">${a.checks && a.checks.mae_m != null ? fx(a.checks.mae_m, 1) + " pts" : "–"}</p><p class="s">${a.checks && a.checks.mae_m_base != null ? `vs ${fx(a.checks.mae_m_base, 1)} for plain averages` : "margin of the final score"}</p></div>
@@ -615,6 +617,7 @@ return `<tr><td><span class="mk" data-s="background:${P.layer === "mind" ? "var(
 ${a.recent && a.recent.length ? `<section class="section"><h2>Latest scored</h2><div class="tscroll"><table><tr><th>Day</th><th>Game</th><th class="n">Estimate</th><th class="n">Result</th></tr>${a.recent.map(r => `<tr><td>${day(r.day)}</td><td><a href="#/game/${r.id}">${h(T(r.away).short)} at ${h(T(r.home).short)}</a></td><td class="n">${h(T(r.margin >= 0 ? r.home : r.away).abbr)} by ${fx(Math.abs(r.margin))}</td><td class="n">${r.away_pts}–${r.home_pts}</td></tr>`).join("")}</table></div></section>` : ""}
 </details></section>
 </div>`;
+need("js/fan.js").then(() => { const x = document.getElementById("fanrec"); if (x && window.fanRecord) fanRecord(x); }).catch(() => {});
 }
 /* ---------------------------------------------------------------- about */
 const ICON = {

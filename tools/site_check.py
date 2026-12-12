@@ -67,7 +67,7 @@ def pages():
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pl = sorted(p.stem for p in (SITE / "data" / "player").glob("*.json"))
-    out = ["#/", "#/games", "#/players", "#/players/all", "#/compare", "#/mind", "#/standings", "#/teams", "#/team/BOS", "#/props", "#/player/5104157", "#/accuracy", "#/about"]
+    out = ["#/", "#/games", "#/players", "#/players/all", "#/compare", "#/mind", "#/standings", "#/teams", "#/team/BOS", "#/props", "#/player/5104157", "#/accuracy", "#/misses", "#/about"]
     if gid:
         out.append(f"#/game/{gid}")
     if pl:

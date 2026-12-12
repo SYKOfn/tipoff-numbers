@@ -85,6 +85,7 @@ if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 sizeBars(app);
 board(document.getElementById("board"), rows, tonight);
+try { if (JSON.parse(localStorage.getItem("tipoff-follow") || "[]").length) need("js/fan.js").then(() => window.fanAlerts && fanAlerts(document.getElementById("xfollow"))); } catch (e) { /* no storage */ }
 try { if (JSON.parse(localStorage.getItem("tipoff-follow") || "[]").length) need("js/extras.js").then(() => { const x = document.getElementById("xfollow"); if (x && window.xFollowHome) xFollowHome(x); }); } catch (e) { /* no storage */ }
 }
 /* Tonight board: one sortable table of every projected player tonight */
