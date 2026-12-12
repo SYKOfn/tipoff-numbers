@@ -187,7 +187,7 @@ def collect(upcoming, now=None):
     if env("ODDS_API_PROPS", "0") == "1":
         done = st.setdefault("props_done", {})
         for g in upcoming:
-            if g.get("state") != "pre" or g["game_id"] not in snap:
+            if g.get("state") != "pre" or not (snap.get(g["game_id"]) or {}).get("event_id"):  # ESPN-only rows have no Odds API event
                 continue
             t = datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
             left = t - now
@@ -222,7 +222,7 @@ def collect(upcoming, now=None):
                 first[g["day"]] = min(first.get(g["day"], t_), t_)
         for g in upcoming:
             gid = g["game_id"]
-            if g.get("state") != "pre" or gid not in snap:
+            if g.get("state") != "pre" or not (snap.get(gid) or {}).get("event_id"):
                 continue
             left = datetime.fromisoformat(g["date"].replace("Z", "+00:00")) - now
             to_lock = first.get(g["day"], now) - timedelta(hours=lock_h) - now
@@ -249,7 +249,7 @@ def collect(upcoming, now=None):
     taken = st.setdefault("offers_done", {})
     for g in (upcoming if book else []):
         gid = g["game_id"]
-        if g.get("state") != "pre" or gid not in snap:
+        if g.get("state") != "pre" or not (snap.get(gid) or {}).get("event_id"):
             continue
         t = datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
         left = t - now

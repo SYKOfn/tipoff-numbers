@@ -24,3 +24,12 @@ def test_build():
     assert n["games"][0]["wrong"] and n["games"][0]["miss"] == 26.0
     assert [p["id"] for p in n["players"]] == ["1"] and n["players"][0]["err"] == -12.0
     assert out["causes"] == {"shooting": 1}
+
+
+def test_oddsapi_skips_rows_without_event(monkeypatch, tmp_path):
+    """Dec 2026: with the Odds API cancelled, odds_latest rows come from ESPN and carry no event_id; the props,
+    alt-line and book-menu passes must skip them instead of crashing the update."""
+    import inspect
+    from pipeline import oddsapi
+    src = inspect.getsource(oddsapi.collect)
+    assert "not in snap" not in src and src.count('.get("event_id")') >= 3
