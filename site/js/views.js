@@ -554,6 +554,7 @@ const block = (title, o, n, note, cal) => o ? `<section class="section"><h2>${ti
 <div class="grid"><div class="panel"><h3>Win chances</h3><p class="sub small">Win-chance score (Brier), lower is better</p>${duel(rowsFor(o), "brier", true, 4)}<p class="sub small mt">Winners called (share of games where the favourite won)</p>${o.full && o.full.hit != null ? `<div class="duel"><div class="row"><span>Full model</span><span class="bar" data-s="width:${Math.round(o.full.hit*100)}%;background:var(--ball)"></span><span class="d">${n ? Math.round(o.full.hit * n) + "/" + n + " · " : ""}${pct(o.full.hit)}</span></div></div>` : ""}${o.full && o.no_mind && o.full.brier != null && o.no_mind.brier != null && Math.abs(o.full.brier - o.no_mind.brier) < 0.0015 ? `<p class="sub small mt">Without the mood-and-motivation layer the score is about the same (${fx(o.no_mind.brier, 4)} vs ${fx(o.full.brier, 4)}): that layer has not proven itself yet.</p>` : ""}</div>
 <div class="panel"><h3>Margin</h3><p class="sub small">Average miss in points, lower is better</p>${duel(rowsFor(o), "mae_margin", true, 2)}<p class="sub small mt">Total points, average miss</p>${duel(rowsFor(o), "mae_total", true, 2)}</div>
 ${cal ? `<div class="panel"><h3>Calibration</h3><p class="sub small">When the favourite was given X%, how often did it win? Dots on the line = honest chances.</p>${calibSvg(cal)}</div>` : ""}</div></section>` : "";
+const mplot = a.recent && a.recent.length >= 5 ? `<section class="panel"><h3>Our margins against the real ones</h3><p class="sub small">Each dot is one of the last ${a.recent.length} games: our projected home margin across, the final one up. Green: we called the winner. Dots near the dashed line: we got the margin close.</p><div id="mplot" class="plotbox"></div></section>` : "";
 let wk7 = "";
 { const rc = a.recent || [], last = rc.reduce((m, r) => r.day > m ? r.day : m, "");
 const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
@@ -571,6 +572,7 @@ app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div cla
 <div class="wrap">${demoBanner()}
 <div class="mb12">
 ${a.live ? block("Live record: the number that counts", liveO, a.live.n, `Estimates frozen at tip-off with only what was known before the game, never changed afterwards.${a.live.n < 150 ? ` With only ${a.live.n} games, luck dominates: any method, even plain averages, can look better or worse than it really is. Judge it after a few hundred games.` : ""}`, a.live.calibration) : `<section><h2>Live record: the number that counts</h2><p class="note">No frozen estimates have been scored yet. The record starts with the first games after the site went live (9 November 2026); nothing is ever added afterwards. Everything below is research: made after the fact and, for the player-based checks, knowing who actually played, so it runs a little better than live estimates can.</p></section>`}
+${mplot}
 </div>
 <details class="mb12 howto"><summary>Does mood and motivation help?</summary>
 ${verdict}
@@ -618,6 +620,7 @@ ${a.recent && a.recent.length ? `<section class="section"><h2>Latest scored</h2>
 </details></section>
 </div>`;
 need("js/fan.js").then(() => { const x = document.getElementById("fanrec"); if (x && window.fanRecord) fanRecord(x); }).catch(() => {});
+if (document.getElementById("mplot")) need("js/charts.js").then(() => marginPlot(document.getElementById("mplot"), a.recent)).catch(() => {});
 }
 /* ---------------------------------------------------------------- about */
 const ICON = {

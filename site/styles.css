@@ -1429,3 +1429,8 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .yt-src{font-size:13px;color:var(--muted)}
 .yt.on{display:block;aspect-ratio:16/9;max-width:100%}
 .yt.on iframe{width:100%;height:100%;border:0}
+/* Observable Plot charts (js/charts.js) */
+.plotbox{min-height:40px;overflow:hidden}
+.plotbox svg{max-width:100%;height:auto;overflow:visible}
+.plotbox [aria-label=tip] path{fill:var(--paper);stroke:var(--line)}
+.plotbox [aria-label=tip] text{fill:var(--ink)}
