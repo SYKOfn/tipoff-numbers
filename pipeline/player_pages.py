@@ -285,5 +285,36 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
                       "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog, cl.get("gp") or 0)})
+    board_extra(index, pages)
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages
+
+
+def board_extra(index, pages):
+    """Adds to each props-screener line (bl): [14,15] over/count at tonight's venue (home or away), [16,17,18]
+    over/count in games a teammate who is out tonight also missed, and his name, [19,20] in how many of his last
+    games our projection was closer to the result than his previous-10-game average. Descriptive; no picks."""
+    out_tonight = {(it["team"], it["name"]) for it in index if it.get("out")}
+    for it in index:
+        bl, pg = it.get("bl"), pages.get(it["id"]) or {}
+        if not bl:
+            continue
+        nxt, log = pg.get("next") or {}, [g for g in pg.get("log") or [] if g.get("min")]
+        mate = next(((n, set(ids)) for n, ids in pg.get("mates") or [] if (it["team"], n) in out_tonight), None)
+        for st, b in bl.items():
+            ln = b[0]
+
+            def hit(gs):
+                v = [g[st] for g in gs if g.get(st) is not None]
+                return [sum(x > ln for x in v), len(v)]
+            ven = hit([g for g in log if g.get("home") == nxt.get("home")])
+            mo = hit([g for g in log if mate and g["id"] in mate[1]]) + [mate[0] if mate else None]
+            k = n = 0
+            for i, g in enumerate(log[:20]):
+                prev = [x[st] for x in log[i + 1:i + 11] if x.get(st) is not None]
+                pr = (g.get("proj") or {}).get(st)
+                if pr is None or len(prev) < 5 or g.get(st) is None or n == 10:
+                    continue
+                n += 1
+                k += abs(pr - g[st]) < abs(sum(prev) / len(prev) - g[st])
+            b.extend(ven + mo + [k, n])

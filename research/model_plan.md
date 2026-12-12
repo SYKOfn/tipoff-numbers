@@ -288,3 +288,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   live feed as an earlier source: cdn.nba.com liveData scoreboard and schedule JSON return HTTP 403 to automated
   requests (headshot images still load). We do not get around access refusals, and RotoWire is off limits, so no free
   earlier lineup source exists. Item 13's switch (STARTERS_ROLE) stays off; live role changes keep using role_minutes().
+
+### Cheap check 2026-12-12: pbpstats (lineups / possessions)
+- pbpstats 1.3.11 fails on every NBA source for 2026-27 games: live and data_nba return 403, stats_nba returns no data
+  (cdn.nba.com also 403s us). Verdict: not usable without getting around NBA's blocks, so dropped.
+- Same goal, our own source: ESPN play-by-play has substitutions with athlete ids (game 401938680: 451 plays, 62 subs),
+  so five-man lineups can be rebuilt from starters + subs. Next step if M2 needs real on/off splits: a small parser over
+  the ESPN summaries we already fetch, then the replay.
