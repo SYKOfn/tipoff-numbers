@@ -73,14 +73,14 @@ return `<a class="gc" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" da
 const arts = hn ? hn.arts : [], lead = arts[0];
 const hero = lead ? `<div class="news"><section class="h-top wrap" aria-label="Top stories"><a class="n-lead h-lead" href="#/news/${h(lead.id)}">${nPic(lead, hn.nba, true)}<div class="n-lead-t">${nMeta(lead)}<h2 class="h-h">${h(lead.title)}</h2><p class="n-dek">${h(lead.dek)}</p></div></a>
 <aside class="h-stories"><h2 class="h2t">Top stories</h2><ol>${arts.slice(1, 6).map(a => `<li><a href="#/news/${h(a.id)}"><span class="n-meta">${NKIND(a.kind)}</span><b>${h(a.title)}</b></a></li>`).join("")}</ol><a class="n-all" href="#/news">All news</a></aside></section></div>` : "";
-const conf = cf => Object.values(TEAMS).filter(t => t.conf === cf && t.seed).sort((a, b) => a.seed - b.seed).slice(0, 8);
+const conf = cf => Object.values(TEAMS).filter(t => t.conf === cf && t.seed).sort((a, b) => a.seed - b.seed).slice(0, 6);
 const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a class="n-all" href="#/standings">Full standings</a></div><div class="h-confs">${["East", "West"].map(cf => `<div><h3 class="h2t">${cf}</h3><ol>${conf(cf).map(t => `<li><a href="#/team/${h(t.abbr)}"><span class="num">${t.seed}</span>${t.logo ? `<img src="${h(t.logo)}" alt="" width="24" height="24" loading="lazy">` : ""}<b>${h(t.short || t.name)}</b><span class="num">${h(t.record || "")}</span></a></li>`).join("")}</ol></div>`).join("")}</div></section>`;
 app.innerHTML = `<div class="gp">${hero}<div class="wrap tn">${demoBanner()}
 <section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
 <button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
 <div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
 <aside class="rail" aria-label="Props, record and storylines">${propsStrip(plist)}${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>
-${arts.length > 6 ? newsSection(arts.slice(6, 9), hn.nba, "More news") : ""}${stand}</div></div>`;
+${stand}</div></div>`;
 if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 sizeBars(app);
@@ -100,17 +100,17 @@ const val = r => BST.sort === "form" ? (r.f10 ? r.f10[1] : -99) : BST.sort === "
 list.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "string" ? x.localeCompare(y) : x - y) * (BST.sort === "name" ? -BST.dir : BST.dir); });
 const cols = [["name", "Player", ""], [st, BSTATS.find(s => s[0] === st)[1], "n"], [null, "Likely range", ""], ...BSTATS.filter(s => s[0] !== st).map(s => [s[0], { pts: "Pts", reb: "Reb", ast: "Ast", tpm: "3PM", pra: "PRA" }[s[0]], "n"]), ["min", "Min", "n"], ["p_play", "Plays", "n"], [null, "Last 10 vs proj.", ""], ["form", "Form", "n"]];
 const th = cols.map(([k, l, c]) => k ? `<th class="${c}"${BST.sort === k ? ` aria-sort="${BST.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${k}">${l}${BST.sort === k ? (BST.dir < 0 ? " ▾" : " ▴") : ""}</button></th>` : `<th class="${c}"><span>${l}</span></th>`).join("");
-const tr = list.map(r => { const rr = (r.rng || {})[st], f = r.f10;
+const tr = (BST.more ? list : list.slice(0, 12)).map(r => { const rr = (r.rng || {})[st], f = r.f10;
 return `<tr><td><a class="tpl" href="#/player/${h(r.id)}">${shot(r.id)}<span><b>${h(r.name)}</b><small>${h(r.team)} ${h(r.opp)}${r.pos ? ` · ${h(r.pos)}` : ""}${r.status ? ` · <em class="q">${h(r.status)}</em>` : ""}</small></span></a></td>
 <td class="n big">${fx(r[st], 1)}</td><td class="rbx">${rr ? rg(r, st) : ""}</td>${BSTATS.filter(s => s[0] !== st).map(s => `<td class="n">${fx(r[s[0]], 1)}</td>`).join("")}
 <td class="n">${fx(r.min, 0)}</td><td class="n${r.p_play != null && r.p_play < .9 ? " warn" : ""}">${r.p_play != null ? pct(r.p_play) : "–"}</td><td>${spark(r.fl)}</td><td class="n">${f ? `<span class="chp ${f[1] > 1 ? "u" : f[1] < -1 ? "d" : ""}">${f[1] > 0 ? "+" : ""}${fx(f[1], 1)}</span>` : "–"}</td></tr>`; }).join("");
 el.innerHTML = `<div class="fbar"><div class="seg" role="group" aria-label="Stat">${BSTATS.map(([k, l]) => `<button type="button" data-stat="${k}" aria-pressed="${BST.stat === k}">${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Game"><button type="button" data-game="all" aria-pressed="${BST.game === "all"}">All games</button>${tonight.map(c => `<button type="button" data-game="${h(c.id)}" aria-pressed="${BST.game === c.id}">${h(c.away)}–${h(c.home)}</button>`).join("")}</div>
 <label class="tgl"><input type="checkbox" id="blikely"${BST.likely ? " checked" : ""}> Likely to play</label></div>
-${list.length ? `<div class="tw"><table class="dt${BST.all ? "" : " bd-c"}"><caption class="sr">Tonight's player projections, sorted by ${h(BST.sort)}</caption><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div><button type="button" class="bd-all" data-cols aria-pressed="${!!BST.all}">${BST.all ? "Fewer columns" : "All columns: every stat, minutes and last 10"}</button>` : `<p class="tsub">No projections yet for tonight's games. They appear about a day before tip-off.</p>`}`;
+${list.length ? `<div class="tw"><table class="dt${BST.all ? "" : " bd-c"}"><caption class="sr">Tonight's player projections, sorted by ${h(BST.sort)}</caption><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>${list.length > 12 ? `<button type="button" class="bd-all" data-more aria-pressed="${!!BST.more}">${BST.more ? "Show the top 12" : `Show all ${list.length} players`}</button>` : ""}<button type="button" class="bd-all" data-cols aria-pressed="${!!BST.all}">${BST.all ? "Fewer columns" : "All columns: every stat, minutes and last 10"}</button>` : `<p class="tsub">No projections yet for tonight's games. They appear about a day before tip-off.</p>`}`;
 };
 el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
-if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.cols != null) BST.all = !BST.all; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
+if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.cols != null) BST.all = !BST.all; else if (b.dataset.more != null) BST.more = !BST.more; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
 draw(); });
 el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; draw(); } });
 draw();
