@@ -752,8 +752,14 @@ def main(demo=False, now=None, collect_data=True):
         right = lambda x: (x["win_home"] >= 0.5) == (x["home_pts"] > x["away_pts"])
         fav = lambda x: max(x["win_home"], 1 - x["win_home"])
         months[mo] = {**sm, "misses": sorted([x for x in g if not right(x)], key=fav, reverse=True)[:5]}
+    def _misses_safe(sc, bg):
+        try:
+            return MS.build(sc, bg)
+        except Exception as e:  # noqa: BLE001
+            health.note("misses page", f"{type(e).__name__}: {e}")
+            return {}
     write_json(SITE / "accuracy.json", {
-        "months": months, "misses": MS.build(live_scored, byg),
+        "months": months, "misses": _misses_safe(live_scored, byg),
         "live": summarise(live_items), "checks": summarise(check_items), "recent": recent_scored,
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},

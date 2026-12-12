@@ -120,8 +120,18 @@ def summary(sim, game, lines=None):
         "close": round(float((np.abs(m) <= 5).mean()), 3),
         "margin_hist": {"edges": edges, "p": [round(float(x), 4) for x in hist]},
         "total": [round(float(np.percentile(t, q)), 1) for q in (10, 50, 90)],
-        "players": pl, **story(sim),
+        "players": pl, **_story_safe(sim),
     }
+
+
+def _story_safe(sim):
+    """story() is extra detail for the game page: a failure there must never stop the update."""
+    try:
+        return story(sim)
+    except Exception as e:  # noqa: BLE001
+        from pipeline import health
+        health.note("game story", f"{type(e).__name__}: {e}")
+        return {}
 
 
 def story(sim, top=2):
