@@ -14,6 +14,34 @@
       "returning": true,
       "quote": "Per ESPN's Shams Charania, expected to make season debut vs Clippers after missing first 25 games (calf).",
       "source": "https://spurtheory.substack.com/p/tobias-harris-set-to-make-spurs-season"
+    },
+    "Neemias Queta": {
+      "day": "2026-12-13",
+      "team": "BOS",
+      "rest": true,
+      "quote": "Celtics' Marc D'Amico: Queta out Sunday at Brooklyn for rest.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/neemias-queta-rest-downgraded-to-out-sunday"
+    },
+    "Mitchell Robinson": {
+      "day": "2026-12-13",
+      "team": "BOS",
+      "start": true,
+      "quote": "Sean Grande: Robinson starts vs Nets with Queta resting, first start in over a month.",
+      "source": "https://www.rotowire.com/basketball/headlines/mitchell-robinson-news-starting-versus-brooklyn-543413"
+    },
+    "Ja'Kobe Walter": {
+      "day": "2026-12-13",
+      "team": "TOR",
+      "start": true,
+      "quote": "Per NBA Lineups, Walter replaces Allen Graves in Raptors' starting lineup at OKC.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/tor-quickley-walter-barrett-barnes-poeltl"
+    },
+    "Aday Mara": {
+      "day": "2026-12-13",
+      "team": "OKC",
+      "start": true,
+      "quote": "Per NBA Lineups, Mara starts vs Toronto with Hartenstein out (back spasms).",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/okc-starts-sga-mccain-mitchell-caruso-mara"
     }
   }
 }
