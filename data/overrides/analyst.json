@@ -1,116 +1,132 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401910090": {
-   "text": "Milwaukee are 5-20 and have lost two straight, with Taylor Jenkins saying 'we're not playing any defense' after giving up 136 and 130 points. Myles Turner is out and Gary Trent Jr. is questionable. Memphis are thin too: Ty Jerome is out at least three more weeks and Cameron Boozer is still out, and Tuomas Iisalo admits 'the offense has gotten worse', though Jerami Grant is close to returning. After three days to reset from the Cup semifinal loss, the mood gap still leans Memphis at home.",
-   "sources": [
-    "https://www.640wxsm.com/2026/12/11/upstart-grizzlies-continue-to-navigate-injury-absences-face-bucks/",
-    "https://www.espn.com/nba/story/_/id/50744140/grizzlies-ty-jerome-least-3-weeks-hamstring-strain"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910091": {
-   "text": "Two teams heading in opposite directions. Washington have won two straight under interim coach Adam Caporn, who says 'I can feel their attention' and praises Trae Young as 'totally coachable'. Charlotte have lost 10 of 11, are off to their worst start since 2011-12 and keep fading late; Charles Lee insists the fixes are 'all things that we can control'. The mental edge leans to the Wizards at home, though Charlotte won the last meeting on Nov 30.",
-   "sources": [
-    "https://www.640wxsm.com/2026/12/11/wizards-stabilizing-hornets-floundering-ahead-of-4th-meeting-this-season/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910092": {
-   "text": "Philadelphia have lost two straight for the first time this season, the latest a 110-93 home loss to a Detroit team without Cade Cunningham or Jalen Duren; Nick Nurse said 'the energy was really poor'. Tyrese Maxey is 3-of-25 from three in December. Orlando are an odd road team (10-4 away, 1-7 at home) and this opens a home-and-home. Expect a response from the Sixers, but Orlando's road form keeps the news angle close to neutral.",
-   "sources": [
-    "https://fieldlevelmedia.com/nba/76ers-get-wakeup-call-ahead-of-home-and-home-set-with-magic/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910093": {
-   "text": "Cleveland have lost seven of 10 and held a closed-door, 'player-led' meeting after the 139-89 loss in Miami; Donovan Mitchell apologized for 'letting down the city', and Kenny Atkinson's job is under heavy public pressure. The Cavs also mark the 10th anniversary of the 2016 title on Saturday. Golden State come in on two straight wins but short-handed: Jimmy Butler, Moses Moody and Kristaps Porzingis are out, Draymond Green and De'Anthony Melton are questionable, and this opens a five-game road trip. A wounded home team against a thin Warriors roster leans slightly Cleveland.",
-   "sources": [
-    "https://www.ktik.com/2026/12/11/warriors-aim-to-take-advantage-of-cavaliers-poor-form/",
-    "https://heavy.com/sports/nba/cleveland-cavaliers/good-news-ahead-warriors-matchup/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910094": {
-   "text": "Miami are riding the 139-89 rout of Cleveland, and Giannis Antetokounmpo (toe) and Klay Thompson (ankle) are both listed as available; Pelle Larsson is doubtful with a new ankle sprain. The Knicks ended a five-game skid in Charlotte behind Karl-Anthony Towns, but OG Anunoby (hamstring) is questionable and Miles McBride and Jordan Clarkson are out. Health and form lean toward the Heat.",
-   "sources": [
-    "https://heatnation.com/team-news/heat-list-pelle-larsson-as-doubtful-giannis-and-klay-available-vs-knicks/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910095": {
-   "text": "Minnesota's four-game winning streak ended with a 109-106 loss at 3-20 Sacramento while missing six players. Anthony Edwards (knee) and Donte DiVincenzo (Achilles) remain out, but LaMelo Ball is reported to be nearing a return from his ankle sprain. Phoenix have lost two straight and are 4-6 over their last 10, with Mark Williams out until February. If Ball plays, the lean toward the Wolves firms up; without him it stays mild.",
-   "sources": [
-    "https://hoopsnightly.com/games/2026-12-12-min-at-phx",
-    "https://sports.yahoo.com/nba/articles/lamelo-ball-nearing-return-ankle-022859875.html"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910096": {
-   "text": "Denver have lost four of five, including 142-117 at Golden State. David Adelman says the team's reaction to adversity is 'not mature enough' and 'everybody's very frustrated', and Nikola Jokic says the fix 'starts with me'. Utah are the opposite: four wins in five, Keyonte George's buzzer-beater at the Lakers, and Lauri Markkanen back with 24 points. Denver's talent still leans Nuggets, but their mood makes an upset in Utah more plausible than usual.",
-   "sources": [
-    "https://www.921theticket.com/2026/12/11/tuned-up-jazz-hoping-to-limit-turnovers-as-slumping-nuggets-visit/",
-    "https://heavy.com/sports/nba/denver-nuggets/nuggets-david-adelman-nikola-jokic-effort-frustration/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
-  "401910097": {
-   "text": "Both teams are trying to stop a slide. Atlanta lost the Cup semifinal 111-97 to Boston (three losses in four) and will be without Luguentz Dort (shoulder). Portland lost three of four, including a 129-95 blowout by Dallas with 26 turnovers. Damian Lillard (calf) is doubtful for a seventh straight game and Jrue Holiday (shoulder) is out, but Micah Nori called the four days off a needed mental break. Fresher legs and home court lean slightly Portland.",
-   "sources": [
-    "https://www.ktik.com/2026/12/11/hawks-blazers-hope-to-break-recent-downward-trends/",
-    "https://www.cbssports.com/fantasy/basketball/news/trail-blazers-jrue-holiday-ruled-out-for-saturday/"
-   ],
-   "written_at": "2026-12-12T07:00:00Z"
-  },
   "401910098": {
-   "text": "Boston won the NBA Cup on Friday night in Indianapolis (94-84 over San Antonio, Jayson Tatum MVP) and now play a Sunday afternoon game in Brooklyn: a classic letdown spot after a title celebration and travel. Brooklyn have won three straight and five of seven, and just traded Michael Porter Jr. and Terance Mann to New Orleans for Trey Murphy III and Jordan Poole, who could debut here. Boston's quality leans Celtics, but the post-Cup hangover and Nets' momentum make this tighter than the records suggest.",
+   "text": "Boston come in as freshly crowned NBA Cup champions after Friday's 94-84 final, a classic spot for an emotional letdown on a quick turnaround, and Paul George and Neemias Queta are day-to-day. Brooklyn are a new-look team: Trey Murphy III and Jordan Poole are expected to debut after Thursday's Michael Porter Jr. trade, and Jordi Fernandez still has to 'figure out' the roles. History is lopsided (Brooklyn 1-19 in the last 20 meetings), so the talent edge stays with Boston, but the hangover-versus-debut-energy angle narrows it.",
    "sources": [
-    "https://www.espn.com/nba/recap/_/gameId/401909456",
-    "https://sports.yahoo.com/nba/articles/nets-confirm-trade-trey-murphy-030420928.html",
-    "https://www.nbcsports.com/nba/news/blockbuster-trade-sends-nets-porter-jr-poole-to-pelicans-for-murphy-two-first-round-picks",
-    "https://sports.yahoo.com/nba/articles/julius-randle-mikel-brown-jr-033100228.html"
+    "https://www.ktik.com/2026/12/12/new-look-nets-attempting-to-reverse-losing-trend-vs-celtics/",
+    "https://sports.yahoo.com/nba/articles/nets-expect-trey-murphy-iii-210229539.html"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
   },
   "401910099": {
-   "text": "Oklahoma City are 12-12 and injury-depleted, sitting below .500 for the first time in years, and local coverage frames this soft stretch of the schedule as a must-use chance to get right. Toronto have won two straight, with Kawhi Leonard still out and RJ Barrett close to returning from his hamstring strain. A home team under pressure to reset leans slightly Thunder.",
+   "text": "Oklahoma City are badly depleted: Chet Holmgren (knee, early January), Jalen Williams and Cason Wallace (both into March) and Thomas Sorber are out, and the Thunder are 3-7 over their last 10 and trying to snap a home skid. Toronto have won two straight but remain without Kawhi Leonard and Trayce Jackson-Davis until around Dec 22, and play at Charlotte the next night. With both sides short-handed, the news angle is close to neutral, with a slight lean to Toronto's form.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/upcoming-week-could-spot-thunder-193857575.html",
-    "https://www.hoopsrumors.com/2026/12/raptors-share-injury-updates-on-barnes-barrett-cmb-more.html"
+    "https://hoopsnightly.com/games/2026-12-13-tor-at-okc",
+    "https://krmg.com/2026/12/12/oklahoma-city-faces-toronto-looks-to-break-home-skid/"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
   },
   "401910100": {
-   "text": "Detroit are playing with confidence after routing Philadelphia 110-93 on the road without Cade Cunningham and Jalen Duren. Duren was cleared on Friday to resume on-court work and is day-to-day, though not yet cleared for games; Cunningham's next update is two weeks away. Detroit's form leans Pistons even short-handed, and a surprise Duren return would add to it.",
+   "text": "Detroit's frontcourt took another hit: Jalen Duren suffered a new ankle sprain during hamstring rehab and is out again, joining Cade Cunningham (knee, seventh straight absence), Paul Reed, Javonte Green and Taurean Prince. The Pistons have gone 5-2 without Cunningham behind heavy three-point volume. Indiana's Tyrese Haliburton is questionable with calf tightness after just returning from a 16-game hamstring absence. If Haliburton plays, Indiana's size edge inside makes this closer than the records suggest; if not, it leans Detroit.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/pistons-best-jalen-duren-injury-001500525.html",
-    "https://sports.yahoo.com/nba/articles/shorthanded-detroit-pistons-rout-76ers-033415980.html"
+    "https://sports.yahoo.com/nba/articles/detroit-pistons-receive-brutal-injury-003242098.html",
+    "https://heavy.com/sports/nba/indiana-pacers/tyrese-haliburton-injury-status-pistons-game/",
+    "https://www.nba.com/pacers/news/preview-pacers-pistons-261213"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
   },
   "401910101": {
-   "text": "Houston have won seven straight, and Kevin Durant, coming off 33 points against the Clippers, says he's 'always simmering'. Chicago won at Orlando but remain a bottom-four defense, and Matas Buzelis admits 'I was way better defending last year' under new coach Tiago Splitter. Momentum and confidence lean clearly to Houston.",
+   "text": "Houston chase an eighth straight win with Kevin Durant shooting 57% during the streak and calling himself 'always simmering'; the win at the Clippers was their first road win since Nov 18. Chicago are only 4-8 at home and finish a home back-to-back against Miami on Monday, which can tempt them to manage minutes. Confidence and form lean Houston.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/always-simmering-kevin-durant-burns-160416046.html",
-    "https://chicago.suntimes.com/bulls/2026/12/10/bulls-pull-magic-act-matas-buzelis-defense-poof"
+    "https://www.cbssports.com/nba/news/kevin-durant-surging-rockets-seek-eighth-straight-win-at-bulls/"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
   },
   "401910102": {
-   "text": "San Antonio lost the NBA Cup final 94-84 to Boston on Friday in Indianapolis, with Victor Wembanyama (30 and 14) playing through a knee contusion and the supporting cast going cold. They come home a day and a half later without Keldon Johnson and De'Aaron Fox. The Clippers are 5-18 and have lost three straight. A fatigue or disappointment dip is possible, but the gap between the teams still leans Spurs.",
+   "text": "San Antonio come home from a second straight NBA Cup final loss with injuries piling up: De'Aaron Fox hurt his hamstring in the final and is out, Keldon Johnson is out at least two weeks, and Victor Wembanyama (hip contusion) and Dylan Harper (ankle) are questionable. The Clippers are 5-18 and on a three-game skid, so motivation is low on their side too. A hangover and a thin Spurs roster make this less one-sided than the records, though it still leans San Antonio if Wembanyama plays.",
    "sources": [
-    "https://www.espn.com/nba/recap/_/gameId/401909456",
-    "https://basketnews.com/news-261092-victor-wembanyama-dylan-harper-final-injury-status-nba-cup-spurs-celtics.html"
+    "https://www.espn.com/nba/story/_/id/50757102/spurs-deaaron-fox-ruled-nba-cup-final-hamstring-injury",
+    "https://sports.yahoo.com/nba/articles/spurs-victor-wembanyama-dylan-harper-005822019.html"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
   },
   "401910103": {
-   "text": "New Orleans just made a big trade, sending Trey Murphy III and Jordan Poole to Brooklyn for Michael Porter Jr. (expiring deal), Terance Mann and picks. They arrive in Sacramento on a three-game skid after an overtime loss in Brooklyn and a cross-country trip. Sacramento (3-20, interim coach Mike Woodson) beat Minnesota on Thursday, while reports say rival teams show little trade interest in Sabonis, LaVine or Monk. Roster upheaval adds uncertainty for the Pelicans, so the news angle is close to neutral.",
+   "text": "Michael Porter Jr. and Terance Mann are expected to debut for New Orleans after the Trey Murphy III trade, with Zion Williamson admitting 'the NBA is a business, I could be traded.' New lineups often bring a short burst of energy but also rough spacing in game one. Sacramento just beat Minnesota for a confidence boost, with rookie Darius Acuff Jr. averaging 25.1 points. Two struggling teams, with a slight lean to the Kings at home.",
    "sources": [
-    "https://www.nbcsports.com/nba/news/blockbuster-trade-sends-nets-porter-jr-poole-to-pelicans-for-murphy-two-first-round-picks",
-    "https://sports.yahoo.com/nba/articles/kings-rumors-surprise-nobody-nobody-165809052.html"
+    "https://www.1075thegame.com/2026/12/12/big-men-in-focus-when-pelicans-visit-kings/"
    ],
-   "written_at": "2026-12-12T07:00:00Z"
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910104": {
+   "text": "Charlotte rallied from 23 down to win 96-90 in Washington, with Charles Lee saying the players 'rallied around each other', and now start a five-game home stand. Toronto play the second night of a back-to-back after Oklahoma City and are still without Kawhi Leonard. Momentum and rest lean slightly toward Charlotte at home.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/hornets-defeat-wizards-96-90-040650950.html",
+    "https://hoopsnightly.com/games/2026-12-13-tor-at-okc"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910105": {
+   "text": "Detroit play the second night of a back-to-back after Indiana, and their big-man rotation is down to the bare bones with Jalen Duren, Paul Reed and Javonte Green all out, plus Cade Cunningham. Brooklyn will be on their second game with Trey Murphy III and Jordan Poole, also on a back-to-back. Fatigue and the injury list make this closer than the standings, but the Pistons' depth still leans Detroit.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/detroit-pistons-receive-brutal-injury-003242098.html",
+    "https://www.ktik.com/2026/12/12/new-look-nets-attempting-to-reverse-losing-trend-vs-celtics/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910106": {
+   "text": "Philadelphia have lost three straight for the first time this season after a 118-100 home loss to Orlando; Joel Embiid said 'guys are way too comfortable' on defense and Nick Nurse called it 'hard to watch'. Orlando won but lost Franz Wagner to a left ankle sprain, to be re-evaluated in Orlando. Expect a wounded, motivated Sixers side in the second half of the home-and-home; without Wagner the lean shifts toward Philadelphia.",
+   "sources": [
+    "https://bleacherreport.com/articles/25544607-joel-embiid-says-76ers-are-way-too-comfortable-defense-amid-3-game-losing-streak",
+    "https://www.espn.com/nba/story/_/id/50766283/magic-forward-franz-wagner-exits-vs-76ers-ankle-injury"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910107": {
+   "text": "Boston return home as NBA Cup champions but on the second night of a back-to-back after Brooklyn, with Paul George and Neemias Queta day-to-day. Washington blew a 23-point lead in a 96-90 home loss to Charlotte, the kind of collapse that can linger. Fatigue trims Boston's edge, but the Wizards' fragile mood still leans Celtics.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/hornets-defeat-wizards-96-90-040650950.html",
+    "https://www.ktik.com/2026/12/12/new-look-nets-attempting-to-reverse-losing-trend-vs-celtics/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910108": {
+   "text": "Miami have won 13 of 15, the latest a 104-98 statement win over the Knicks behind Giannis Antetokounmpo. Chicago finish a home back-to-back after hosting the Rockets on Sunday. Form, rest and confidence all lean Miami.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/giannis-powers-statement-victory-over-041000277.html",
+    "https://www.cbssports.com/nba/news/kevin-durant-surging-rockets-seek-eighth-straight-win-at-bulls/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910109": {
+   "text": "Milwaukee have lost three straight and allowed at least 130 points in each, including a 136-103 rout in Memphis in Taylor Jenkins' return to his former team; Kyle Kuzma and Myles Turner are out. Dallas' Kyrie Irving has a fractured left thumb on his non-shooting hand, needs no surgery and is day-to-day, planning to play with a splint. The Bucks' sinking mood leans this to Dallas, more firmly if Irving plays.",
+   "sources": [
+    "https://www.si.com/nba/bucks/onsi/3-winners-3-losers-from-bucks-depressing-effort-in-taylor-jenkins-return-to-memphis-01m9p4db91se",
+    "https://espn.com/nba/story/_/id/50761975/mavs-kyrie-irving-thumb-fracture-need-surgery"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910110": {
+   "text": "Golden State have won three straight since Stephen Curry returned from his oblique injury, including 116-106 in Cleveland where he scored 24, but Draymond Green, Jimmy Butler, Moses Moody and Kristaps Porzingis are out. Memphis are rolling after a 136-103 win over Milwaukee with 38 assists, even without Ty Jerome and Cameron Boozer. Curry's return keeps it competitive, but home form and the Warriors' missing bodies lean Memphis.",
+   "sources": [
+    "https://www.espn.com/nba/story/_/id/50767516/cavs-shrug-boos-no-doubt-overcome-slump",
+    "https://sports.yahoo.com/nba/articles/grizzlies-39-22-second-quarter-020306077.html"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910111": {
+   "text": "The Knicks have lost six of seven, the latest a 104-98 loss at Miami where Jalen Brunson went 9-of-24, and nearly all their losses have come in close games they failed to close. Houston will be on the second night of a back-to-back after Chicago but are 13-1 at home and riding a long win streak. Confidence leans heavily to Houston; the back-to-back is New York's best hope.",
+   "sources": [
+    "https://sports.yahoo.com/nba/article/knicks-fall-to-heat-for-sixth-loss-in-7-games-as-comeback-attempt-fizzles-out-042757194.html",
+    "https://www.cbssports.com/nba/news/kevin-durant-surging-rockets-seek-eighth-straight-win-at-bulls/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910113": {
+   "text": "LaMelo Ball has been cleared for full-contact five-on-five work after his ankle sprain, and Monday in Utah is reported as his next chance to return after seven missed games; Minnesota beat Phoenix 131-119 without him. Utah lost 137-123 to Denver after a hot run. A Ball return would firm up the lean toward Minnesota.",
+   "sources": [
+    "https://heavy.com/sports/nba/minnesota-timberwolves/timberwolves-lamelo-return-latest-injury-update/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
+  },
+  "401910114": {
+   "text": "Luka Doncic is day-to-day with a right calf contusion suffered when he was kneed in the last meeting with the Pelicans, so availability is the key question. New Orleans will be on the second night of a back-to-back after Sacramento and in only their second game with Michael Porter Jr. and Terance Mann. Rest and stability lean Lakers, more clearly if Doncic plays.",
+   "sources": [
+    "https://www.si.com/nba/lakers/onsi/lakers-latest-luka-doncic-update-leaves-his-availability-in-doubt",
+    "https://www.fanduel.com/research/nba/player-news/injuries/luka-don%C4%8Di%C4%87-dtd-december-14-2026-against-pelicans-calf",
+    "https://www.1075thegame.com/2026/12/12/big-men-in-focus-when-pelicans-visit-kings/"
+   ],
+   "written_at": "2026-12-13T07:45:00Z"
   }
  }
 }
