@@ -1,47 +1,19 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
   "players": {
-    "Paul George": {
-      "day": "2026-12-13",
+    "Jayson Tatum": {
+      "day": "2026-12-14",
       "team": "BOS",
       "rest": true,
-      "quote": "Celtics' Marc D'Amico: George downgraded to out Sunday at Brooklyn for rest.",
-      "source": "https://nbcsports.com/fantasy/basketball/player-news/2026-12-13/paul-george-rest-downgraded-to-out-sunday"
-    },
-    "Tobias Harris": {
-      "day": "2026-12-13",
-      "team": "SA",
-      "returning": true,
-      "quote": "Per ESPN's Shams Charania, expected to make season debut vs Clippers after missing first 25 games (calf).",
-      "source": "https://spurtheory.substack.com/p/tobias-harris-set-to-make-spurs-season"
-    },
-    "Neemias Queta": {
-      "day": "2026-12-13",
-      "team": "BOS",
-      "rest": true,
-      "quote": "Celtics' Marc D'Amico: Queta out Sunday at Brooklyn for rest.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/neemias-queta-rest-downgraded-to-out-sunday"
+      "quote": "Celtics ruled Tatum out for rest Monday vs Wizards.",
+      "source": "https://sports.yahoo.com/nba/articles/celtics-announce-jayson-tatum-more-182933069.html"
     },
     "Mitchell Robinson": {
-      "day": "2026-12-13",
+      "day": "2026-12-14",
       "team": "BOS",
-      "start": true,
-      "quote": "Sean Grande: Robinson starts vs Nets with Queta resting, first start in over a month.",
-      "source": "https://www.rotowire.com/basketball/headlines/mitchell-robinson-news-starting-versus-brooklyn-543413"
-    },
-    "Ja'Kobe Walter": {
-      "day": "2026-12-13",
-      "team": "TOR",
-      "start": true,
-      "quote": "Per NBA Lineups, Walter replaces Allen Graves in Raptors' starting lineup at OKC.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/tor-quickley-walter-barrett-barnes-poeltl"
-    },
-    "Aday Mara": {
-      "day": "2026-12-13",
-      "team": "OKC",
-      "start": true,
-      "quote": "Per NBA Lineups, Mara starts vs Toronto with Hartenstein out (back spasms).",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/okc-starts-sga-mccain-mitchell-caruso-mara"
+      "rest": true,
+      "quote": "Celtics ruled Robinson out for rest Monday vs Wizards.",
+      "source": "https://www.rotowire.com/basketball/headlines/mitchell-robinson-news-sitting-out-monday-for-rest-543553"
     }
   }
 }
