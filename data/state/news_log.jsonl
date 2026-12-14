@@ -13,3 +13,5 @@
 {"day": "2026-12-07", "game": "401937106", "player": "3975", "name": "Stephen Curry", "signals": {"min_cap": 30.0, "returning": true}, "min_news": 0.0, "min_without": 0.0}
 {"day": "2026-12-10", "game": "401937110", "player": "3907497", "name": "Dejounte Murray", "signals": {"returning": true}, "min_news": 24.6, "min_without": 24.6}
 {"day": "2026-12-13", "game": "401910098", "player": "4251", "name": "Paul George", "signals": {"rest": true}, "min_news": 0.0, "min_without": 32.2}
+{"day": "2026-12-14", "game": "401910107", "player": "4065648", "name": "Jayson Tatum", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
+{"day": "2026-12-14", "game": "401910107", "player": "4351852", "name": "Mitchell Robinson", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
