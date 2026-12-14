@@ -295,3 +295,17 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - Same goal, our own source: ESPN play-by-play has substitutions with athlete ids (game 401938680: 451 plays, 62 subs),
   so five-man lineups can be rebuilt from starters + subs. Next step if M2 needs real on/off splits: a small parser over
   the ESPN summaries we already fetch, then the replay.
+
+### Cheap check 2026-12-14: favourite-longshot bias and "how sure" (idea from a statistics-for-prediction-markets guide)
+- Script: scratchpad fl/fl.py (frozen 2026-27 predictions, last line before tip, game = unit for t statistics).
+- Win chances, 198 games with Pinnacle: no favourite-longshot pattern beyond noise. 0.6-0.8 favourites won
+  6-10 points less often than we said, but Pinnacle shows the same (-4 to -9), se ~0.06 per band. Brier ours 0.2233 vs
+  Pinnacle 0.2243, t = +0.2: no difference provable (about 18,700 more games at this gap). No change.
+- Props over chances, 115,790 book lines, 197 games: over the whole season ours were too extreme in both tails (said
+  26% -> 36% happened; said 61% -> 55%), books calibrated. Since the 12-04 consensus blend (22,905 lines, 35 games)
+  every band is within ~1.5 se (gaps +0.01 to +0.04). Walk-forward logit shrink (fit to 11-30, k=0.5) 0.6837 -> 0.6828,
+  blend 80% book 0.6787 vs book 0.6794 (t +1.2, not proof). Verdict: the 12-04 change already fixed it; re-run at
+  12-28 on post-blend lines only before any shrink.
+- Books still ahead of ours on log loss, t -2.7 (Pinnacle) to -4.9 (FanDuel), season-long.
+- Shipped (display only, no model change): t statistic and "how sure" words on the record page (market blend line,
+  books table column "How sure").

@@ -120,6 +120,18 @@ def _vs_market(players, season):
         health.note("vs market", e)
         return None
 
+def _sure(diffs):
+    """How sure a record is (plain t statistic, one value per game; + means ours ahead) and roughly how many more games
+    it would take to reach t = 2 at the same average gap. Article idea 2026-12-14 (statistics for prediction markets)."""
+    n = len(diffs)
+    if n < 20:
+        return {}
+    m = sum(diffs) / n
+    sd = math.sqrt(sum((d - m) ** 2 for d in diffs) / (n - 1))
+    t = m / (sd / math.sqrt(n)) if sd else 0.0
+    return {"t": round(t, 2), "need": (max(0, round(n * (2 / abs(t)) ** 2) - n) if abs(t) >= 0.1 else None) if abs(t) < 2 else 0}
+
+
 def _vs_books(players, season):
     """Our over/under chances against every bookmaker's (pipeline/books_board.py); never breaks the update."""
     try:
@@ -371,7 +383,8 @@ def main(demo=False, now=None, collect_data=True):
         n_ = len(blend_items)
         blend_stats = {"n": n_, "brier_model": round(sum((a - y) ** 2 for a, b, y in blend_items) / n_, 4),
                        "brier_market": round(sum((b - y) ** 2 for a, b, y in blend_items) / n_, 4),
-                       "brier_blend": round(sum((_bl(a, b) - y) ** 2 for a, b, y in blend_items) / n_, 4)}
+                       "brier_blend": round(sum((_bl(a, b) - y) ** 2 for a, b, y in blend_items) / n_, 4),
+                       **_sure([(b - y) ** 2 - (a - y) ** 2 for a, b, y in blend_items])}
     # Tested on 1,368 past games with Pinnacle's price 30 min before the day's first tip (2025-26 and this season):
     # 40% model / 60% market (log-odds) beat both alone on Brier and log loss and kept the model's extra winners.
     # It stays on unless this season's frozen games show the blend doing worse than the model alone.

@@ -25,6 +25,16 @@ def _ll(p, y):
     return -math.log(p if y else 1 - p)
 
 
+def _t(xs):
+    """t statistic over games (+ = ours ahead); lines in one game share minutes and pace, so the game is the unit."""
+    n = len(xs)
+    if n < 20:
+        return None
+    m = sum(xs) / n
+    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))
+    return round(m / (sd / math.sqrt(n)), 2) if sd else None
+
+
 def board(players, season, min_n=200):
     """[{book, name, n, ours, book_ll, closer}] sorted by n, or None before there is enough data."""
     if not LINES.exists():
@@ -63,13 +73,17 @@ def board(players, season, min_n=200):
         q, qr = over_prob(st, r.line, mu, p["disp"]), over_prob(st, r.line, raw, p["disp"])
         io, iu = 1 / float(r.over), 1 / float(r.under)
         b = io / (io + iu)
-        s = acc.setdefault(r.book, [0, 0.0, 0.0, 0, 0.0])
+        s = acc.setdefault(r.book, [0, 0.0, 0.0, 0, 0.0, {}])
         lq, lb = _ll(q, y > r.line), _ll(b, y > r.line)
         s[0] += 1
         s[1] += lq
         s[2] += lb
         s[3] += lq < lb
         s[4] += _ll(qr, y > r.line)
+        gd = s[5].setdefault(r.game_id, [0.0, 0])
+        gd[0] += lb - lq
+        gd[1] += 1
     out = [{"book": k, "name": NAMES.get(k, k), "n": n, "ours": round(a / n, 4), "model": round(m / n, 4),
-            "book_ll": round(b / n, 4), "closer": round(c / n, 3)} for k, (n, a, b, c, m) in acc.items() if n >= min_n]
+            "book_ll": round(b / n, 4), "closer": round(c / n, 3), "t": _t([v / k_ for v, k_ in gs.values()])}
+           for k, (n, a, b, c, m, gs) in acc.items() if n >= min_n]
     return sorted(out, key=lambda x: -x["n"]) or None
