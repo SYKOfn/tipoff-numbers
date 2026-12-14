@@ -17,11 +17,11 @@
   },
   "Michael Porter Jr.": {
    "contract_year": true,
-   "note": "Traded to New Orleans (with Terance Mann and picks) for Trey Murphy III and Jordan Poole on Dec 11; expected Pelicans debut at Sacramento Dec 13. Expiring deal, Pelicans plan extension talks."
+   "note": "28 points in his Pelicans debut (122-110 at Sacramento, Dec 13). Expiring deal; Pelicans plan extension talks."
   },
   "Draymond Green": {
    "contract_year": true,
-   "note": "Ruled out for a second straight game Dec 12 at Cleveland (neck); listed out vs Memphis Dec 14."
+   "note": "Questionable Dec 14 at Memphis (right shoulder impingement) after missing games with neck soreness."
   },
   "Anthony Black": {
    "contract_year": true
@@ -69,7 +69,7 @@
    "contract_year": true
   },
   "Kristaps Porzingis": {
-   "note": "Away from the team on a break from basketball; Warriors looking for a trade partner."
+   "note": "Still away from the team; Warriors reportedly seeking a modest trade before the Feb. 11 deadline."
   },
   "Victor Wembanyama": {
    "note": "30 and 14 in the Cup final loss; questionable vs the Clippers Dec 13 with a left hip contusion."
@@ -118,7 +118,7 @@
    "note": "Questionable (illness) for Dec 3 at Chicago after missing the loss to Indiana."
   },
   "Franz Wagner": {
-   "note": "Left ankle sprain in the Dec 12 win at Philadelphia; to be re-evaluated in Orlando."
+   "note": "Left ankle sprain (MRI Dec 13); out Dec 14 vs Philadelphia, re-evaluated in 7-10 days."
   },
   "Ayo Dosunmu": {
    "note": "30.5 points and 7 assists over his last two games with LaMelo Ball and Anthony Edwards out."
@@ -174,7 +174,7 @@
    "note": "Broke out of a 3-point slump with 26 points vs Charlotte."
   },
   "Scottie Barnes": {
-   "note": "29.1 ppg as Toronto's focal point with Kawhi Leonard out."
+   "note": "Tied the Raptors' scoring record with 54 vs Charlotte on Dec 7; Toronto lost 116-110 at OKC Dec 13."
   },
   "Fred VanVleet": {
    "note": "Reported as expected to sit Dec 1 against his former team, Toronto (second night of a back-to-back).",
@@ -199,7 +199,7 @@
    "note": "Off the injury report for Dec 10 after a bruised left heel; main scorer with Doncic out."
   },
   "Dylan Harper": {
-   "note": "Right ankle sprain in the Cup semifinal; questionable for the final but says he plans to play."
+   "note": "Played through a sprained right ankle in the Cup final, then sat Dec 13 with ankle soreness."
   },
   "Jonathan Kuminga": {
    "note": "Right shoulder contusion, no timetable; holds a $6.4M player option for 2027.",
@@ -212,7 +212,7 @@
    "note": "Faces his former team Utah for the fourth time in two months on Dec 10."
   },
   "Jayson Tatum": {
-   "note": "NBA Cup MVP: 14 points, 18 rebounds, 7 assists in the 94-84 final win over San Antonio."
+   "note": "36 points, 11 assists at Brooklyn (Dec 13) as Boston extended their win streak to six after the Cup title."
   },
   "Julius Randle": {
    "contract_year": true,
@@ -280,7 +280,7 @@
    "note": "Now with Chicago; holds 'no ill will' toward the Nets after the rout in Brooklyn."
   },
   "Trey Murphy III": {
-   "note": "Traded from New Orleans to Brooklyn (with Jordan Poole) for Michael Porter Jr.; expected to start at small forward on debut vs Boston, Dec 13."
+   "note": "12 points in his Nets debut vs Boston (Dec 13) after the trade from New Orleans."
   },
   "Shai Gilgeous-Alexander": {
    "note": "Thunder below .500 for the first time since 2023 without Holmgren, J. Williams and Wallace: 'the cards we were dealt'."
@@ -290,7 +290,7 @@
    "contract_year": true
   },
   "Luka Doncic": {
-   "note": "Day-to-day with a right calf contusion from a knee in the last game vs New Orleans."
+   "note": "Right calf contusion; out a second straight game Dec 14 vs New Orleans after a modified practice."
   },
   "Josh Hart": {
    "note": "Missed two straight games with left calf tightness; extension talks tabled."
@@ -310,7 +310,7 @@
   },
   "Miles McBride": {
    "contract_year": true,
-   "note": "Final year of his deal; the Knicks paused extension talks in October."
+   "note": "Out a second straight game with another sports hernia injury; reported as widely available in trades. Final year, no extension."
   },
   "Derrick White": {
    "note": "New shoulder issue; questionable after playing all 15 games."
@@ -343,7 +343,7 @@
    "note": "Out about a month with a right ankle sprain suffered Nov 26 against Golden State."
   },
   "De'Aaron Fox": {
-   "note": "Hurt his right hamstring in the NBA Cup final loss to Boston; out vs the Clippers Dec 13."
+   "note": "Right hamstring injury in the NBA Cup final; expected to miss several weeks."
   },
   "Dereck Lively II": {
    "contract_year": true
@@ -373,7 +373,7 @@
    "note": "Sprained right MCL on Nov 28; to be re-evaluated in six weeks."
   },
   "Jalen Brunson": {
-   "note": "After five straight losses: 'we needed to get humbled... I 100 percent believe we can turn it around.'"
+   "note": "27.6% from three over his last five; Knicks 1-6 against the East's top six."
   },
   "Jalen Duren": {
    "note": "New left ankle sprain during hamstring rehab; out again Dec 13 after missing 21 games."
@@ -509,6 +509,15 @@
   },
   "Jordan Clarkson": {
    "note": "Out Dec 12 at Miami (right plantar fasciitis)."
+  },
+  "Jaren Jackson Jr.": {
+   "note": "Questionable Dec 14 vs Minnesota after 22 games out with a right MCL tear (four games played this season)."
+  },
+  "Duncan Robinson": {
+   "note": "Ejected (two technicals) in the chippy Dec 13 loss at Indiana."
+  },
+  "Ausar Thompson": {
+   "note": "Ejected late in the Dec 13 loss at Indiana after a second technical (exchange with Aaron Nesmith)."
   }
  }
 }
