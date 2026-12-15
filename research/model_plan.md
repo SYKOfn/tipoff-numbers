@@ -84,6 +84,7 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   drop out): big rebounders are projected right (11+ per 36: 12.98 vs 12.92); stars who rebound little are over-projected
   by about 0.3 per game, about one standard error, worth under 0.02 rebounds of average miss if fixed. The 0.04 gap to
   Pinnacle on 129 star lines is noise. Nothing to fix; the 2026-12-14 rebounds verdict stands.
+- News trial verdict (2026-12-15): min_cap n=1 (31.00 vs 31.00), start n=1 (1.10 vs 1.10), rest 0, bench 0, returning n=11 (11.05 vs 11.05, not counted); 2 qualifying facts, below n >= 10 and no gain; closed.
 
 ## Literature pass (2026-11-30, research/literature_2026-11-30.md) and cheap checks
 - Median instead of mean: season-wide it looked big (points miss 4.53 -> 4.42), but most of that was the old minutes
