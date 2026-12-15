@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-12T19:05+00:00",
-  "text": "The NBA posted a Derrick White family clip after his 19-point night against our 12.3 projection. Next: Brooklyn, where we have him at 13.4 points.",
-  "link": "#/news/2026-12-12-derrick-white-medals-clip",
-  "team": "BOS"
- },
- {
-  "at": "2026-12-12T19:05+00:00",
   "text": "Our take: only Memphis (70%) is a clear favourite tonight; four of eight games are 55% or closer. Our model expects about 4.6 wins from the eight favourites.",
   "link": "#/news/2026-12-12-our-take-coin-flip-saturday",
   "team": "MEM"
@@ -297,6 +291,12 @@
   "at": "2026-12-15T18:10+00:00",
   "text": "Portland are missing Lillard, Holiday and Yang Hansen, and our model flips the game: Denver 57% to win in Portland, by about two points.",
   "link": "#/news/2026-12-15-nuggets-blazers-preview-57",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-15T20:35+00:00",
+  "text": "The trade list is out. Our odds say the West's middle is where a move matters most: Denver are 13-10 and still only 47% to make the playoffs, Golden State 49%, Dallas 55%.",
+  "link": "#/news/2026-12-15-trade-list-west-middle-our-odds",
   "team": "DEN"
  }
 ]
