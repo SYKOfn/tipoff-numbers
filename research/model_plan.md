@@ -309,3 +309,13 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 - Books still ahead of ours on log loss, t -2.7 (Pinnacle) to -4.9 (FanDuel), season-long.
 - Shipped (display only, no model change): t statistic and "how sure" words on the record page (market blend line,
   books table column "How sure").
+
+### Player blend source after the Odds API (2026-12-15)
+- Found: the player blend (BLEND_W) read only data/props/lines.csv, which ended with the Odds API on 2026-12-11; games
+  tipping 2026-12-14 onward had no blend (0 of 333 players), so projections were the raw model again.
+- Check, same weights, frozen games 12-12 to 12-15 (981 lines) with DraftKings' main line via ESPN (espn_lines.csv):
+  pts 5.264 -> 5.239 (67% of day resamples), reb 2.139 -> 2.104 (96%), ast 1.596 -> 1.575 (100%); on rows where the old
+  consensus existed: pts 5.335 vs 5.200, reb 2.161 vs 2.162, ast 1.628 vs 1.590. Small sample, but it restores a blend
+  already proven on far more data, from a source that does as well where both exist. Shipped as a fallback.
+- ESPN line snapshots now also save our projection (ours_at_lines.csv, phases open/close), so the 12-21 test gets a
+  DraftKings supplement. 12-19 and 12-21 task prompts updated to use DraftKings where Pinnacle stopped.

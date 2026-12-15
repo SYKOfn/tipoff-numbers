@@ -190,4 +190,11 @@ def _props(upcoming, now, st):
             for name, stat, line in rows:
                 w.writerow([now.isoformat(), gid, name, stat, line, BOOK])
                 n += 1
+        try:  # marker for the projection step: our projection is saved next to this snapshot (pipeline/ours_at_lines.py)
+            sp = STATE / "props_snapped.json"
+            snapped = json.loads(sp.read_text()) if sp.exists() else {}
+            snapped[gid] = {"phase": "close" if gap == 30 else "open", "at": now.isoformat()}
+            sp.write_text(json.dumps(dict(list(snapped.items())[-60:])))
+        except Exception as e:  # noqa: BLE001  never let the marker stop the odds step
+            print("props marker skipped:", e)
     return n

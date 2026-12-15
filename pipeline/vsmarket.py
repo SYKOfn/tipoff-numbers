@@ -18,6 +18,7 @@ from .oddsapi import norm_name
 from .store import PRED, ROOT
 
 LINES = ROOT / "data" / "props" / "lines.csv"
+ESPN_LINES = ROOT / "data" / "props" / "espn_lines.csv"
 TARGET_GAMES = 150
 BREAK_EVEN = 0.524
 
@@ -113,7 +114,7 @@ def _pin_latest(now):
     """{(game, player key, stat): consensus line} from every book's latest prices before now."""
     if now not in _PIN:
         _PIN.clear()
-        L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"])
+        L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"]) if LINES.exists() else pd.DataFrame(columns=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"])
         L = L[L.stat.isin(list(BLEND_W)) & L.line.notna() & (L.fetched_at <= now.isoformat())]
         k = ["game_id", "player", "stat", "book"]
         L = L[L.fetched_at == L.groupby(k).fetched_at.transform("max")].copy()
@@ -122,6 +123,15 @@ def _pin_latest(now):
         L = L.sort_values("d").drop_duplicates(k)
         med = L.groupby(["game_id", "player", "stat"]).line.median()
         _PIN[now] = {(g, norm_name(p), s): float(v) for (g, p, s), v in med.items()}
+        # Odds API cancelled 2026-12-11: DraftKings' main line via ESPN fills every player the books above do not.
+        # Check 2026-12-15 (981 frozen lines, 12-12 to 12-15, same weights): pts 5.264 -> 5.239, reb 2.139 -> 2.104
+        # (96% of day resamples), ast 1.596 -> 1.575 (100%); on rows with both, as good as the old consensus or better.
+        if ESPN_LINES.exists():
+            E = pd.read_csv(ESPN_LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line"])
+            E = E[E.stat.isin(list(BLEND_W)) & E.line.notna() & (E.fetched_at <= now.isoformat())]
+            E = E.sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat"], keep="last")
+            for g, p, s, v in zip(E.game_id, E.player, E.stat, E.line):
+                _PIN[now].setdefault((g, norm_name(p), s), float(v))
     return _PIN[now]
 
 
@@ -129,7 +139,7 @@ def blend_market(proj, gid, now):
     """Blend points, rebounds and assists with the bookmakers' consensus line (model value kept in r["model"]); ranges
     and X+ chances are recomputed from the blended mean. Players without a line keep our projection."""
     from model import players as P
-    pin = _pin_latest(now) if LINES.exists() else {}
+    pin = _pin_latest(now) if LINES.exists() or ESPN_LINES.exists() else {}
     for lst in proj.values():
         for r in lst:
             if r.get("out"):
