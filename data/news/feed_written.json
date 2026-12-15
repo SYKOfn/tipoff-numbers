@@ -286,5 +286,17 @@
   "text": "U.S. vs. The World returns for the 2027 All-Star Game in Phoenix. Our model gives the exhibition exactly 0% weight: only games that count move our numbers.",
   "link": "#/news/2026-12-15-all-star-us-vs-world-returns",
   "team": "PHX"
+ },
+ {
+  "at": "2026-12-15T18:10+00:00",
+  "text": "Jazz rookie Darryn Peterson is out 1-2 weeks with a groin strain, per ESPN. We had him at 22 minutes in Chicago; Keyonte George (20.5 pts projected) is first in line.",
+  "link": "#/news/2026-12-15-peterson-groin-jazz-numbers",
+  "team": "UTAH"
+ },
+ {
+  "at": "2026-12-15T18:10+00:00",
+  "text": "Portland are missing Lillard, Holiday and Yang Hansen, and our model flips the game: Denver 57% to win in Portland, by about two points.",
+  "link": "#/news/2026-12-15-nuggets-blazers-preview-57",
+  "team": "DEN"
  }
 ]
