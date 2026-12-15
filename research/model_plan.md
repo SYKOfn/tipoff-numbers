@@ -319,3 +319,18 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   already proven on far more data, from a source that does as well where both exist. Shipped as a fallback.
 - ESPN line snapshots now also save our projection (ours_at_lines.csv, phases open/close), so the 12-21 test gets a
   DraftKings supplement. 12-19 and 12-21 task prompts updated to use DraftKings where Pinnacle stopped.
+
+### Measured-10 pass 2026-12-15 (rules written before running; walk-forward, fit on the earlier 60% of days, 500 day resamples)
+- Published vs Pinnacle since 11-26: pts 4.961 vs 4.948, reb 2.183 vs 2.170, ast 1.942 vs 1.973, 3pm 1.221 vs 1.267,
+  pra 6.623 vs 6.593; game margin 10.68 vs 10.81, total 13.61 vs 13.35 (raw model 14.02). Ranges 91% (target 90%+): pass.
+- Bug: the game blend read odds_books only, empty since the Odds API ended; games tipping 12-13 on were model-only.
+- Step 1, 31 unblended games, DraftKings line at current weights: total 12.76 -> 12.42 (restored); win Brier
+  0.2065 -> 0.2107 and margin 9.49 -> 9.72 (worse, so not restored from DraftKings: rule "not worse on any").
+- Step 2 weights (119 games: 88 Pinnacle, 31 DraftKings; test 48): total 0.4 -> 0.0 (13.44 -> 13.09, 100%): SHIPPED.
+  Win 0.4 -> 0.7 (0.2246 -> 0.2239, 45%): keep. Margin 0.4 -> 1.0 (11.90 -> 11.84, 63%): keep. Players (Pinnacle rows,
+  test pts 404 / reb 299 / ast 178): fitted pts 0.4, reb 0.55, ast 0.95, none beat current by 0.02 (0-1%): keep.
+- Step 3, win temperature: k=0.65 fitted, test Brier 0.2246 -> 0.2276 (worse): rejected.
+- Step 4, market minutes for points: not run. The published points already take 75% from the line, and the line alone
+  differs from the blend by 0.003 on the test rows, so the 0.02 bar cannot be reached.
+- Loop: only the total changed; a second pass has nothing left to re-fit on today's data. Time-gated: over/under chances
+  vs books and closing-line value, re-scored in the 12-21 task.

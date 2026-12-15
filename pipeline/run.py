@@ -41,8 +41,9 @@ def season_label(s):
 BLEND_W = 0.4  # model weight in the Pinnacle blend (log-odds), from the 1,368-game test
 # Game totals: the model's total blended with Pinnacle's main total, same weight as win chances. Our totals barely
 # beat a plain baseline and ran 2.4 points high this season; the market's total is the better anchor (Nov 2026).
-# Not yet tuned: only a few nights of Pinnacle totals are stored. Revisit the weight after ~300 games.
-TOTAL_BLEND_W = 0.4
+# Re-fit 2026-12-15 walk-forward (119 frozen games since 11-26, Pinnacle or DraftKings total; fit on the earlier 60% of
+# days): weight 0 (the market's total) 13.09 vs 13.44 at 0.4 on the later 48 games, gain >= 0.03 in 100% of day resamples.
+TOTAL_BLEND_W = 0.0
 # Margin: same blend with Pinnacle's spread (2026-12-04 check, 169 frozen games: miss 10.89 raw -> 10.77, better than
 # raw in 88% of resamples; Pinnacle alone 10.73). Also keeps the margin in line with the blended win chance.
 MARGIN_BLEND_W = 0.4
@@ -502,6 +503,12 @@ def main(demo=False, now=None, collect_data=True):
         if pin.get("spread_home") is not None:
             est["margin_market"] = -float(pin["spread_home"])
             est["margin"] = MARGIN_BLEND_W * est["margin"] + (1 - MARGIN_BLEND_W) * est["margin_market"]
+        # Odds API cancelled 2026-12-11: odds_books is empty, so the total falls back to DraftKings' via ESPN (g["odds"]).
+        # Win chance and margin stay model-only then: on the 31 games without a blend (12-13 to 12-15) DraftKings' line
+        # made both slightly worse (Brier 0.2065 -> 0.2107, margin 9.49 -> 9.72) while the total improved (12.76 -> 12.42).
+        tot_src = pin if pin.get("total") else (g.get("odds") or {})
+        if tot_src.get("total"):
+            pin = {**pin, "total": tot_src["total"]}
         if pin.get("total"):
             est["total_market"] = float(pin["total"])
             est["total"] = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * est["total_market"]
