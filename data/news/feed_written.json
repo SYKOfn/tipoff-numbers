@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-12T19:05+00:00",
-  "text": "Our take: only Memphis (70%) is a clear favourite tonight; four of eight games are 55% or closer. Our model expects about 4.6 wins from the eight favourites.",
-  "link": "#/news/2026-12-12-our-take-coin-flip-saturday",
-  "team": "MEM"
- },
- {
-  "at": "2026-12-13T00:25+00:00",
-  "text": "Tobias Harris is set for his Spurs debut against the Clippers, per ESPN. We already had San Antonio at 85% to win, by about 13.",
-  "link": "#/news/2026-12-13-tobias-harris-spurs-debut",
-  "team": "SA"
- },
- {
   "at": "2026-12-13T00:25+00:00",
   "text": "Cedric Coward's half-court buzzer-beater is the clip; 39.6% from three on the season is the story. We project 16.2 points for him against the Warriors.",
   "link": "#/news/2026-12-13-cedric-coward-half-court-clip",
@@ -298,5 +286,17 @@
   "text": "The trade list is out. Our odds say the West's middle is where a move matters most: Denver are 13-10 and still only 47% to make the playoffs, Golden State 49%, Dallas 55%.",
   "link": "#/news/2026-12-15-trade-list-west-middle-our-odds",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-15T21:40+00:00",
+  "text": "ESPN: Jokic is Denver's only untouchable before the deadline. Our model has the Nuggets 57% in Portland tonight, with Jokic projected for 24 points, 11 boards and 8 assists.",
+  "link": "#/news/2026-12-15-jokic-nuggets-only-untouchable",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-15T21:40+00:00",
+  "text": "ESPN: the NBA is reviewing Damian Lillard over a possible new blood clot. Without him and Holiday, our model has Portland 43% at home to Denver tonight.",
+  "link": "#/news/2026-12-15-lillard-blood-clot-review",
+  "team": "POR"
  }
 ]
