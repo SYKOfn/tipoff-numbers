@@ -1436,3 +1436,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .plotbox [aria-label=tip] text{fill:var(--ink)}
 .fn-call{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:700px){:root body.gp .pr-t td:is([data-l="L5"],[data-l="L20"],[data-l="Season"],[data-l="Moved"],[data-l="Gap"],[data-l^="Vs "]){display:none}}
+.pr-top{margin:12px 0 16px}
+.pr-tl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px}
+.pr-tl li{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pr-tp{min-width:3.2em;text-align:right;font-weight:600}

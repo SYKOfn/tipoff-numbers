@@ -34,6 +34,16 @@ async function props() {
   const chips = [PR_F.st !== "all" && ["st", PR_S[PR_F.st]], PR_F.game && ["game", PR_F.game], q && ["q", `“${PR_F.q.trim()}”`]].filter(Boolean);
   app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Props</h1>
 <p class="sub">Tonight's DraftKings main lines next to our number, our chance of going over, how often each player cleared the line, and how tonight's defence treats his position. Predictions, not betting advice.</p>
+${(() => {
+  const tips = list.filter(p => p.next_tip && p.next_best && !/out|doubtful/i.test(p.status || "")).map(p => p.next_tip).sort();
+  if (!tips.length) return "";
+  const day = tips[0].slice(0, 10), cut = new Date(Date.parse(tips[0]) + 18 * 3600e3).toISOString();
+  const top = list.filter(p => p.next_tip && p.next_tip <= cut && !/out|doubtful/i.test(p.status || ""))
+    .flatMap(p => (p.next_best || []).map(b => ({ p, ...b }))).sort((a, b) => b.over - a.over || b.line - a.line).slice(0, 10);
+  return top.length ? `<section class="pr-top" aria-labelledby="prt"><h2 id="prt" class="h2t">Most likely tonight</h2>
+<p class="tsub">Our 10 strongest chances: for each player, the highest line he clears at least 60% of the time in our numbers. Chances like these have come true about as often as we say (see the record page). They are predictions, not picks, and bookmakers price them as likely too.</p>
+<ol class="pr-tl">${top.map(t => `<li><span><a href="#/player/${h(t.p.id)}">${h(t.p.name)}</a> <span class="tsub">${h(t.p.team)} ${t.p.next_home ? "vs" : "at"} ${h(t.p.next_opp || "")}</span></span><b class="num">${Math.ceil(t.line)}+ ${h(({ pra: "pts+reb+ast" })[t.stat] || (PR_S[t.stat] || t.stat).toLowerCase())}</b><span class="num pr-tp">${pct(t.over)}</span></li>`).join("")}</ol></section>` : "";
+})()}
 <div class="pr-bar">${seg("st", [["all", "All"], ...Object.entries(PR_S)], PR_F.st)}
 <label class="pr-sel">Game <select id="prg"><option value="">All games</option>${games.map(g => `<option${g === PR_F.game ? " selected" : ""}>${h(g)}</option>`).join("")}</select></label>
 <label class="pr-sel">Player or team <input id="prq" type="search" value="${h(PR_F.q)}" placeholder="e.g. Tatum or BOS" autocomplete="off"></label></div>
