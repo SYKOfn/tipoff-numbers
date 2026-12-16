@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-13T07:40+00:00",
-  "text": "Franz Wagner sprained his left ankle against the Sixers. Our Magic chance for Monday's rematch has slid from 63% on Thursday to 51% now.",
-  "link": "#/news/2026-12-13-franz-wagner-ankle-magic-numbers",
-  "team": "ORL"
- },
- {
-  "at": "2026-12-13T07:40+00:00",
   "text": "Hawks 121, Blazers 114: our 61% call held, but Jock Landale scored 19 off the bench against our 4.8-point projection.",
   "link": "#/news/2026-12-13-hawks-overturn-16-points-portland",
   "team": "ATL"
@@ -297,6 +291,12 @@
   "at": "2026-12-16T09:47+00:00",
   "text": "Two games, two right calls: we had the Spurs 65% and by five, they won by four. Wembanyama scored 39 against our 34.4.",
   "link": "#/news/2026-12-16-night-spurs-nuggets-sweep",
+  "team": "SA"
+ },
+ {
+  "at": "2026-12-16T10:15+00:00",
+  "text": "Fox, Harper, Johnson, Kornet and Jackson-Davis all out, and we still have the Spurs 55% in Toronto. That is what a 33.5-point Wembanyama projection does.",
+  "link": "#/news/2026-12-16-take-spurs-toronto-wembanyama",
   "team": "SA"
  }
 ]
