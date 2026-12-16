@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-13T09:35+00:00",
-  "text": "Brice Sensabaugh scored 35 against our 13.9-point projection, but Denver still beat Utah 137-123, as our 56% call had it.",
-  "link": "#/news/2026-12-13-sensabaugh-35-nuggets-beat-jazz",
-  "team": "UTAH"
- },
- {
-  "at": "2026-12-13T09:35+00:00",
   "text": "Zyon Pullin scored 25 against our 6.6 as Minnesota beat Phoenix 131-119. We had the Wolves at only 51%.",
   "link": "#/news/2026-12-13-pullin-hyland-wolves-beat-suns",
   "team": "MIN"
@@ -298,5 +292,11 @@
   "text": "Five Spurs out, second night of a back-to-back, and we still have San Antonio winning 55 in 100 in Toronto. The reason: Wembanyama projected for 33.5 points.",
   "link": "#/news/2026-12-16-spurs-raptors-preview",
   "team": "SA"
+ },
+ {
+  "at": "2026-12-16T15:05+00:00",
+  "text": "Grizzlies v Heat tonight: no Jerome, no Boozer, and we still have Memphis winning 53 times in 100. Cedric Coward projects for 19.",
+  "link": "#/news/2026-12-16-heat-at-grizzlies-preview",
+  "team": "MEM"
  }
 ]
