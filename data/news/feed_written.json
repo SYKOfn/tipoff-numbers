@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-13T07:00+00:00",
-  "text": "Jalen Johnson left Portland with a left ankle injury in the first quarter, per ESPN. The Hawks won 121-114 anyway, and we still have them winning 59 in 100 at Phoenix on Monday.",
-  "link": "#/news/2026-12-13-jalen-johnson-ankle-hawks-numbers",
-  "team": "ATL"
- },
- {
-  "at": "2026-12-13T07:00+00:00",
-  "text": "Yaxel Lendeborg scored 27 against our 17.9 projection as the Warriors won 116-106 in Cleveland. We had the Cavaliers at 52 in 100. We missed this one.",
-  "link": "#/news/2026-12-13-lendeborg-warriors-beat-cavaliers",
-  "team": "GS"
- },
- {
   "at": "2026-12-13T07:40+00:00",
   "text": "Franz Wagner sprained his left ankle against the Sixers. Our Magic chance for Monday's rematch has slid from 63% on Thursday to 51% now.",
   "link": "#/news/2026-12-13-franz-wagner-ankle-magic-numbers",
@@ -298,5 +286,17 @@
   "text": "Devin Booker now owns the Suns' all-time record for made field goals. Our model gives him a 66% chance of 20+ points against Detroit, with a 23.6-point projection.",
   "link": "#/news/2026-12-16-booker-suns-field-goal-record",
   "team": "PHX"
+ },
+ {
+  "at": "2026-12-16T09:47+00:00",
+  "text": "A court document says Damon Jones sold Ty Lue's injury information to gamblers without Lue knowing. For the 5-19 Clippers on the court, we give them 43% at Charlotte tonight.",
+  "link": "#/news/2026-12-16-damon-jones-lue-injury-info",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-16T09:47+00:00",
+  "text": "Two games, two right calls: we had the Spurs 65% and by five, they won by four. Wembanyama scored 39 against our 34.4.",
+  "link": "#/news/2026-12-16-night-spurs-nuggets-sweep",
+  "team": "SA"
  }
 ]
