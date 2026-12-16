@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-13T10:35+00:00",
-  "text": "Brice Sensabaugh scored 35 against our 13.9. The difference was ten extra minutes. We have him at 14.2 for Minnesota on Monday.",
-  "link": "#/news/2026-12-13-sensabaugh-35-what-it-means",
-  "team": "UTAH"
- },
- {
-  "at": "2026-12-13T10:35+00:00",
   "text": "Zyon Pullin's career-high 25 beat our 6.6 by 18.4 points. His minutes are rising, so we lift him to 10.6 for Utah on Monday.",
   "link": "#/news/2026-12-13-pullin-25-what-it-means",
   "team": "MIN"
@@ -298,5 +292,11 @@
   "text": "Lakers at Timberwolves is close to a coin flip in our numbers: Minnesota 53% at home without Anthony Edwards, with Luka Doncic day-to-day.",
   "link": "#/news/2026-12-16-lakers-at-timberwolves-preview",
   "team": "MIN"
+ },
+ {
+  "at": "2026-12-16T19:40+00:00",
+  "text": "Nick Nurse says the 76ers aren't trading Joel Embiid. Our numbers agree for now: 19.9 points projected against Dallas on Thursday, Philadelphia 52% to win.",
+  "link": "#/news/2026-12-16-embiid-nurse-not-trading",
+  "team": "PHI"
  }
 ]
