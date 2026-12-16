@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-13T10:10+00:00",
-  "text": "Donovan Mitchell scored 38 against our 23.2, but the Warriors still won 116-106 in Cleveland, where we had the Cavs 52-48.",
-  "link": "#/news/2026-12-13-mitchell-38-cavaliers-lose-warriors",
-  "team": "CLE"
- },
- {
-  "at": "2026-12-13T10:10+00:00",
-  "text": "Jalen Suggs scored 22 against our 9.3 as the Magic beat the 76ers 118-100. We had Orlando at 52%.",
-  "link": "#/news/2026-12-13-suggs-22-magic-beat-76ers",
-  "team": "ORL"
- },
- {
   "at": "2026-12-13T10:35+00:00",
   "text": "Brice Sensabaugh scored 35 against our 13.9. The difference was ten extra minutes. We have him at 14.2 for Minnesota on Monday.",
   "link": "#/news/2026-12-13-sensabaugh-35-what-it-means",
@@ -298,5 +286,17 @@
   "text": "The Jazz have the better net rating, but with Darryn Peterson out we have the Bulls winning 56 times in 100 at the United Center tonight, by about two.",
   "link": "#/news/2026-12-16-jazz-at-bulls-preview",
   "team": "CHI"
+ },
+ {
+  "at": "2026-12-16T19:10+00:00",
+  "text": "The NBA fined Ime Udoka $50K for his ejection against the Knicks. Our numbers still give his Rockets an 86% chance to beat Milwaukee tonight.",
+  "link": "#/news/2026-12-16-udoka-fined-50k",
+  "team": "HOU"
+ },
+ {
+  "at": "2026-12-16T19:10+00:00",
+  "text": "Lakers at Timberwolves is close to a coin flip in our numbers: Minnesota 53% at home without Anthony Edwards, with Luka Doncic day-to-day.",
+  "link": "#/news/2026-12-16-lakers-at-timberwolves-preview",
+  "team": "MIN"
  }
 ]
