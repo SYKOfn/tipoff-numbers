@@ -1,4 +1,12 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Derrick White": {
+      "day": "2026-12-16",
+      "team": "BOS",
+      "rest": true,
+      "quote": "Celtics ruled Derrick White out for rest against the Wizards on Wednesday.",
+      "source": "https://hottakes.com/articles/derrick-white-hits-the-bench-for-a-rest-day-on-wednesday-db2b7945-9d5d-4d14-956a-c467be76746a"
+    }
+  }
 }
