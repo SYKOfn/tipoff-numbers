@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-13T10:35+00:00",
-  "text": "Zyon Pullin's career-high 25 beat our 6.6 by 18.4 points. His minutes are rising, so we lift him to 10.6 for Utah on Monday.",
-  "link": "#/news/2026-12-13-pullin-25-what-it-means",
-  "team": "MIN"
- },
- {
   "at": "2026-12-13T11:55+00:00",
   "text": "Donovan Mitchell scored 38 against our projection of 23.2, on 15-of-25 shooting. Cleveland still lost 116-106 to Golden State, their seventh defeat in eight.",
   "link": "#/news/2026-12-13-mitchell-38-cavs-slump",
@@ -298,5 +292,11 @@
   "text": "Nick Nurse says the 76ers aren't trading Joel Embiid. Our numbers agree for now: 19.9 points projected against Dallas on Thursday, Philadelphia 52% to win.",
   "link": "#/news/2026-12-16-embiid-nurse-not-trading",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-16T22:10+00:00",
+  "text": "ESPN reports Vegas and Seattle owners are set; for us, two new teams mean 30 rosters reshuffled and the hardest weeks a minutes-based model could face.",
+  "link": "#/news/2026-12-16-nba-expansion-vegas-seattle-owners",
+  "team": "NBA"
  }
 ]
