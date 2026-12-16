@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-13T00:25+00:00",
-  "text": "Cedric Coward's half-court buzzer-beater is the clip; 39.6% from three on the season is the story. We project 16.2 points for him against the Warriors.",
-  "link": "#/news/2026-12-13-cedric-coward-half-court-clip",
-  "team": "MEM"
- },
- {
   "at": "2026-12-13T07:00+00:00",
   "text": "Jalen Johnson left Portland with a left ankle injury in the first quarter, per ESPN. The Hawks won 121-114 anyway, and we still have them winning 59 in 100 at Phoenix on Monday.",
   "link": "#/news/2026-12-13-jalen-johnson-ankle-hawks-numbers",
@@ -298,5 +292,11 @@
   "text": "ESPN: the NBA is reviewing Damian Lillard over a possible new blood clot. Without him and Holiday, our model has Portland 43% at home to Denver tonight.",
   "link": "#/news/2026-12-15-lillard-blood-clot-review",
   "team": "POR"
+ },
+ {
+  "at": "2026-12-16T00:05+00:00",
+  "text": "Devin Booker now owns the Suns' all-time record for made field goals. Our model gives him a 66% chance of 20+ points against Detroit, with a 23.6-point projection.",
+  "link": "#/news/2026-12-16-booker-suns-field-goal-record",
+  "team": "PHX"
  }
 ]
