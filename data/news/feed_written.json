@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-14T09:05+00:00",
-  "text": "Aaron Nesmith scored 32 against Detroit. We had him at 11.3. For Golden State on Wednesday our model only moves him to 13.7.",
-  "link": "#/news/2026-12-14-nesmith-32-against-our-11",
-  "team": "IND"
- },
- {
-  "at": "2026-12-14T09:05+00:00",
-  "text": "Ivica Zubac: 28 points, 16 rebounds, 36 minutes. We had him at 11.7 points. The extra eight minutes did most of the work.",
-  "link": "#/news/2026-12-14-zubac-28-and-16-against-our-11",
-  "team": "IND"
- },
- {
   "at": "2026-12-14T09:40+00:00",
   "text": "Amen Thompson scored 31 in Chicago. We had him at 15.9. Eight extra minutes explain about four of those points; the rest was a scoring rate we never saw coming.",
   "link": "#/news/2026-12-14-amen-thompson-31-against-our-15-9",
@@ -298,5 +286,17 @@
   "text": "Naji Marshall scored 24 off the bench against our 8.8 as Dallas beat Brooklyn 124-118. We had the Mavericks at 66%.",
   "link": "#/news/2026-12-17-marshall-24-mavs-beat-nets",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-17T06:55+00:00",
+  "text": "Luka Doncic scored 31 in one quarter on his return, a Lakers record per ESPN. We had him at 30.3 for the whole night.",
+  "link": "#/news/2026-12-17-doncic-31-point-quarter",
+  "team": "LAL"
+ },
+ {
+  "at": "2026-12-17T06:55+00:00",
+  "text": "Lakers 121, Wolves 118. We had Minnesota at 51%. Austin Reaves scored 35 against our 22.3.",
+  "link": "#/news/2026-12-17-lakers-beat-wolves-121-118",
+  "team": "LAL"
  }
 ]
