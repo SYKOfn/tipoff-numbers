@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-14T05:10+00:00",
-  "text": "Victor Wembanyama scored 46 against our 35.0 projection as the Spurs came back from 24 down to beat the Clippers in overtime. We had San Antonio at 83%.",
-  "link": "#/news/2026-12-14-wembanyama-46-spurs-clippers",
-  "team": "SA"
- },
- {
-  "at": "2026-12-14T05:10+00:00",
-  "text": "We had Houston at 76%. The Rockets went 5 for 29 from three and the Bulls won 115-107, with Jordan Hawkins scoring 19 against our 6.6.",
-  "link": "#/news/2026-12-14-bulls-beat-rockets-upset",
-  "team": "CHI"
- },
- {
   "at": "2026-12-14T08:01+00:00",
   "text": "Nesmith scored 32 against our 11.3-point projection, Zubac 28 against 11.7, and the Pacers beat Detroit 122-108 in a game we had at a pure 50-50.",
   "link": "#/news/2026-12-14-nesmith-zubac-pacers-beat-pistons",
@@ -298,5 +286,17 @@
   "text": "Duren back after 23 games: 11 points in 17 minutes against our 11.6. We have him at 19.6 minutes and 11.9 points against Cleveland on Friday.",
   "link": "#/news/2026-12-17-duren-returns-minutes-limit",
   "team": "DET"
+ },
+ {
+  "at": "2026-12-17T05:30+00:00",
+  "text": "Kyrie Irving left his return with left knee soreness, per ESPN. Dallas play in Philadelphia tonight and our model has it 50.5% to 49.5%.",
+  "link": "#/news/2026-12-17-irving-knee-soreness",
+  "team": "DAL"
+ },
+ {
+  "at": "2026-12-17T05:30+00:00",
+  "text": "Grizzlies 113, Heat 106: our 54% call landed, but Giannis scored 12 against our 27.8 projection while Adebayo hit 30 against 18.5.",
+  "link": "#/news/2026-12-17-grizzlies-beat-heat-giannis-12",
+  "team": "MEM"
  }
 ]
