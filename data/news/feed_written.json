@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-15T09:05+00:00",
-  "text": "LaMelo Ball returned from a seven-game ankle absence with 29 points in 30 minutes, about 11 above our 18.3 projection, as the Wolves won 119-115 in Utah.",
-  "link": "#/news/2026-12-15-lamelo-ball-returns-29-wolves-jazz",
-  "team": "MIN"
- },
- {
   "at": "2026-12-15T07:30+00:00",
   "text": "AJ Dybantsa played his first pro game in his birth city and the Celtics won by 31. Our model gives Washington 20% in Wednesday's rematch in Boston.",
   "link": "#/news/2026-12-15-dybantsa-garden-homecoming",
@@ -298,5 +292,11 @@
   "text": "Mavericks at 76ers is a coin flip in our numbers: Philadelphia 51%, projected 112.9-112.6. Dallas's back-to-back is the only reason the home side leads.",
   "link": "#/news/2026-12-17-mavericks-76ers-preview",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-17T15:05+00:00",
+  "text": "Celtics extend Brad Stevens. His 20-8 side has the league's best defence by our numbers and finishes top seed in the East 83% of the time.",
+  "link": "#/news/2026-12-17-celtics-re-sign-brad-stevens",
+  "team": "BOS"
  }
 ]
