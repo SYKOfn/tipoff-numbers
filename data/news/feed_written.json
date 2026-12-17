@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-15T10:00+00:00",
-  "text": "We had the Celtics at 65% and a five-point game. They beat the Wizards by 31, and Baylor Scheierman put up 25 and 14 against our 9.2-point projection.",
-  "link": "#/news/2026-12-15-celtics-rout-wizards-scheierman-25",
-  "team": "BOS"
- },
- {
-  "at": "2026-12-15T10:00+00:00",
   "text": "We had Orlando at a coin-flip 52%. Without Franz Wagner, the Magic beat the 76ers 133-101 and Jalen Suggs scored 26 against our 10.7-point projection.",
   "link": "#/news/2026-12-15-magic-beat-76ers-suggs-26",
   "team": "ORL"
@@ -297,6 +291,12 @@
   "at": "2026-12-17T16:45+00:00",
   "text": "Jokic and Morant fined $25,000 each for Tuesday's scuffle. Both play tonight: we have Denver 63% against Atlanta and Jokic at 24.9 points.",
   "link": "#/news/2026-12-17-jokic-morant-fined-25k",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-17T16:10+00:00",
+  "text": "Nuggets win 63 times in 100 against a Hawks side missing Jalen Johnson and CJ McCollum, up from 53% when we first priced it. Jokic projected 24.9 points.",
+  "link": "#/news/2026-12-17-hawks-nuggets-preview",
   "team": "DEN"
  }
 ]
