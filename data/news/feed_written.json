@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-13T11:55+00:00",
-  "text": "Donovan Mitchell scored 38 against our projection of 23.2, on 15-of-25 shooting. Cleveland still lost 116-106 to Golden State, their seventh defeat in eight.",
-  "link": "#/news/2026-12-13-mitchell-38-cavs-slump",
-  "team": "CLE"
- },
- {
-  "at": "2026-12-13T11:55+00:00",
   "text": "Thunder v Raptors: without Holmgren, Jalen Williams and Wallace, Oklahoma City still win 61 times in 100 in our model, by about four. Gilgeous-Alexander projects for 28.2.",
   "link": "#/news/2026-12-13-raptors-thunder-preview",
   "team": "OKC"
@@ -298,5 +292,11 @@
   "text": "ESPN reports Vegas and Seattle owners are set; for us, two new teams mean 30 rosters reshuffled and the hardest weeks a minutes-based model could face.",
   "link": "#/news/2026-12-16-nba-expansion-vegas-seattle-owners",
   "team": "NBA"
+ },
+ {
+  "at": "2026-12-17T00:05+00:00",
+  "text": "Darius Acuff Jr. stars in the NBA's new Rooks episode. On the court he is scoring 28.4 a night over his last five; we project 22.9 at OKC tonight.",
+  "link": "#/news/2026-12-17-acuff-rooks-video",
+  "team": "SAC"
  }
 ]
