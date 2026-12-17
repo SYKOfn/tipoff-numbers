@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-14T14:10+00:00",
-  "text": "Franz Wagner's ankle cost Orlando a quarter of their production: we had the Magic at 63% on Thursday, they are 51% against the 76ers tonight.",
-  "link": "#/news/2026-12-14-magic-76ers-without-wagner",
-  "team": "ORL"
- },
- {
-  "at": "2026-12-14T21:25+00:00",
-  "text": "Jaylen Brown is targeting Thursday against Dallas for his return, per ESPN. Without him, we give the Sixers 48% tonight in Orlando.",
-  "link": "#/news/2026-12-14-jaylen-brown-targets-thursday-return",
-  "team": "PHI"
- },
- {
   "at": "2026-12-15T00:10+00:00",
   "text": "LeBron James made his first hole-in-one. On the court, our numbers have him fourth in assists among 137 players we rank, on just 23.1% usage.",
   "link": "#/news/2026-12-15-lebron-hole-in-one-clip",
@@ -298,5 +286,17 @@
   "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. We still have him at 12.9 against Portland.",
   "link": "#/news/2026-12-17-oubre-33-against-a-12-point-projection",
   "team": "IND"
+ },
+ {
+  "at": "2026-12-17T08:45+00:00",
+  "text": "Devin Booker scored 40 in Detroit, 16.5 above our 23.5. Twelve free throws did it. Next: Milwaukee, where we have him at 27.8.",
+  "link": "#/news/2026-12-17-booker-40-pistons-projection",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-17T08:45+00:00",
+  "text": "Giannis Antetokounmpo scored 12 in Memphis against our 27.8: 11 shots, 0 of 4 at the line, but 20 rebounds. We have him at 25.0 against the Clippers on Friday.",
+  "link": "#/news/2026-12-17-giannis-12-points-grizzlies",
+  "team": "MIA"
  }
 ]
