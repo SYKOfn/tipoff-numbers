@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-15T00:10+00:00",
-  "text": "LeBron James made his first hole-in-one. On the court, our numbers have him fourth in assists among 137 players we rank, on just 23.1% usage.",
-  "link": "#/news/2026-12-15-lebron-hole-in-one-clip",
-  "team": "PHI"
- },
- {
   "at": "2026-12-15T06:10+00:00",
   "text": "Austin Reaves had 31 points and 10 assists without Luka Doncic. We had him at 25.4 and 5.0, and the Lakers at 69% to win; they won 111-103.",
   "link": "#/news/2026-12-15-reaves-31-lakers-beat-pelicans",
@@ -298,5 +292,11 @@
   "text": "Giannis Antetokounmpo scored 12 in Memphis against our 27.8: 11 shots, 0 of 4 at the line, but 20 rebounds. We have him at 25.0 against the Clippers on Friday.",
   "link": "#/news/2026-12-17-giannis-12-points-grizzlies",
   "team": "MIA"
+ },
+ {
+  "at": "2026-12-17T12:05+00:00",
+  "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. Tonight versus Portland we have him at 13.4. One hot night should not rewrite a season.",
+  "link": "#/news/2026-12-17-take-oubre-one-hot-night",
+  "team": "IND"
  }
 ]
