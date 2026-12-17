@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T07:30+00:00",
-  "text": "AJ Dybantsa played his first pro game in his birth city and the Celtics won by 31. Our model gives Washington 20% in Wednesday's rematch in Boston.",
-  "link": "#/news/2026-12-15-dybantsa-garden-homecoming",
-  "team": "WSH"
- },
- {
-  "at": "2026-12-15T07:30+00:00",
-  "text": "We had the Rockets at 54%. Mikal Bridges scored 30 against our projection of under 12, Houston hit 10 of 46 threes, and the Knicks won 113-107.",
-  "link": "#/news/2026-12-15-knicks-beat-rockets-bridges-30",
-  "team": "NY"
- },
- {
   "at": "2026-12-15T10:00+00:00",
   "text": "We had the Celtics at 65% and a five-point game. They beat the Wizards by 31, and Baylor Scheierman put up 25 and 14 against our 9.2-point projection.",
   "link": "#/news/2026-12-15-celtics-rout-wizards-scheierman-25",
@@ -298,5 +286,17 @@
   "text": "Celtics extend Brad Stevens. His 20-8 side has the league's best defence by our numbers and finishes top seed in the East 83% of the time.",
   "link": "#/news/2026-12-17-celtics-re-sign-brad-stevens",
   "team": "BOS"
+ },
+ {
+  "at": "2026-12-17T16:45+00:00",
+  "text": "Aaron Gordon heads to the Clippers, and our projection already hands rookie Keaton Wagler 23.4 minutes on Friday, up from his 20.9 average.",
+  "link": "#/news/2026-12-17-aaron-gordon-trade-clippers-wagler",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-17T16:45+00:00",
+  "text": "Jokic and Morant fined $25,000 each for Tuesday's scuffle. Both play tonight: we have Denver 63% against Atlanta and Jokic at 24.9 points.",
+  "link": "#/news/2026-12-17-jokic-morant-fined-25k",
+  "team": "DEN"
  }
 ]
