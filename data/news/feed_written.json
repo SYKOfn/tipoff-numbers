@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-14T10:00+00:00",
-  "text": "No Cunningham, no Doncic, and we still make Detroit and the Lakers 69% favourites tonight. Our take on why a missing star rarely flips a game.",
-  "link": "#/news/2026-12-14-stars-out-favourites-stay",
-  "team": "DET"
- },
- {
-  "at": "2026-12-14T14:10+00:00",
-  "text": "The 6-17 Hornets host a Raptors side on a back-to-back, and our model calls it dead level: Charlotte win 50 times in 100.",
-  "link": "#/news/2026-12-14-hornets-raptors-coin-flip",
-  "team": "CHA"
- },
- {
   "at": "2026-12-14T14:10+00:00",
   "text": "Franz Wagner's ankle cost Orlando a quarter of their production: we had the Magic at 63% on Thursday, they are 51% against the 76ers tonight.",
   "link": "#/news/2026-12-14-magic-76ers-without-wagner",
@@ -297,6 +285,18 @@
   "at": "2026-12-17T08:00+00:00",
   "text": "Pacers beat the Curry-less Warriors 129-106, as our 71% call expected. Kelly Oubre Jr. scored 33; we had him at 12.4.",
   "link": "#/news/2026-12-17-oubre-33-pacers-beat-warriors",
+  "team": "IND"
+ },
+ {
+  "at": "2026-12-17T08:15+00:00",
+  "text": "We had Detroit as 58% favourites. Devin Booker scored 40 against our 23.5 projection and the Suns won 120-108.",
+  "link": "#/news/2026-12-17-booker-40-suns-beat-pistons",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-17T08:15+00:00",
+  "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. We still have him at 12.9 against Portland.",
+  "link": "#/news/2026-12-17-oubre-33-against-a-12-point-projection",
   "team": "IND"
  }
 ]
