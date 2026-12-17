@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-13T11:55+00:00",
-  "text": "Thunder v Raptors: without Holmgren, Jalen Williams and Wallace, Oklahoma City still win 61 times in 100 in our model, by about four. Gilgeous-Alexander projects for 28.2.",
-  "link": "#/news/2026-12-13-raptors-thunder-preview",
-  "team": "OKC"
- },
- {
   "at": "2026-12-13T13:05+00:00",
   "text": "Pacers v Pistons: Detroit are 15-8 and Indiana 9-15, but with Cade Cunningham out our model has the Pacers winning 54 times in 100 at home tonight.",
   "link": "#/news/2026-12-13-pistons-pacers-preview",
@@ -298,5 +292,11 @@
   "text": "Darius Acuff Jr. stars in the NBA's new Rooks episode. On the court he is scoring 28.4 a night over his last five; we project 22.9 at OKC tonight.",
   "link": "#/news/2026-12-17-acuff-rooks-video",
   "team": "SAC"
+ },
+ {
+  "at": "2026-12-17T02:33+00:00",
+  "text": "Haliburton left the Warriors game with a sore left leg. We now project him for 14.7 points against Portland, down from his 20.9 average, with Indiana 68.4% to win.",
+  "link": "#/news/2026-12-17-haliburton-sore-left-leg",
+  "team": "IND"
  }
 ]
