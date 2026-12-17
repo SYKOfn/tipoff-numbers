@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-14T08:01+00:00",
-  "text": "Nesmith scored 32 against our 11.3-point projection, Zubac 28 against 11.7, and the Pacers beat Detroit 122-108 in a game we had at a pure 50-50.",
-  "link": "#/news/2026-12-14-nesmith-zubac-pacers-beat-pistons",
-  "team": "IND"
- },
- {
-  "at": "2026-12-14T08:01+00:00",
-  "text": "Sunday's win calls went 5 for 6. The only miss was our 76% Rockets pick, undone by the Bulls 115-107 despite Amen Thompson's 31.",
-  "link": "#/news/2026-12-14-night-five-of-six-bulls-only-miss",
-  "team": "CHI"
- },
- {
   "at": "2026-12-14T09:05+00:00",
   "text": "Aaron Nesmith scored 32 against Detroit. We had him at 11.3. For Golden State on Wednesday our model only moves him to 13.7.",
   "link": "#/news/2026-12-14-nesmith-32-against-our-11",
@@ -298,5 +286,17 @@
   "text": "Grizzlies 113, Heat 106: our 54% call landed, but Giannis scored 12 against our 27.8 projection while Adebayo hit 30 against 18.5.",
   "link": "#/news/2026-12-17-grizzlies-beat-heat-giannis-12",
   "team": "MEM"
+ },
+ {
+  "at": "2026-12-17T05:35+00:00",
+  "text": "Jakob Poeltl scored 24 against our projection of 11.4 as the Spurs beat the Raptors 106-93. We had San Antonio at 59%.",
+  "link": "#/news/2026-12-17-poeltl-24-spurs-beat-raptors",
+  "team": "TOR"
+ },
+ {
+  "at": "2026-12-17T05:35+00:00",
+  "text": "Naji Marshall scored 24 off the bench against our 8.8 as Dallas beat Brooklyn 124-118. We had the Mavericks at 66%.",
+  "link": "#/news/2026-12-17-marshall-24-mavs-beat-nets",
+  "team": "DAL"
  }
 ]
