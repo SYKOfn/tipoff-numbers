@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-13T22:40+00:00",
-  "text": "De'Aaron Fox will miss several weeks with a hamstring strain, ESPN reports. Our model still makes the Spurs 83.8% to beat the Clippers tonight; the top seed, at 52.5%, gets harder.",
-  "link": "#/news/2026-12-13-de-aaron-fox-hamstring-spurs-numbers",
-  "team": "SA"
- },
- {
-  "at": "2026-12-13T23:05+00:00",
-  "text": "Tatum scored 36 with 11 assists as the Celtics beat the Nets without Paul George. We had Boston at 70% and Tatum at 28.1 points.",
-  "link": "#/news/2026-12-14-tatum-36-celtics-beat-nets",
-  "team": "BOS"
- },
- {
   "at": "2026-12-14T05:10+00:00",
   "text": "Victor Wembanyama scored 46 against our 35.0 projection as the Spurs came back from 24 down to beat the Clippers in overtime. We had San Antonio at 83%.",
   "link": "#/news/2026-12-14-wembanyama-46-spurs-clippers",
@@ -298,5 +286,17 @@
   "text": "Spurs beat Toronto 106-93; we had them at 59%. Barnes left with a right leg injury, and we had the Raptors at 68% against Golden State with him.",
   "link": "#/news/2026-12-17-spurs-beat-raptors-barnes-leg",
   "team": "SA"
+ },
+ {
+  "at": "2026-12-17T04:55+00:00",
+  "text": "ESPN has graded the Gordon trade. On this season's numbers, Hachimura, Jones Jr. and Dunn scored 30.9 a night between them; Gordon and Nnaji 12.1.",
+  "link": "#/news/2026-12-17-gordon-trade-grades-our-numbers",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-17T04:55+00:00",
+  "text": "Duren back after 23 games: 11 points in 17 minutes against our 11.6. We have him at 19.6 minutes and 11.9 points against Cleveland on Friday.",
+  "link": "#/news/2026-12-17-duren-returns-minutes-limit",
+  "team": "DET"
  }
 ]
