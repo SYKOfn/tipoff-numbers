@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-13T13:05+00:00",
-  "text": "We called six of eight games last night. Our own chances said about 4.6. That was luck, and tonight's slate adds up to about four right in six.",
-  "link": "#/news/2026-12-13-our-take-six-of-eight",
-  "team": "OKC"
- },
- {
-  "at": "2026-12-13T22:10+00:00",
-  "text": "Franz Wagner is out 7-10 days with an ankle sprain, ESPN reports. Without him our model makes the Magic 50.7% to beat the 76ers on Monday: a coin flip.",
-  "link": "#/news/2026-12-13-franz-wagner-ankle-sprain-magic-numbers",
-  "team": "ORL"
- },
- {
   "at": "2026-12-13T22:40+00:00",
   "text": "De'Aaron Fox will miss several weeks with a hamstring strain, ESPN reports. Our model still makes the Spurs 83.8% to beat the Clippers tonight; the top seed, at 52.5%, gets harder.",
   "link": "#/news/2026-12-13-de-aaron-fox-hamstring-spurs-numbers",
@@ -298,5 +286,17 @@
   "text": "Luka Doncic scored 31 in the first quarter of his return at Minnesota; our model had projected him for 30.3 points across his whole capped night.",
   "link": "#/news/2026-12-17-doncic-31-first-quarter",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-17T04:30+00:00",
+  "text": "Nuggets send Aaron Gordon to the Clippers for Hachimura, Jones and Dunn: about 31 points a night coming back for 12 going out.",
+  "link": "#/news/2026-12-17-nuggets-gordon-clippers-trade",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-17T04:30+00:00",
+  "text": "Spurs beat Toronto 106-93; we had them at 59%. Barnes left with a right leg injury, and we had the Raptors at 68% against Golden State with him.",
+  "link": "#/news/2026-12-17-spurs-beat-raptors-barnes-leg",
+  "team": "SA"
  }
 ]
