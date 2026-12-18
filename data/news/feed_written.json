@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T10:58+00:00",
-  "text": "We projected Cedric Coward for 16.2 points against Golden State. He scored a career-high 44 as Memphis beat Curry's Warriors 135-129.",
-  "link": "#/news/2026-12-15-cedric-coward-44-points-warriors",
-  "team": "MEM"
- },
- {
-  "at": "2026-12-15T11:10+00:00",
-  "text": "Mikal Bridges scored 30 in Houston against our projection of 11.5: nine extra minutes and six threes. We have him at 13.3 in New Orleans.",
-  "link": "#/news/2026-12-15-bridges-30-against-our-11-5",
-  "team": "NY"
- },
- {
   "at": "2026-12-15T11:10+00:00",
   "text": "Stephen Curry's 40 in Memphis beat our 24.1 projection. The key was 33 minutes, six more than we expected four games after his oblique tear.",
   "link": "#/news/2026-12-15-curry-40-in-memphis-minutes",
@@ -298,5 +286,17 @@
   "text": "No Haliburton, second night of a back-to-back, and we still make the Pacers 63% to beat a Portland side missing Lillard, Holiday and Hansen.",
   "link": "#/news/2026-12-17-trail-blazers-pacers-preview",
   "team": "IND"
+ },
+ {
+  "at": "2026-12-18T15:07+00:00",
+  "text": "Cleveland are 11-16 with the 25th-ranked defence in our numbers and a 32% playoff chance. The trade talk is about fixing the right end.",
+  "link": "#/news/2026-12-18-cavs-trade-talk-our-numbers",
+  "team": "CLE"
+ },
+ {
+  "at": "2026-12-18T15:07+00:00",
+  "text": "Embiid scored 30 and says he isn't going anywhere. We project 17.8 points for him at Charlotte, and the 19-9 Sixers rank only 20th on net rating.",
+  "link": "#/news/2026-12-18-embiid-not-getting-traded",
+  "team": "PHI"
  }
 ]
