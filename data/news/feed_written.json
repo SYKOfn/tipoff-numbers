@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T11:10+00:00",
-  "text": "Stephen Curry's 40 in Memphis beat our 24.1 projection. The key was 33 minutes, six more than we expected four games after his oblique tear.",
-  "link": "#/news/2026-12-15-curry-40-in-memphis-minutes",
-  "team": "GS"
- },
- {
-  "at": "2026-12-15T12:10+00:00",
-  "text": "Trade season is open. The 76ers are 18-9 but have a losing point margin, and we give them only a 52.8% chance of a top-six finish.",
-  "link": "#/news/2026-12-15-trade-season-who-our-numbers-say-buys",
-  "team": "PHI"
- },
- {
   "at": "2026-12-15T12:10+00:00",
   "text": "Cedric Coward scored 44 against our 16.2. Our take: one brilliant night should barely move a projection, and minutes matter more than points.",
   "link": "#/news/2026-12-15-our-take-one-big-night",
@@ -298,5 +286,17 @@
   "text": "Embiid scored 30 and says he isn't going anywhere. We project 17.8 points for him at Charlotte, and the 19-9 Sixers rank only 20th on net rating.",
   "link": "#/news/2026-12-18-embiid-not-getting-traded",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-18T16:00+00:00",
+  "text": "Aaron Gordon leaves Denver averaging 10.0 points on .533 true shooting, but the Nuggets were +2.7 with him on the floor. Our model now has them at 51% to make the playoffs.",
+  "link": "#/news/2026-12-18-nuggets-gordon-trade-adelman",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-18T16:00+00:00",
+  "text": "Three second-round picks to protect a whole roster from an expansion draft: ESPN reports the NBA's proposal. Why a model built on minutes favours keeping rotations together.",
+  "link": "#/news/2026-12-18-nba-expansion-draft-protection-proposal",
+  "team": "LAC"
  }
 ]
