@@ -1,4 +1,12 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Moritz Wagner": {
+      "day": "2026-12-18",
+      "team": "BKN",
+      "returning": true,
+      "quote": "Cleared to return Friday vs Magic after missing nine games with left knee injury.",
+      "source": "https://www.rotowire.com/basketball/headlines/moritz-wagner-news-cleared-to-return-friday-544261"
+    }
+  }
 }
