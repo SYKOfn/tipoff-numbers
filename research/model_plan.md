@@ -29,6 +29,22 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
 | 2026-12-21 | Betting-method test (owner, 2026-12-03; the X tipster's method): data/props/ours_at_lines.csv saves our projection when each line snapshot is taken. Bet our side only where our chance beats the best book's no-vig price by 5+ points, at that book's price | 1 script, no agent | Pass only with 300+ bets: win rate above break-even by 2+ standard errors AND the line moved our way by Pinnacle's close more often than not. Otherwise closed. The site stays predictions-only either way |
 | 2027-01-15 | Prop-line movement (item 6) | 1 run | Needs 2 months of lines |
 
+- **Betting-method test 2026-12-21 (final; run 2026-12-18 by the scheduled task, data to 2026-12-17):** rule as
+  written 2026-12-03, same method as research/betting_method_2026-12-11.md. Priced lines (data/props/lines.csv, end
+  with the Odds API on 2026-12-11; bets 2026-12-04 to 12-12): 1,601 qualifying, 1,232 settled (956 unders, 276 overs).
+  Win rate 43.3% vs break-even 43.6% at the prices taken, SE 1.41 pts, -0.18 SE. Profit -9.5 units (-0.8% a bet) at the
+  book's price. Line moved our way by the close 16.7% (206 of 1,232); close = Pinnacle's last line before tip-off for
+  926 bets, the same book's last stored snapshot before tip-off for 306 where Pinnacle had no line on that prop.
+  **Verdict: fails, closed** (300+ bets, but no gain over break-even and the market moved against us 5 times in 6).
+  The site stays predictions-only.
+  Supplement, does NOT change the verdict (DraftKings main line via ESPN, line only, 2026-12-15 to 12-17, 18 games):
+  567 player-stat-games where our chance at DraftKings' line was 57.4%+ for one side; won 60.0% vs 52.4%, SE 2.1 pts
+  (+3.6 SE, about +82 units at an assumed -110), but 567 bets in 18 games are correlated within games, so the real SE
+  is larger and 3 days is too short to mean anything. DraftKings' line moved our way by its last snapshot 27.7%,
+  against 3.7%, unchanged 68.6%. Calibration vs DraftKings' main line (last snapshot before tip-off, 860 rows, 18 games),
+  said/happened over: <30% 26/52 (n 25), 30-40 36/35, 40-45 43/49, 45-50 47/50, 50-55 52/49, 55-60 57/54, 60-70 64/58
+  (n 57); t over games of (outcome - our chance) +0.53 (mean +1.3 pts): no sign of bias; edges past 40/60 shrink.
+
 - **Top 3 tonight (2026-12-03, shipped):** chance to lead the night, simulated from each player's negative binomial
   and p_play (pipeline/top3.py). On 23 frozen nights the leader was in the top 3: points 10 (said 9.5), rebounds 12
   (10.2), assists 10 (9.0), threes 6 (6.1): calibrated. Ranking by chance did not beat ranking by projection (9/14/9/5),
