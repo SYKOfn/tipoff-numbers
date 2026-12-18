@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-16T00:05+00:00",
-  "text": "Devin Booker now owns the Suns' all-time record for made field goals. Our model gives him a 66% chance of 20+ points against Detroit, with a 23.6-point projection.",
-  "link": "#/news/2026-12-16-booker-suns-field-goal-record",
-  "team": "PHX"
- },
- {
-  "at": "2026-12-16T09:47+00:00",
-  "text": "A court document says Damon Jones sold Ty Lue's injury information to gamblers without Lue knowing. For the 5-19 Clippers on the court, we give them 43% at Charlotte tonight.",
-  "link": "#/news/2026-12-16-damon-jones-lue-injury-info",
-  "team": "LAC"
- },
- {
   "at": "2026-12-16T09:47+00:00",
   "text": "Two games, two right calls: we had the Spurs 65% and by five, they won by four. Wembanyama scored 39 against our 34.4.",
   "link": "#/news/2026-12-16-night-spurs-nuggets-sweep",
@@ -298,5 +286,17 @@
   "text": "Our 12 favourites tonight add up to about 7.7 expected wins. That means we expect around four upsets, and we will count them in the morning.",
   "link": "#/news/2026-12-18-our-take-upsets-are-the-point",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-18T19:55+00:00",
+  "text": "Franz Wagner is out, and that turns Magic at Nets into a coin flip: we have Orlando winning 51 times in 100, total 214.",
+  "link": "#/news/2026-12-18-magic-at-nets-preview",
+  "team": "ORL"
+ },
+ {
+  "at": "2026-12-18T19:55+00:00",
+  "text": "Nickeil Alexander-Walker scored 32 in Denver against our 21.8. Against Orlando on Saturday we have him at 21.1.",
+  "link": "#/news/2026-12-18-alexander-walker-32-clip",
+  "team": "ATL"
  }
 ]
