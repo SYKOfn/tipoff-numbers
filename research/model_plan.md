@@ -180,6 +180,10 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   numbers). Minutes bias -0.33 overall (before: -0.91 on 3,786), regulars (top 9) +0.01 (target ±0.3): by rank 1-5 +0.51,
   6-9 -0.63, 10+ -1.94. Points miss 4.34 published / 4.43 model (before 4.56 / 4.56), points bias -0.10 (before -0.35).
   No regression: keep. Watch the top-5 vs 6-9 split (+0.5 / -0.6) at the 2026-12-19 re-judge.
+- Re-judge 2026-12-19 (final): 1,476 frozen player-games who played, 70 games over 11 game days 2026-12-06..12-17
+  (published numbers; bias = played - projected; 13 games tipping 12-14/12-15 had no player blend). Minutes bias -0.26
+  overall, regulars (top 9) -0.10 (target ±0.3): rank 1-5 +0.06, 6-9 -0.29, 10+ -1.04. The 12-11 split closed (new
+  games only, 931: 1-5 +0.11, 6-9 +0.15). Points miss 4.38 (before the fix 4.56), points bias +0.01. Verdict: keep.
 
 ## Prop chances at the books' lines (2026-12-05): no model fix exists; board scores what we publish
 - a4c (59k book rows, fit before 2026-11-22, test after): the published chance (consensus-blended mean) beats the model
@@ -212,6 +216,11 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   starters (switch > +0.2, n=55) minutes bias -1.29, points -0.54; rest (n=476) -0.21 and -0.13. Half-split ratio
   0.979 (fit n=20) / 0.930 (fit n=35), not stable; points miss 4.359 -> 4.354 and 4.231 -> 4.257, new starters' minutes
   miss -0.06 and +0.64. Under both bars; nothing ships. Too small to judge: re-check 2026-12-19.
+- Re-judge 2026-12-19 (final): games frozen after the fix only (2026-12-06..12-17), 1,462 player-games with 10+
+  earlier games (13 no-blend games 12-14/15 included). New starters (switch > +0.2, n=125) minutes bias -1.01, points
+  -0.55; rest (n=1,337) -0.19 and +0.06. Half-split ratio 0.938 (fit n=57) / 0.977 (fit n=68), not stable; points
+  miss for all 4.389 -> 4.394 and 4.343 -> 4.341, new starters' minutes miss +0.19 and +0.00 (worse). Under both bars
+  (0.02 points, 0.5 minutes). Verdict: stays closed, nothing ships.
 
 ## M3 alternate lines: archive started 2026-12-05 — CLOSED 2026-12-11
 - Closed by the owner 2026-12-11: the Odds API subscription that supplied alt lines was cancelled, so the archive
@@ -240,6 +249,11 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   n=26 total miss w0.0 12.73, 0.1 12.86, 0.2 12.99, 0.4 13.25, 1.0 14.08; all frozen this season n=190: 14.47 / 14.52 /
   14.58 / 14.71 / 15.21. 0.1 and 0.0 beat 0.4 by 0.03+ in 100% of day resamples (5 days only). Same direction as before
   but 26 games, not ~100, and only one direction can be tested: TOTAL_BLEND_W stays 0.4. Re-judge 2026-12-19.
+- Re-judge 2026-12-19 (final, score only; weight already settled at 0.0 on 2026-12-15): games after 12-15 = 16 games,
+  2 days (12-16, 12-17), Pinnacle 0, all DraftKings odds_last; no no-blend games. Published total = market (11.81
+  miss); blends w0.1 11.85, w0.2 11.89, w0.4 11.97, model alone 12.21. Whole post-12-05 sample: Pinnacle-only n=25
+  w0.0 12.78 vs w0.4 13.30; DraftKings-filled n=70 w0.0 12.39 vs w0.4 12.60 (w0.1 beats 0.4 by 0.03+ in 93% of day
+  resamples). Consistent with 0.0; nothing changed.
 
 ## Lineups, most-used vs most efficient (owner idea, 2026-12-06): no gain, closed
 - Table (drafts/lineups_2027.csv, tools/lineup_check.py): each team's most-used 5-man unit this season holds only 5-32% of
