@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T12:10+00:00",
-  "text": "Cedric Coward scored 44 against our 16.2. Our take: one brilliant night should barely move a projection, and minutes matter more than points.",
-  "link": "#/news/2026-12-15-our-take-one-big-night",
-  "team": "MEM"
- },
- {
-  "at": "2026-12-15T15:05+00:00",
-  "text": "Fox, Keldon Johnson and Kornet are out, but we still make the Spurs 70% to win in Cleveland tonight, with Wembanyama projected for 33 points.",
-  "link": "#/news/2026-12-15-spurs-cavaliers-preview",
-  "team": "SA"
- },
- {
   "at": "2026-12-15T15:45+00:00",
   "text": "U.S. vs. The World returns for the 2027 All-Star Game in Phoenix. Our model gives the exhibition exactly 0% weight: only games that count move our numbers.",
   "link": "#/news/2026-12-15-all-star-us-vs-world-returns",
@@ -298,5 +286,17 @@
   "text": "Three second-round picks to protect a whole roster from an expansion draft: ESPN reports the NBA's proposal. Why a model built on minutes favours keeping rotations together.",
   "link": "#/news/2026-12-18-nba-expansion-draft-protection-proposal",
   "team": "LAC"
+ },
+ {
+  "at": "2026-12-18T16:05+00:00",
+  "text": "Hawks came back from 19 down to win 122-115 in Denver. We had the Nuggets at 64%; Alexander-Walker scored 32 against our 22.1.",
+  "link": "#/news/2026-12-18-hawks-stun-nuggets",
+  "team": "ATL"
+ },
+ {
+  "at": "2026-12-18T16:05+00:00",
+  "text": "76ers 111, Mavericks 108: our 59% call held. Santi Aldama scored 23 against our projection of 7.6.",
+  "link": "#/news/2026-12-18-sixers-edge-mavericks",
+  "team": "PHI"
  }
 ]
