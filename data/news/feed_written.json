@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-16T09:47+00:00",
-  "text": "Two games, two right calls: we had the Spurs 65% and by five, they won by four. Wembanyama scored 39 against our 34.4.",
-  "link": "#/news/2026-12-16-night-spurs-nuggets-sweep",
-  "team": "SA"
- },
- {
   "at": "2026-12-16T10:15+00:00",
   "text": "Fox, Harper, Johnson, Kornet and Jackson-Davis all out, and we still have the Spurs 55% in Toronto. That is what a 33.5-point Wembanyama projection does.",
   "link": "#/news/2026-12-16-take-spurs-toronto-wembanyama",
@@ -298,5 +292,11 @@
   "text": "Nickeil Alexander-Walker scored 32 in Denver against our 21.8. Against Orlando on Saturday we have him at 21.1.",
   "link": "#/news/2026-12-18-alexander-walker-32-clip",
   "team": "ATL"
+ },
+ {
+  "at": "2026-12-18T20:15+00:00",
+  "text": "Haliburton faces an extended absence with a hamstring strain, ESPN reports. We had the Pacers 61.5% to win at the Clippers on Saturday with him on 22 minutes; expect that number to fall.",
+  "link": "#/news/2026-12-18-haliburton-hamstring-pacers-numbers",
+  "team": "IND"
  }
 ]
