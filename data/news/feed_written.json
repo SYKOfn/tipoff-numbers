@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T18:10+00:00",
-  "text": "Portland are missing Lillard, Holiday and Yang Hansen, and our model flips the game: Denver 57% to win in Portland, by about two points.",
-  "link": "#/news/2026-12-15-nuggets-blazers-preview-57",
-  "team": "DEN"
- },
- {
-  "at": "2026-12-15T20:35+00:00",
-  "text": "The trade list is out. Our odds say the West's middle is where a move matters most: Denver are 13-10 and still only 47% to make the playoffs, Golden State 49%, Dallas 55%.",
-  "link": "#/news/2026-12-15-trade-list-west-middle-our-odds",
-  "team": "DEN"
- },
- {
   "at": "2026-12-15T21:40+00:00",
   "text": "ESPN: Jokic is Denver's only untouchable before the deadline. Our model has the Nuggets 57% in Portland tonight, with Jokic projected for 24 points, 11 boards and 8 assists.",
   "link": "#/news/2026-12-15-jokic-nuggets-only-untouchable",
@@ -298,5 +286,17 @@
   "text": "One right from three: Hawks won in Denver (we had the Nuggets at 64%) and Blazers won in Indiana (63%). Santi Aldama scored 23 against our 7.6.",
   "link": "#/news/2026-12-18-night-of-upsets-hawks-blazers",
   "team": "ATL"
+ },
+ {
+  "at": "2026-12-18T16:00+00:00",
+  "text": "Santi Aldama scored 23 in Philadelphia against our 7.6, in 39 minutes against a projected 18. Our early number for Saturday against Chicago: 11.1.",
+  "link": "#/news/2026-12-18-santi-aldama-23-points-against-our-7-6",
+  "team": "DAL"
+ },
+ {
+  "at": "2026-12-18T16:00+00:00",
+  "text": "Pistons 15-11, Cavaliers 11-16, and we still have Cleveland at 51% tonight. Without Cade Cunningham, Detroit miss about 21% of their production.",
+  "link": "#/news/2026-12-18-cavaliers-at-pistons-51-49-preview",
+  "team": "CLE"
  }
 ]
