@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-15T15:45+00:00",
-  "text": "U.S. vs. The World returns for the 2027 All-Star Game in Phoenix. Our model gives the exhibition exactly 0% weight: only games that count move our numbers.",
-  "link": "#/news/2026-12-15-all-star-us-vs-world-returns",
-  "team": "PHX"
- },
- {
-  "at": "2026-12-15T18:10+00:00",
-  "text": "Jazz rookie Darryn Peterson is out 1-2 weeks with a groin strain, per ESPN. We had him at 22 minutes in Chicago; Keyonte George (20.5 pts projected) is first in line.",
-  "link": "#/news/2026-12-15-peterson-groin-jazz-numbers",
-  "team": "UTAH"
- },
- {
   "at": "2026-12-15T18:10+00:00",
   "text": "Portland are missing Lillard, Holiday and Yang Hansen, and our model flips the game: Denver 57% to win in Portland, by about two points.",
   "link": "#/news/2026-12-15-nuggets-blazers-preview-57",
@@ -298,5 +286,17 @@
   "text": "76ers 111, Mavericks 108: our 59% call held. Santi Aldama scored 23 against our projection of 7.6.",
   "link": "#/news/2026-12-18-sixers-edge-mavericks",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-18T09:00+00:00",
+  "text": "Portland beat Indiana 108-100. We had the Pacers at 63%. Aaron Nesmith scored 22 against our 13.2, the one Pacer who beat his number by a distance.",
+  "link": "#/news/2026-12-18-blazers-beat-pacers-108-100",
+  "team": "POR"
+ },
+ {
+  "at": "2026-12-18T09:00+00:00",
+  "text": "One right from three: Hawks won in Denver (we had the Nuggets at 64%) and Blazers won in Indiana (63%). Santi Aldama scored 23 against our 7.6.",
+  "link": "#/news/2026-12-18-night-of-upsets-hawks-blazers",
+  "team": "ATL"
  }
 ]
