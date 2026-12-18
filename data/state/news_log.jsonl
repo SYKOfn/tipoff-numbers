@@ -16,3 +16,4 @@
 {"day": "2026-12-14", "game": "401910107", "player": "4065648", "name": "Jayson Tatum", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
 {"day": "2026-12-14", "game": "401910107", "player": "4351852", "name": "Mitchell Robinson", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
 {"day": "2026-12-16", "game": "401910117", "player": "3078576", "name": "Derrick White", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
+{"day": "2026-12-18", "game": "401910137", "player": "3150844", "name": "Moritz Wagner", "signals": {"returning": true}, "min_news": 11.5, "min_without": 11.5}
