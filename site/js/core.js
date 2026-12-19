@@ -40,6 +40,9 @@ return `<span class="chg" title="${h(say)}"><span aria-hidden="true">${d > 0 ? "
 /* My players (design 2026-12-19): the follow list (extras.js), kept in this browser only; a star in the tables */
 const MY_K = "tipoff-follow";
 const myPlayers = () => { try { const a = JSON.parse(localStorage.getItem(MY_K) || "[]"); return Array.isArray(a) ? a.map(String) : []; } catch (e) { return []; } };
+(() => { const m = location.hash.match(/[?&]my=([\d,]+)/); if (!m) return;  // a "Copy link for another device" link: merge, then tidy the address
+  try { localStorage.setItem(MY_K, JSON.stringify([...new Set([...myPlayers(), ...m[1].split(",").filter(Boolean)])].slice(0, 60))); } catch (e) { /* storage full or blocked */ }
+  history.replaceState(null, "", location.href.replace(/[?&]my=[\d,]+/, "")); })();
 const starBtn = (id, name) => { const on = myPlayers().includes(String(id)); return `<button type="button" class="star" data-star="${h(id)}" aria-pressed="${on}" aria-label="${h(name)} in My players">${on ? "★" : "☆"}</button>`; };
 document.addEventListener("click", e => {
 const b = e.target.closest && e.target.closest("[data-star]");
@@ -177,6 +180,8 @@ get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON
 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
 };
 let liveTimer = null;
+/* our chance as 20 dots ("about 13 in 20"): counted outcomes read better than a bare percentage */
+const dots = (p, n = 20) => { const k = Math.max(0, Math.min(n, Math.round(p * n))); return `<span class="dots" role="img" aria-label="About ${k} in ${n}">${"<i class=on></i>".repeat(k)}${"<i></i>".repeat(n - k)}</span>`; };
 /* share of the game still to play, from ESPN's period and clock (overtime counts its own 5 minutes) */
 const paceLeft = lg => { if (lg.final) return 0; const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
 return lg.period <= 4 ? Math.max(0, 48 - ((lg.period - 1) * 12 + (12 - clk))) / 48 : Math.max(0, clk) / 48; };

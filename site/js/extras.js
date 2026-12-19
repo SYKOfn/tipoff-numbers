@@ -50,8 +50,10 @@ window.xFollowHome = async el => {
   el.innerHTML = `<section class="tn-sec"><h2>My players</h2><div class="xw">${rows.map(p => `<a href="#/player/${h(p.id)}"><b>${h(p.name)}</b>
 <span class="sub">${p.out ? `${h(p.status || "Out")} for the next game` : p.next_tip ? `${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)}, ${when(p.next_tip)}` : "No game scheduled"}</span>
 ${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "points"], ["reb", p.next_reb, "rebounds"], ["ast", p.next_ast, "assists"]].map(([, v, l]) => `<span><b class="num">${fx(v)}</b> ${l}</span>`).join("")}</span>` : ""}${p.fl ? `<span class="xf">${formBars(p.fl)}</span>` : ""}</a>`).join("")}</div>
-<p class="sub small">Saved in this browser only. Add players with the star on their page or in the tables.</p></section>`;
+<p class="sub small">Saved in this browser only. Add players with the star on their page or in the tables. <button type="button" class="btn2" data-mylink>Copy link for another device</button></p></section>`;
   el.hidden = false;
+  const b = el.querySelector("[data-mylink]");
+  if (b) b.onclick = async () => { const u = `${location.origin}${location.pathname}#/?my=${ids.join(",")}`; try { await navigator.clipboard.writeText(u); b.textContent = "Link copied"; } catch (e) { prompt("Open this link on your other device", u); } };
 };
 
 /* players page: who beats or misses our projection lately */

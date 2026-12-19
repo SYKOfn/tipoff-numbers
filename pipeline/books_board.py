@@ -15,7 +15,7 @@ from .oddsapi import norm_name
 from .store import PRED, read_json
 from .vsmarket import LINES
 
-NAMES = {"pinnacle": "Pinnacle", "draftkings": "DraftKings", "fanduel": "FanDuel", "betmgm": "BetMGM",
+NAMES = {"pinnacle": "Pinnacle", "draftkings": "Main US book", "fanduel": "FanDuel", "betmgm": "BetMGM",
          "williamhill_us": "Caesars", "betrivers": "BetRivers", "bovada": "Bovada", "betonlineag": "BetOnline",
          "fanatics": "Fanatics"}
 

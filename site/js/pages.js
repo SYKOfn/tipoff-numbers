@@ -78,7 +78,7 @@ const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a c
 app.innerHTML = `<div class="gp">${hero}<div class="wrap tn">${demoBanner()}
 <section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
 <button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
-<div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
+<div id="close-now"></div><div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${d1 ? h(longDay(d1)) : ""} · ${tonight.length} game${tonight.length === 1 ? "" : "s"} · ${rows.length} players projected · frozen at tip-off, scored after</p></div><div id="xfollow" hidden></div><div id="board"></div></section>
 <aside class="rail" aria-label="Props, record and storylines">${propsStrip(plist)}${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>
 ${stand}</div></div>`;
 if (window.nPaint) nPaint(app);
@@ -105,8 +105,17 @@ function paceBoard(rows, tonight) {
 BOARD_ROWS = rows;
 const ids = liveIds(tonight);
 if (!ids.length) return;
-const tick = async () => { await Promise.all(ids.map(id => liveGame(id).then(lg => { PACE[id] = lg; }).catch(() => {}))); paceFill(); };
+const tick = async () => { await Promise.all(ids.map(id => liveGame(id).then(lg => { PACE[id] = lg; }).catch(() => {}))); paceFill(); closeFill(tonight); };
 tick(); liveTimer = setInterval(tick, 60000);
+}
+/* "Closest right now" (research 2026-12-19): live games by score gap, from the same one-a-minute requests */
+function closeFill(tonight) {
+const el = document.getElementById("close-now"); if (!el) return;
+const ls = tonight.map(g => ({ g, lg: PACE[String(g.id)] })).filter(x => x.lg && x.lg.state === "in" && x.lg.home && x.lg.away)
+.sort((x, y) => Math.abs(x.lg.home.pts - x.lg.away.pts) - Math.abs(y.lg.home.pts - y.lg.away.pts));
+const t = ls.length < 2 ? "" : `<section class="cn" aria-labelledby="cnh"><h2 class="h2t" id="cnh">Closest right now</h2><div class="cn-l">${ls.slice(0, 4).map(({ g, lg }) =>
+`<a href="#/game/${h(g.id)}"><b class="num">${lg.away.pts}-${lg.home.pts}</b> ${h(T(g.away).short || g.away)} at ${h(T(g.home).short || g.home)} <span class="tsub">${lg.period > 4 ? "OT" : "Q" + lg.period} ${h(lg.dclock || "")}</span></a>`).join("")}</div></section>`;
+if (el.innerHTML !== t) el.innerHTML = t;
 }
 function board(el, rows, tonight) {
 if (!el) return;
@@ -136,7 +145,7 @@ draw();
 /* the News tab appears once the owner has approved at least one story */
 get("news.json").then(n => { if ((n.articles || []).length) document.querySelectorAll("[data-news]").forEach(e => { e.hidden = false; }); }).catch(() => {});
 
-/* Home rail: tonight's five biggest gaps between our number and the DraftKings main line (2026-12-11). Neutral. */
+/* Home rail: tonight's five biggest gaps between our number and the bookmaker main line (2026-12-11). Neutral. */
 function propsStrip(list) {
   const L = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes" }, rows = [];
   for (const p of list || []) for (const [k, b] of Object.entries(p.bl || {})) if (L[k] && b[4] != null) rows.push([p, k, b]);
@@ -144,5 +153,5 @@ function propsStrip(list) {
   if (!rows.length) return "";
   return `<section class="panel2 h-props" aria-labelledby="hph"><div class="n-sh"><h2 id="hph" class="h2t">Tonight's props</h2><a class="n-all" href="#/props">All props</a></div>
 ${rows.slice(0, 5).map(([p, k, b]) => { const g = b[4] - b[0]; return `<a class="kv" href="#/player/${h(p.id)}"><span>${h(p.name)} <span class="tsub">${L[k]} · line ${fx(b[0])}</span></span><b class="num ${g > 0 ? "up" : "dn"}">ours ${fx(b[4])}</b></a>`; }).join("")}
-<p class="tsub mt8">Our number against the DraftKings main line. Predictions, not betting advice.</p></section>`;
+<p class="tsub mt8">Our number against the bookmaker's main line. Predictions, not betting advice.</p></section>`;
 }

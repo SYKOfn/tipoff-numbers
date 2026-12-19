@@ -1,4 +1,4 @@
-/* Props screener: tonight's DraftKings main lines next to our number, our chance over the line, how often each player
+/* Props screener: tonight's bookmaker main lines next to our number, our chance over the line, how often each player
    cleared it (last 5, 10, 20, season, against tonight's opponent), how the line moved since it opened, and a matchup
    grade from what tonight's defence allows his position. Descriptive and neutral: no picks, no betting advice. */
 const PR_S = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" };
@@ -34,7 +34,7 @@ async function props() {
   const mv = r => r.open == null || r.open === r.line ? `<span class="tsub">–</span>` : `<span class="num">${r.line > r.open ? "▲" : "▼"} from ${fx(r.open)}</span>`;
   const chips = [PR_F.st !== "all" && ["st", PR_S[PR_F.st]], PR_F.game && ["game", PR_F.game], q && ["q", `“${PR_F.q.trim()}”`]].filter(Boolean);
   app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Props</h1>
-<p class="sub">Tonight's DraftKings main lines next to our number, our chance of going over, how often each player cleared the line, and how tonight's defence treats his position. Predictions, not betting advice.</p>
+<p class="sub">Tonight's bookmaker main lines next to our number, our chance of going over, how often each player cleared the line, and how tonight's defence treats his position. Predictions, not betting advice.${META.injuries_as_of ? ` Injury report checked ${new Date(META.injuries_as_of).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}.` : ""}</p>
 ${(() => {
   const tips = list.filter(p => p.next_tip && p.next_best && !/out|doubtful/i.test(p.status || "")).map(p => p.next_tip).sort();
   if (!tips.length) return "";

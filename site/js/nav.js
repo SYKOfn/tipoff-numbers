@@ -34,18 +34,29 @@ const w = fold(m[1]).trim(), tok = w.split(/\s+/);
 const p = ps.filter(x => { const parts = fold(x.name).split(/[\s.'-]+/).filter(Boolean); return tok.every(t => parts.some(y => y.startsWith(t))) || (tok.length === 1 && w.length > 1 && parts.map(y => y[0]).join("") === w); })
 .sort((a, b) => (!!b.next_game - !!a.next_game) || (b.ppg || 0) - (a.ppg || 0))[0];
 if (!p) return null;
-let k = Math.ceil(parseFloat(m[2])), n = null;
-try { n = (await get(`player/${p.id}.json`)).next; } catch (e) { n = null; }
-const A = (v, sub) => ({ href: `#/player/${p.id}`, kind: "Answer", html: `${disc(p.team, "xs")}<span class="ans-t"><b>${h(p.name)} ${k}+ ${ASK_NM[st]}</b><span class="sub">${sub}</span></span>${v ? `<b class="num ans-v">${v}</b>` : ""}` });
+let k = Math.ceil(parseFloat(m[2])), n = null, lg = [];
+try { const pj = await get(`player/${p.id}.json`); n = pj.next; lg = (pj.log || []).filter(g => g.min).slice(0, 20); } catch (e) { n = null; }
+const val = g => st === "pra" ? (g.pts || 0) + (g.reb || 0) + (g.ast || 0) : g[st], l20 = () => lg.length >= 5 ? ` · reached in ${lg.filter(g => (val(g) ?? -1) >= k).length} of his last ${lg.length}` : "";
+const A = (v, sub, pr) => ({ href: `#/player/${p.id}`, kind: "Answer", html: `${disc(p.team, "xs")}<span class="ans-t"><b>${h(p.name)} ${k}+ ${ASK_NM[st]}</b><span class="sub">${sub}</span>${pr != null ? dots(pr) : ""}</span>${v ? `<b class="num ans-v">${v}</b>` : ""}` });
 if (!n || !n.game) return A("", "No game in the next few days");
 if (n.out) return A("", `Out for the next game${n.status ? ` (${h(n.status)})` : ""}`);
 const when = `${tip(n.tip)} vs ${h(T(n.opp).short || n.opp)}`, ge = n.ge && n.ge[st];
-if (ge) { const i = k - ge[0]; return A(i < 0 ? "over 99%" : i >= ge[1].length ? "under 1%" : pct(ge[1][i]), `${when} · our chance`); }
+if (ge) { const i = k - ge[0], pr = i < 0 ? .995 : i >= ge[1].length ? .005 : ge[1][i]; return A(i < 0 ? "over 99%" : i >= ge[1].length ? "under 1%" : pct(pr), `${when} · our chance${l20()}`, pr); }
 const ls = (n.lines || {})[st] || [];
 if (!ls.length) return A("", "No projection for this number");
 const near = ls.reduce((a, b) => Math.abs(Math.ceil(b.line) - k) < Math.abs(Math.ceil(a.line) - k) ? b : a), exact = Math.ceil(near.line) === k;
 k = Math.ceil(near.line);
-return A(pct(near.over), `${when} · our chance${exact ? "" : " (the nearest number we publish)"}`);
+return A(pct(near.over), `${when} · our chance${exact ? "" : " (the nearest number we publish)"}${l20()}`, near.over);
+}
+/* a shareable answer page (research 2026-12-19): #/ask/luka%2030. Not indexed (hash address); the player page stays the canonical one */
+async function askPage(q) {
+setTitle(q ? `${q}: our chance` : "Ask");
+const a = q ? await askAnswer(q.toLowerCase(), await get("players.json")) : null;
+app.innerHTML = `<div class="wrap tm-page"><h1>${h(q || "Ask")}</h1>${a ? `<p class="drop ask-c"><a class="ans" href="${a.href}">${a.html}</a></p>
+<p class="tsub mt8"><button type="button" class="btn2" data-askcopy>Copy link</button> <a href="${a.href}">Full player page</a></p>`
+: `<p class="sub">No answer for “${h(q)}”. Type a player and a number in the search box, like “luka 30” or “jokic 12 reb”.</p>`}<p class="tsub">Predictions, not betting advice.</p></div>`;
+const b = app.querySelector("[data-askcopy]");
+if (b) b.onclick = async () => { try { await navigator.clipboard.writeText(location.href); b.textContent = "Link copied"; } catch (e) { prompt("Copy this link", location.href); } };
 }
 function setupSearch() {
 const f = document.querySelector("[data-search]");
@@ -65,7 +76,7 @@ if (input.value.trim().toLowerCase() !== q) return;
 hits = searchHits(q, ps, games);
 const ans = await askAnswer(q, ps);
 if (input.value.trim().toLowerCase() !== q) return;
-if (ans) hits.unshift(ans);
+if (ans) hits.unshift(ans, { href: `#/ask/${encodeURIComponent(q)}`, kind: "Answer", html: `<span class="sub">Open this answer as a page to share it</span>` });
 act = hits.length ? 0 : -1;
 let last = "";
 drop.innerHTML = hits.length ? hits.map((x, i) => `${x.kind !== last ? (last = x.kind, `<p class="drop-h" role="presentation">${x.kind}s</p>`) : ""}<a id="hq-o${i}" role="option"${x.kind === "Answer" ? ' class="ans"' : ""} aria-selected="false" href="${x.href}" tabindex="-1">${x.html}</a>`).join("")
@@ -141,6 +152,7 @@ else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash 
 else if (page === "news") { await need("js/feed.js"); await need("js/news.js"); await news(arg); }
 else if (page === "feed") { await need("js/feed.js"); await feedPage(); }
 else if (page === "props") { await need("js/props.js"); await props(); }
+else if (page === "ask") await askPage(decodeURIComponent(arg || ""));
 else if (page === "accuracy") await accuracy();
 else if (page === "misses") { await need("js/fan.js"); await missesPage(); }
 else if (page === "about") await about();
@@ -272,6 +284,7 @@ const hm = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", m
 const ageMin = (Date.now() - new Date(META.updated)) / 60000;
 const parts = [];
 parts.push(`<span class="${ageMin > 200 ? "down" : "up"}">●</span> Last update ${hm(META.updated)}${ageMin > 200 ? " (late)" : ""}`);
+if (META.injuries_as_of) parts.push(`Injury report checked ${hm(META.injuries_as_of)}`);
 parts.push(blocked ? `<span class="down">Safety checks blocked the last run: showing the previous good version</span>`
 : chk ? (chk.ok ? `Safety checks passed (${chk.games_checked} games)` : `<span class="down">Safety checks failed</span>`) : "Safety checks: not run yet");
 if (st.next_refresh) parts.push(`Next refresh about ${hm(st.next_refresh)} (your local time)`);

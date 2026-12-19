@@ -102,7 +102,7 @@ ${respRow("On a back-to-back", m.b2b, "second night")}${respRow("Revenge games",
 <div class="form">${form}</div>
 <ul class="mt12 spots">${t.form.slice(-5).reverse().map(r => `<li><div class="sh"><span>${r.home ? "vs" : "at"} ${h(T(r.opp).short)} · ${day(r.day)}</span><span class="eff ${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${sgn(r.margin, 0)}</span></div>${r.vs_exp != null ? `<p>${sgn(r.vs_exp)} versus expected margin</p>` : ""}</li>`).join("")}</ul></div>
 </section>
-${t.upcoming.length ? `<section class="section"><h2>Next games</h2><div class="cards">${t.upcoming.map(fcard).join("")}</div></section>` : ""}
+${t.upcoming.length ? `<section class="section"><h2>Next games</h2><div class="cards">${t.upcoming.map(fcard).join("")}</div><p class="tsub mt8"><a href="${"webcal://" + location.host + location.pathname.replace(/[^/]*$/, "")}cal/${h(ab)}.ics">Add all ${h(t.short || ab)} games to your calendar</a> (with our win chance, updated daily) · <a href="feeds/${h(ab)}.xml">${h(t.short || ab)} news feed</a></p></section>` : ""}
 ${t.results.length ? `<section class="section"><h2>Recent results</h2><div class="cards">${t.results.map(fcard).join("")}</div></section>` : ""}
 ${teamExtras(t)}
 ${rotChart(t)}
@@ -232,8 +232,8 @@ const a = LIVEWP[g.id] || []; if (!a.length) return "";
 const W = 520, H = 120, mx = Math.max(2880, a[a.length - 1][0]), X = t => 8 + t / mx * (W - 16), Y = p => 8 + (1 - p) * (H - 16), last = a[a.length - 1][1];
 const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5;
 const pts = a.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
-return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span></div>
-<svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg><p class="sub small">Score, time left and our pre-game margin. Checked on every 2025-26 game: each 10-point band of this chance came true within 3 points.</p></div>`;
+return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span>${(g.est || {}).win_home != null ? ` <span class="tsub">before tip-off ${pct(lead ? g.est.win_home : 1 - g.est.win_home)}</span>` : ""}</div>
+<svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/>${(g.est || {}).win_home != null ? `<line x1="8" x2="${W - 8}" y1="${Y(g.est.win_home).toFixed(1)}" y2="${Y(g.est.win_home).toFixed(1)}" stroke="currentColor" opacity=".55" stroke-dasharray="1 3"><title>Before tip-off</title></line>` : ""}<polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg><p class="sub small">Score, time left and our pre-game margin. Checked on every 2025-26 game: each 10-point band of this chance came true within 3 points.</p></div>`;
 }
 function livePanel(g, lg) {
 wpRecord(g, lg);
@@ -566,7 +566,7 @@ let wk7 = "";
 const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length, miss = w.reduce((s_, r) => s_ + Math.abs(r.margin - (r.home_pts - r.away_pts)), 0) / w.length;
 wk7 = `<section class="mt12 rec-tiles"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
-app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))}</p>${healthLine}
+app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))} · <a href="data/record.csv" download>Download every game prediction (CSV)</a></p>${healthLine}
 <p class="sublede">Every estimate is locked at tip-off and scored after the game. Nothing is changed afterwards.</p></div></section>
 <div id="fanrec"></div><p class="fn-lk"><a href="#/misses">Our biggest misses, and why</a></p>
 <section class="rec-tiles">
@@ -674,7 +674,7 @@ ${card("body", "#FF8A7A", "Rest and travel", "Back-to-backs, time zones, distanc
 ${card("mind", "#B79CFF", "The mind", "Momentum, letdowns, revenge and stakes, sized by what actually happened.",
 `<p>Every story basketball people tell becomes a precise condition, and its size comes from what happened in thousands of past games. A story the data doesn't support ends up worth almost nothing. See the spots below.</p>`)}
 ${card("market", "#5AA9FF", "The market", "The betting market's line, blended in.",
-`<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from DraftKings via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p>`)}
+`<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from a major US bookmaker via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p>`)}
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>The mental game</h2><p class="sub2">The psychological spots the model checks before every game. Each one's size is measured, not assumed.</p></div></div>
 <div class="hw-spots">
@@ -709,6 +709,8 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 <li>${ic("clock", 18)}<span>About 3 in 10 games go against even the best estimate. That is basketball.</span></li>
 <li>${ic("clock", 18)}<span>Statistical estimates, not advice. 18+. ${HELP}</span></li></ul></div>
 </section>
+<section class="tn-sec" id="data"><div class="hd"><div><h2>Open data</h2><p class="sub2">Everything on the site is plain files you can read or reuse. Updated every 15 minutes.</p></div></div>
+<ul class="od"><li><a href="data/record.csv">record.csv</a>: every game prediction frozen at tip-off, with the result</li><li><a href="data/players.json">players.json</a>: every player's next-game projection and chances</li><li><a href="data/schedule.json">schedule.json</a>: upcoming games with our win chance, and recent results</li><li><code>data/player/ID.json</code>, <code>data/game/ID.json</code>, <code>data/team/ABBR.json</code>: one file per player, game and team</li><li><code>cal/ABBR.ics</code> and <code>feeds/ABBR.xml</code>: a calendar and a news feed per team</li></ul><p class="tsub">Predictions, not betting advice. Please link back to Tip-Off Numbers if you use them.</p></section>
 <section class="tn-sec" id="privacy"><div class="hd"><div><h2>Privacy</h2><p class="sub2">No account, no cookies, no tracking, no ads. Your theme and saved players stay in this browser only.</p></div></div>
 <ul class="hw-checks"><li>${ic("check", 18)}<span>To show photos, logos and live scores, your browser loads them directly from ESPN (espncdn.com, espn.com), the NBA (cdn.nba.com) and, for credited photos, Wikimedia. Videos play from YouTube's no-cookie player only when you press play. Those sites see your IP address, as with any image on the web.</span></li>
 <li>${ic("check", 18)}<span>The site is hosted on GitHub Pages, which keeps standard server logs. We keep no visitor data.</span></li></ul></section>

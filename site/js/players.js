@@ -150,6 +150,8 @@ const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p);
 if (px && window.pxHtml) go();
 need("js/extras.js").then(() => { const x = document.getElementById("xact"); if (x && window.xActions) xActions(x, p); });
 const ptl = app.querySelector(".ptiles");
+if (ptl && np && n.why) ptl.addEventListener("input", e => { const r = e.target.closest("[data-wym]"); if (!r) return; const [r0, m0, t0] = r.dataset.wym.split("|").map(Number), m = +r.value;
+  r.parentNode.querySelector("output").textContent = `${m} min: ${fx(Math.max(0, t0 + r0 * (m / m0 - 1)))}`; });  // what-if: his rate x the new minutes, every other step unchanged
 if (ptl && np && n.why) ptl.addEventListener("click", e => { const b = e.target.closest("[data-why]"), bk = e.target.closest("[data-why-back]");
 if (b) flipCard(ptl, () => { ptl.dataset.front = ptl.innerHTML; ptl.innerHTML = whyHtml(b.dataset.why, n, p); ptl.querySelector("[data-why-back]").focus(); });
 else if (bk) { const st = bk.dataset.whyBack; flipCard(ptl, () => { ptl.innerHTML = ptl.dataset.front; delete ptl.dataset.front; const t = ptl.querySelector(`[data-why="${st}"]`); if (t) t.focus(); }); } });
@@ -221,7 +223,7 @@ function hrPanel(p) {
     el.innerHTML = `<h2 class="h2t" id="phrh">Hit rate against a line</h2>
 <div class="seg" role="group" aria-label="Stat">${HR_S.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === st}">${l}</button>`).join("")}</div>
 <div class="hr-line"><button type="button" data-d="-1" aria-label="Lower the line by one">−</button><label>Over <input id="hrl" type="number" inputmode="decimal" step="0.5" min="0" value="${line}"></label><button type="button" data-d="1" aria-label="Raise the line by one">+</button>
-${b ? `<span class="tsub">DraftKings main line tonight: ${fx(b[0])}${b[2] != null && b[2] !== b[0] ? ` (opened ${fx(b[2])})` : ""}${line === b[0] ? ` · our chance over it <b>${pct(b[1])}</b>` : ""}</span>` : `<span class="tsub">No books' line yet for tonight</span>`}</div>
+${b ? `<span class="tsub">Bookmaker's main line tonight: ${fx(b[0])}${b[2] != null && b[2] !== b[0] ? ` (opened ${fx(b[2])})` : ""}${line === b[0] ? ` · our chance over it <b>${pct(b[1])}</b>` : ""}</span>` : `<span class="tsub">No books' line yet for tonight</span>`}</div>
 ${mates.length ? `<label class="hr-m">Games <select id="hrm"><option value="all">All games</option>${mates.map(([nm, ms], i) => `<option value="w-${i}"${mate === `w-${i}` ? " selected" : ""}>Without ${h(nm)} (${season.filter(g => ms.has(String(g.id))).length})</option><option value="a-${i}"${mate === `a-${i}` ? " selected" : ""}>With ${h(nm)}</option>`).join("")}</select></label>` : ""}
 ${ps.length ? bars() : `<p class="empty">No games he played in this group.</p>`}<div class="hr-grid" aria-live="polite">${chip("Last 5", ps.slice(0, 5))}${chip("Last 10", ps.slice(0, 10))}${chip("Last 20", ps.slice(0, 20))}${chip("This season", ps)}${n.opp ? chip(`Against ${T(n.opp).short || n.opp}`, vs) : ""}</div>
 <p class="tsub mt8">Games he played, newest first. Past results, not a prediction; our projection already uses them.</p>`;
@@ -255,5 +257,6 @@ const steps = v.map((x, i) => { const a = run; run += x; return [i, x, a, run]; 
 const mx = Math.max(tot, ...steps.map(s => Math.max(s[2], s[3]))) || 1, c = x => (Math.max(0, x) / mx * 100).toFixed(1);
 const rows = steps.map(([i, x, a, b], j) => `<div class="wy-r"><span>${h(L[i])}</span><span class="wy-b" aria-hidden="true"><i class="${i && x < 0 ? "neg" : ""}" data-s="left:${c(Math.min(a, b))}%;width:${(c(Math.max(a, b)) - c(Math.min(a, b))).toFixed(1)}%;animation-delay:${j * 45}ms"></i></span><b class="num">${i ? (x > 0 ? "+" : "−") + fx(Math.abs(x)) : fx(x)}</b></div>`).join("");
 return `<div class="wy" role="group" aria-labelledby="wyh"><h3 id="wyh">Why ${fx(tot)} ${WHY_N[st]}</h3>${rows}<div class="wy-r wy-tot"><span>Our projection</span><span></span><b class="num">${fx(tot)}</b></div>
+${v[0] > 0 && n.proj.min > 0 ? `<label class="wy-m">What if he plays <input type="range" min="0" max="48" step="1" value="${Math.round(n.proj.min)}" data-wym="${v[0]}|${n.proj.min}|${tot}"> <output class="num">${Math.round(n.proj.min)} min: ${fx(tot)}</output><small class="tsub">What-if only, not our published number.</small></label>` : ""}
 <p class="tsub">Each step starts where the last one ended. Predictions, not advice.</p><button type="button" class="btn2" data-why-back="${st}">Back to the numbers</button></div>`;
 }

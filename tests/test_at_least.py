@@ -33,3 +33,16 @@ def test_steady_rule():
     ge["pts"][1][19] = 0.80                                                   # ours more than 5 points below: dropped
     assert steady({"ge": ge}, glog) == {}
     assert steady({"ge": ge}, glog[:19]) == {} and steady({"ge": ge, "out": True}, glog) == {}
+
+
+def test_no_bookmaker_names_in_stories():
+    from pipeline.newsroom import nobook
+    assert nobook("Denver is favoured: DraftKings has the Nuggets by 5.5.") == "Denver is favoured: the bookmaker has the Nuggets by 5.5."
+    assert nobook(["The DraftKings prices moved.", {"b": "FanDuel and Pinnacle agree."}]) == ["The bookmaker prices moved.", {"b": "The bookmakers agree."}]
+
+
+def test_team_calendar():
+    from pipeline.seo import team_ics
+    s = team_ics("DEN", {"upcoming": [{"id": "1", "tip": "2026-12-20T02:00Z", "home": "DEN", "away": "LAL", "win_home": 0.6}]},
+                 {"DEN": {"short": "Nuggets"}, "LAL": {"short": "Lakers"}})
+    assert "DTSTART:20261220T020000Z" in s and "SUMMARY:Lakers at Nuggets" in s and "Nuggets 60%\\, Lakers 40%" in s

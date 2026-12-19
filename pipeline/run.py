@@ -187,6 +187,28 @@ def _why(pl):
     return out
 
 
+RECORD_COLS = ["game_id", "tip", "made_at", "away", "home", "our_home_win", "market_home_win", "our_away_pts", "our_home_pts",
+               "our_total", "market_total", "away_pts", "home_pts", "winner_called"]
+
+
+def _record_csv(scored):
+    """Every frozen game prediction with its result, as a download (research 2026-12-19: a record anyone can check).
+    The market columns are the bookmakers' numbers we blended or compared against, unnamed (owner, 2026-12-19)."""
+    import csv
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(RECORD_COLS)
+    for pj in sorted(scored, key=lambda p: (p.get("tip") or "", p["game_id"])):
+        e, r = pj["payload"].get("est") or {}, pj["result"]
+        wh = e.get("win_home")
+        w.writerow([pj["game_id"], pj.get("tip"), pj["payload"].get("made_at") or pj.get("made_at"), pj.get("away"), pj.get("home"),
+                    wh, e.get("win_home_market"), e.get("away_pts"), e.get("home_pts"), e.get("total"), e.get("total_market"),
+                    r["away_pts"], r["home_pts"], "" if wh is None or wh == 0.5 else int((wh > 0.5) == (r["home_pts"] > r["away_pts"]))])
+    SITE.mkdir(parents=True, exist_ok=True)
+    (SITE / "record.csv").write_text(buf.getvalue())
+
+
 def main(demo=False, now=None, collect_data=True):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(espn.ET).date()
@@ -638,6 +660,7 @@ def main(demo=False, now=None, collect_data=True):
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "game").mkdir(parents=True, exist_ok=True)
+    _record_csv(live_scored)  # after the reset above, or it is deleted
     (SITE / "team").mkdir(parents=True, exist_ok=True)
     (SITE / "player").mkdir(parents=True, exist_ok=True)
     if (STATE / "photos.json").exists():  # NBA.com cutout ids (pipeline.photos)

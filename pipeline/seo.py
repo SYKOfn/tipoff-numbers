@@ -4,7 +4,7 @@ real title, description and preview tags. They carry the numbers as plain HTML a
 Files are only rewritten when their text changes, so the 15-minute data commits stay small."""
 import html
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from .store import ROOT, SITE
 
@@ -140,6 +140,10 @@ def write(now=None):
     arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
     _write(WEB / "news-sitemap.xml", news_sitemap(arts, now), set())
     _write(WEB / "feed.xml", rss(arts), set())
+    for ab, tm in teams.items():  # per-team news feeds and calendars (research 2026-12-19: channels that hold no reader data)
+        nm = (tm or {}).get("short") or ab
+        _write(WEB / "feeds" / f"{ab}.xml", rss([a for a in arts if ab in (a.get("teams") or [a.get("team")])], f"Tip-Off Numbers: {nm}"), set())
+        _write(WEB / "cal" / f"{ab}.ics", team_ics(ab, sched, teams), set())
     if fresh:
         indexnow(fresh + [BASE + "news-sitemap.xml"])
     for sub in ("g", "p", "n", "t", "r"):  # games played, players who left the list, stories no longer listed
@@ -280,7 +284,27 @@ def news_sitemap(arts, now):
             'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n' + items + "</urlset>\n")
 
 
-def rss(arts):
+def team_ics(ab, sched, teams):
+    """A calendar to subscribe to (webcal): the team's games in the next two weeks with our win chance, rebuilt every run."""
+    def esc(s):
+        return str(s).replace("\\", "\\\\").replace(",", "\\,").replace(";", "\\;")
+    short = lambda a: (teams.get(a) or {}).get("short", a)
+    stamp, ev = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), []
+    for g in (sched or {}).get("upcoming") or []:
+        if ab not in (g.get("home"), g.get("away")) or not g.get("tip"):
+            continue
+        t0 = datetime.fromisoformat(g["tip"].replace("Z", "+00:00"))
+        wh = g.get("win_home")
+        d = (f"Our chance: {short(g['home'])} {round(wh * 100)}%, {short(g['away'])} {round((1 - wh) * 100)}%. "
+             if wh is not None else "") + "Predictions, not betting advice."
+        ev.append(f"BEGIN:VEVENT\r\nUID:game-{g['id']}@tipoff-numbers\r\nDTSTAMP:{stamp}\r\nDTSTART:{t0.strftime('%Y%m%dT%H%M%SZ')}\r\n"
+                  f"DTEND:{(t0 + timedelta(minutes=150)).strftime('%Y%m%dT%H%M%SZ')}\r\nSUMMARY:{esc(short(g['away']) + ' at ' + short(g['home']))}\r\n"
+                  f"DESCRIPTION:{esc(d)}\r\nURL:{BASE}#/game/{g['id']}\r\nEND:VEVENT\r\n")
+    return (f"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Tip-Off Numbers//EN\r\nX-WR-CALNAME:{esc(short(ab))} games (Tip-Off Numbers)\r\n"
+            "REFRESH-INTERVAL;VALUE=DURATION:PT12H\r\nX-PUBLISHED-TTL:PT12H\r\n" + "".join(ev) + "END:VCALENDAR\r\n")
+
+
+def rss(arts, title="Tip-Off Numbers news"):
     """RSS 2.0 feed of the latest 30 stories for news readers and aggregators."""
     from email.utils import format_datetime
     e = html.escape
@@ -293,7 +317,7 @@ def rss(arts):
     items = "".join(f"<item><title>{e(a['title'])}</title><link>{BASE}s/n/{e(a['id'])}.html</link>"
                     f"<guid isPermaLink=\"true\">{BASE}s/n/{e(a['id'])}.html</guid><pubDate>{when(a)}</pubDate>"
                     f"<description>{e(a.get('dek') or '')}</description></item>\n" for a in arts[:30])
-    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Tip-Off Numbers news</title>'
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>' + e(title) + '</title>'
             f"<link>{BASE}#/news</link><description>NBA stories built on our published numbers. AI-assisted. "
             "Predictions, not betting advice.</description><language>en</language>\n" + items + "</channel></rss>\n")
 
@@ -340,7 +364,7 @@ def player_qa(p, page, name, gday):
         a += f", with a likely range of {rng[0]} to {rng[1]}." if rng else "."
         b = (p.get("bl") or {}).get("pts")
         if b:
-            a += (f" DraftKings' main line is {b[0]:g}; our chance of him going over it is {round(b[1] * 100)}%."
+            a += (f" The bookmaker's main line is {b[0]:g}; our chance of him going over it is {round(b[1] * 100)}%."
                   f" He scored more than {b[0]:g} in {b[2]} of his last {b[3]} games.")
         out.append((f"How many points will {p['name']} score against the {opp}?", a))
         st, pp = nx.get("status"), nx.get("p_play")
@@ -452,8 +476,14 @@ def report_pages(keep):
                      f" Pinnacle's spread by {g['miss_pin']:.2f}"
                      + (f"; our total missed by {t_['miss']:.2f}, Pinnacle's by {t_['miss_pin']:.2f}" if t_.get("n") else "")
                      + f". {verdict}</p>")
-        _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body, data={
+        body += '<p><a href="../../data/record.csv">Download every game prediction (CSV)</a></p>'
+        _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body, data={"@graph": [{
             "@type": "Article", "headline": title[:110], "description": desc, "image": [IMG], "url": f"{BASE}s/r/{mo}.html",
-            "datePublished": f"{mo}-01", "dateModified": datetime.now(timezone.utc).isoformat(timespec="seconds"), "author": ORG, "publisher": ORG}), keep)
+            "datePublished": f"{mo}-01", "dateModified": datetime.now(timezone.utc).isoformat(timespec="seconds"), "author": ORG, "publisher": ORG},
+            {"@type": "Dataset", "name": "Tip-Off Numbers NBA prediction record",
+             "description": "Every NBA game prediction Tip-Off Numbers froze at tip-off, with the time it was made, our win chance and "
+                            "score, the bookmakers' numbers and the final result.",
+             "url": f"{BASE}#/accuracy", "creator": ORG, "isAccessibleForFree": True,
+             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{BASE}data/record.csv"}]}]}), keep)
         urls.append(f"{BASE}s/r/{mo}.html")
     return urls

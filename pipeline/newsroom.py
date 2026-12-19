@@ -154,9 +154,27 @@ def release(site=SITE):
     return done, bad
 
 
+BOOK_NAMES = re.compile(r"\b(DraftKings|FanDuel|BetMGM|Caesars Sportsbook|ESPN BET|Pinnacle|Winamax)\b")
+
+
+def nobook(o):
+    """Owner, 2026-12-19: the site uses the books' lines but never names a bookmaker. Rewords stories at publish
+    time, keeping the sentence grammatical ("DraftKings has" -> "the bookmaker has")."""
+    if isinstance(o, list):
+        return [nobook(x) for x in o]
+    if isinstance(o, dict):
+        return {k: nobook(v) for k, v in o.items()}
+    if not isinstance(o, str) or not BOOK_NAMES.search(o):
+        return o
+    o = re.sub(r"\b[Tt]he (?=(?:DraftKings|FanDuel|BetMGM|Caesars Sportsbook|ESPN BET|Pinnacle|Winamax)\b)", "", o)
+    o = BOOK_NAMES.sub(lambda m: "the bookmaker", o)
+    o = re.sub(r"the bookmaker(?:(?:,| and| or) the bookmaker)+", "the bookmakers", o)
+    return re.sub(r"(^|[.!?]\s+|\n)the bookmaker", lambda m: m.group(1) + "The bookmaker", o)
+
+
 def publish(site=SITE):
     """Copy the approved articles to the site. Drafts never reach site/."""
-    arts = read_json(APPROVED, []) or []
+    arts = nobook(read_json(APPROVED, []) or [])
     order = sorted(range(len(arts)), key=lambda i: (arts[i]["date"], i), reverse=True)  # newest day, latest released first
     write_json(Path(site) / "news.json", {"articles": [arts[i] for i in order][:40]})
     return len(arts)
