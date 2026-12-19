@@ -22,3 +22,14 @@ def test_why_adds_up_to_published():
         assert len(v) == 7 and abs(sum(v) - pl[st]) < 1e-9
     assert w["pts"][6] == 0.6 and w["reb"][6] == 0.0
     assert _why({"out": True, "why": pl["why"]}) is None
+
+
+def test_steady_rule():
+    from pipeline.player_pages import steady
+    glog = [{"min": 30, "pts": 22, "reb": 3, "ast": 1}] * 18 + [{"min": 30, "pts": 12, "reb": 3, "ast": 1}] * 2
+    ge = {"pts": [1, [1.0] * 9 + [0.97] * 5 + [0.95] * 6 + [0.88] * 5], "reb": [1, [0.2]], "ast": [1, [0.3]]}
+    out = steady({"ge": ge}, glog)["next_steady"]
+    assert out == [{"stat": "pts", "k": 20, "over": 0.95, "hits": 18}]      # 20+ cleared 18 of 20, ours 95% vs 90%
+    ge["pts"][1][19] = 0.80                                                   # ours more than 5 points below: dropped
+    assert steady({"ge": ge}, glog) == {}
+    assert steady({"ge": ge}, glog[:19]) == {} and steady({"ge": ge, "out": True}, glog) == {}

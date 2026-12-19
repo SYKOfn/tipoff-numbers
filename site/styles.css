@@ -1501,3 +1501,4 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 }
 @media (prefers-reduced-motion:no-preference){form.cmd{animation:cmd-in .18s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes cmd-in{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.98)}}
+.pr-ts{margin:6px 0 2px}.pr-l20{white-space:nowrap}

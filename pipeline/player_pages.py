@@ -108,6 +108,37 @@ def next_summary(nxt):
             "next_spots": [x.get("label") for x in (nxt.get("spots") or []) if x.get("label")][:2]}
 
 
+STEADY_LAD = {"pts": (10, 15, 20, 25, 30, 35), "reb": (4, 6, 8, 10, 12, 14), "ast": (2, 4, 6, 8, 10, 12)}
+
+
+def steady(nxt, glog):
+    """The Steady tab (owner, 2026-12-19): for points, rebounds and assists, the highest X+ ladder line a player
+    cleared in at least 18 of his last 20 played games, kept only when our chance there is within 5 points of that
+    rate. Rule fixed before the check: on X+ lines since 4 Dec, 285 such lines came true 94.0% of the time (ours said
+    92.3%); last-20 alone runs about 5 points high, and on the books' main lines it is a trap (41% over 4 seasons).
+    -> {"next_steady": [{stat, k, over, hits}]}."""
+    ge = (nxt or {}).get("ge")
+    if not ge or nxt.get("out"):
+        return {}
+    played = [g for g in glog if g.get("min")][:20]
+    if len(played) < 20:
+        return {}
+    out = []
+    for st, lad in STEADY_LAD.items():
+        v = [g.get(st) for g in played]
+        if st not in ge or any(x is None for x in v):
+            continue
+        k = next((k for k in reversed(lad) if sum(x >= k for x in v) >= 18), None)
+        if k is None:
+            continue
+        k0, arr = ge[st]
+        p = 0.995 if k < k0 else (arr[k - k0] if k - k0 < len(arr) else 0.0)
+        hits = sum(x >= k for x in v)
+        if abs(p - hits / 20) <= 0.05:
+            out.append({"stat": st, "k": k, "over": round(p, 3), "hits": hits})
+    return {"next_steady": out} if out else {}
+
+
 def form10(glog):
     """Last 10 games with a projection (most recent first in glog): [games, points above our projection a game,
     PRA above a game, games over our points]. Form, not a prediction: shown as hot/cold on the players page."""
@@ -284,7 +315,7 @@ def build(players, games, cur, logs, next_proj, pt, notes, ctxs):
                       "next_pts": nxt["proj"]["pts"] if nxt and not nxt.get("out") else None,
                       "next_game": nxt["game"] if nxt else None, "status": nxt.get("status") if nxt else None, "news": nxt.get("news") if nxt else None,
                       "out": bool(nxt and nxt.get("out")), "former": bool(former), "contract_year": page["contract_year"],
-                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog, cl.get("gp") or 0)})
+                      "f10": form10(glog), "fl": formlist(glog), **next_summary(nxt), **book_view(nxt, glog, cl.get("gp") or 0), **steady(nxt, glog)})
     board_extra(index, pages)
     index.sort(key=lambda x: -(x["ppg"] or 0))
     return index, pages

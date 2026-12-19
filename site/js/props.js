@@ -2,7 +2,7 @@
    cleared it (last 5, 10, 20, season, against tonight's opponent), how the line moved since it opened, and a matchup
    grade from what tonight's defence allows his position. Descriptive and neutral: no picks, no betting advice. */
 const PR_S = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" };
-const PR_F = { st: "all", sort: "gap", game: "", q: "", mo: "" };
+const PR_F = { st: "all", sort: "gap", game: "", q: "", mo: "", top: "" };
 const PR_G = r => r == null ? "" : r <= 6 ? "A" : r <= 12 ? "B" : r <= 18 ? "C" : r <= 24 ? "D" : "F";
 const PR_POS = { G: "guards", F: "forwards", C: "centres" };
 async function props() {
@@ -39,11 +39,15 @@ ${(() => {
   const tips = list.filter(p => p.next_tip && p.next_best && !/out|doubtful/i.test(p.status || "")).map(p => p.next_tip).sort();
   if (!tips.length) return "";
   const day = tips[0].slice(0, 10), cut = new Date(Date.parse(tips[0]) + 18 * 3600e3).toISOString();
-  const top = list.filter(p => p.next_tip && p.next_tip <= cut && !/out|doubtful/i.test(p.status || ""))
+  const pool = list.filter(p => p.next_tip && p.next_tip <= cut && !/out|doubtful/i.test(p.status || ""));
+  const steady = pool.flatMap(p => (p.next_steady || []).map(b => ({ p, ...b, line: b.k - .5 }))).sort((a, b) => b.over - a.over || b.k - a.k).slice(0, 10);
+  const sd = PR_F.top === "steady" && steady.length > 0;
+  const top = sd ? steady : pool
     .flatMap(p => (p.next_best || []).filter(b => ["pts", "reb", "ast", "tpm"].includes(b.stat)).map(b => ({ p, ...b }))).sort((a, b) => b.over - a.over || b.line - a.line).slice(0, 10);
   return top.length ? `<section class="pr-top" aria-labelledby="prt"><h2 id="prt" class="h2t">Most likely tonight</h2>
-<p class="tsub">Our 10 strongest points, rebounds, assists or threes chances: for each player, the highest line he clears at least 60% of the time in our numbers. Chances like these have come true about as often as we say (see the record page). They are predictions, not picks, and bookmakers price them as likely too.</p>
-<ol class="pr-tl">${top.map(t => `<li><span><a href="#/player/${h(t.p.id)}">${h(t.p.name)}</a> <span class="tsub">${h(t.p.team)} ${t.p.next_home ? "vs" : "at"} ${h(t.p.next_opp || "")}</span></span><b class="num">${Math.ceil(t.line)}+ ${h((PR_S[t.stat] || t.stat).toLowerCase())}</b><span class="num pr-tp">${pct(t.over)}</span></li>`).join("")}</ol></section>` : "";
+${steady.length ? `<div class="seg pr-ts" role="group" aria-label="Which list"><button type="button" data-top="" aria-pressed="${!sd}">Our strongest</button><button type="button" data-top="steady" aria-pressed="${sd}">Steady</button></div>` : ""}
+${sd ? `<p class="tsub">Lines he cleared in at least 18 of his last 20 games, kept only when our chance agrees within 5 points. Last 20 alone runs about 5 points high, so read our chance. Since 4 December, lines like these came true 94% of the time. Predictions, not picks.</p>` : `<p class="tsub">Our 10 strongest points, rebounds, assists or threes chances: for each player, the highest line he clears at least 60% of the time in our numbers. Chances like these have come true about as often as we say (see the record page). They are predictions, not picks, and bookmakers price them as likely too.</p>`}
+<ol class="pr-tl">${top.map(t => `<li><span><a href="#/player/${h(t.p.id)}">${h(t.p.name)}</a> <span class="tsub">${h(t.p.team)} ${t.p.next_home ? "vs" : "at"} ${h(t.p.next_opp || "")}</span>${sd ? ` <span class="tsub pr-l20">${t.hits} of last 20</span>` : ""}</span><b class="num">${Math.ceil(t.line)}+ ${h((PR_S[t.stat] || t.stat).toLowerCase())}</b><span class="num pr-tp">${pct(t.over)}</span></li>`).join("")}</ol></section>` : "";
 })()}
 <div class="pr-bar">${seg("st", [["all", "All"], ...Object.entries(PR_S)], PR_F.st)}
 <label class="pr-sel">Game <select id="prg"><option value="">All games</option>${games.map(g => `<option${g === PR_F.game ? " selected" : ""}>${h(g)}</option>`).join("")}</select></label>
@@ -54,6 +58,7 @@ ${show.length ? `<div class="tw pr-w" tabindex="0" role="region" aria-label="Ton
 ${show.slice(0, 150).map(r => `<tr><td>${starBtn(r.p.id, r.p.name)}<a href="#/player/${h(r.p.id)}">${h(r.p.name)}</a> <span class="tsub">${h(r.p.team)} ${r.p.next_home ? "vs" : "at"} ${h(r.p.next_opp || "")}</span></td><td class="pr-st">${PR_S[r.k]}</td><td class="n num" data-l="Line">${fx(r.line)}</td><td class="n" data-l="Moved">${mv(r)}</td><td class="n num" data-l="Ours">${fx(r.ours)}</td><td data-l="Gap" class="n num ${r.gap > 0 ? "up" : r.gap < 0 ? "dn" : ""}">${r.gap > 0 ? "+" : ""}${fx(r.gap)}</td><td class="n num" data-l="Chance over">${pct(r.over)}</td><td class="n" data-l="Matchup">${r.grade ? `<span class="pr-g g${r.grade}" title="${h(r.p.next_opp)} allow ${fx(r.allow)} ${h(PR_S[r.k].toLowerCase())} a game to ${h(r.pos || "this position")}, rank ${r.rk} of 30 (1 allows the most)">${r.grade}</span>` : `<span class="tsub">–</span>`}</td>${r.w.map((x, i) => `<td class="n" data-l="${["L5", "L10", "L20", "Season", "Vs " + (r.p.next_opp || "opp"), r.p.next_home ? "Home" : "Away", r.mate ? "No " + r.mate : "Mate out"][i]}"${i === 6 && r.mate ? ` title="Games he played while ${h(r.mate)} was out"` : ""}>${i === 6 && !r.mate ? `<span class="tsub">–</span>` : hit(x)}</td>`).join("")}<td class="n" data-l="Our record">${r.rec[1] ? `<span class="num" title="Our number was closer than his 10-game average in ${r.rec[0]} of his last ${r.rec[1]} games">${r.rec[0]}/${r.rec[1]}</span>` : `<span class="tsub">–</span>`}</td></tr>`).join("")}</tbody></table></div>
 <p class="tsub mt8">${show.length} lines${show.length > 150 ? ", the first 150 shown" : ""}. Hit counts: games over tonight's line. Hover a column title for more. Our chances don't beat the bookmakers' yet (see the record page).</p><p class="tsub">Predictions, not advice. 18+. ${HELP}</p>` : `<p class="empty">${rows.length ? "No lines match these filters." : "No books' lines yet for tonight. They usually appear on the morning of game day."}</p>`}</div>`;
   const redraw = () => props().then(() => { const f = document.getElementById(redraw.focus); if (f) { f.focus(); if (f.type === "search") f.setSelectionRange(f.value.length, f.value.length); } });
+  app.querySelector(".pr-ts")?.addEventListener("click", e => { const b = e.target.closest("button[data-top]"); if (!b) return; PR_F.top = b.dataset.top; redraw.focus = null; glide(app, redraw); });
   app.querySelectorAll(".pr-bar, .pr-chips").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.mo != null) PR_F.mo = PR_F.mo ? "" : "1"; else if (b.dataset.st) PR_F.st = b.dataset.st; else if (b.dataset.sort) PR_F.sort = b.dataset.sort;
     else if (b.dataset.x) { if (b.dataset.x === "all") Object.assign(PR_F, { st: "all", game: "", q: "", mo: "" }); else PR_F[b.dataset.x] = b.dataset.x === "st" ? "all" : ""; }
