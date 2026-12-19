@@ -76,7 +76,7 @@ jobs:
             cp /tmp/checks.json site/data/checks_failed.json
             echo "failed=true" >> "$GITHUB_OUTPUT"
           fi
-       - name: Accounts and calls (games offered, calls scored, leaderboard; skipped until the secrets exist)
+      - name: Accounts and calls (games offered, calls scored, leaderboard; skipped until the secrets exist)
         if: steps.gate.outputs.run == 'true' && steps.checks.outputs.failed != 'true'
         continue-on-error: true
         env:
