@@ -129,7 +129,7 @@ async function callsPage() {
   const ln = done.filter(c => lastIds.has(c.game_id)), lnH = ln.filter(c => c.hit).length, lnM = ln.filter(c => c.model_hit).length;
   const toLb = Math.min(done.length, MIN_LB), allIn = games.length && games.every(g => M[`${g.id}|win`]);
   const rec = done.length ? `${hits} of ${done.length} right (${Math.round(100 * hits / done.length)}%). Our model, on the same calls: ${mh}.` : "Pick before tip-off. Calls lock at tip and get scored after the final.";
-  app.innerHTML = `<div class="wrap pt40 ac"><h1>Your calls</h1><p class="sub">${rec} <a href="#/leaders">Leaderboard</a></p>
+  app.innerHTML = `<div class="wrap pt40 ac"><h1>Your calls</h1><p class="sub">${rec} <a href="#/leaders">Leaderboard</a> · <a href="#/account">Your profile</a></p>
 ${ln.length ? `<p class="ac-last"><b>Last night: ${lnH} of ${ln.length} right.</b> Our model on the same calls: ${lnM} of ${ln.length}.</p>` : ""}
 <div class="ac-prog">${streak ? `<p><b>${streak}-day run</b> of making calls. One missed day doesn't end it.</p>` : ""}
 ${done.length < MIN_LB ? `<p>${toLb} of ${MIN_LB} scored calls to join the leaderboard</p>${dots(toLb / MIN_LB, MIN_LB)}` : `<p>On the leaderboard: ${done.length} scored calls.</p>`}
