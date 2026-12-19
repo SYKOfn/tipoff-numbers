@@ -26,7 +26,7 @@ def test_facts_from_site_data(tmp_path):
 
 def test_release_moves_only_checked_drafts(tmp_path, monkeypatch):
     monkeypatch.setattr(newsroom, "APPROVED", tmp_path / "approved.json")
-    body = ["word " * 120] * 5
+    body = ["Doncic's night. " + "word " * 70] * 5
     good = {"id": "g", "date": "2026-12-11", "kind": "player", "team": "SA", "title": "t", "dek": "d", "body": body}
     short = {**good, "id": "s", "body": ["too short"]}
     quote = {**good, "id": "q", "body": body + ['He said "this is a made up quote from nobody at all".']}
@@ -83,7 +83,18 @@ def test_chances_never_read_as_certain():
 
 def test_desk_short_kinds():
     from pipeline import newsroom as N
-    a = {"id": "x", "date": "2026-12-12", "kind": "recap", "team": "BOS", "title": "t", "dek": "d", "body": ["w " * 320]}
+    a = {"id": "x", "date": "2026-12-12", "kind": "recap", "team": "BOS", "title": "t", "dek": "d", "body": ["it's " + "w " * 180]}
     assert N.check(a) == ""
     assert N.check({**a, "kind": "player"}).startswith("too short")
     assert N.check({**a, "kind": "news"}) == "trade story without a linked report"
+
+
+def test_robot_check():
+    from pipeline.newsroom import robot
+    ok = {"kind": "preview", "body": ["Jokic hasn't lost at home since November. " + "word " * 240]}
+    assert robot(ok) == ""
+    assert "stock phrase" in robot({**ok, "body": ok["body"] + ["Start with the season."]})
+    assert "contractions" in robot({**ok, "body": ["Jokic has not lost. " + "word " * 240]})
+    assert "opens with the model" in robot({**ok, "body": ["Our model has Denver at 56%. It's close. " + "word " * 240]})
+    assert "too long" in robot({**ok, "body": ok["body"] * 2})
+    assert "same opening" in robot(ok, recent=["jokic hasn't lost at home since november."])

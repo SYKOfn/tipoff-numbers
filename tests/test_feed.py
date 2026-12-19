@@ -18,6 +18,6 @@ def test_posts_from_changes():
 
 
 def test_video_story_needs_video():
-    a = {"id": "x", "date": "2026-12-12", "kind": "video", "team": "BOS", "title": "t", "dek": "d", "body": ["w " * 310]}
+    a = {"id": "x", "date": "2026-12-12", "kind": "video", "team": "BOS", "title": "t", "dek": "d", "body": ["it's " + "w " * 300]}
     assert newsroom.check(a) == "video story without its video"
     assert newsroom.check({**a, "video": {"id": "abc"}}) == ""

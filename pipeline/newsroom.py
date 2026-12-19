@@ -111,7 +111,33 @@ def _link(a):
 NEED = ("id", "date", "kind", "team", "title", "dek", "body")
 
 
-def check(a, known=()):
+ROBOT = re.compile(r"\b(start with|worth (unpacking|saying|noting|asking)|on paper|in a sport where|it is worth|make no mistake|"
+                   r"here is the thing|let us|let's be clear|at the end of the day|the reasons it lands)\b", re.I)
+CONTRACT = re.compile(r"\b\w+(n't|'s|'re|'ve|'ll|'d)\b", re.I)
+
+
+def robot(a, recent=()):
+    """Owner, 2026-12-19: news must not read robotic. Why a draft reads robotic, or "" (stock phrases, the model in
+    every line, no contractions, yesterday's opening, too long)."""
+    body = " ".join(a["body"]); words = len(body.split())
+    hit = ROBOT.search(body)
+    if hit:
+        return f"stock phrase '{hit.group(0)}'"
+    if len(re.findall(r"\bour model\b", body, re.I)) > 2:
+        return "'our model' more than twice"
+    if words >= 120 and not CONTRACT.search(body.replace("\u2019", "'")):
+        return "no contractions (write it, don't, that's)"
+    first = re.split(r"(?<=[.!?])\s", a["body"][0].strip())[0].lower()
+    if any(first[:40] == r[:40] for r in recent):
+        return "same opening as a recent story"
+    if re.match(r"(our model|our numbers|the model)\b", first):
+        return "opens with the model; lead with a player or a moment"
+    if words > (350 if a["kind"] in SHORT else 420):
+        return f"too long ({words} words)"
+    return ""
+
+
+def check(a, known=(), recent=()):
     """Why a draft cannot go live, or "" if it can. Quotes only with a source link (never invented)."""
     miss = [k for k in NEED if not a.get(k)]
     if miss:
@@ -119,7 +145,7 @@ def check(a, known=()):
     if a["id"] in known:
         return "duplicate id"
     words = sum(len(p.split()) for p in a["body"])
-    if words < (300 if a["kind"] in SHORT else 450):
+    if words < (150 if a["kind"] in SHORT else 220):
         return f"too short ({words} words)"
     if a["kind"] in ("trade", "news") and not _link(a):
         return "trade story without a linked report"
@@ -129,7 +155,7 @@ def check(a, known=()):
         return "quote without a linked source"
     if re.search(r"\b(bet on|lock of|take the over|take the under|hammer)\b", " ".join(a["body"]), re.I):
         return "reads as betting advice"
-    return ""
+    return robot(a, recent)
 
 
 def release(site=SITE):
@@ -137,8 +163,9 @@ def release(site=SITE):
     drafts_f = APPROVED.parent / "drafts.json"
     drafts, live = read_json(drafts_f, []) or [], read_json(APPROVED, []) or []
     known, done, bad, keep = {a["id"] for a in live}, [], {}, []
+    recent = [re.split(r"(?<=[.!?])\s", (x.get("body") or [""])[0].strip())[0].lower() for x in live[-12:]]
     for a in drafts:
-        why = check(a, known)
+        why = check(a, known, recent)
         if why:
             bad[a.get("id", "?")] = why
             keep.append(a)
@@ -183,7 +210,7 @@ def publish(site=SITE):
 DESK = DATA / "news" / "desk.json"
 NEWSY = re.compile(r"trade|rumou?r|sources|reportedly|deal|request|interest|injur|surgery|out for|return|suspend|fine[ds]?\b|"
                    r"sign|waive|extension|fired|hire|record|milestone", re.I)
-SHORT = {"recap", "news", "video"}  # quick desk stories (300+ words); the rest stay 450+
+SHORT = {"recap", "news", "video"}  # quick desk stories (150-350 words); the rest 220-420 (owner, 2026-12-19: less text)
 
 
 def desk(site=SITE, now=None, cap=2):
