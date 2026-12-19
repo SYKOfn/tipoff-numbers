@@ -60,6 +60,7 @@ FACTORS = {
     "home": ("physical", "Home floor", "home game"),
 }
 EFFECT_STATS = ["min", "pts", "reb", "ast"]
+WHY_STATS = ("pts", "reb", "ast", "tpm")  # parts: rate x minutes, opponent, teammates out, form, other
 # Applied only where out-of-sample tests (fit on earlier seasons, scored on the next) showed a gain.
 # "Teammates out" and "home" are still measured and shown, but the minutes model already covers the first,
 # and applying either made projections worse. The overall bias term helps points only.
@@ -339,15 +340,19 @@ class PlayerTracker:
              "vs_opp": self.vs_opp(q, opp), "without": 0.0, "without_min": 0.0, "b2b": int(b2b), "home": int(is_home)}
         wo = self.without_feats(pid, absent)
         x["without"], x["without_min"] = wo
-        mult = {}
+        mult, terms = {}, {}
         for st in EFFECT_STATS:
             mult[st] = 1.0
             if eff and st in eff:
-                mult[st] = max(0.5, min(1.6, 1.0 + (eff[st].get("bias", 0.0) if st in BIAS_STATS else 0.0)
-                                        + sum(eff[st]["coef"][k] * v for k, v in x.items() if k in APPLY and st in ONLY_FOR.get(k, {st}) and usable(eff[st], k))))
+                t_ = {k: eff[st]["coef"][k] * v for k, v in x.items() if k in APPLY and st in ONLY_FOR.get(k, {st}) and usable(eff[st], k)}
+                raw = 1.0 + (eff[st].get("bias", 0.0) if st in BIAS_STATS else 0.0) + sum(t_.values())
+                mult[st] = max(0.5, min(1.6, raw))
+                sc = (mult[st] - 1.0) / (raw - 1.0) if abs(raw - 1.0) > 1e-12 else 0.0
+                terms[st] = {k: v * sc for k, v in t_.items()}  # each factor's share of the step (for "Why this number")
         use = {"min": "min", "pts": "pts", "reb": "reb", "ast": "ast", "tpm": "pts", "fgm": "pts", "fga": "pts",
                "ftm": "pts", "fta": "pts", "tpa": "pts", "stl": "min", "blk": "min", "tov": "min"}
         proj = {"min": mins * mult["min"]}
+        why = {}  # "Why this number" (design 2026-12-19): the same arithmetic, recorded step by step; changes nothing
         for st in STATS:
             key_ = st if st in ("pts", "reb", "ast", "tpm") else "_"
             of = self.opp_factor(opp, key_)
@@ -355,12 +360,22 @@ class PlayerTracker:
                 fp = self.opp_factor_pos(opp, q["pos"], st)
                 if fp is not None:
                     of = 0.5 * of + 0.5 * fp
-            r = self.rate(q, st) * mins * of
+            rt = self.rate(q, st)
+            r = rt * mins * of
             proj[st] = max(0.0, r * mult[use[st]])
+            if st in WHY_STATS:
+                tm = terms.get(use[st], {})
+                grp = lambda ks: r * sum(v for k, v in tm.items() if k in ks)
+                g_opp, g_mates, g_form = grp({"vs_opp"}), grp({"without", "without_min"}), grp({"hot"})
+                why[st] = [rt * mins, r - rt * mins + g_opp, g_mates, g_form, proj[st] - r - g_opp - g_mates - g_form]
         q["last_base"] = (proj["pts"] + proj["reb"] + proj["ast"]) / max(mins, 1.0)  # before the form step below
         if LAST_FORM and q.get("last_rel") is not None:
             for st, k_ in LAST_K.items():
+                pre = proj[st]
                 proj[st] *= 1.0 + k_ * q["last_rel"]
+                if st in why:
+                    why[st][3] += proj[st] - pre
+        self.last_why = why
         proj["pra"] = proj["pts"] + proj["reb"] + proj["ast"]
         return proj, x
 

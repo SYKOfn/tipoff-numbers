@@ -119,7 +119,7 @@ const glog = `<div class="tscroll"><table class="ptable"><tr><th>Date</th><th>Op
 ${p.log.map(r => `<tr><td><a href="#/game/${r.id}">${day(r.day)}</a></td><td>${r.home ? "vs" : "@"} ${h(lab3(r.opp))}</td><td class="${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${h(r.score)}</td><td class="n">${r.min}</td><td class="n hl">${r.pts}</td><td class="n sub">${r.proj ? fx(r.proj.pts) : "–"}</td><td class="n">${r.reb}</td><td class="n">${r.ast}</td><td class="n">${r.tpm ?? "–"}</td><td class="n">${r.stl ?? "–"}</td><td class="n">${r.blk ?? "–"}</td><td class="n">${r.tov ?? "–"}</td><td class="n">${r.fg ?? "–"}</td><td class="n">${r.tp ?? "–"}</td><td class="n">${r.ft ?? "–"}</td><td class="n">${sgn(r.pm, 0)}</td></tr>`).join("")}</table></div>`;
 const np = n && !n.out ? n.proj : null, SW = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"], ["pra", "PRA"]];
 const tiles = (np ? [["Points", fx(np.pts) + seen("p" + p.id, "pts", np.pts, n.status), `season ${fx(c.ppg)}`], ["Rebounds", fx(np.reb) + seen("p" + p.id, "reb", np.reb, n.status), `season ${fx(c.rpg)}`], ["Assists", fx(np.ast) + seen("p" + p.id, "ast", np.ast, n.status), `season ${fx(c.apg)}`], ["Threes", fx(np.tpm) + seen("p" + p.id, "tpm", np.tpm, n.status), `season ${fx(c.tpm)}`], ["Minutes", fx(np.min, 0), `season ${fx(c.mpg)}`], n.p_play != null ? ["Plays", pct(n.p_play) + seen("p" + p.id, "play", n.p_play, n.status), "chance"] : ["PRA", fx(np.pra), "projected"]]
-: [["Points", fx(c.ppg), "season"], ["Rebounds", fx(c.rpg), "season"], ["Assists", fx(c.apg), "season"], ["Minutes", fx(c.mpg), "season"], ["True shooting", c.ts == null ? "–" : (c.ts * 100).toFixed(1) + "%", "season"], ["Usage", c.usg == null ? "–" : fx(c.usg) + "%", "season"]]).map(([k, v, sub]) => `<div class="ptile"><small>${k}</small><b class="num">${v}</b><span>${sub}</span></div>`).join("");
+: [["Points", fx(c.ppg), "season"], ["Rebounds", fx(c.rpg), "season"], ["Assists", fx(c.apg), "season"], ["Minutes", fx(c.mpg), "season"], ["True shooting", c.ts == null ? "–" : (c.ts * 100).toFixed(1) + "%", "season"], ["Usage", c.usg == null ? "–" : fx(c.usg) + "%", "season"]]).map(([k, v, sub]) => np && n.why && n.why[WHY_K[k]] ? `<button type="button" class="ptile wy-t" data-why="${WHY_K[k]}"><small>${k}</small><em class="wy-q" aria-hidden="true">?</em><b class="num">${v}</b><span>${sub}</span><span class="sr">: why this number</span></button>` : `<div class="ptile"><small>${k}</small><b class="num">${v}</b><span>${sub}</span></div>`).join("");
 app.innerHTML = `<div class="gp"><div class="wrap tn"><section class="slab pslab" id="pslab" data-a="${h(teamInk(p.team))}" data-h="${h(t.alt || teamInk(p.team))}">
 ${p.id ? `<figure class="phero"><img src="${h(cutout(p.id, (phs.nba || {})[p.id], true))}" alt="${h(p.name)}" data-fb="${h(cutoutErr(p.id))}"></figure>` : ""}
 ${p.jersey != null ? `<span class="pjn" aria-hidden="true">${h(p.jersey)}</span>` : ""}<div class="pid"><h1>${h(p.name)}</h1><small>${h(p.pos || "")} · <a href="#/team/${p.team}">${h(t.name)}</a>${p.jersey != null ? ` · #${h(p.jersey)}` : ""}${p.former.length ? ` · formerly ${p.former.map(x => h(T(x).short)).join(", ")}` : ""}</small>
@@ -149,6 +149,10 @@ const tb = document.getElementById("ptabs"); tb.onclick = e => { const b = e.tar
 const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
 if (px && window.pxHtml) go();
 need("js/extras.js").then(() => { const x = document.getElementById("xact"); if (x && window.xActions) xActions(x, p); });
+const ptl = app.querySelector(".ptiles");
+if (ptl && np && n.why) ptl.addEventListener("click", e => { const b = e.target.closest("[data-why]"), bk = e.target.closest("[data-why-back]");
+if (b) flipCard(ptl, () => { ptl.dataset.front = ptl.innerHTML; ptl.innerHTML = whyHtml(b.dataset.why, n, p); ptl.querySelector("[data-why-back]").focus(); });
+else if (bk) { const st = bk.dataset.whyBack; flipCard(ptl, () => { ptl.innerHTML = ptl.dataset.front; delete ptl.dataset.front; const t = ptl.querySelector(`[data-why="${st}"]`); if (t) t.focus(); }); } });
 const lt = document.getElementById("ltabs");
 if (lt && n && n.lines) lt.onclick = e => { const b = e.target.closest("button"); if (!b) return; lt.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("lbox").innerHTML = linesList(n.lines[b.dataset.k], null, "Over"); };
 }
@@ -229,4 +233,27 @@ ${ps.length ? bars() : `<p class="empty">No games he played in this group.</p>`}
     draw(); });
   el.addEventListener("change", e => { if (e.target.id === "hrm") { mate = e.target.value; draw(); document.getElementById("hrm").focus(); return; } if (e.target.id === "hrl") { const x = parseFloat(e.target.value); if (x >= 0) { line = x; draw(); document.getElementById("hrl").focus(); } } });
   draw();
+}
+
+/* "Why this number" (design 2026-12-19): tap a projection and the card turns over to show how it is built, step by
+   step; the steps add up to the published number (pipeline/run.py _why) */
+const WHY_K = { Points: "pts", Rebounds: "reb", Assists: "ast", Threes: "tpm" };
+const WHY_N = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes" };
+async function flipCard(el, swap) {
+if (matchMedia("(prefers-reduced-motion: reduce)").matches || !el.animate) { swap(); return; }
+const done = (an, ms) => Promise.race([an.finished, new Promise(r => setTimeout(r, ms))]);  // never stuck if animations are paused
+const out = el.animate([{ transform: "perspective(1000px) rotateY(0deg)" }, { transform: "perspective(1000px) rotateY(88deg)" }], { duration: 150, easing: "cubic-bezier(.4,0,1,1)", fill: "forwards" });
+await done(out, 250);
+swap(); out.cancel();
+await done(el.animate([{ transform: "perspective(1000px) rotateY(-88deg)" }, { transform: "perspective(1000px) rotateY(0deg)" }], { duration: 210, easing: "cubic-bezier(0,0,.2,1)" }), 320);
+}
+function whyHtml(st, n, p) {
+const v = n.why[st], tot = n.proj[st], opp = T(n.opp).short || n.opp;
+const L = ["His per-minute rate × expected minutes", `Opponent (${opp})`, "Teammates out", "Recent form", "Back-to-back and other", "Injury report and team minutes", "Bookmakers' line"];
+let run = 0;
+const steps = v.map((x, i) => { const a = run; run += x; return [i, x, a, run]; }).filter(([i, x]) => i === 0 || Math.abs(x) >= 0.05);
+const mx = Math.max(tot, ...steps.map(s => Math.max(s[2], s[3]))) || 1, c = x => (Math.max(0, x) / mx * 100).toFixed(1);
+const rows = steps.map(([i, x, a, b], j) => `<div class="wy-r"><span>${h(L[i])}</span><span class="wy-b" aria-hidden="true"><i class="${i && x < 0 ? "neg" : ""}" data-s="left:${c(Math.min(a, b))}%;width:${(c(Math.max(a, b)) - c(Math.min(a, b))).toFixed(1)}%;animation-delay:${j * 45}ms"></i></span><b class="num">${i ? (x > 0 ? "+" : "−") + fx(Math.abs(x)) : fx(x)}</b></div>`).join("");
+return `<div class="wy" role="group" aria-labelledby="wyh"><h3 id="wyh">Why ${fx(tot)} ${WHY_N[st]}</h3>${rows}<div class="wy-r wy-tot"><span>Our projection</span><span></span><b class="num">${fx(tot)}</b></div>
+<p class="tsub">Each step starts where the last one ended. Predictions, not advice.</p><button type="button" class="btn2" data-why-back="${st}">Back to the numbers</button></div>`;
 }

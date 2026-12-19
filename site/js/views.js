@@ -333,7 +333,7 @@ app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}
 ${storyTxt ? `<p class="tsub">${h(storyTxt.charAt(0).toUpperCase() + storyTxt.slice(1))}.</p>` : ""}${(() => { const f = g.first_est, now = e && e.win_home; if (res || !f || now == null || Math.abs(now - f.win_home) < 0.02) return "";
 const fh = now >= 0.5, tm = T(fh ? H : A).short || (fh ? H : A), a0 = fh ? f.win_home : 1 - f.win_home, a1 = fh ? now : 1 - now, t0 = new Date(f.at.replace(/Z$/, ":00Z"));
 return `<p class="gchg"><b>What changed:</b> our chance for the ${h(tm)} ${a1 > a0 ? "rose" : "fell"} from ${pct(a0)} (${t0.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}) to <b>${pct(a1)}</b> as injury news and bookmaker prices came in. Details are under Matchup.</p>`; })()}
-<div class="tabs2" role="tablist" aria-label="Game sections">${TABS.map(([k, l], i) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
+${!g.result && g.tip && new Date(g.tip) > Date.now() ? `<p class="gcal"><button type="button" class="btn2" data-ics>Add to calendar</button></p>` : ""}<div class="tabs2" role="tablist" aria-label="Game sections">${TABS.map(([k, l], i) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
 <div role="tabpanel" id="p-ov" aria-labelledby="t-ov" class="tgrid">${scored}
 <div class="tgrid tg2e"><section class="panel2"><h2 class="h2t">Score estimate</h2><div class="teampts"><div>${disc(A, "sm")}<b>${fx(e.away_pts, 0)}</b></div><div>${disc(H, "sm")}<b>${fx(e.home_pts, 0)}</b></div></div>
 ${marginChart(e, H, A, am)}<p class="sub small">Likely margins (±${fx(e.sd_margin)} points is one standard deviation).</p>
@@ -361,6 +361,7 @@ const x = tb(A) + tb(H); if (!x) return; gd.innerHTML = `<h2 class="h2t">Defence
 need("js/fan.js").then(() => { const x = document.getElementById("fcall"); if (x && window.fanCall) fanCall(x, g, res); }).catch(() => {});
 app.querySelectorAll(".ss-e").forEach(x => { x.style.setProperty("--pw", x.dataset.pw + "%"); x.style.setProperty("--c", x.dataset.c); });
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);
+const ic = app.querySelector("[data-ics]"); if (ic) ic.onclick = () => icsFile(g);
 const tl = app.querySelector(".tabs2"); tl.addEventListener("click", ev => { const b = ev.target.closest("[role=tab]"); if (!b) return;
 const all = [...tl.querySelectorAll("[role=tab]")], from = all.findIndex(x => x.getAttribute("aria-selected") === "true"), to = all.indexOf(b);
 if (!REDUCED && from >= 0 && from !== to) requestAnimationFrame(() => { const pn = document.getElementById(b.getAttribute("aria-controls")); if (pn) pn.animate([{ transform: `translateX(${to > from ? 28 : -28}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" }); });

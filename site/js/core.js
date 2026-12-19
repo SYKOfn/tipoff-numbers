@@ -37,6 +37,29 @@ const d = v - p[0], pp = stat === "win" || stat === "play", amt = pp ? String(Ma
 const say = `${d > 0 ? "Up" : "Down"} ${amt}${pp ? " points" : ""} since you last looked${why ? ` (${why})` : ""}`;
 return `<span class="chg" title="${h(say)}"><span aria-hidden="true">${d > 0 ? "▲" : "▼"}</span>${amt}<span class="sr"> ${h(say.replace(/^(Up|Down) [0-9.]+( points)?/, d > 0 ? "up" : "down"))}</span></span>`;
 }
+/* My players (design 2026-12-19): the follow list (extras.js), kept in this browser only; a star in the tables */
+const MY_K = "tipoff-follow";
+const myPlayers = () => { try { const a = JSON.parse(localStorage.getItem(MY_K) || "[]"); return Array.isArray(a) ? a.map(String) : []; } catch (e) { return []; } };
+const starBtn = (id, name) => { const on = myPlayers().includes(String(id)); return `<button type="button" class="star" data-star="${h(id)}" aria-pressed="${on}" aria-label="${h(name)} in My players">${on ? "★" : "☆"}</button>`; };
+document.addEventListener("click", e => {
+const b = e.target.closest && e.target.closest("[data-star]");
+if (!b) return;
+e.preventDefault(); e.stopPropagation();
+const id = b.dataset.star, a = myPlayers(), i = a.indexOf(id);
+if (i >= 0) a.splice(i, 1); else a.unshift(id);
+try { localStorage.setItem(MY_K, JSON.stringify(a.slice(0, 30))); } catch (err) { /* private window: not kept */ }
+document.querySelectorAll(`[data-star="${CSS.escape(id)}"]`).forEach(x => { x.setAttribute("aria-pressed", i < 0); x.textContent = i < 0 ? "★" : "☆";
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) x.animate([{ transform: "scale(1.35)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+}, true);
+/* Add to calendar (design 2026-12-19): an .ics file made in the browser; tip-off in UTC so the phone shows local time */
+function icsFile(g) {
+const t = new Date(g.tip), z = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""), url = `${location.origin}${location.pathname}#/game/${g.id}`;
+const nm = `${T(g.away.abbr).short} at ${T(g.home.abbr).short}`;
+const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tip-Off Numbers//EN", "BEGIN:VEVENT", `UID:game-${g.id}@tipoff-numbers`, `DTSTAMP:${z(new Date())}`,
+`DTSTART:${z(t)}`, `DTEND:${z(new Date(+t + 150 * 60e3))}`, `SUMMARY:${nm}`, `DESCRIPTION:Our numbers for this game: ${url}`, `URL:${url}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([txt], { type: "text/calendar" })), download: `${g.away.abbr}-at-${g.home.abbr}.ics` });
+document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
 /* scripts loaded on demand (extras.js: follow list, compare, hot/cold) */
 const NEED = {};
 function need(src) {

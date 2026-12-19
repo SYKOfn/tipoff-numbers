@@ -1469,3 +1469,24 @@ html[data-dir=back]::view-transition-new(root){animation:so-over .3s cubic-bezie
 .drop .ans .ans-t{display:flex;flex-direction:column;min-width:0;flex:1}
 .drop .ans .ans-v{flex:none;margin-left:auto;font-size:1.2em;overflow:visible;text-overflow:clip;max-width:none}
 .drop .ans .ans-t b,.drop .ans .ans-t .sub{margin-left:0;white-space:normal;overflow:visible}
+/* release 2 (design 2026-12-19): Why this number, My players stars, Add to calendar */
+button.ptile{font:inherit;color:inherit;text-align:inherit;cursor:pointer;width:100%}
+.wy-t{position:relative}.wy-q{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 Inter,sans-serif;font-style:normal;color:var(--accent);border:1px solid currentColor;opacity:.8}
+.ptiles:has(.wy){display:block}
+.wy{display:grid;gap:8px}
+.wy h3{margin:0 0 4px}
+.wy-r{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.wy-b{position:relative;height:10px;border-radius:5px;background:var(--line)}
+.wy-b i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--accent)}
+.wy-b i.neg{background:var(--k110,currentColor);opacity:.55}
+.wy-tot{border-top:1px solid var(--line);padding-top:8px;font-weight:700}
+@media (prefers-reduced-motion:no-preference){.wy-b i{transform-origin:left;animation:bar-grow .45s cubic-bezier(.2,.8,.2,1) both}}
+.star{display:none}
+@media (min-width:701px){.star{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:4px;padding:0;border:0;background:none;color:var(--accent);font-size:17px;line-height:1;cursor:pointer;border-radius:6px;flex:none}.star:hover{background:var(--line)}}
+.tpl-w{display:flex;align-items:center}
+.tpl-w>.tpl{flex:1;min-width:0}
+.gcal{margin:10px 0 0}
+.btn2{border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-self:start;font:600 14px/1 Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ptiles:has(.wy){min-width:0}.wy .tsub{white-space:normal}.wy-r>span:first-child{min-width:0;overflow-wrap:anywhere}
+.wy{contain:inline-size;width:100%}
+@media (max-width:700px){:root .gp .pslab:has(.phero){grid-template-columns:minmax(0,1fr);padding:0}}  /* the desktop rule above was overriding the phone layout (header cut off on phones) */

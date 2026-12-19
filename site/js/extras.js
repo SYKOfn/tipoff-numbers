@@ -29,7 +29,7 @@ const when = t => (t ? tipFmt.format(new Date(t)) : "");
 window.xActions = (el, p) => {
   const draw = () => {
     const on = follows().includes(p.id);
-    el.innerHTML = `<div class="xact"><button type="button" aria-pressed="${on}">${on ? "Following" : "Follow"}</button><a href="#/compare/${h(p.id)}">Compare with another player</a></div>`;
+    el.innerHTML = `<div class="xact"><button type="button" aria-pressed="${on}">${on ? "★ In My players" : "☆ Add to My players"}</button><a href="#/compare/${h(p.id)}">Compare with another player</a></div>`;
   };
   el.onclick = e => {
     if (!e.target.closest("button")) return;
@@ -47,10 +47,10 @@ window.xFollowHome = async el => {
   const by = new Map((await get("players.json")).map(p => [p.id, p]));
   const rows = ids.map(i => by.get(i)).filter(Boolean);
   if (!rows.length) return;
-  el.innerHTML = `<section class="tn-sec"><h2>Players you follow</h2><div class="xw">${rows.map(p => `<a href="#/player/${h(p.id)}"><b>${h(p.name)}</b>
+  el.innerHTML = `<section class="tn-sec"><h2>My players</h2><div class="xw">${rows.map(p => `<a href="#/player/${h(p.id)}"><b>${h(p.name)}</b>
 <span class="sub">${p.out ? `${h(p.status || "Out")} for the next game` : p.next_tip ? `${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)}, ${when(p.next_tip)}` : "No game scheduled"}</span>
 ${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "points"], ["reb", p.next_reb, "rebounds"], ["ast", p.next_ast, "assists"]].map(([, v, l]) => `<span><b class="num">${fx(v)}</b> ${l}</span>`).join("")}</span>` : ""}${p.fl ? `<span class="xf">${formBars(p.fl)}</span>` : ""}</a>`).join("")}</div>
-<p class="sub small">Saved in this browser only. Follow a player from his page.</p></section>`;
+<p class="sub small">Saved in this browser only. Add players with the star on their page or in the tables.</p></section>`;
   el.hidden = false;
 };
 

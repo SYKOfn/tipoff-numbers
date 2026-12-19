@@ -170,6 +170,23 @@ def _games_vs_pin(scored):
         health.note("games vs pinnacle", e)
         return None
 
+def _why(pl):
+    """'Why this number' (design 2026-12-19): [rate x minutes, opponent, teammates out, form, other, injury report and
+    team minutes, bookmakers' line blend], adding up to the published number."""
+    if pl.get("out") or not pl.get("why"):
+        return None
+    out = {}
+    for st, parts in pl["why"].items():
+        if pl.get(st) is None or len(parts) != 5:
+            continue
+        model = (pl.get("model") or {}).get(st)
+        blend = pl[st] - model if model is not None else 0.0
+        v = [round(x, 1) for x in list(parts) + [pl[st] - blend - sum(parts), blend]]
+        v[0] = round(v[0] + pl[st] - sum(v), 1)
+        out[st] = v
+    return out
+
+
 def main(demo=False, now=None, collect_data=True):
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(espn.ET).date()
@@ -1096,7 +1113,8 @@ def main(demo=False, now=None, collect_data=True):
                                        "lines": pl.get("lines"), "spots": pl.get("spots", []), "rng": pl.get("rng"), "p_play": pl.get("p_play"),
                                        "ge": ({st: PM.at_least(st, pl[st], pl["disp"]) for st in ("pts", "reb", "ast", "tpm", "pra")
                                                if pl.get(st) is not None and isinstance(pl.get("disp"), dict) and st in pl["disp"]}
-                                              if not pl.get("out") else None)}
+                                              if not pl.get("out") else None),
+                                       "why": _why(pl)}
     try:  # matchup panel: what each defence allows by position, and our chance at tonight's books' main line
         from . import dvp as dvp_mod
         from model.players import over_prob

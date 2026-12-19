@@ -12,3 +12,13 @@ def test_at_least_matches_ladder_and_falls():
             i = int(ln["line"] + 0.5) - k0
             if 0 <= i < len(ps):
                 assert ps[i] == ln["over"]
+
+
+def test_why_adds_up_to_published():
+    from pipeline.run import _why
+    pl = {"pts": 33.3, "model": {"pts": 32.7}, "reb": 6.4, "why": {"pts": [32.61, 1.27, 0.0, 0.18, -0.93], "reb": [6.42, 0.1, 0, 0, -0.08]}}
+    w = _why(pl)
+    for st, v in w.items():
+        assert len(v) == 7 and abs(sum(v) - pl[st]) < 1e-9
+    assert w["pts"][6] == 0.6 and w["reb"][6] == 0.0
+    assert _why({"out": True, "why": pl["why"]}) is None

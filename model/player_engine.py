@@ -471,7 +471,8 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
             row = {"id": pid, "name": q["name"], "pos": q["pos"], "out": False, "lineup": row_lineup,
                    "matchup": matchup, "without_names": wo_names[:2], "started": int(bool(q.get("started"))),
                    "status": status.get("status") if status else None, "detail": status.get("detail") if status else None,
-                   "play": status.get("play") if status else None, "spots": spots, "news": sg or None}
+                   "play": status.get("play") if status else None, "spots": spots, "news": sg or None,
+                   "why": {st: [round(v, 2) for v in w] for st, w in (getattr(pt, "last_why", None) or {}).items()}}
             for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta"):
                 row[st] = round(proj[st], 1)
             recent = list(pt.team_hist[team])[-5:]
