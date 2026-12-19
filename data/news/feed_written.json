@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T04:55+00:00",
-  "text": "Duren back after 23 games: 11 points in 17 minutes against our 11.6. We have him at 19.6 minutes and 11.9 points against Cleveland on Friday.",
-  "link": "#/news/2026-12-17-duren-returns-minutes-limit",
-  "team": "DET"
- },
- {
   "at": "2026-12-17T05:30+00:00",
   "text": "Kyrie Irving left his return with left knee soreness, per ESPN. Dallas play in Philadelphia tonight and our model has it 50.5% to 49.5%.",
   "link": "#/news/2026-12-17-irving-knee-soreness",
@@ -298,5 +292,11 @@
   "text": "We called 4 of 12 on Friday, with favourites at 76-78% losing in San Antonio, New Orleans and Washington. Our take: a bad night, not a broken model.",
   "link": "#/news/2026-12-19-our-take-four-from-twelve",
   "team": "SA"
+ },
+ {
+  "at": "2026-12-19T13:10+00:00",
+  "text": "Portland are the better team, Charlotte are at home on a back-to-back. Our model calls Trail Blazers at Hornets 52-48 Portland, with a total near 212.",
+  "link": "#/news/2026-12-19-trail-blazers-hornets-preview",
+  "team": "POR"
  }
 ]
