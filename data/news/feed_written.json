@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T05:30+00:00",
-  "text": "Grizzlies 113, Heat 106: our 54% call landed, but Giannis scored 12 against our 27.8 projection while Adebayo hit 30 against 18.5.",
-  "link": "#/news/2026-12-17-grizzlies-beat-heat-giannis-12",
-  "team": "MEM"
- },
- {
   "at": "2026-12-17T05:35+00:00",
   "text": "Jakob Poeltl scored 24 against our projection of 11.4 as the Spurs beat the Raptors 106-93. We had San Antonio at 59%.",
   "link": "#/news/2026-12-17-poeltl-24-spurs-beat-raptors",
@@ -298,5 +292,11 @@
   "text": "The Lakers are 21-6 and the Nuggets 14-11, yet we make Denver 56% favourites tonight: a back-to-back and three games in four nights cost Los Angeles about two points.",
   "link": "#/news/2026-12-19-lakers-at-nuggets-preview",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-19T20:10+00:00",
+  "text": "Ajay Mitchell is out for the season with a torn ACL and MCL. He was scoring 17.2 a night, and our 71.8% playoff chance for the Thunder still counts him as day-to-day.",
+  "link": "#/news/2026-12-19-ajay-mitchell-acl-thunder",
+  "team": "OKC"
  }
 ]
