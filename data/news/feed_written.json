@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T04:30+00:00",
-  "text": "Spurs beat Toronto 106-93; we had them at 59%. Barnes left with a right leg injury, and we had the Raptors at 68% against Golden State with him.",
-  "link": "#/news/2026-12-17-spurs-beat-raptors-barnes-leg",
-  "team": "SA"
- },
- {
-  "at": "2026-12-17T04:55+00:00",
-  "text": "ESPN has graded the Gordon trade. On this season's numbers, Hachimura, Jones Jr. and Dunn scored 30.9 a night between them; Gordon and Nnaji 12.1.",
-  "link": "#/news/2026-12-17-gordon-trade-grades-our-numbers",
-  "team": "DEN"
- },
- {
   "at": "2026-12-17T04:55+00:00",
   "text": "Duren back after 23 games: 11 points in 17 minutes against our 11.6. We have him at 19.6 minutes and 11.9 points against Cleveland on Friday.",
   "link": "#/news/2026-12-17-duren-returns-minutes-limit",
@@ -298,5 +286,17 @@
   "text": "Marcus Smart scored 22 in 23 minutes in Memphis; we had him at 5.8. Same minutes, hot shooting. We have him at 6.9 for Toronto.",
   "link": "#/news/2026-12-19-smart-22-rockets-grizzlies",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-19T12:40+00:00",
+  "text": "Grayson Allen scored 28 as the Hornets beat the Thunder; we had him at 12.9. Tonight against Portland we have him at 14.5.",
+  "link": "#/news/2026-12-19-grayson-allen-28-vs-our-12-9",
+  "team": "CHA"
+ },
+ {
+  "at": "2026-12-19T12:40+00:00",
+  "text": "We called 4 of 12 on Friday, with favourites at 76-78% losing in San Antonio, New Orleans and Washington. Our take: a bad night, not a broken model.",
+  "link": "#/news/2026-12-19-our-take-four-from-twelve",
+  "team": "SA"
  }
 ]
