@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-16T19:10+00:00",
-  "text": "The NBA fined Ime Udoka $50K for his ejection against the Knicks. Our numbers still give his Rockets an 86% chance to beat Milwaukee tonight.",
-  "link": "#/news/2026-12-16-udoka-fined-50k",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-16T19:10+00:00",
-  "text": "Lakers at Timberwolves is close to a coin flip in our numbers: Minnesota 53% at home without Anthony Edwards, with Luka Doncic day-to-day.",
-  "link": "#/news/2026-12-16-lakers-at-timberwolves-preview",
-  "team": "MIN"
- },
- {
   "at": "2026-12-16T19:40+00:00",
   "text": "Nick Nurse says the 76ers aren't trading Joel Embiid. Our numbers agree for now: 19.9 points projected against Dallas on Thursday, Philadelphia 52% to win.",
   "link": "#/news/2026-12-16-embiid-nurse-not-trading",
@@ -298,5 +286,17 @@
   "text": "Suns 119, Bucks 113: our 63% call came in, but Kel'el Ware scored 27 for short-handed Milwaukee against our projection of 14.3.",
   "link": "#/news/2026-12-19-suns-beat-bucks-ware-27",
   "team": "PHX"
+ },
+ {
+  "at": "2026-12-19T10:36+00:00",
+  "text": "Rockets 131, Grizzlies 104. We had Houston at just 51%; they led wire to wire and Marcus Smart scored 22 against our 5.8.",
+  "link": "#/news/2026-12-19-rockets-rout-grizzlies-smart",
+  "team": "HOU"
+ },
+ {
+  "at": "2026-12-19T10:36+00:00",
+  "text": "Raptors 115, Warriors 112. We had Golden State at 62%; Immanuel Quickley scored 30 against our 18.2.",
+  "link": "#/news/2026-12-19-raptors-beat-warriors-quickley",
+  "team": "TOR"
  }
 ]
