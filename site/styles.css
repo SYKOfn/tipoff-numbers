@@ -1545,3 +1545,15 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .ac-prog p{margin:0}
 .ac-share{justify-self:start;font:600 14px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
 .cl-cue{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.px-ban{height:120px;margin:0 -16px;background:linear-gradient(120deg,#e2b676 0%,#a8682b 55%,#2a1a0c 100%)}
+@media (min-width:640px){.px-ban{margin:0;height:160px}}
+.px-top{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-44px;padding:0 4px}
+.px-av{display:inline-grid;place-items:center;width:88px;height:88px;border-radius:50%;background:#1b1209;color:#e2b676;font:700 36px/1 Inter,sans-serif;border:4px solid var(--court)}
+.px-av.sm{width:40px;height:40px;font-size:17px;border-width:0}
+.px-btn{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:700;color:inherit;text-decoration:none}
+.px-h{margin:10px 0 0;font-size:22px}
+.px-sub{margin:2px 0 8px;color:var(--muted);font-size:15px}
+.px-stats{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 8px;font-size:15px;color:var(--muted)}
+.px-stats b{color:var(--ink)}
+.px-res{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.px-res.ok{color:#46a758}.px-res.no{color:#e5484d}

@@ -43,9 +43,13 @@ async function feedPage() {
   F_NEWS = Object.fromEntries((nw.articles || []).map(a => [a.id, a]));
   let ps = d.posts || [], k = "all";
   const kinds = [...new Set(ps.map(p => p.kind))];
-  const list = () => ps.filter(p => k === "all" || p.kind === k).map(fPost).join("");
+  /* X's "Following": posts about the teams of My players (this browser, or synced to your account) */
+  let my = []; try { my = JSON.parse(localStorage.getItem(MY_K)) || []; } catch (e) { /* none */ }
+  const fteams = my.length ? new Set((await get("players.json").catch(() => [])).filter(p => my.includes(p.id)).map(p => p.team)) : new Set();
+  if (fteams.size) kinds.unshift("following");
+  const list = () => ps.filter(p => k === "all" || (k === "following" ? fteams.has(p.team) : p.kind === k)).map(fPost).join("") || `<li class="empty">Nothing here yet.</li>`;
   app.innerHTML = `<div class="wrap pt40 f-wrap"><h1>Feed</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
-${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "All" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
+${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
 <button type="button" class="f-new" hidden></button>
 ${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;
   const ol = app.querySelector(".f-list"), pill = app.querySelector(".f-new");
