@@ -1413,17 +1413,29 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .fn-czr i::after{content:"";display:block;height:100%;width:var(--pw,0%);border-radius:5px;background:#e2b676}
 .fn-czr b{text-align:right}
 /* Feed (#/feed) and YouTube boxes */
-.f-wrap{max-width:680px}
-.f-flt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
-.f-flt button{font:600 14px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
-.f-flt button[aria-pressed="true"]{background:#e2b676;color:#1b1209;border-color:#e2b676}
+.f-wrap{max-width:600px}
+.f-tabs{display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;background:var(--court);border-bottom:1px solid var(--line);margin:8px 0 0}
+.f-tabs button{flex:1 0 auto;font:600 15px/1 Inter,sans-serif;min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer}
+.f-tabs button:hover{background:var(--k6,rgba(255,255,255,.04))}
+.f-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:#e2b676}
+.f-new{display:block;margin:12px auto 0;font:600 14px/1 Inter,sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:#e2b676;color:#1b1209;cursor:pointer;position:sticky;top:56px;z-index:6}
 .f-list{list-style:none;margin:0;padding:0}
-.f-post{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.f-av{width:40px;height:40px;object-fit:contain}
-.f-meta{margin:0 0 4px;font-size:13px;color:var(--muted)}
-.f-meta b{color:var(--ink);margin-right:6px}
-.f-txt{margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.f-post{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.f-av{width:40px;height:40px;border-radius:50%;object-fit:contain;background:var(--k3,rgba(255,255,255,.08));padding:6px}
+.f-body{min-width:0}
+.f-meta{margin:0 0 2px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px;align-items:baseline}
+.f-meta b{color:var(--ink)}
+.f-meta span{color:var(--muted)}
+.f-txt{margin:0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
 .f-txt a{color:inherit}
+.f-card{display:grid;gap:4px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none}
+.f-card:hover{background:var(--k6,rgba(255,255,255,.04))}
+.f-card-k{font-size:13px;color:var(--muted)}
+.f-card b{font-size:15px;line-height:1.3}
+.f-card span:last-child:not(.f-card-k){font-size:14px;color:var(--muted);line-height:1.35}
+.f-act{display:flex;gap:4px;margin:6px 0 0 -10px}
+.f-act a,.f-act button{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font:500 14px/1 Inter,sans-serif;color:var(--muted);background:none;border:0;border-radius:999px;cursor:pointer;text-decoration:none}
+.f-act a:hover,.f-act button:hover{color:#e2b676;background:rgba(226,182,118,.1)}
 .yt{margin:10px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .yt-play{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer}
 .yt-src{font-size:13px;color:var(--muted)}
@@ -1505,3 +1517,6 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px;max-width:160px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
 .wy-m{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 8px;margin:8px 0 0;font-size:13px}.wy-m input{min-height:44px;width:100%}.wy-m small{grid-column:1/-1}.ask-c{position:static;display:block;max-width:560px}
 .cn{margin:8px 0 14px}.cn-l{display:flex;flex-wrap:wrap;gap:8px}.cn-l a{display:flex;align-items:baseline;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit}.od{margin:6px 0;padding-left:18px;line-height:1.7}
+.f-new[hidden]{display:none}
+:root body.gp #app .f-tabs button[aria-pressed]{background:none;box-shadow:none;border-radius:0;color:var(--muted)}
+:root body.gp #app .f-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:#e2b676}

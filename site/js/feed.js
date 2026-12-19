@@ -14,22 +14,54 @@ document.addEventListener("click", e => {
   f.title = b.getAttribute("aria-label").replace("Play video: ", ""); f.allow = "autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen = true;
   box.replaceChildren(f); box.classList.add("on");
 });
-function fPost(p) {
-  const tm = p.team && T(p.team), who = tm && tm.logo ? `<img class="f-av" src="${h(tm.logo)}" alt="" loading="lazy">` : `<img class="f-av" src="icons/mark.svg" alt="">`;
-  const txt = p.link ? `<a href="${h(p.link)}">${h(p.text)}</a>` : h(p.text);
-  return `<li class="f-post">${who}<div><p class="f-meta"><b>${FKIND[p.kind] || "Post"}</b> <time datetime="${h(p.at)}">${fAgo(p.at)}</time></p>
-<p class="f-txt">${txt}</p>${p.video ? ytBox(p.video, p.text) : ""}</div></li>`;
+/* X-style timeline (owner, 2026-12-19): one column, name + time line, link cards for stories, share action,
+   "Show new posts" pill when the 15-minute update adds posts. No counts: we never show numbers we don't have. */
+const fAgoX = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(m, 1)}m` : m < 1440 ? `${Math.round(m / 60)}h` : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+let F_NEWS = {};
+function fCard(p) {
+  const id = (p.link || "").startsWith("#/news/") ? p.link.slice(7) : null, a = id && F_NEWS[id];
+  if (!a) return "";
+  return `<a class="f-card" href="${h(p.link)}"><span class="f-card-k">Story</span><b>${h(a.title)}</b>${a.dek ? `<span>${h(a.dek)}</span>` : ""}</a>`;
 }
+function fPost(p) {
+  const tm = p.team && T(p.team), card = fCard(p), url = `${location.origin}${location.pathname}${p.link || "#/feed"}`;
+  const txt = p.link && !card ? `<a href="${h(p.link)}">${h(p.text)}</a>` : h(p.text);
+  return `<li class="f-post" data-k="${h(p.kind)}"><img class="f-av" src="icons/mark.svg" alt=""><div class="f-body">
+<p class="f-meta"><b>Tip-Off Numbers</b><span>${h(FKIND[p.kind] || "Post")}${tm ? ` · ${h(tm.short || tm.name)}` : ""} · <time datetime="${h(p.at)}" title="${h(new Date(p.at).toLocaleString("en-GB"))}">${fAgoX(p.at)}</time></span></p>
+<p class="f-txt">${txt}</p>${card}${p.video ? ytBox(p.video, p.text) : ""}
+<div class="f-act">${p.link ? `<a href="${h(p.link)}">Open</a>` : ""}<button type="button" data-fshare="${h(url)}" data-ftxt="${h(p.text)}">Share</button></div></div></li>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-fshare]"); if (!b) return;
+  const d = { title: "Tip-Off Numbers", text: b.dataset.ftxt, url: b.dataset.fshare };
+  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(`${d.text} ${d.url}`); b.textContent = "Copied"; } } catch (err) { /* closed */ }
+});
+let F_POLL = 0;
 async function feedPage() {
   setTitle("Feed");
-  const d = await get("feed.json").catch(() => ({ posts: [] })), ps = d.posts || [];
+  const [d, nw] = await Promise.all([get("feed.json").catch(() => ({ posts: [] })), get("news.json").catch(() => ({ articles: [] }))]);
+  F_NEWS = Object.fromEntries((nw.articles || []).map(a => [a.id, a]));
+  let ps = d.posts || [], k = "all";
   const kinds = [...new Set(ps.map(p => p.kind))];
+  const list = () => ps.filter(p => k === "all" || p.kind === k).map(fPost).join("");
   app.innerHTML = `<div class="wrap pt40 f-wrap"><h1>Feed</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
-${kinds.length > 1 ? `<div class="f-flt" role="group" aria-label="Show">${["all", ...kinds].map(k => `<button type="button" data-fk="${k}" aria-pressed="${k === "all"}">${k === "all" ? "All" : FKIND[k] || k}</button>`).join("")}</div>` : ""}
-${ps.length ? `<ol class="f-list">${ps.map(fPost).join("")}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;
+${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "All" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
+<button type="button" class="f-new" hidden></button>
+${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;
+  const ol = app.querySelector(".f-list"), pill = app.querySelector(".f-new");
   app.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
-    const k = b.dataset.fk;
-    app.querySelectorAll("[data-fk]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    app.querySelector(".f-list").innerHTML = ps.filter(p => k === "all" || p.kind === k).map(fPost).join("");
+    k = b.dataset.fk; app.querySelectorAll("[data-fk]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (ol) ol.innerHTML = list();
   });
+  let fresh = null;
+  pill.onclick = () => { if (fresh) { ps = fresh; fresh = null; } pill.hidden = true; if (ol) ol.innerHTML = list(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  clearInterval(F_POLL);
+  F_POLL = setInterval(async () => {
+    if (location.hash !== "#/feed" || document.hidden) return;
+    try {
+      const r = await fetch(`data/feed.json?t=${Date.now()}`).then(x => x.json()), seen = new Set(ps.map(p => p.at + p.text));
+      const n = (r.posts || []).filter(p => !seen.has(p.at + p.text)).length;
+      if (n) { fresh = r.posts; pill.textContent = `Show ${n} new post${n > 1 ? "s" : ""}`; pill.hidden = false; }
+    } catch (err) { /* offline */ }
+  }, 120000);
 }
