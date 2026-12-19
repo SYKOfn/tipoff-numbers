@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T00:05+00:00",
-  "text": "Darius Acuff Jr. stars in the NBA's new Rooks episode. On the court he is scoring 28.4 a night over his last five; we project 22.9 at OKC tonight.",
-  "link": "#/news/2026-12-17-acuff-rooks-video",
-  "team": "SAC"
- },
- {
-  "at": "2026-12-17T02:33+00:00",
-  "text": "Haliburton left the Warriors game with a sore left leg. We now project him for 14.7 points against Portland, down from his 20.9 average, with Indiana 68.4% to win.",
-  "link": "#/news/2026-12-17-haliburton-sore-left-leg",
-  "team": "IND"
- },
- {
   "at": "2026-12-17T03:30+00:00",
   "text": "Luka Doncic scored 31 in the first quarter of his return at Minnesota; our model had projected him for 30.3 points across his whole capped night.",
   "link": "#/news/2026-12-17-doncic-31-first-quarter",
@@ -298,5 +286,17 @@
   "text": "Wizards 108, Knicks 105. We gave New York a 78% chance; Washington never trailed, even without Anthony Davis.",
   "link": "#/news/2026-12-19-wizards-beat-knicks-108-105",
   "team": "WSH"
+ },
+ {
+  "at": "2026-12-19T12:30+00:00",
+  "text": "Naz Reid wants to stay in Charlotte, ESPN reports. Our numbers: 16.6 points and 32.6 minutes a night, but 48.4% true shooting and 23% below projection over his last five.",
+  "link": "#/news/2026-12-19-naz-reid-wants-to-stay-hornets",
+  "team": "CHA"
+ },
+ {
+  "at": "2026-12-19T12:30+00:00",
+  "text": "Hornets 121, Thunder 109. We had OKC at 57%. Charlotte hit 23 threes and Grayson Allen scored 28 against our 12.9.",
+  "link": "#/news/2026-12-19-hornets-beat-thunder-121-109",
+  "team": "CHA"
  }
 ]
