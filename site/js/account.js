@@ -2,7 +2,7 @@
    and data through its plain HTTP endpoints (no library). Loaded only on #/account, #/calls and #/leaders. The
    publishable key is public by design; every row is protected by row-level security in the database. */
 "use strict";
-const SB = { url: "", key: "" }; // owner's Supabase project URL and publishable key
+const SB = { url: "https://ulsbnpkxsfgjzwwjvksf.supabase.co", key: "sb_publishable_i1NC2UL2ntJulQKRCGXb5Q_eF22f8pO" }; // owner's Supabase project URL and publishable key
 const AU_K = "tn-auth";
 const sbOn = () => !!(SB.url && SB.key);
 const auGet = () => { try { return JSON.parse(localStorage.getItem(AU_K)) || null; } catch (e) { return null; } };
