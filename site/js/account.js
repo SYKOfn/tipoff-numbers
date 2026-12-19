@@ -1,0 +1,120 @@
+/* Tip-Off Numbers: accounts and the predictions game (docs/plans/2026-12-19-accounts-design.md). Supabase sign-in
+   and data through its plain HTTP endpoints (no library). Loaded only on #/account, #/calls and #/leaders. The
+   publishable key is public by design; every row is protected by row-level security in the database. */
+"use strict";
+const SB = { url: "", key: "" }; // owner's Supabase project URL and publishable key
+const AU_K = "tn-auth";
+const sbOn = () => !!(SB.url && SB.key);
+const auGet = () => { try { return JSON.parse(localStorage.getItem(AU_K)) || null; } catch (e) { return null; } };
+const auSet = a => a ? localStorage.setItem(AU_K, JSON.stringify(a)) : localStorage.removeItem(AU_K);
+async function auToken() {
+  let a = auGet(); if (!a) return null;
+  if (Date.now() > a.exp - 60e3) {
+    const r = await fetch(`${SB.url}/auth/v1/token?grant_type=refresh_token`, { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: a.refresh }) });
+    if (!r.ok) { auSet(null); return null; }
+    const j = await r.json(); a = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + j.expires_in * 1e3, uid: j.user.id, email: j.user.email }; auSet(a);
+  }
+  return a;
+}
+async function sb(path, { method = "GET", body, prefer } = {}) {
+  const a = await auToken(), hd = { apikey: SB.key, Authorization: `Bearer ${a ? a.access : SB.key}`, "Content-Type": "application/json" };
+  if (prefer) hd.Prefer = prefer;
+  const r = await fetch(`${SB.url}${path}`, { method, headers: hd, body: body ? JSON.stringify(body) : undefined });
+  if (!r.ok) throw new Error((await r.text().catch(() => "")) || r.status);
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+async function authCallback() { // the sign-in link lands on #access_token=...
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("access_token")) {
+    const u = await fetch(`${SB.url}/auth/v1/user`, { headers: { apikey: SB.key, Authorization: `Bearer ${q.get("access_token")}` } }).then(r => r.json());
+    auSet({ access: q.get("access_token"), refresh: q.get("refresh_token"), exp: Date.now() + (+q.get("expires_in") || 3600) * 1e3, uid: u.id, email: u.email });
+  }
+  history.replaceState(null, "", `${location.pathname}#/account`); route();
+}
+const BADH = /draftkings|fanduel|betmgm|caesars|pinnacle|winamax|bet365|http|www|casino|tipster|picks?$/i;
+const myProfile = async a => (await sb(`/rest/v1/profiles?select=handle&id=eq.${a.uid}`))[0] || null;
+async function syncPrefs(a) { // My players follow you to every device (union of this browser and the account)
+  const loc = (() => { try { return JSON.parse(localStorage.getItem(MY_K)) || []; } catch (e) { return []; } })();
+  const row = (await sb(`/rest/v1/prefs?select=data&id=eq.${a.uid}`))[0], rem = (row && row.data.follow) || [];
+  const all = [...new Set([...loc, ...rem])].slice(0, 60);
+  localStorage.setItem(MY_K, JSON.stringify(all));
+  await sb("/rest/v1/prefs?on_conflict=id", { method: "POST", body: { id: a.uid, data: { follow: all }, updated: new Date().toISOString() }, prefer: "resolution=merge-duplicates" });
+  return all.length;
+}
+const soon = () => `<div class="wrap pt40 ac"><h1>Your account</h1><p class="sub">Accounts open soon: your calls on tonight's games and lines, scored against the results and against our model, and My players on every device.</p></div>`;
+async function accountPage() {
+  setTitle("Your account");
+  if (!sbOn()) { app.innerHTML = soon(); return; }
+  const a = await auToken();
+  if (!a) {
+    app.innerHTML = `<div class="wrap pt40 ac"><h1>Sign in</h1><p class="sub">Free. We email you a sign-in link, so there's no password. Your calls get scored against the results and against our model.</p>
+<form class="ac-f" id="ac-mail"><label for="ac-em">Email</label><input id="ac-em" type="email" required autocomplete="email"><button type="submit">Email me a sign-in link</button></form><p class="ac-msg" role="status"></p>
+<p class="ac-small">18+ only. No prizes, no money, predictions only. We store your email, handle and calls in the EU (Supabase) and nothing else. See <a href="#/about">privacy</a>.</p></div>`;
+    app.querySelector("#ac-mail").onsubmit = async e => {
+      e.preventDefault(); const m = app.querySelector(".ac-msg");
+      try { await fetch(`${SB.url}/auth/v1/otp?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ email: app.querySelector("#ac-em").value, create_user: true }) }).then(r => { if (!r.ok) throw 0; }); m.textContent = "Check your inbox and open the link on this device."; }
+      catch (err) { m.textContent = "That didn't send. Check the address and try again in a minute."; }
+    };
+    return;
+  }
+  const pr = await myProfile(a).catch(() => null);
+  if (!pr) {
+    app.innerHTML = `<div class="wrap pt40 ac"><h1>Pick your handle</h1><p class="sub">Shown on the leaderboard. 3 to 20 letters, numbers or _.</p>
+<form class="ac-f" id="ac-h"><label for="ac-hd">Handle</label><input id="ac-hd" required pattern="[A-Za-z0-9_]{3,20}" maxlength="20" autocomplete="nickname">
+<label class="ac-ck"><input type="checkbox" id="ac-18" required> I'm 18 or over</label><button type="submit">Save</button></form><p class="ac-msg" role="status"></p></div>`;
+    app.querySelector("#ac-h").onsubmit = async e => {
+      e.preventDefault(); const hd = app.querySelector("#ac-hd").value.trim(), m = app.querySelector(".ac-msg");
+      if (BADH.test(hd)) { m.textContent = "Pick another handle: no bookmaker names, links or tipster words."; return; }
+      try { await sb("/rest/v1/profiles", { method: "POST", body: { id: a.uid, handle: hd, over18: true } }); accountPage(); }
+      catch (err) { m.textContent = /duplicate|unique/i.test(err.message) ? "That handle is taken. Try another." : "That didn't save. Try again."; }
+    };
+    return;
+  }
+  const n = await syncPrefs(a).catch(() => null);
+  app.innerHTML = `<div class="wrap pt40 ac"><h1>@${h(pr.handle)}</h1><p class="sub">${h(a.email)}${n != null ? ` · My players synced (${n})` : ""}</p>
+<p class="ac-links"><a href="#/calls">Make your calls</a> <a href="#/leaders">Leaderboard</a></p>
+<div class="ac-row"><button type="button" id="ac-csv">Download my calls (CSV)</button><button type="button" id="ac-out">Sign out</button><button type="button" id="ac-del" class="ac-danger">Delete my account</button></div><p class="ac-msg" role="status"></p></div>`;
+  app.querySelector("#ac-out").onclick = () => { auSet(null); accountPage(); };
+  app.querySelector("#ac-del").onclick = async () => {
+    if (!confirm("Delete your account, handle and every call? This can't be undone.")) return;
+    try { await sb("/rest/v1/rpc/delete_me", { method: "POST", body: {} }); auSet(null); accountPage(); } catch (err) { app.querySelector(".ac-msg").textContent = "That didn't work. Try again."; }
+  };
+  app.querySelector("#ac-csv").onclick = async () => {
+    const rows = await sb("/rest/v1/calls?select=game_id,market,side,made_at,hit,model_hit&order=made_at");
+    const csv = ["game_id,market,side,made_at,hit,model_hit", ...rows.map(r => [r.game_id, r.market, r.side, r.made_at, r.hit, r.model_hit].join(","))].join("\n");
+    const u = URL.createObjectURL(new Blob([csv], { type: "text/csv" })), l = document.createElement("a"); l.href = u; l.download = "my-calls.csv"; l.click(); URL.revokeObjectURL(u);
+  };
+}
+const ST_N = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes" };
+async function callsPage() {
+  setTitle("Your calls");
+  if (!sbOn()) { app.innerHTML = soon(); return; }
+  const a = await auToken();
+  if (!a || !(await myProfile(a).catch(() => null))) { location.hash = "#/account"; return; }
+  const [sc, pl, mine] = await Promise.all([get("schedule.json"), get("players.json"), sb("/rest/v1/calls?select=game_id,market,side,hit,model_hit")]);
+  const now = Date.now(), games = (sc.upcoming || []).filter(g => new Date(g.tip) > now && new Date(g.tip) - now < 36 * 3600e3);
+  const M = Object.fromEntries(mine.map(c => [`${c.game_id}|${c.market}`, c.side]));
+  const done = mine.filter(c => c.hit !== null), hits = done.filter(c => c.hit).length, mh = done.filter(c => c.model_hit).length;
+  const btn = (gid, mk, side, lab) => `<button type="button" data-cg="${gid}" data-cm="${h(mk)}" data-cs="${side}" aria-pressed="${M[`${gid}|${mk}`] === side}">${h(lab)}</button>`;
+  const lines = g => pl.filter(p => p.next_game === g.id).flatMap(p => (typeof p.next_best === "string" ? [] : p.next_best || []).filter(b => ST_N[b.stat]).map(b => ({ p, b }))).slice(0, 8);
+  app.innerHTML = `<div class="wrap pt40 ac"><h1>Your calls</h1><p class="sub">${done.length ? `${hits} of ${done.length} right (${Math.round(100 * hits / done.length)}%). Our model, on the same calls: ${mh}.` : "Pick before tip-off. Calls lock at tip and get scored after the final."} <a href="#/leaders">Leaderboard</a></p>
+${games.length ? games.map(g => `<section class="ac-g"><h2>${h(T(g.away).short)} at ${h(T(g.home).short)} <time datetime="${h(g.tip)}">${new Date(g.tip).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time></h2>
+<div class="ac-pair">${btn(g.id, "win", "away", `${T(g.away).short} win`)}${btn(g.id, "win", "home", `${T(g.home).short} win`)}</div>
+${lines(g).map(({ p, b }) => { const mk = `${p.id}|${b.stat}|${b.line}`; return `<div class="ac-line"><span>${h(p.name)} ${b.line} ${ST_N[b.stat]}</span><div class="ac-pair">${btn(g.id, mk, "over", "Over")}${btn(g.id, mk, "under", "Under")}</div></div>`; }).join("")}</section>`).join("") : `<p class="empty">No games before tip-off right now. Check back before tonight's slate.</p>`}</div>`;
+  app.querySelectorAll("[data-cg]").forEach(b => b.onclick = async () => {
+    const gid = b.dataset.cg, mk = b.dataset.cm, sd = b.dataset.cs, was = M[`${gid}|${mk}`];
+    try {
+      if (was) await sb(`/rest/v1/calls?game_id=eq.${gid}&market=eq.${encodeURIComponent(mk)}`, { method: "DELETE" });
+      if (was !== sd) await sb("/rest/v1/calls", { method: "POST", body: { game_id: gid, market: mk, side: sd } });
+      M[`${gid}|${mk}`] = was === sd ? undefined : sd;
+      b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", M[`${gid}|${mk}`] === x.dataset.cs));
+    } catch (err) { b.textContent = "Locked"; b.disabled = true; }
+  });
+}
+async function leadersPage() {
+  setTitle("Leaderboard");
+  const d = await get("leaders.json").catch(() => null), span = (d && (d.month || []).length) ? "month" : "season";
+  const tb = rows => rows && rows.length ? `<table class="ac-t"><thead><tr><th>#</th><th>Handle</th><th>Right</th><th>Calls</th><th>Our model</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>@${h(r.handle)}</td><td>${Math.round(r.rate * 100)}%</td><td>${r.calls}</td><td>${Math.round(100 * r.model_hits / r.calls)}%</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nobody has 20 scored calls yet. <a href="#/calls">Make yours</a>.</p>`;
+  app.innerHTML = `<div class="wrap pt40 ac"><h1>Leaderboard</h1><p class="sub">Share of calls that came true, from 20 calls up, next to how our model did on the same calls. No prizes, just the record.</p>
+<h2>Last 30 days</h2>${tb(d && d.month)}<h2>Season</h2>${tb(d && d.season)}</div>`;
+}

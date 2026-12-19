@@ -98,3 +98,18 @@ def test_robot_check():
     assert "opens with the model" in robot({**ok, "body": ["Our model has Denver at 56%. It's close. " + "word " * 240]})
     assert "too long" in robot({**ok, "body": ok["body"] * 2})
     assert "same opening" in robot(ok, recent=["jokic hasn't lost at home since november."])
+
+
+def test_accounts_scoring():
+    from datetime import datetime, timezone
+    from pipeline import accounts as A
+    g = {"win_home": 0.6, "lines": {"1|pts|20.5": {"our_over": 0.7}}}
+    f = {"home_pts": 100, "away_pts": 110, "players": {"1": {"pts": 18}}}
+    assert A.score("win", "away", g, f) == (True, False)
+    assert A.score("1|pts|20.5", "under", g, f) == (True, False)
+    assert A.score("2|pts|20.5", "over", g, f) == (None, None)  # didn't play
+    now = datetime(2026, 12, 19, tzinfo=timezone.utc)
+    calls = [{"user_id": "u", "hit": i % 2 == 0, "model_hit": True, "made_at": "2026-12-10T00:00:00+00:00"} for i in range(20)]
+    lb = A.leaders(calls, {"u": "ann"}, now)
+    assert lb["month"][0] == {"handle": "ann", "calls": 20, "hits": 10, "rate": 0.5, "model_hits": 20}
+    assert A.leaders(calls, {"u": "fanduel_ann"}, now)["month"] == []

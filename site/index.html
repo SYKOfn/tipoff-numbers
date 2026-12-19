@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-On8AyARehZlcc1DHKjPAIq1543sZ6XTkMjR7TMGYl6U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://a.espncdn.com https://cdn.nba.com https://upload.wikimedia.org https://i.ytimg.com; connect-src 'self' https://site.api.espn.com; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-On8AyARehZlcc1DHKjPAIq1543sZ6XTkMjR7TMGYl6U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://a.espncdn.com https://cdn.nba.com https://upload.wikimedia.org https://i.ytimg.com; connect-src 'self' https://site.api.espn.com https://*.supabase.co; frame-src https://www.youtube-nocookie.com; font-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tip-Off Numbers</title>
 <meta name="description" content="Statistical estimates for every upcoming NBA game — win chances, scores and totals from team ratings, rest, travel and availability, plus measured mood and motivation — with their track record.">
@@ -52,6 +52,7 @@
         <a href="#/mind" data-nav="mind"><b>Mind ranking</b><span>Measured psychological edges, team by team</span></a>
         <a href="#/about" data-nav="about"><b>How it works</b><span>Methods, tests and what was rejected</span></a>
         <p class="mm-h">You</p>
+        <a href="#/calls" data-nav="calls"><b>Your calls</b><span>Pick tonight, scored against our model</span></a>
         <a href="#/compare" data-nav="compare"><b>Compare players</b><span>Two players side by side</span></a>
         <div class="mm-theme" role="group" aria-label="Colour theme"><button type="button" data-theme-set="system">System</button><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></div>
       </div>

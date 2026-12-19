@@ -122,6 +122,7 @@ let LAST_GAME = null;
 let LAST_PLAYER = null;  // the player page we came from (its name flies back into the list)  // the game page we came from (its card grows back on the way home)
 const SCROLL = {};
 async function route() {
+if (/^#(access_token|error)=/.test(location.hash)) { await need("js/account.js"); return authCallback(); }
 if (LAST_HASH !== null) SCROLL[LAST_HASH] = window.scrollY;
 const HERE = location.hash || "#/";
 LAST_HASH = HERE;
@@ -151,6 +152,7 @@ else if (page === "compare") { await need("js/extras.js"); await comparePage(arg
 else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash = "#/"; return; }  // predictions only since Nov 2026
 else if (page === "news") { await need("js/feed.js"); await need("js/news.js"); await news(arg); }
 else if (page === "feed") { await need("js/feed.js"); await feedPage(); }
+else if (page === "account" || page === "calls" || page === "leaders") { await need("js/account.js"); await ({ account: accountPage, calls: callsPage, leaders: leadersPage })[page](); }
 else if (page === "props") { await need("js/props.js"); await props(); }
 else if (page === "ask") await askPage(decodeURIComponent(arg || ""));
 else if (page === "accuracy") await accuracy();

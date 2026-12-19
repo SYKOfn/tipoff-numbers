@@ -1520,3 +1520,23 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .f-new[hidden]{display:none}
 :root body.gp #app .f-tabs button[aria-pressed]{background:none;box-shadow:none;border-radius:0;color:var(--muted)}
 :root body.gp #app .f-tabs button[aria-pressed="true"]{color:var(--ink);border-bottom-color:#e2b676}
+.ac{max-width:640px}
+.ac-f{display:grid;gap:10px;max-width:420px;margin:16px 0}
+.ac-f input[type=email],.ac-f input:not([type]){font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:none;color:inherit}
+.ac-f button,.ac-row button,.ac-pair button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.ac-f button{background:#e2b676;color:#1b1209;border-color:#e2b676}
+.ac-ck{display:flex;gap:8px;align-items:center;min-height:44px}
+.ac-msg{min-height:1.4em;color:var(--muted)}
+.ac-small{font-size:13px;color:var(--muted)}
+.ac-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.ac-danger{color:#e5484d !important}
+.ac-links{display:flex;gap:16px}
+.ac-g{border-top:1px solid var(--line);padding:12px 0}
+.ac-g h2{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between}
+.ac-g time{color:var(--muted);font-weight:400}
+.ac-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+:root body.gp #app .ac-pair button[aria-pressed="true"]{background:#e2b676;color:#1b1209;border-color:#e2b676}
+.ac-line{display:grid;grid-template-columns:1fr 180px;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+@media (max-width:480px){.ac-line{grid-template-columns:1fr}}
+.ac-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ac-t th,.ac-t td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
