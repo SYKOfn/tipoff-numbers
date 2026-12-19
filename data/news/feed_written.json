@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T03:30+00:00",
-  "text": "Luka Doncic scored 31 in the first quarter of his return at Minnesota; our model had projected him for 30.3 points across his whole capped night.",
-  "link": "#/news/2026-12-17-doncic-31-first-quarter",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-17T04:30+00:00",
-  "text": "Nuggets send Aaron Gordon to the Clippers for Hachimura, Jones and Dunn: about 31 points a night coming back for 12 going out.",
-  "link": "#/news/2026-12-17-nuggets-gordon-clippers-trade",
-  "team": "DEN"
- },
- {
   "at": "2026-12-17T04:30+00:00",
   "text": "Spurs beat Toronto 106-93; we had them at 59%. Barnes left with a right leg injury, and we had the Raptors at 68% against Golden State with him.",
   "link": "#/news/2026-12-17-spurs-beat-raptors-barnes-leg",
@@ -298,5 +286,17 @@
   "text": "Hornets 121, Thunder 109. We had OKC at 57%. Charlotte hit 23 threes and Grayson Allen scored 28 against our 12.9.",
   "link": "#/news/2026-12-19-hornets-beat-thunder-121-109",
   "team": "CHA"
+ },
+ {
+  "at": "2026-12-19T12:10+00:00",
+  "text": "Jalen Suggs scored a career-high 45 in Brooklyn. We had him at 13.8, our biggest miss of the night. For Atlanta on Saturday we have him at 15.0.",
+  "link": "#/news/2026-12-19-suggs-45-magic-nets",
+  "team": "ORL"
+ },
+ {
+  "at": "2026-12-19T12:10+00:00",
+  "text": "Marcus Smart scored 22 in 23 minutes in Memphis; we had him at 5.8. Same minutes, hot shooting. We have him at 6.9 for Toronto.",
+  "link": "#/news/2026-12-19-smart-22-rockets-grizzlies",
+  "team": "HOU"
  }
 ]
