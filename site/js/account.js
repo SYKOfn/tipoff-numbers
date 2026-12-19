@@ -85,19 +85,33 @@ async function accountPage() {
     const u = URL.createObjectURL(new Blob([csv], { type: "text/csv" })), l = document.createElement("a"); l.href = u; l.download = "my-calls.csv"; l.click(); URL.revokeObjectURL(u);
   };
 }
+const MIN_LB = 20;
 const ST_N = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes" };
 async function callsPage() {
   setTitle("Your calls");
   if (!sbOn()) { app.innerHTML = soon(); return; }
   const a = await auToken();
   if (!a || !(await myProfile(a).catch(() => null))) { location.hash = "#/account"; return; }
-  const [sc, pl, mine] = await Promise.all([get("schedule.json"), get("players.json"), sb("/rest/v1/calls?select=game_id,market,side,hit,model_hit")]);
+  const [sc, pl, mine] = await Promise.all([get("schedule.json"), get("players.json"), sb("/rest/v1/calls?select=game_id,market,side,hit,model_hit,made_at")]);
   const now = Date.now(), games = (sc.upcoming || []).filter(g => new Date(g.tip) > now && new Date(g.tip) - now < 36 * 3600e3);
   const M = Object.fromEntries(mine.map(c => [`${c.game_id}|${c.market}`, c.side]));
   const done = mine.filter(c => c.hit !== null), hits = done.filter(c => c.hit).length, mh = done.filter(c => c.model_hit).length;
   const btn = (gid, mk, side, lab) => `<button type="button" data-cg="${gid}" data-cm="${h(mk)}" data-cs="${side}" aria-pressed="${M[`${gid}|${mk}`] === side}">${h(lab)}</button>`;
   const lines = g => pl.filter(p => p.next_game === g.id).flatMap(p => (typeof p.next_best === "string" ? [] : p.next_best || []).filter(b => ST_N[b.stat]).map(b => ({ p, b }))).slice(0, 8);
-  app.innerHTML = `<div class="wrap pt40 ac"><h1>Your calls</h1><p class="sub">${done.length ? `${hits} of ${done.length} right (${Math.round(100 * hits / done.length)}%). Our model, on the same calls: ${mh}.` : "Pick before tip-off. Calls lock at tip and get scored after the final."} <a href="#/leaders">Leaderboard</a></p>
+  const days = [...new Set(mine.map(c => c.made_at.slice(0, 10)))].sort().reverse(), today = new Date().toISOString().slice(0, 10);
+  let streak = 0, grace = 1, cur = new Date(today);
+  if (days[0] !== today) cur.setUTCDate(cur.getUTCDate() - 1); // today not made yet doesn't break it
+  for (let i = 0; i < 400; i++) { const d = cur.toISOString().slice(0, 10); if (days.includes(d)) streak++; else if (grace-- > 0 && streak) { /* one missed day is forgiven */ } else break; cur.setUTCDate(cur.getUTCDate() - 1); }
+  const lastDay = (sc.results || []).map(g => g.day).sort().pop(), lastIds = new Set((sc.results || []).filter(g => g.day === lastDay).map(g => g.id));
+  const ln = done.filter(c => lastIds.has(c.game_id)), lnH = ln.filter(c => c.hit).length, lnM = ln.filter(c => c.model_hit).length;
+  const toLb = Math.min(done.length, MIN_LB), allIn = games.length && games.every(g => M[`${g.id}|win`]);
+  const rec = done.length ? `${hits} of ${done.length} right (${Math.round(100 * hits / done.length)}%). Our model, on the same calls: ${mh}.` : "Pick before tip-off. Calls lock at tip and get scored after the final.";
+  app.innerHTML = `<div class="wrap pt40 ac"><h1>Your calls</h1><p class="sub">${rec} <a href="#/leaders">Leaderboard</a></p>
+${ln.length ? `<p class="ac-last"><b>Last night: ${lnH} of ${ln.length} right.</b> Our model on the same calls: ${lnM} of ${ln.length}.</p>` : ""}
+<div class="ac-prog">${streak ? `<p><b>${streak}-day run</b> of making calls. One missed day doesn't end it.</p>` : ""}
+${done.length < MIN_LB ? `<p>${toLb} of ${MIN_LB} scored calls to join the leaderboard</p>${dots(toLb / MIN_LB, MIN_LB)}` : `<p>On the leaderboard: ${done.length} scored calls.</p>`}
+${done.length ? `<button type="button" class="ac-share" data-fshare="${h(location.origin + location.pathname + "#/leaders")}" data-ftxt="${h(`My calls on Tip-Off Numbers: ${hits} of ${done.length} right. Their model on the same calls: ${mh}.`)}">Share my record</button>` : ""}</div>
+${allIn ? `<p class="ac-done"><b>Done for tonight.</b> Every winner is called. Results land here after the finals.</p>` : ""}
 ${games.length ? games.map(g => `<section class="ac-g"><h2>${h(T(g.away).short)} at ${h(T(g.home).short)} <time datetime="${h(g.tip)}">${new Date(g.tip).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time></h2>
 <div class="ac-pair">${btn(g.id, "win", "away", `${T(g.away).short} win`)}${btn(g.id, "win", "home", `${T(g.home).short} win`)}</div>
 ${lines(g).map(({ p, b }) => { const mk = `${p.id}|${b.stat}|${b.line}`; return `<div class="ac-line"><span>${h(p.name)} ${b.line} ${ST_N[b.stat]}</span><div class="ac-pair">${btn(g.id, mk, "over", "Over")}${btn(g.id, mk, "under", "Under")}</div></div>`; }).join("")}</section>`).join("") : `<p class="empty">No games before tip-off right now. Check back before tonight's slate.</p>`}</div>`;
@@ -118,3 +132,8 @@ async function leadersPage() {
   app.innerHTML = `<div class="wrap pt40 ac"><h1>Leaderboard</h1><p class="sub">Share of calls that came true, from 20 calls up, next to how our model did on the same calls. No prizes, just the record.</p>
 <h2>Last 30 days</h2>${tb(d && d.month)}<h2>Season</h2>${tb(d && d.season)}</div>`;
 }
+document.addEventListener("click", async e => {
+  const b = e.target.closest(".ac-share"); if (!b || typeof fPost === "function") return;
+  const d = { title: "Tip-Off Numbers", text: b.dataset.ftxt, url: b.dataset.fshare };
+  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(`${d.text} ${d.url}`); b.textContent = "Copied"; } } catch (err) { /* closed */ }
+});
