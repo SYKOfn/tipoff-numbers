@@ -85,14 +85,32 @@ if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 sizeBars(app);
 board(document.getElementById("board"), rows, tonight);
+paceBoard(rows, tonight);
 try { if (JSON.parse(localStorage.getItem("tipoff-follow") || "[]").length) need("js/fan.js").then(() => window.fanAlerts && fanAlerts(document.getElementById("xfollow"))); } catch (e) { /* no storage */ }
 try { if (JSON.parse(localStorage.getItem("tipoff-follow") || "[]").length) need("js/extras.js").then(() => { const x = document.getElementById("xfollow"); if (x && window.xFollowHome) xFollowHome(x); }); } catch (e) { /* no storage */ }
 }
 /* Tonight board: one sortable table of every projected player tonight */
 const BST = { stat: "pts", sort: "pts", dir: -1, game: "all", likely: true };
 const BSTATS = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"], ["pra", "PRA"]];
+/* live games on the board: "on pace for" under our number, refreshed every minute while the page is open */
+let LIVE_G = new Set(), BOARD_ROWS = [];
+const PACE = {};
+const liveIds = tonight => tonight.filter(c => c.home_pts == null && (c.live || Date.parse(c.tip) <= Date.now())).map(c => String(c.id));
+function paceFill() {
+document.querySelectorAll("[data-pace]").forEach(e => { const [pid, gid] = e.dataset.pace.split("|"), lg = PACE[gid], r = lg && BOARD_ROWS.find(x => String(x.id) === pid);
+const t = lg && r && lg.state === "in" ? `on pace for ${fx(paceFor(r, BST.stat, lg), 0)}` : "";
+if (e.textContent !== t) { e.textContent = t; if (t && !REDUCED) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); } });
+}
+function paceBoard(rows, tonight) {
+BOARD_ROWS = rows;
+const ids = liveIds(tonight);
+if (!ids.length) return;
+const tick = async () => { await Promise.all(ids.map(id => liveGame(id).then(lg => { PACE[id] = lg; }).catch(() => {}))); paceFill(); };
+tick(); liveTimer = setInterval(tick, 60000);
+}
 function board(el, rows, tonight) {
 if (!el) return;
+LIVE_G = new Set(liveIds(tonight));
 const RG = { pts: 50, reb: 20, ast: 15, tpm: 10, pra: 70 };
 const draw = () => {
 const st = BST.stat, list = rows.filter(r => (BST.game === "all" || r.gid === BST.game) && (!BST.likely || r.p_play == null || r.p_play >= .5));
@@ -102,7 +120,7 @@ const cols = [["name", "Player", ""], [st, BSTATS.find(s => s[0] === st)[1], "n"
 const th = cols.map(([k, l, c]) => k ? `<th class="${c}"${BST.sort === k ? ` aria-sort="${BST.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${k}">${l}${BST.sort === k ? (BST.dir < 0 ? " ▾" : " ▴") : ""}</button></th>` : `<th class="${c}"><span>${l}</span></th>`).join("");
 const tr = (BST.more ? list : list.slice(0, 12)).map(r => { const rr = (r.rng || {})[st], f = r.f10;
 return `<tr><td><div class="tpl-w">${starBtn(r.id, r.name)}<a class="tpl" href="#/player/${h(r.id)}">${shot(r.id)}<span><b>${h(r.name)}</b><small>${h(r.team)} ${h(r.opp)}${r.pos ? ` · ${h(r.pos)}` : ""}${r.status ? ` · <em class="q">${h(r.status)}</em>` : ""}</small></span></a></div></td>
-<td class="n big">${fx(r[st], 1)}${seen("p" + r.id, st, r[st], r.status)}</td><td class="rbx">${rr ? rg(r, st) : ""}</td>${BSTATS.filter(s => s[0] !== st).map(s => `<td class="n">${fx(r[s[0]], 1)}</td>`).join("")}
+<td class="n big">${fx(r[st], 1)}${seen("p" + r.id, st, r[st], r.status)}${LIVE_G.has(String(r.gid)) ? `<small class="pace" data-pace="${h(r.id)}|${h(r.gid)}"></small>` : ""}</td><td class="rbx">${rr ? rg(r, st) : ""}</td>${BSTATS.filter(s => s[0] !== st).map(s => `<td class="n">${fx(r[s[0]], 1)}</td>`).join("")}
 <td class="n">${fx(r.min, 0)}</td><td class="n${r.p_play != null && r.p_play < .9 ? " warn" : ""}">${r.p_play != null ? pct(r.p_play) : "–"}</td><td>${spark(r.fl)}</td><td class="n">${f ? `<span class="chp ${f[1] > 1 ? "u" : f[1] < -1 ? "d" : ""}">${f[1] > 0 ? "+" : ""}${fx(f[1], 1)}</span>` : "–"}</td></tr>`; }).join("");
 el.innerHTML = `<div class="fbar"><div class="seg" role="group" aria-label="Stat">${BSTATS.map(([k, l]) => `<button type="button" data-stat="${k}" aria-pressed="${BST.stat === k}">${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Game"><button type="button" data-game="all" aria-pressed="${BST.game === "all"}">All games</button>${tonight.map(c => `<button type="button" data-game="${h(c.id)}" aria-pressed="${BST.game === c.id}">${h(c.away)}–${h(c.home)}</button>`).join("")}</div>
@@ -111,8 +129,8 @@ ${list.length ? `<div class="tw"><table class="dt${BST.all ? "" : " bd-c"}"><cap
 };
 el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
 if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.cols != null) BST.all = !BST.all; else if (b.dataset.more != null) BST.more = !BST.more; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
-glide(el, draw); });
-el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; glide(el, draw); } });
+glide(el, draw).then(paceFill); });
+el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; glide(el, draw).then(paceFill); } });
 draw();
 }
 /* the News tab appears once the owner has approved at least one story */

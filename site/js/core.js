@@ -177,6 +177,11 @@ get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON
 set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } },
 };
 let liveTimer = null;
+/* share of the game still to play, from ESPN's period and clock (overtime counts its own 5 minutes) */
+const paceLeft = lg => { if (lg.final) return 0; const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
+return lg.period <= 4 ? Math.max(0, 48 - ((lg.period - 1) * 12 + (12 - clk))) / 48 : Math.max(0, clk) / 48; };
+/* on pace for (design 2026-12-19): what he has now plus our pre-game rate for the share of his minutes still to come */
+const paceFor = (p, st, lg) => { const c = (lg.players || {})[String(p.id)] || {}; return (c[st] || 0) + (p[st] || 0) * paceLeft(lg); };
 function stopLive() { clearInterval(liveTimer); liveTimer = null; }
 async function liveGame(gid) {
 const j = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(gid)}`).then(r => r.json());

@@ -51,7 +51,7 @@ function setupSearch() {
 const f = document.querySelector("[data-search]");
 const input = f.querySelector("input"), drop = f.querySelector(".drop");
 let hits = [], act = -1, ps = null, games = null;
-const close = () => { drop.hidden = true; act = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
+const close = () => { f.classList.remove("cmd"); drop.hidden = true; act = -1; input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant"); };
 const mark = () => {
 drop.querySelectorAll("[role=option]").forEach((o, i) => { o.setAttribute("aria-selected", i === act ? "true" : "false"); if (i === act) o.scrollIntoView({ block: "nearest" }); });
 if (act >= 0) input.setAttribute("aria-activedescendant", `hq-o${act}`); else input.removeAttribute("aria-activedescendant");
@@ -73,6 +73,10 @@ drop.innerHTML = hits.length ? hits.map((x, i) => `${x.kind !== last ? (last = x
 drop.hidden = false; input.setAttribute("aria-expanded", "true"); mark();
 };
 input.addEventListener("input", show);
+/* command bar (design 2026-12-19): Ctrl or Cmd + K opens the search in the middle of the screen */
+input.setAttribute("aria-keyshortcuts", "/ Control+K Meta+K");
+document.addEventListener("keydown", e => { if (e.key.toLowerCase() !== "k" || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+e.preventDefault(); f.classList.add("open", "cmd"); input.focus(); show(); });
 input.addEventListener("focus", show);
 input.addEventListener("keydown", e => {
 if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (drop.hidden) return show(); if (!hits.length) return; act = (act + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; mark(); }

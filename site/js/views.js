@@ -237,9 +237,7 @@ return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color
 }
 function livePanel(g, lg) {
 wpRecord(g, lg);
-const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
-const el = lg.period <= 4 ? (lg.period - 1) * 12 + (12 - clk) : 48 + (5 - clk);
-const left = lg.final ? 0 : lg.period <= 4 ? Math.max(0, 48 - el) / 48 : Math.max(0, 5 - (5 - clk)) / 48;
+const left = paceLeft(lg);
 const all = [...((g.players || {}).away || []), ...((g.players || {}).home || [])].filter(p => !p.out && p.min > 8)
 .sort((a, b) => b.pts - a.pts).slice(0, 10);
 const rows = all.map(p => {
@@ -247,10 +245,10 @@ const c = lg.players[String(p.id)] || { pts: 0, reb: 0, ast: 0 }, rem = p.min * 
 const f = s => c[s] + (p[s] / Math.max(p.min, 1)) * rem;
 const tgt = Math.max(5 * Math.ceil((c.pts + 1) / 5), 5 * Math.round(f("pts") / 5));
 const pr = nbAtLeast(tgt - c.pts, (p.pts / Math.max(p.min, 1)) * rem, (p.disp || {}).pts);
-return `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td><td class="n hl">${fx(f("pts"), 0)}</td><td class="n">${fx(f("reb"), 0)}</td><td class="n">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
+return `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td><td class="n hl">${fx(f("pts"), 0)}</td><td class="n">${fx(p.pts)}</td><td class="n">${fx(f("reb"), 0)}</td><td class="n">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
 }).join("");
-return `${wpChart(g)}<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then projected final from each player's rate and his share of the minutes left. Updates every 45 seconds.</p></div></div>
-<div class="tscroll"><table><tr><th>Player</th><th class="n">Now (P-R-A)</th><th class="n">Pts</th><th class="n">Reb</th><th class="n">Ast</th><th class="n">Chance</th></tr>${rows}</table></div>`;
+return `${wpChart(g)}<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then what he is on pace for: his points so far plus our pre-game rate for the minutes left. Ours: our number before tip-off. Updates every 45 seconds.</p></div></div>
+<div class="tscroll"><table><tr><th>Player</th><th class="n">Now (P-R-A)</th><th class="n">Pts on pace</th><th class="n">Ours</th><th class="n">Reb</th><th class="n">Ast</th><th class="n">Chance</th></tr>${rows}</table></div>`;
 }
 async function liveTickGame(g) {
 const box = document.getElementById("livepj");

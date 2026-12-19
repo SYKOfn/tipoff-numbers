@@ -1490,3 +1490,14 @@ button.ptile{font:inherit;color:inherit;text-align:inherit;cursor:pointer;width:
 .ptiles:has(.wy){min-width:0}.wy .tsub{white-space:normal}.wy-r>span:first-child{min-width:0;overflow-wrap:anywhere}
 .wy{contain:inline-size;width:100%}
 @media (max-width:700px){:root .gp .pslab:has(.phero){grid-template-columns:minmax(0,1fr);padding:0}}  /* the desktop rule above was overriding the phone layout (header cut off on phones) */
+/* release 3 (design 2026-12-19): on pace for, command bar */
+.pace{display:block;font-size:12px;font-weight:600;color:var(--neg);white-space:nowrap}
+.pace:empty{display:none}
+@media (min-width:701px){
+form.cmd{position:fixed;top:14vh;left:50%;transform:translateX(-50%);width:min(640px,92vw);z-index:1000;max-width:none}
+form.cmd::before{content:"";position:fixed;inset:-100vh -100vw;background:rgb(0 0 0/.5);z-index:-1}
+form.cmd input{font-size:18px;min-height:52px;width:100%}
+form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
+}
+@media (prefers-reduced-motion:no-preference){form.cmd{animation:cmd-in .18s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes cmd-in{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.98)}}
