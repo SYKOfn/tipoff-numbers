@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-16T19:40+00:00",
-  "text": "Nick Nurse says the 76ers aren't trading Joel Embiid. Our numbers agree for now: 19.9 points projected against Dallas on Thursday, Philadelphia 52% to win.",
-  "link": "#/news/2026-12-16-embiid-nurse-not-trading",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-16T22:10+00:00",
-  "text": "ESPN reports Vegas and Seattle owners are set; for us, two new teams mean 30 rosters reshuffled and the hardest weeks a minutes-based model could face.",
-  "link": "#/news/2026-12-16-nba-expansion-vegas-seattle-owners",
-  "team": "NBA"
- },
- {
   "at": "2026-12-17T00:05+00:00",
   "text": "Darius Acuff Jr. stars in the NBA's new Rooks episode. On the court he is scoring 28.4 a night over his last five; we project 22.9 at OKC tonight.",
   "link": "#/news/2026-12-17-acuff-rooks-video",
@@ -298,5 +286,17 @@
   "text": "Raptors 115, Warriors 112. We had Golden State at 62%; Immanuel Quickley scored 30 against our 18.2.",
   "link": "#/news/2026-12-19-raptors-beat-warriors-quickley",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-19T11:05+00:00",
+  "text": "Jalen Suggs scored a career-high 45 in Orlando's 101-97 win at Brooklyn. We had him at 13.8 points and the Nets at 53% to win.",
+  "link": "#/news/2026-12-19-suggs-45-magic-beat-nets",
+  "team": "ORL"
+ },
+ {
+  "at": "2026-12-19T11:05+00:00",
+  "text": "Wizards 108, Knicks 105. We gave New York a 78% chance; Washington never trailed, even without Anthony Davis.",
+  "link": "#/news/2026-12-19-wizards-beat-knicks-108-105",
+  "team": "WSH"
  }
 ]
