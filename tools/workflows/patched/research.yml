@@ -1,0 +1,39 @@
+name: research
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "python module and arguments, e.g. tools.market_history 2026 2027"
+        required: true
+concurrency:
+  group: research
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          CMD: ${{ github.event.inputs.cmd }}
+        # the input is passed as data, never pasted into the script (security scan 2026-11-30, finding 1)
+        run: |
+          case "$CMD" in
+            tools.*|backtest.*|pipeline.*) ;;
+            *) echo "cmd must start with tools., backtest. or pipeline."; exit 1 ;;
+          esac
+          case "$CMD" in *[\;\&\|\`\$\(\)\<\>]*) echo "cmd has shell characters"; exit 1 ;; esac
+          read -r -a ARGS <<< "$CMD"
+          python -m "${ARGS[@]}"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/odds tests/fixtures 2>/dev/null || true
+          git commit -q -m "Research data" || echo "no changes"
+          git pull -q --rebase -X theirs origin main && git push -q

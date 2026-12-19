@@ -89,7 +89,7 @@ ${(() => { const ps = [...(t.players || [])].sort((a, b) => (b.mpg || 0) - (a.mp
 if (!ps.length) return "";
 return `<section class="section"><h2>Roster</h2><div class="rgrid" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${ps.map(p => { const ph = (phs.nba || {})[p.id];
 return `<article class="rcard"><span class="rnum" aria-hidden="true">${h(p.jersey ?? "")}</span>
-<img class="rimg" src="${h(cutout(p.id, ph))}" alt="${h(p.name)}" loading="lazy" onerror="${h(cutoutErr(p.id))}">
+<img class="rimg" src="${h(cutout(p.id, ph))}" alt="${h(p.name)}" loading="lazy" data-fb="${h(cutoutErr(p.id))}">
 <a class="rname" href="#/player/${h(p.id)}"><b class="num">${h(p.jersey ?? "")}</b><span>${h(p.name)}<small>${h(p.pos || "")}${p.out ? " · out" : p.next_pts != null ? ` · next game ${fx(p.next_pts)} pts` : ""}</small></span></a></article>`; }).join("")}</div></section>`; })()}
 ${tnews ? newsSection(tnews.list.slice(0, 3), tnews.nba, `${t.short || t.name} news`) : ""}
 <p class="tsub mt16"><a href="s/t/${h(ab)}.html">${h(t.name || ab)} playoff chances and projected wins, as a shareable page</a></p>
@@ -706,8 +706,11 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 <li>${ic("clock", 18)}<span>Psychology is noisy: most spots are worth a point or two at most.</span></li>
 <li>${ic("clock", 18)}<span>A late scratch after the last refresh isn't in the numbers.</span></li>
 <li>${ic("clock", 18)}<span>About 3 in 10 games go against even the best estimate. That is basketball.</span></li>
-<li>${ic("clock", 18)}<span>Statistical estimates, not advice. 18+.</span></li></ul></div>
+<li>${ic("clock", 18)}<span>Statistical estimates, not advice. 18+. ${HELP}</span></li></ul></div>
 </section>
+<section class="tn-sec" id="privacy"><div class="hd"><div><h2>Privacy</h2><p class="sub2">No account, no cookies, no tracking, no ads. Your theme and saved players stay in this browser only.</p></div></div>
+<ul class="hw-checks"><li>${ic("check", 18)}<span>To show photos, logos and live scores, your browser loads them directly from ESPN (espncdn.com, espn.com), the NBA (cdn.nba.com) and, for credited photos, Wikimedia. Videos play from YouTube's no-cookie player only when you press play. Those sites see your IP address, as with any image on the web.</span></li>
+<li>${ic("check", 18)}<span>The site is hosted on GitHub Pages, which keeps standard server logs. We keep no visitor data.</span></li></ul></section>
 <details class="hw-deep"><summary>The full technical detail</summary><div class="prose">
 <p><b>Margins and totals</b> are treated as normally distributed around the estimate with the spread of past misses (${a.sd_margin ?? "–"} points for margins, ${a.sd_total ?? "–"} for totals); the win chance is the share of that distribution on each side of zero.</p>
 <p><b>Factor sizes</b>: the ratings make an out-of-sample prediction for every past game (refit weekly on earlier games only); what they missed is regressed on all factors at once, with a penalty that pulls each towards zero unless the evidence is there. Each gets its size, its uncertainty and a label: strong, moderate, weak or no clear evidence. Current sizes are on the <a href="#/accuracy">Record</a> page.</p>

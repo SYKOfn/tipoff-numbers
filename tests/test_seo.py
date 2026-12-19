@@ -21,3 +21,11 @@ def test_share_pages_sitemap_and_cleanup(tmp_path, monkeypatch):
     assert "A &lt;B&gt;" in (tmp_path / "s" / "p" / "1.html").read_text() and not (tmp_path / "s" / "p" / "2.html").exists()
     assert not (tmp_path / "s" / "g" / "old.html").exists()
     assert "s/p/1.html" in (tmp_path / "sitemap.xml").read_text() and "Sitemap:" in (tmp_path / "robots.txt").read_text()
+    import re
+    for f, kind in (("s/g/9.html", "SportsEvent"), ("s/p/1.html", "ProfilePage")):
+        h = (tmp_path / f).read_text()
+        blob = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S).group(1)
+        d = json.loads(blob)
+        assert d["@context"] == "https://schema.org" and d["@type"] == kind and "</" not in blob
+        assert 'http-equiv="Content-Security-Policy"' in h
+    assert json.loads(re.search(r'ld\+json">(.*?)</script>', (tmp_path / "s/p/1.html").read_text()).group(1))["mainEntity"]["name"] == "A <B>"

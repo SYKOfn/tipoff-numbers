@@ -10,7 +10,7 @@ return { arts: n.articles || [], nba: phs.nba || {} };
 /* the picture: the player's cutout on his team colour, or the final score for a team story */
 function nPic(a, nba, big) {
 const ts = teamSet(a.team);
-const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} onerror="${h(cutoutErr(id))}">`;
+const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} data-fb="${h(cutoutErr(id))}">`;
 /* card variety: trade = two players face to face; player/preview = a big number beside the cutout */
 const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>our number ${h(a.stat.vs)}` : ""}</small></span>` : "";
 const img = a.player && a.player2 ? `<span class="n-duo">${cut(a.player, "n-cut")}${cut(a.player2, "n-cut n-cut2")}</span>`

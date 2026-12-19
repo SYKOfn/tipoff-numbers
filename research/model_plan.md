@@ -365,3 +365,37 @@ inside the likely range, target 90%+ since 2026-12-02 (owner); 80% before).
   differs from the blend by 0.003 on the test rows, so the 0.02 bar cannot be reached.
 - Loop: only the total changed; a second pass has nothing left to re-fit on today's data. Time-gated: over/under chances
   vs books and closing-line value, re-scored in the 12-21 task.
+
+## Scorecard pass 2026-12-19: C1 over/under chance pooled with the market (rule written before running)
+- Data: frozen projections + each book's last priced line before tip-off (data/props/lines.csv, to 2026-12-11), players
+  who played, pushes out; q = our published over chance, b = the book's de-vigged chance.
+- Forms, one weight each, fitted on the earliest 60% of game days, scored on the later 40%:
+  (i) logit pool p = sigmoid(w*logit(q) + (1-w)*logit(b)); (ii) shrink p = sigmoid(k*logit(q)) (no price needed).
+- Ship rule: on the later days, log loss below the book's with t >= 2 over games (mean per-game difference), separately
+  for Pinnacle and for all books. (i) can only ship where a live price exists; (ii) ships if it alone passes.
+  Otherwise nothing ships and M8 stays scored as measured.
+- C1 result (115,790 rows, game days 2026-11-11..12-13; fit < 11-30, test 11-30..12-13, 64 test games):
+  Pinnacle (test n 2,553): ours 0.6897, book 0.6869, pool w0.25 0.6861 (t +1.01), shrink k0.40 0.6884 (t -0.94).
+  All books (test n 41,823): ours 0.6837, book 0.6794, pool w0.05 0.6791 (t +1.74), shrink k0.50 0.6828 (t -2.15).
+  Verdict: nothing ships. The pool is ahead of the book but under t 2, and it needs live side prices (none since the
+  Odds API ended; DraftKings via ESPN gives no side labels). The shrink improves our own log loss but stays behind the
+  book, and a global shrink this strong would break the X+ chances that are calibrated (90%+ said, 93-95% happened).
+  Re-test the pool on 2026-01-05 only if a free source with side prices is found.
+- C2 (published vs the market's last line before tip-off, games 2026-11-26..12-18, Pinnacle, DraftKings where missing;
+  per-game mean of |line - result| - |ours - result|, + = ours closer): pts t -0.25 (1,758 lines), reb -0.90, ast
+  +1.11, threes **+4.51 (1,310 lines, 143 games): proven ahead**, pts+reb+ast -0.73; margin +0.70 (149 games, about
+  1,050 more to prove), total -1.15 (includes the 0.4 blend before 12-15; equals the market since). Note: the line is
+  near the median, which absolute error favours, so the comparison leans to the market. No change: nothing to fit.
+- C4 closing line (DraftKings via ESPN, 2026-12-15..12-19, 1,053 lines where our opening projection differed from the
+  first line by 0.5+, 33 games): line moved our way 33.6%, against 10.6%, unchanged 55.7%, t +7.54 over games. Our
+  projection was logged before the first line (median -0.1 min), so no look-ahead. Below the pre-set bar (20+ game
+  days), so not scored yet; re-scored 2026-01-05. The 12-18 betting-method line "moved against us 5 times in 6" was a
+  misreading: 16.7% our way, the rest unchanged or against, not split.
+- M7 ranges (cheap check 2026-12-19, rule written before running): inside since 11-26 = pts 88.7%, reb 89.5%, ast
+  91.1%, PRA 88.2%, threes 92.0% (12,854 results; target 90%+). Re-pick each stat's tail (RANGE_TAIL) on the earliest
+  60% of game days from the frozen means and dispersions (largest tail that keeps 90%+ inside), then score the later
+  40%. Ship only if every stat lands 90.0-92.5% inside on the later days; otherwise no change.
+  Result: no change needed. The shortfall is all in games before 2026-12-05, frozen under the older range rule (72-87%
+  of those ranges differ from the current rule; 0% since 12-05). Since 12-05 (current rule): pts 90.9%, reb 91.2%,
+  ast 91.3%, threes 91.6%, PRA 90.5%, all 91.1% of 9,025. Recomputed with today's tails on the later 40% of days:
+  90.0-92.0% for every stat (passes, so the tails stay). tools/rate.py scores M7 from 12-05 on.

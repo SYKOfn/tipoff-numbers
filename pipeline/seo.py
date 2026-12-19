@@ -14,7 +14,19 @@ IMG = BASE + "icons/og.png"
 INDEXNOW_KEY = "3f99999f61a786a396e25b4c341825f3"  # site/<key>.txt holds it; IndexNow engines (Bing, Yandex, Seznam) check it before accepting pings
 
 
-def _page(title, desc, route, path, body, img=None):
+# Static pages load nothing from other sites except ESPN/NBA images; the app shell adds ESPN's API and YouTube (no-cookie).
+CSP = ("default-src 'self'; img-src 'self' data: https://a.espncdn.com https://cdn.nba.com https://upload.wikimedia.org;"
+       " style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'")
+CSP_META = f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+ORG = {"@type": "Organization", "name": "Tip-Off Numbers", "url": BASE}
+
+
+def ld(obj):
+    """schema.org JSON-LD (plan W1, 2026-12-19): a script tag safe to put in HTML."""
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", **obj}).replace("</", "<\\/") + "</script>"
+
+
+def _page(title, desc, route, path, body, img=None, data=None):
     t, d = html.escape(title), html.escape(desc)
     img = img or IMG
     return f"""<!doctype html>
@@ -25,7 +37,7 @@ def _page(title, desc, route, path, body, img=None):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:url" content="{BASE}{path}"><meta property="og:image" content="{img}"><meta name="twitter:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}">
-<style>{NEWS_CSS}{TABLE_CSS}</style>
+{CSP_META}{ld(data) if data else ""}<style>{NEWS_CSS}{TABLE_CSS}</style>
 </head><body><header><a class="k" href="../../">Tip-Off Numbers</a><h1>{t}</h1></header><main>{body}
 <a class="go" href="../../#/{route}">Open with live numbers</a></main>
 <footer>Predictions, not betting advice. Estimates are frozen at tip-off and scored afterwards on our public track record.</footer></body></html>
@@ -86,7 +98,11 @@ def write(now=None):
         img = _img(f"g/{g['id']}", keep, lambda: _xc().team_split(
             sh(g["away"]), sh(g["home"]), 1 - g["win_home"], g["win_home"], (col(g["away"]), col(g["home"])),
             when=str(g["day"]), proj=(round(ap), round(hp))))
-        _write(WEB / "s" / "g" / f"{g['id']}.html", _page(title, desc, f"game/{g['id']}", f"s/g/{g['id']}.html", body, img), keep)
+        _write(WEB / "s" / "g" / f"{g['id']}.html", _page(title, desc, f"game/{g['id']}", f"s/g/{g['id']}.html", body, img, data={
+            "@type": "SportsEvent", "name": f"{a} at {h_}", "description": desc, "sport": "Basketball", "startDate": g.get("tip") or str(g["day"]),
+            "eventStatus": "https://schema.org/EventScheduled", "url": f"{BASE}s/g/{g['id']}.html", "image": [img or IMG],
+            "homeTeam": {"@type": "SportsTeam", "name": h_}, "awayTeam": {"@type": "SportsTeam", "name": a},
+            "competitor": [{"@type": "SportsTeam", "name": h_}, {"@type": "SportsTeam", "name": a}], "organizer": {"@type": "SportsOrganization", "name": "NBA"}}), keep)
         urls.append(f"{BASE}s/g/{g['id']}.html")
     for p in json.loads((SITE / "players.json").read_text()):
         if (p.get("gp") or 0) < 5:
@@ -113,7 +129,9 @@ def write(now=None):
                     ("next_ast", "Assists", 12), ("next_tpm", "Threes", 6)) if p.get(k) is not None]
             img = _img(f"p/{p['id']}", keep, lambda: _xc().card(
                 p["name"], f"{'vs' if p.get('next_home') else 'at'} {sh(p['next_opp'])} · our projection for the next game", rows))
-        _write(WEB / "s" / "p" / f"{p['id']}.html", _page(title, desc, f"player/{p['id']}", f"s/p/{p['id']}.html", body, img), keep)
+        _write(WEB / "s" / "p" / f"{p['id']}.html", _page(title, desc, f"player/{p['id']}", f"s/p/{p['id']}.html", body, img, data={
+            "@type": "ProfilePage", "name": title, "description": desc, "url": f"{BASE}s/p/{p['id']}.html", "dateModified": now.isoformat(timespec="seconds"),
+            "mainEntity": {"@type": "Person", "name": p["name"], "memberOf": {"@type": "SportsTeam", "name": team}}}), keep)
         urls.append(f"{BASE}s/p/{p['id']}.html")
     fresh = []
     urls += news_pages(keep, teams, fresh)
@@ -233,7 +251,7 @@ def news_pages(keep, teams, new=None):
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{BASE}{path}">
 <meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{img}">
-<script type="application/ld+json">{ld}</script>
+<script type="application/ld+json">{ld}</script>{CSP_META}
 <style>{NEWS_CSS}</style></head><body>
 <header><a href="../../#/news">Tip-Off Numbers · News</a></header>
 <main><article><p class="k">{html.escape(kind)} · {html.escape(a['date'])} · AI-assisted</p><h1>{t}</h1><p class="dek">{d}</p>
@@ -376,7 +394,9 @@ def team_pages(keep, teams, sched):
                 body += "<h2>Stories</h2><ul>" + "".join(f'<li><a href="../n/{e(a["id"])}.html">{e(a["title"])}</a></li>' for a in st_) + "</ul>"
             if months:
                 body += f'<p><a href="../r/{months[-1]}.html">How our model has done this month</a></p>'
-            _write(WEB / "s" / "t" / f"{ab}.html", _page(title, desc, f"team/{ab}", f"s/t/{ab}.html", body), keep)
+            _write(WEB / "s" / "t" / f"{ab}.html", _page(title, desc, f"team/{ab}", f"s/t/{ab}.html", body, data={
+                "@type": "SportsTeam", "name": nm, "sport": "Basketball", "description": desc, "url": f"{BASE}s/t/{ab}.html",
+                "memberOf": {"@type": "SportsOrganization", "name": "NBA"}}), keep)
             urls.append(f"{BASE}s/t/{ab}.html")
     return urls
 
@@ -432,6 +452,8 @@ def report_pages(keep):
                      f" Pinnacle's spread by {g['miss_pin']:.2f}"
                      + (f"; our total missed by {t_['miss']:.2f}, Pinnacle's by {t_['miss_pin']:.2f}" if t_.get("n") else "")
                      + f". {verdict}</p>")
-        _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body), keep)
+        _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body, data={
+            "@type": "Article", "headline": title[:110], "description": desc, "image": [IMG], "url": f"{BASE}s/r/{mo}.html",
+            "datePublished": f"{mo}-01", "dateModified": datetime.now(timezone.utc).isoformat(timespec="seconds"), "author": ORG, "publisher": ORG}), keep)
         urls.append(f"{BASE}s/r/{mo}.html")
     return urls

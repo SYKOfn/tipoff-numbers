@@ -186,7 +186,15 @@ const LIVEWP = {};
 /* free Wikimedia Commons photos (pipeline/photos.py): always shown with author and licence */
 /* official cutout in the current team kit: NBA.com 1040x760 when we know the NBA id, else ESPN 600x436 */
 const cutout = (id, nba, big) => nba ? `https://cdn.nba.com/headshots/nba/latest/${big ? "1040x760" : "520x380"}/${encodeURIComponent(nba)}.png` : `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
-const cutoutErr = id => `if(!this.dataset.f){this.dataset.f=1;this.src='https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png'}else{this.remove()}`;
+// Image fallbacks without inline handlers (the CSP blocks those): data-fb = second source, then removed; data-rm = removed.
+// Responsible-gambling help line (plan W2): neutral, shown where player chances are listed.
+const HELP = `If betting stops being fun, free help: <a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a> (Spain), <a href="https://www.ncpgambling.org/help-treatment/" rel="noopener">1-800-GAMBLER</a> (US).`;
+const cutoutErr = id => `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
+document.addEventListener("error", e => {
+  const t = e.target;
+  if (!(t instanceof HTMLImageElement)) return;
+  if (t.dataset.fb && !t.dataset.f) { t.dataset.f = 1; t.src = t.dataset.fb; } else if (t.dataset.fb || t.hasAttribute("data-rm")) t.remove();
+}, true);
 const credit = ph => ph ? `<a class="pcred" href="${h(ph.page)}" target="_blank" rel="noopener">Photo: ${h(ph.by)}, ${h(ph.lic)}</a>` : "";
 function teamSet(ab) {
 const t = T(ab), lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, n = parseInt((c || "#555555").slice(1), 16); return .2126 * f(n >> 16) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
@@ -196,7 +204,7 @@ bg = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
 const a = t.alt || "#FFFFFF", k = (Math.max(lum(a), lum(bg)) + .05) / (Math.min(lum(a), lum(bg)) + .05);
 return { bg, num: k >= 1.6 ? a : "rgba(255,255,255,.22)" };
 }
-const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" onerror="this.remove()">` : "";
+const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" data-rm>` : "";
 
 const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
 const monoText = bg => { const n = parseInt(bg.slice(1), 16), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };

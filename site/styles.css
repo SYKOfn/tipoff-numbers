@@ -1309,7 +1309,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 @media (max-width:700px){:root body.gp .h-top{padding-top:12px}
 :root body.gp .news .h-lead{min-height:150px}
 :root body.gp .news .h-lead .n-lead-t{padding:14px 40% 14px 14px;position:relative;z-index:2}
-:root body.gp .news .h-lead .h-h{font-size:22px;line-height:1.05;margin:6px 0 0}
+:root body.gp .news .h-lead .h-h{font-size:20px;line-height:1.05;margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
 :root body.gp .news .h-lead .n-dek,:root body.gp .h-stories{display:none}
 :root body.gp .news .h-lead .n-pic .n-cut{height:100%;top:auto;bottom:0;right:-8%}
 :root body.gp .news .h-lead .n-pic .n-stat{display:none}

@@ -24,6 +24,16 @@ SITE = ROOT / "site"
 OUT = Path("/tmp/site_check")
 BASE = OUT / "baseline.json"
 AXE = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.0/axe.min.js"
+# Since the CSP (2026-12-19) a <script> tag from cdnjs is refused, so axe is loaded as an init script instead (init
+# scripts are not subject to the page CSP), and our own pages keep being checked with the CSP on.
+_AXE_SRC = []
+
+
+def axe_src():
+    if not _AXE_SRC:
+        import urllib.request
+        _AXE_SRC.append(urllib.request.urlopen(AXE, timeout=60).read().decode())
+    return _AXE_SRC[0]
 SIZES = {"desktop": dict(viewport={"width": 1280, "height": 900}),
          "phone": dict(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2),
          "small": dict(viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True, device_scale_factor=2),
@@ -115,7 +125,6 @@ def keyboard(page, url):
     check(bool(page.get_attribute("#hq", "aria-activedescendant")), "no active search result for screen readers")
     page.evaluate("document.getElementById('app').classList.remove('entering','leaving')")
     try:
-        page.add_script_tag(url=AXE)
         res = page.evaluate("() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })")
         check(not [v for v in res["violations"] if v["impact"] in ("serious", "critical")], "accessibility problems with search results open: "
               + ", ".join(v["id"] + " (" + (v["nodes"][0]["target"][0] if v["nodes"] else "") + ")" for v in res["violations"]))
@@ -146,7 +155,6 @@ def keyboard(page, url):
         page.evaluate("document.getElementById('app').classList.remove('entering','leaving'); document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))")
         page.click("details.more summary")
         try:
-            page.add_script_tag(url=AXE)
             res = page.evaluate("() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })")
             check(not [v for v in res["violations"] if v["impact"] in ("serious", "critical")], "accessibility problems with the menu open: "
                   + ", ".join(v["id"] for v in res["violations"]))
@@ -174,6 +182,7 @@ def main(argv):
         browser = p.chromium.launch(**({} if ci else {"channel": "chrome"}))
         for size, opts in SIZES.items():
             ctx = browser.new_context(service_workers="block", **opts)
+            ctx.add_init_script(axe_src())
             page = ctx.new_page()
             errors = []
             page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errors.append(m.text))
@@ -194,7 +203,6 @@ def main(argv):
                 prob = page.evaluate(PROBLEMS)
                 ax = []
                 try:
-                    page.add_script_tag(url=AXE)
                     # tabbed pages: scan every tab's content too (reveal the hidden panels after the layout fingerprint)
                     page.evaluate("document.querySelectorAll('[role=tabpanel][hidden]').forEach(e => e.hidden = false)")
                     res = page.evaluate("() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })")
