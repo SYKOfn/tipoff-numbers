@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-17T05:30+00:00",
-  "text": "Kyrie Irving left his return with left knee soreness, per ESPN. Dallas play in Philadelphia tonight and our model has it 50.5% to 49.5%.",
-  "link": "#/news/2026-12-17-irving-knee-soreness",
-  "team": "DAL"
- },
- {
-  "at": "2026-12-17T05:30+00:00",
   "text": "Grizzlies 113, Heat 106: our 54% call landed, but Giannis scored 12 against our 27.8 projection while Adebayo hit 30 against 18.5.",
   "link": "#/news/2026-12-17-grizzlies-beat-heat-giannis-12",
   "team": "MEM"
@@ -298,5 +292,11 @@
   "text": "Portland are the better team, Charlotte are at home on a back-to-back. Our model calls Trail Blazers at Hornets 52-48 Portland, with a total near 212.",
   "link": "#/news/2026-12-19-trail-blazers-hornets-preview",
   "team": "POR"
+ },
+ {
+  "at": "2026-12-19T16:35+00:00",
+  "text": "The Lakers are 21-6 and the Nuggets 14-11, yet we make Denver 56% favourites tonight: a back-to-back and three games in four nights cost Los Angeles about two points.",
+  "link": "#/news/2026-12-19-lakers-at-nuggets-preview",
+  "team": "DEN"
  }
 ]
