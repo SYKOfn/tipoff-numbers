@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T05:35+00:00",
-  "text": "Jakob Poeltl scored 24 against our projection of 11.4 as the Spurs beat the Raptors 106-93. We had San Antonio at 59%.",
-  "link": "#/news/2026-12-17-poeltl-24-spurs-beat-raptors",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-17T05:35+00:00",
-  "text": "Naji Marshall scored 24 off the bench against our 8.8 as Dallas beat Brooklyn 124-118. We had the Mavericks at 66%.",
-  "link": "#/news/2026-12-17-marshall-24-mavs-beat-nets",
-  "team": "DAL"
- },
- {
   "at": "2026-12-17T06:55+00:00",
   "text": "Luka Doncic scored 31 in one quarter on his return, a Lakers record per ESPN. We had him at 30.3 for the whole night.",
   "link": "#/news/2026-12-17-doncic-31-point-quarter",
@@ -298,5 +286,17 @@
   "text": "Ajay Mitchell is out for the season with a torn ACL and MCL. He was scoring 17.2 a night, and our 71.8% playoff chance for the Thunder still counts him as day-to-day.",
   "link": "#/news/2026-12-19-ajay-mitchell-acl-thunder",
   "team": "OKC"
+ },
+ {
+  "at": "2026-12-19T22:50+00:00",
+  "text": "Knicks staff have their championship rings at last. The team is 15-13, and we give it a 1.3% chance of the East's top seed.",
+  "link": "#/news/2026-12-19-knicks-rings-staff",
+  "team": "NY"
+ },
+ {
+  "at": "2026-12-19T22:50+00:00",
+  "text": "No Kyrie, no P.J. Washington: we project Cooper Flagg for 28 points tonight and make Dallas 61% to beat the Bulls.",
+  "link": "#/news/2026-12-19-flagg-powell-bulls-mavericks",
+  "team": "DAL"
  }
 ]
