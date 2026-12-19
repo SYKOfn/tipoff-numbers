@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-16T16:24+00:00",
-  "text": "The Jazz have the better net rating, but with Darryn Peterson out we have the Bulls winning 56 times in 100 at the United Center tonight, by about two.",
-  "link": "#/news/2026-12-16-jazz-at-bulls-preview",
-  "team": "CHI"
- },
- {
   "at": "2026-12-16T19:10+00:00",
   "text": "The NBA fined Ime Udoka $50K for his ejection against the Knicks. Our numbers still give his Rockets an 86% chance to beat Milwaukee tonight.",
   "link": "#/news/2026-12-16-udoka-fined-50k",
@@ -298,5 +292,11 @@
   "text": "Precious Achiuwa had 21 points and 11 rebounds as the Kings won 123-112 in New Orleans. We had him at 8.6 points, and the Pelicans at 76% to win.",
   "link": "#/news/2026-12-19-kings-beat-pelicans-achiuwa",
   "team": "SAC"
+ },
+ {
+  "at": "2026-12-19T10:10+00:00",
+  "text": "Suns 119, Bucks 113: our 63% call came in, but Kel'el Ware scored 27 for short-handed Milwaukee against our projection of 14.3.",
+  "link": "#/news/2026-12-19-suns-beat-bucks-ware-27",
+  "team": "PHX"
  }
 ]
