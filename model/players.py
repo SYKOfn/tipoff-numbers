@@ -625,6 +625,22 @@ def lines_for(stat, proj, disp):
     return out
 
 
+def at_least(stat, proj, disp, lo=0.005):
+    """[k0, [P(X >= k) for k = k0, k0+1, ...]] for every whole number whose chance is between lo and 1 - lo, from the
+    same distribution as over_prob (design 2026-12-19: the search box answers "luka 30" at any number, not only the
+    ladder's lines)."""
+    out, k0, k = [], None, 1
+    while k < 200:
+        p = over_prob(stat, k - 0.5, proj, disp)
+        if p < lo:
+            break
+        if p <= 1 - lo:
+            k0 = k if k0 is None else k0
+            out.append(round(p, 3))
+        k += 1
+    return [k0 or 1, out]
+
+
 def mu_for_over(stat, line, p_over, disp, lo=0.05, hi=120.0):
     """The mean at which P(count > line) equals p_over (to carry a book's chance at its own line to another line)."""
     p_over = min(max(p_over, 0.01), 0.99)

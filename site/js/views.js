@@ -7,9 +7,9 @@ function sureTxt(t, need, unit) {
 function gameCard(c) {
 const done = c.home_pts != null, ph = c.win_home, pa = 1 - ph;
 const ln = Math.abs(c.margin) < 1 ? "Even" : `${T(c.margin >= 0 ? c.home : c.away).abbr} by ${fx(Math.abs(c.margin), 0)}`;
-const right = (side, p) => done ? `<span class="p num ${(side === "home") === (c.home_pts > c.away_pts) ? "" : "sub"}">${side === "home" ? c.home_pts : c.away_pts}</span>` : `<span class="p num">${pct(p)}</span>`;
+const right = (side, p) => done ? `<span class="p num ${(side === "home") === (c.home_pts > c.away_pts) ? "" : "sub"}">${side === "home" ? c.home_pts : c.away_pts}</span>` : `<span class="p num">${pct(p)}${side === "home" ? seen("g" + c.id, "win", ph) : ""}</span>`;
 const top = done ? `<span class="num">Final</span><span class="num">Estimate: ${ln} <b class="${c.hit ? "ok-t" : "bad-t"}">${c.hit ? "✓" : "✗"}</b></span>`
-: `<span class="num">${c.live ? `<span class="live">Live${c.live.home_pts != null ? ` ${c.live.away_pts}-${c.live.home_pts}` : ""}</span>` : tipTime(c.tip)}</span><span class="num">${ln}, total ${fx(c.total, 0)}</span>`;
+: `<span class="num">${c.live ? `<span class="live">Live${c.live.home_pts != null ? ` ${c.live.away_pts}-${c.live.home_pts}` : ""}</span>` : tipTime(c.tip)}</span><span class="num">${ln}, total ${fx(c.total, 0)}${seen("g" + c.id, "total", c.total)}</span>`;
 return `<a class="gm" href="#/game/${h(c.id)}" data-s="--ga:${teamInk(c.away)};--gh:${teamInk(c.home)}"><div class="top2">${top}</div>
 <div class="teams"><div class="tm">${mono(c.away, "sm")}<span class="nm">${h(T(c.away).short)}<span class="rec">${h(c.away_rec || "")}</span></span>${right("away", pa)}</div>
 <div class="tm">${mono(c.home, "sm")}<span class="nm">${h(T(c.home).short)}<span class="rec">${h(c.home_rec || "")}</span></span>${right("home", ph)}</div></div>
@@ -258,7 +258,7 @@ if (!box) return stopLive();
 try {
 const lg = await liveGame(String(g.id));
 if (lg.state === "pre") return;
-box.innerHTML = livePanel(g, lg);
+liveSwap(box, livePanel(g, lg));
 if (lg.final) stopLive();
 } catch (e) { /* the live feed is optional */ }
 }
@@ -362,6 +362,8 @@ need("js/fan.js").then(() => { const x = document.getElementById("fcall"); if (x
 app.querySelectorAll(".ss-e").forEach(x => { x.style.setProperty("--pw", x.dataset.pw + "%"); x.style.setProperty("--c", x.dataset.c); });
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);
 const tl = app.querySelector(".tabs2"); tl.addEventListener("click", ev => { const b = ev.target.closest("[role=tab]"); if (!b) return;
+const all = [...tl.querySelectorAll("[role=tab]")], from = all.findIndex(x => x.getAttribute("aria-selected") === "true"), to = all.indexOf(b);
+if (!REDUCED && from >= 0 && from !== to) requestAnimationFrame(() => { const pn = document.getElementById(b.getAttribute("aria-controls")); if (pn) pn.animate([{ transform: `translateX(${to > from ? 28 : -28}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)" }); });
 tl.querySelectorAll("[role=tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; }); });
 tl.addEventListener("keydown", ev => { if (!["ArrowLeft", "ArrowRight"].includes(ev.key)) return; const t = [...tl.querySelectorAll("[role=tab]")], i = t.findIndex(x => x.getAttribute("aria-selected") === "true"), n = t[(i + (ev.key === "ArrowRight" ? 1 : t.length - 1)) % t.length]; n.click(); n.focus(); }); }
 get("accuracy.json").then(a => {  // how chances like this one have done, from the frozen live record

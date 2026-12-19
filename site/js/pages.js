@@ -102,7 +102,7 @@ const cols = [["name", "Player", ""], [st, BSTATS.find(s => s[0] === st)[1], "n"
 const th = cols.map(([k, l, c]) => k ? `<th class="${c}"${BST.sort === k ? ` aria-sort="${BST.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-sort="${k}">${l}${BST.sort === k ? (BST.dir < 0 ? " ▾" : " ▴") : ""}</button></th>` : `<th class="${c}"><span>${l}</span></th>`).join("");
 const tr = (BST.more ? list : list.slice(0, 12)).map(r => { const rr = (r.rng || {})[st], f = r.f10;
 return `<tr><td><a class="tpl" href="#/player/${h(r.id)}">${shot(r.id)}<span><b>${h(r.name)}</b><small>${h(r.team)} ${h(r.opp)}${r.pos ? ` · ${h(r.pos)}` : ""}${r.status ? ` · <em class="q">${h(r.status)}</em>` : ""}</small></span></a></td>
-<td class="n big">${fx(r[st], 1)}</td><td class="rbx">${rr ? rg(r, st) : ""}</td>${BSTATS.filter(s => s[0] !== st).map(s => `<td class="n">${fx(r[s[0]], 1)}</td>`).join("")}
+<td class="n big">${fx(r[st], 1)}${seen("p" + r.id, st, r[st], r.status)}</td><td class="rbx">${rr ? rg(r, st) : ""}</td>${BSTATS.filter(s => s[0] !== st).map(s => `<td class="n">${fx(r[s[0]], 1)}</td>`).join("")}
 <td class="n">${fx(r.min, 0)}</td><td class="n${r.p_play != null && r.p_play < .9 ? " warn" : ""}">${r.p_play != null ? pct(r.p_play) : "–"}</td><td>${spark(r.fl)}</td><td class="n">${f ? `<span class="chp ${f[1] > 1 ? "u" : f[1] < -1 ? "d" : ""}">${f[1] > 0 ? "+" : ""}${fx(f[1], 1)}</span>` : "–"}</td></tr>`; }).join("");
 el.innerHTML = `<div class="fbar"><div class="seg" role="group" aria-label="Stat">${BSTATS.map(([k, l]) => `<button type="button" data-stat="${k}" aria-pressed="${BST.stat === k}">${l}</button>`).join("")}</div>
 <div class="seg" role="group" aria-label="Game"><button type="button" data-game="all" aria-pressed="${BST.game === "all"}">All games</button>${tonight.map(c => `<button type="button" data-game="${h(c.id)}" aria-pressed="${BST.game === c.id}">${h(c.away)}–${h(c.home)}</button>`).join("")}</div>
@@ -111,8 +111,8 @@ ${list.length ? `<div class="tw"><table class="dt${BST.all ? "" : " bd-c"}"><cap
 };
 el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
 if (b.dataset.stat) { BST.stat = BST.sort = b.dataset.stat; BST.dir = -1; } else if (b.dataset.game) BST.game = b.dataset.game; else if (b.dataset.cols != null) BST.all = !BST.all; else if (b.dataset.more != null) BST.more = !BST.more; else if (b.dataset.sort) { BST.dir = BST.sort === b.dataset.sort ? -BST.dir : -1; BST.sort = b.dataset.sort; } else return;
-draw(); });
-el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; draw(); } });
+glide(el, draw); });
+el.addEventListener("change", e => { if (e.target.id === "blikely") { BST.likely = e.target.checked; glide(el, draw); } });
 draw();
 }
 /* the News tab appears once the owner has approved at least one story */

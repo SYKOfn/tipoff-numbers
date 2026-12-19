@@ -1440,3 +1440,32 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 .pr-tl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 16px}
 .pr-tl li{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .pr-tp{min-width:3.2em;text-align:right;font-weight:600}
+/* slide-over, morph and small animations (design 2026-12-19); all off under "reduce motion" */
+@media (prefers-reduced-motion:no-preference){
+html[data-dir=fwd]::view-transition-old(root){animation:so-under .3s cubic-bezier(.2,.8,.2,1) both}
+html[data-dir=fwd]::view-transition-new(root){animation:so-in .3s cubic-bezier(.2,.8,.2,1) both;box-shadow:-10px 0 30px rgb(0 0 0/.16)}
+html[data-dir=back]::view-transition-old(root){animation:so-out .3s cubic-bezier(.2,.8,.2,1) both;z-index:1;box-shadow:-10px 0 30px rgb(0 0 0/.16)}
+html[data-dir=back]::view-transition-new(root){animation:so-over .3s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(player-photo),::view-transition-group(player-name),::view-transition-group(game-hero){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(player-photo),::view-transition-new(player-photo){height:100%;width:100%;object-fit:contain}
+:where(button,[role=tab]):active:not(:disabled){transform:scale(.97)}
+.drop .ans{animation:ans-in .22s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+.live::before{animation:breathe 2s ease-in-out infinite}
+.flash{animation:flash 1.2s ease-out}
+.chg{animation:chg-in .35s .25s cubic-bezier(.2,.8,.2,1) both}
+}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.lb i,.wbar i{transform-origin:left;animation:bar-grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}}
+@keyframes so-in{from{transform:translateX(100%)}}
+@keyframes so-out{to{transform:translateX(100%)}}
+@keyframes so-under{to{transform:translateX(-22%);opacity:.5}}
+@keyframes so-over{from{transform:translateX(-22%);opacity:.5}}
+@keyframes ans-in{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes breathe{50%{opacity:.3}}
+@keyframes flash{from{background:color-mix(in srgb,var(--neg) 24%,transparent)}}
+@keyframes chg-in{from{opacity:0;transform:scale(.6)}}
+@keyframes bar-grow{from{transform:scaleX(0)}}
+.chg{display:inline-block;margin-left:4px;font-size:.7em;font-weight:700;color:var(--accent);white-space:nowrap;vertical-align:.15em}
+.rl{display:inline-block;border-radius:4px}
+.drop .ans .ans-t{display:flex;flex-direction:column;min-width:0;flex:1}
+.drop .ans .ans-v{flex:none;margin-left:auto;font-size:1.2em;overflow:visible;text-overflow:clip;max-width:none}
+.drop .ans .ans-t b,.drop .ans .ans-t .sub{margin-left:0;white-space:normal;overflow:visible}

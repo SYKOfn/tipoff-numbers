@@ -1093,7 +1093,10 @@ def main(demo=False, now=None, collect_data=True):
                 next_proj[pl["id"]] = {"game": gid, "tip": g["date"], "opp": opp, "home": side == "home", "out": pl.get("out"),
                                        "status": pl.get("status"), "detail": pl.get("detail"), "news": pl.get("news"),
                                        "proj": {k: pl.get(k) for k in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra")},
-                                       "lines": pl.get("lines"), "spots": pl.get("spots", []), "rng": pl.get("rng"), "p_play": pl.get("p_play")}
+                                       "lines": pl.get("lines"), "spots": pl.get("spots", []), "rng": pl.get("rng"), "p_play": pl.get("p_play"),
+                                       "ge": ({st: PM.at_least(st, pl[st], pl["disp"]) for st in ("pts", "reb", "ast", "tpm", "pra")
+                                               if pl.get(st) is not None and isinstance(pl.get("disp"), dict) and st in pl["disp"]}
+                                              if not pl.get("out") else None)}
     try:  # matchup panel: what each defence allows by position, and our chance at tonight's books' main line
         from . import dvp as dvp_mod
         from model.players import over_prob

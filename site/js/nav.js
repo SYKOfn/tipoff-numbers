@@ -20,6 +20,33 @@ if (q.length >= 2) ps.filter(p => p.name.toLowerCase().includes(q)).slice(0, 8).
 }
 return out;
 }
+/* search answers (design 2026-12-19): "luka 30", "jokic 12 reb", "sga o5.5 ast" give our chance at that number in the
+   player's next game, from the same numbers as his page's "chance of at least" ladder */
+const ASK_ST = { p: "pts", pt: "pts", pts: "pts", point: "pts", points: "pts", r: "reb", reb: "reb", rebs: "reb", rebound: "reb", rebounds: "reb",
+a: "ast", ast: "ast", asts: "ast", assist: "ast", assists: "ast", 3: "tpm", "3s": "tpm", "3pm": "tpm", "3pt": "tpm", three: "tpm", threes: "tpm", tpm: "tpm", pra: "pra" };
+const ASK_NM = { pts: "points", reb: "rebounds", ast: "assists", tpm: "threes", pra: "points + rebounds + assists" };
+const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+async function askAnswer(q, ps) {
+const m = q.match(/^(.*?[a-z].*?)\s+(?:over\s+|o)?(\d{1,2}(?:\.5)?)\s*\+?\s*([a-z0-9]+)?$/);
+const st = m && (m[3] ? ASK_ST[m[3]] : "pts");
+if (!st || !ps.length) return null;
+const w = fold(m[1]).trim(), tok = w.split(/\s+/);
+const p = ps.filter(x => { const parts = fold(x.name).split(/[\s.'-]+/).filter(Boolean); return tok.every(t => parts.some(y => y.startsWith(t))) || (tok.length === 1 && w.length > 1 && parts.map(y => y[0]).join("") === w); })
+.sort((a, b) => (!!b.next_game - !!a.next_game) || (b.ppg || 0) - (a.ppg || 0))[0];
+if (!p) return null;
+let k = Math.ceil(parseFloat(m[2])), n = null;
+try { n = (await get(`player/${p.id}.json`)).next; } catch (e) { n = null; }
+const A = (v, sub) => ({ href: `#/player/${p.id}`, kind: "Answer", html: `${disc(p.team, "xs")}<span class="ans-t"><b>${h(p.name)} ${k}+ ${ASK_NM[st]}</b><span class="sub">${sub}</span></span>${v ? `<b class="num ans-v">${v}</b>` : ""}` });
+if (!n || !n.game) return A("", "No game in the next few days");
+if (n.out) return A("", `Out for the next game${n.status ? ` (${h(n.status)})` : ""}`);
+const when = `${tip(n.tip)} vs ${h(T(n.opp).short || n.opp)}`, ge = n.ge && n.ge[st];
+if (ge) { const i = k - ge[0]; return A(i < 0 ? "over 99%" : i >= ge[1].length ? "under 1%" : pct(ge[1][i]), `${when} · our chance`); }
+const ls = (n.lines || {})[st] || [];
+if (!ls.length) return A("", "No projection for this number");
+const near = ls.reduce((a, b) => Math.abs(Math.ceil(b.line) - k) < Math.abs(Math.ceil(a.line) - k) ? b : a), exact = Math.ceil(near.line) === k;
+k = Math.ceil(near.line);
+return A(pct(near.over), `${when} · our chance${exact ? "" : " (the nearest number we publish)"}`);
+}
 function setupSearch() {
 const f = document.querySelector("[data-search]");
 const input = f.querySelector("input"), drop = f.querySelector(".drop");
@@ -35,9 +62,13 @@ const q = input.value.trim().toLowerCase();
 if (ps === null) { try { ps = await get("players.json"); } catch (e) { ps = []; } }
 if (games === null) { try { games = ((await get("schedule.json")).upcoming || []).slice(0, 15); } catch (e) { games = []; } }
 if (input.value.trim().toLowerCase() !== q) return;
-hits = searchHits(q, ps, games); act = hits.length ? 0 : -1;
+hits = searchHits(q, ps, games);
+const ans = await askAnswer(q, ps);
+if (input.value.trim().toLowerCase() !== q) return;
+if (ans) hits.unshift(ans);
+act = hits.length ? 0 : -1;
 let last = "";
-drop.innerHTML = hits.length ? hits.map((x, i) => `${x.kind !== last ? (last = x.kind, `<p class="drop-h" role="presentation">${x.kind}s</p>`) : ""}<a id="hq-o${i}" role="option" aria-selected="false" href="${x.href}" tabindex="-1">${x.html}</a>`).join("")
+drop.innerHTML = hits.length ? hits.map((x, i) => `${x.kind !== last ? (last = x.kind, `<p class="drop-h" role="presentation">${x.kind}s</p>`) : ""}<a id="hq-o${i}" role="option"${x.kind === "Answer" ? ' class="ans"' : ""} aria-selected="false" href="${x.href}" tabindex="-1">${x.html}</a>`).join("")
 : `<p class="p8 sub" role="presentation">Nothing found for “${h(q)}”.</p>`;
 drop.hidden = false; input.setAttribute("aria-expanded", "true"); mark();
 };
@@ -116,19 +147,24 @@ app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page
 }
 window.scrollTo(0, SCROLL[HERE] || 0);
 enhance(app);
-if (page === "game") { const gh = app.querySelector(".gh"); if (gh) gh.style.viewTransitionName = "game-hero"; }
-else if (LAST_GAME) { const c = app.querySelector(`.gm[href="#/game/${CSS.escape(LAST_GAME)}"], a[href="#/game/${CSS.escape(LAST_GAME)}"] .gm`); if (c) c.style.viewTransitionName = "game-hero"; }
-if (page === "player") { const h1 = app.querySelector(".ph h1, h1"); if (h1) h1.style.viewTransitionName = "player-name"; }
-else if (LAST_PLAYER) { const n = app.querySelector(`.pc-name[href="#/player/${CSS.escape(LAST_PLAYER)}"]`); if (n) n.style.viewTransitionName = "player-name"; }
+if (VT) nameNew(page, prev);
 };
-if (document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk, .loading")) {
-if (!(page === "game")) { const gh = app.querySelector(".gh"); if (gh && LAST_GAME) gh.style.viewTransitionName = "game-hero"; }
-if (page !== "player" && LAST_PLAYER) { const h1 = app.querySelector(".ph h1"); if (h1) h1.style.viewTransitionName = "player-name"; }
+const VT = !!(document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk, .loading"));
+const depth = depthOf(page, arg), root = document.documentElement, prev = { page: LAST_PAGE, depth: LAST_DEPTH, player: LAST_PLAYER, game: LAST_GAME };
+LAST_DEPTH = depth; LAST_PAGE = page || "home";
+LAST_GAME = page === "game" ? arg : LAST_GAME;
+LAST_PLAYER = page === "player" ? arg : page === "players" ? LAST_PLAYER : null;
+if (VT) {
+nameOld(page, prev);
+root.dataset.dir = prev.depth == null || depth === prev.depth ? "" : depth > prev.depth ? "fwd" : "back";
 app.classList.remove("entering", "leaving");
-const tr = document.startViewTransition(render);
+const tr = CUR_TR = document.startViewTransition(render);
 tr.ready.catch(() => {}); tr.updateCallbackDone.catch(() => {});
 try { await tr.finished; } catch (e) { /* skipped: the page is still rendered */ }
+if (CUR_TR === tr) {  // a newer navigation owns the names and the direction now
 document.querySelectorAll("[style*='view-transition-name']").forEach(e => { e.style.viewTransitionName = ""; });
+delete root.dataset.dir;
+}
 } else {
 app.classList.remove("entering");
 app.classList.add("leaving");
@@ -141,14 +177,61 @@ void app.offsetWidth;  // restart the entrance animation
 app.classList.add("entering");
 document.querySelectorAll("[style*='view-transition-name']").forEach(e => { e.style.viewTransitionName = ""; });
 }
-LAST_GAME = page === "game" ? arg : LAST_GAME;
-LAST_PLAYER = page === "player" ? arg : page === "players" ? LAST_PLAYER : null;
 if (NAVIGATED) app.focus({ preventScroll: true });
 NAVIGATED = true;
 const ann = document.getElementById("announce");
 if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.textContent.replace(/\s+/g, " ").trim() : document.title}, page loaded`; }
 }
 /* ---------------------------------------------------------------- motion */
+/* slide-over and morph (design 2026-12-19): a deeper page slides in over the last one and back slides it away; the
+   tapped player or game grows into the next page's header and shrinks back into its row on the way back */
+let LAST_PAGE = null, LAST_DEPTH = null, CLICKED = null, MORPH_FWD = false, CUR_TR = null;
+const depthOf = (page, arg) => page === "player" ? 2 : ["game", "team", "compare"].includes(page) || (page === "news" && arg) ? 1 : 0;
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#/player/"], a[href^="#/game/"]'); CLICKED = a ? { a, href: a.getAttribute("href"), t: Date.now() } : null; }, true);
+const inView = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+const vtn = (e, n) => { if (inView(e) && !(e.tagName === "IMG" && !(e.complete && e.naturalWidth))) e.style.viewTransitionName = n; };
+function nameLink(a, kind) {
+if (!a) return;
+if (kind === "game") return vtn(a.matches(".gm") ? a : a.querySelector(".gm") || a, "game-hero");
+vtn(a.querySelector("img"), "player-photo");
+vtn(a.matches(".pc-name") ? a : a.querySelector(".pc-name, b") || a, "player-name");
+}
+function nameHead(kind) {
+if (kind === "game") return vtn(app.querySelector(".slab"), "game-hero");
+vtn(app.querySelector(".phero img"), "player-photo"); vtn(app.querySelector(".pid h1"), "player-name");
+}
+function nameOld(page, prev) {
+MORPH_FWD = !!(CLICKED && Date.now() - CLICKED.t < 2000 && CLICKED.href === location.hash && CLICKED.a.isConnected && inView(CLICKED.a));
+if (MORPH_FWD) return nameLink(CLICKED.a, page);
+if (prev.page === "player" && page !== "player") nameHead("player");
+else if (prev.page === "game" && page !== "game") nameHead("game");
+}
+function nameNew(page, prev) {
+if (page === "player" || page === "game") nameHead(page);
+if (MORPH_FWD) return;
+const back = prev.page === "player" && prev.player ? ["player", `#/player/${CSS.escape(prev.player)}`] : prev.page === "game" && prev.game ? ["game", `#/game/${CSS.escape(prev.game)}`] : null;
+if (back && back[0] !== page) nameLink([...app.querySelectorAll(`a[href="${back[1]}"]`)].find(inView), back[0]);
+}
+/* rows glide to their new places when a table is sorted or filtered (measure, redraw, play back the difference) */
+async function glide(root, draw) {
+const rows = () => { const n = {}; return [...root.querySelectorAll("tbody tr")].slice(0, 80).map(r => { const a = r.querySelector("a[href]"), k = a ? a.getAttribute("href") : ""; n[k] = (n[k] || 0) + 1; return [`${k}|${n[k]}`, r]; }); };
+const was = REDUCED ? null : new Map(rows().filter(([, r]) => inView(r)).map(([k, r]) => [k, r.getBoundingClientRect().top]));
+await draw();
+seenNote(root);
+if (!was || !was.size) return;
+rows().forEach(([k, r]) => { if (!inView(r)) return; const y = was.get(k), e = { duration: 220, easing: "cubic-bezier(.2,.8,.2,1)" };
+if (y == null) r.animate([{ opacity: 0 }, { opacity: 1 }], e); else { const dy = y - r.getBoundingClientRect().top; if (Math.abs(dy) > 1) r.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], e); } });
+}
+const seenNote = root => { const t = root && root.querySelector(".chg") && !root.querySelector(".chg-note") && root.querySelector("table"); if (t) (t.closest(".tw, .tscroll") || t).insertAdjacentHTML("afterend", `<p class="tsub chg-note">▲▼ changed since you last looked.</p>`); };
+/* live numbers roll to their new value and glow once */
+function liveSwap(box, html) {
+const old = [...box.querySelectorAll(".n, .num")].map(e => e.textContent);
+box.innerHTML = html;
+if (REDUCED) return;
+box.querySelectorAll(".n, .num").forEach((e, i) => { if (old[i] == null || old[i] === e.textContent) return;
+const up = parseFloat(e.textContent) >= parseFloat(old[i]); e.innerHTML = `<span class="rl flash">${e.innerHTML}</span>`;
+e.firstChild.animate([{ transform: `translateY(${up ? 8 : -8}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 250, easing: "cubic-bezier(.2,.8,.2,1)" }); });
+}
 const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function skeleton() {
 const blk = (w, hgt, r = 18) => `<div class="sk" data-s="width:${w};height:${hgt}px;border-radius:${r}px"></div>`;
@@ -156,6 +239,7 @@ return `<div class="pt72 wrap">${blk("180px", 14, 7)}<div class="h18"></div>${bl
 <div class="gfill">${blk("100%", 190, 22).repeat(4)}</div></div>`;
 }
 function enhance(root) {
+seenNote(root);
 if (!REDUCED) root.querySelectorAll(".tile .v.num, .take .v, .tk-foot .v, .rec-tiles .v.num, .ph-tiles .v, .count").forEach(el => countUp(el));
 }
 function countUp(el) {

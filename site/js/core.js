@@ -16,6 +16,27 @@ return r.json();
 }
 return cache[path];
 }
+/* Since you last looked (design 2026-12-19): the numbers shown on the last visit are kept in this browser only, for
+   36 hours; a number that has moved past its step since then gets a small arrow with the change */
+const SEEN_K = "tn-seen", SEEN_TTL = 36 * 3600e3, SEEN_STEP = { pts: 1, reb: .7, ast: .7, tpm: .4, pra: 1.5, win: .04, total: 2, play: .1 };
+let SEEN_PREV = {}, SEEN_NOW = {}, SEEN_HID = 0;
+const seenLoad = () => { try { const o = JSON.parse(localStorage.getItem(SEEN_K) || "{}"), t = Date.now(); for (const k in o) if (!Array.isArray(o[k]) || t - o[k][1] > SEEN_TTL) delete o[k]; SEEN_PREV = o; } catch (e) { SEEN_PREV = {}; } };
+const seenSave = () => { try { localStorage.setItem(SEEN_K, JSON.stringify({ ...SEEN_PREV, ...SEEN_NOW })); } catch (e) { /* private mode: no memory */ } };
+seenLoad();
+addEventListener("pagehide", seenSave);
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState === "hidden") { seenSave(); SEEN_HID = Date.now(); }
+else if (SEEN_HID && Date.now() - SEEN_HID > 20 * 60e3) { seenLoad(); SEEN_NOW = {}; }  // back after a while: a new visit
+});
+function seen(key, stat, v, why) {
+if (v == null || !isFinite(v)) return "";
+const k = `${key}:${stat}`, p = SEEN_PREV[k];
+SEEN_NOW[k] = [v, Date.now()];
+if (!p || Math.abs(v - p[0]) < SEEN_STEP[stat] - 1e-9) return "";
+const d = v - p[0], pp = stat === "win" || stat === "play", amt = pp ? String(Math.round(Math.abs(d) * 100)) : Math.abs(d).toFixed(1);
+const say = `${d > 0 ? "Up" : "Down"} ${amt}${pp ? " points" : ""} since you last looked${why ? ` (${why})` : ""}`;
+return `<span class="chg" title="${h(say)}"><span aria-hidden="true">${d > 0 ? "▲" : "▼"}</span>${amt}<span class="sr"> ${h(say.replace(/^(Up|Down) [0-9.]+( points)?/, d > 0 ? "up" : "down"))}</span></span>`;
+}
 /* scripts loaded on demand (extras.js: follow list, compare, hot/cold) */
 const NEED = {};
 function need(src) {
