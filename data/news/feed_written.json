@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-16T13:00+00:00",
-  "text": "Five Spurs out, second night of a back-to-back, and we still have San Antonio winning 55 in 100 in Toronto. The reason: Wembanyama projected for 33.5 points.",
-  "link": "#/news/2026-12-16-spurs-raptors-preview",
-  "team": "SA"
- },
- {
-  "at": "2026-12-16T15:05+00:00",
-  "text": "Grizzlies v Heat tonight: no Jerome, no Boozer, and we still have Memphis winning 53 times in 100. Cedric Coward projects for 19.",
-  "link": "#/news/2026-12-16-heat-at-grizzlies-preview",
-  "team": "MEM"
- },
- {
   "at": "2026-12-16T16:24+00:00",
   "text": "The Jazz have the better net rating, but with Darryn Peterson out we have the Bulls winning 56 times in 100 at the United Center tonight, by about two.",
   "link": "#/news/2026-12-16-jazz-at-bulls-preview",
@@ -298,5 +286,17 @@
   "text": "Jalen Brunson's footwork got the NBA clip treatment. Our model has him at 27.9 points in Cleveland on Sunday, on a projected 39.5 minutes.",
   "link": "#/news/2026-12-19-brunson-footwork-clip",
   "team": "NY"
+ },
+ {
+  "at": "2026-12-19T09:45+00:00",
+  "text": "Bulls 111, Spurs 107. Chicago ended San Antonio's six-game streak; our model had the Spurs at 77% to win at home.",
+  "link": "#/news/2026-12-19-bulls-snap-spurs-streak",
+  "team": "CHI"
+ },
+ {
+  "at": "2026-12-19T09:45+00:00",
+  "text": "Precious Achiuwa had 21 points and 11 rebounds as the Kings won 123-112 in New Orleans. We had him at 8.6 points, and the Pelicans at 76% to win.",
+  "link": "#/news/2026-12-19-kings-beat-pelicans-achiuwa",
+  "team": "SAC"
  }
 ]
