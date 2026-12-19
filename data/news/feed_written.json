@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-16T10:15+00:00",
-  "text": "Fox, Harper, Johnson, Kornet and Jackson-Davis all out, and we still have the Spurs 55% in Toronto. That is what a 33.5-point Wembanyama projection does.",
-  "link": "#/news/2026-12-16-take-spurs-toronto-wembanyama",
-  "team": "SA"
- },
- {
   "at": "2026-12-16T13:00+00:00",
   "text": "Five Spurs out, second night of a back-to-back, and we still have San Antonio winning 55 in 100 in Toronto. The reason: Wembanyama projected for 33.5 points.",
   "link": "#/news/2026-12-16-spurs-raptors-preview",
@@ -298,5 +292,11 @@
   "text": "Haliburton faces an extended absence with a hamstring strain, ESPN reports. We had the Pacers 61.5% to win at the Clippers on Saturday with him on 22 minutes; expect that number to fall.",
   "link": "#/news/2026-12-18-haliburton-hamstring-pacers-numbers",
   "team": "IND"
+ },
+ {
+  "at": "2026-12-19T01:00+00:00",
+  "text": "Jalen Brunson's footwork got the NBA clip treatment. Our model has him at 27.9 points in Cleveland on Sunday, on a projected 39.5 minutes.",
+  "link": "#/news/2026-12-19-brunson-footwork-clip",
+  "team": "NY"
  }
 ]
