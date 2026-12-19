@@ -1544,3 +1544,4 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .ac-prog{margin:12px 0;display:grid;gap:6px}
 .ac-prog p{margin:0}
 .ac-share{justify-self:start;font:600 14px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:inherit;cursor:pointer}
+.cl-cue{margin:12px 0 0;font-size:14px;color:var(--muted)}
