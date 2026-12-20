@@ -11,9 +11,9 @@ Sixteen agents, organised like a small betting syndicate. Each is a role prompt 
 | Coaching and minutes | rotation-analyst | How coaches hand out minutes; the biggest source of error |
 | Psychology | behavioral-analyst | Player and coach motivation (with mechanisms); the owner's betting discipline |
 | Basketball | basketball-scout | Human-style read of the day's picks before the locks; logs verdicts |
-| Trading | market-trader | Prices, timing, closing-line value, where Winamax is soft |
+| Trading | market-watcher | Prices, timing, closing-line value, where Winamax is soft |
 | Risk | risk-analyst | Variance, losing runs, Ladder completion odds, luck vs broken model |
-| Pricing | payout-auditor | Real Winamax odds and payouts vs the model's assumptions |
+| Pricing | calls-auditor | Real Winamax odds and payouts vs the model's assumptions |
 | Data | data-scout | Finds and tests free data sources |
 | Research library | literature-scout | Papers and public work turned into testable ideas |
 | Performance review | results-reviewer | Weekly: what landed, what missed, why |
@@ -22,7 +22,7 @@ Sixteen agents, organised like a small betting syndicate. Each is a role prompt 
 | Front end | site-qa | Checks the site after design changes |
 
 ## How work flows
-ideas (literature-scout, data-scout, rotation-analyst, behavioral-analyst, market-trader, probability-modeler, results-reviewer, basketball-scout)
+ideas (literature-scout, data-scout, rotation-analyst, behavioral-analyst, market-watcher, probability-modeler, results-reviewer, basketball-scout)
 → research-director (ranks, cheap check, brief)
 → model-researcher (build, leak-free replay)
 → code-auditor (live and replay compute it the same way?) and skeptic (is it real?)
