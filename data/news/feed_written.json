@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T15:05+00:00",
-  "text": "Celtics extend Brad Stevens. His 20-8 side has the league's best defence by our numbers and finishes top seed in the East 83% of the time.",
-  "link": "#/news/2026-12-17-celtics-re-sign-brad-stevens",
-  "team": "BOS"
- },
- {
   "at": "2026-12-17T16:45+00:00",
   "text": "Aaron Gordon heads to the Clippers, and our projection already hands rookie Keaton Wagler 23.4 minutes on Friday, up from his 20.9 average.",
   "link": "#/news/2026-12-17-aaron-gordon-trade-clippers-wagler",
@@ -241,7 +235,7 @@
  },
  {
   "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "text": "Stephen Curry is billed for a Christmas clash with Joki\u0107, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
  },
@@ -298,5 +292,11 @@
   "text": "Siakam vs Garland at the Intuit Dome: we've got them a point apart, and Indiana at 58% even without Haliburton.",
   "link": "#/news/2026-12-20-siakam-garland-pacers-clippers",
   "team": "IND"
+ },
+ {
+  "at": "2026-12-20T20:55+00:00",
+  "text": "Goga Bitadze is out for the season with a ruptured pectoral tendon. Orlando lose a 91-rated defender, but we still give them 75% against the Kings on Monday.",
+  "link": "#/news/2026-12-20-bitadze-out-season-magic",
+  "team": "ORL"
  }
 ]
