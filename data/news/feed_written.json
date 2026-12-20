@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T08:00+00:00",
-  "text": "Pacers beat the Curry-less Warriors 129-106, as our 71% call expected. Kelly Oubre Jr. scored 33; we had him at 12.4.",
-  "link": "#/news/2026-12-17-oubre-33-pacers-beat-warriors",
-  "team": "IND"
- },
- {
-  "at": "2026-12-17T08:15+00:00",
-  "text": "We had Detroit as 58% favourites. Devin Booker scored 40 against our 23.5 projection and the Suns won 120-108.",
-  "link": "#/news/2026-12-17-booker-40-suns-beat-pistons",
-  "team": "PHX"
- },
- {
   "at": "2026-12-17T08:15+00:00",
   "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. We still have him at 12.9 against Portland.",
   "link": "#/news/2026-12-17-oubre-33-against-a-12-point-projection",
@@ -298,5 +286,17 @@
   "text": "No Doncic, a back-to-back, and the Lakers still won 114-106 in Denver. We'd made the Nuggets 61% favourites; Quentin Grimes scored 25 against our 16.9.",
   "link": "#/news/2026-12-20-lakers-beat-nuggets-without-doncic",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-20T10:39+00:00",
+  "text": "Cooper Flagg scored 48 in his last game as a teenager, against our 29.2. Dallas won 128-107, and we had them at 61%.",
+  "link": "#/news/2026-12-20-flagg-48-mavericks-bulls",
+  "team": "DAL"
+ },
+ {
+  "at": "2026-12-20T10:39+00:00",
+  "text": "Ja Morant scored 31 against our 19.2, and Portland won in overtime in Charlotte. We had the Blazers at 53%.",
+  "link": "#/news/2026-12-20-morant-blazers-hornets-overtime",
+  "team": "POR"
  }
 ]
