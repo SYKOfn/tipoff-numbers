@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T08:45+00:00",
-  "text": "Giannis Antetokounmpo scored 12 in Memphis against our 27.8: 11 shots, 0 of 4 at the line, but 20 rebounds. We have him at 25.0 against the Clippers on Friday.",
-  "link": "#/news/2026-12-17-giannis-12-points-grizzlies",
-  "team": "MIA"
- },
- {
   "at": "2026-12-17T12:05+00:00",
   "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. Tonight versus Portland we have him at 13.4. One hot night should not rewrite a season.",
   "link": "#/news/2026-12-17-take-oubre-one-hot-night",
@@ -259,7 +253,7 @@
  },
  {
   "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "text": "Stephen Curry is billed for a Christmas clash with Joki\u0107, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
  },
@@ -298,5 +292,11 @@
   "text": "Naz Reid scored 28 against our 15.2, but he played 43 minutes. We still have him at 16.2 against Philadelphia.",
   "link": "#/news/2026-12-20-naz-reid-28-minutes",
   "team": "CHA"
+ },
+ {
+  "at": "2026-12-20T10:15+00:00",
+  "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
+  "link": "#/news/2026-12-20-celtics-streak-is-real",
+  "team": "BOS"
  }
 ]
