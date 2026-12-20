@@ -151,7 +151,8 @@ else if (page === "mind") await mind();
 else if (page === "compare") { await need("js/extras.js"); await comparePage(arg, parts[2]); }
 else if (["parlay", "results", "ladder", "you"].includes(page)) { location.hash = "#/"; return; }  // predictions only since Nov 2026
 else if (page === "news") { await need("js/feed.js"); await need("js/news.js"); await news(arg); }
-else if (page === "feed") { await need("js/feed.js"); await feedPage(); }
+else if (page === "feed") { await need("js/account.js"); await need("js/social.js"); await need("js/feed.js"); await feedPage(); }
+else if (page === "post" || page === "u") { await need("js/account.js"); await need("js/social.js"); await (page === "post" ? postPage(arg) : userPage(decodeURIComponent(arg || ""))); }
 else if (page === "account" || page === "calls" || page === "leaders") { await need("js/account.js"); await ({ account: accountPage, calls: callsPage, leaders: leadersPage })[page](); }
 else if (page === "props") { await need("js/props.js"); await props(); }
 else if (page === "ask") await askPage(decodeURIComponent(arg || ""));

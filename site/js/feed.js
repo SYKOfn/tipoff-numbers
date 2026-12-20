@@ -46,11 +46,20 @@ async function feedPage() {
   /* X's "Following": posts about the teams of My players (this browser, or synced to your account) */
   let my = []; try { my = JSON.parse(localStorage.getItem(MY_K)) || []; } catch (e) { /* none */ }
   const fteams = my.length ? new Set((await get("players.json").catch(() => [])).filter(p => my.includes(p.id)).map(p => p.team)) : new Set();
-  if (fteams.size) kinds.unshift("following");
-  const list = () => ps.filter(p => k === "all" || (k === "following" ? fteams.has(p.team) : p.kind === k)).map(fPost).join("") || `<li class="empty">Nothing here yet.</li>`;
+  /* people's posts (social.js): merged into For you by time; Following adds the people you follow */
+  let fol = new Set();
+  if (typeof sbOn === "function" && sbOn()) {
+    const me = await sMe(), up = await sPosts("&parent_id=is.null");
+    if (me) fol = new Set(((await sb(`/rest/v1/follows?select=followee&follower=eq.${me.id}`).catch(() => [])) || []).map(f => f.followee));
+    ps = [...ps, ...up.map(u => ({ ...u, kind: "people", at: u.created }))].sort((x, y) => String(y.at).localeCompare(String(x.at)));
+    if (up.length || me) kinds.unshift("people");
+  }
+  if (fteams.size || fol.size) kinds.unshift("following");
+  const one = p => p.kind === "people" ? sPost(p) : fPost(p);
+  const list = () => ps.filter(p => k === "all" || (k === "following" ? (p.kind === "people" ? fol.has(p.user_id) : fteams.has(p.team)) : p.kind === k)).map(one).join("") || `<li class="empty">Nothing here yet.</li>`;
   app.innerHTML = `<div class="wrap pt40 f-wrap"><h1>Feed</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
-${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
-<button type="button" class="f-new" hidden></button>
+${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : x === "people" ? "People" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
+${typeof sComposer === "function" && sbOn() ? sComposer() : ""}<button type="button" class="f-new" hidden></button>
 ${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;
   const ol = app.querySelector(".f-list"), pill = app.querySelector(".f-new");
   app.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
@@ -58,7 +67,7 @@ ${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first 
     if (ol) ol.innerHTML = list();
   });
   let fresh = null;
-  pill.onclick = () => { if (fresh) { ps = fresh; fresh = null; } pill.hidden = true; if (ol) ol.innerHTML = list(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  pill.onclick = () => { pill.hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); route(); };
   clearInterval(F_POLL);
   F_POLL = setInterval(async () => {
     if (location.hash !== "#/feed" || document.hidden) return;

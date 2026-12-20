@@ -32,7 +32,7 @@ async function authCallback() { // the sign-in link lands on #access_token=...
   history.replaceState(null, "", `${location.pathname}#/account`); route();
 }
 const BADH = /draftkings|fanduel|betmgm|caesars|pinnacle|winamax|bet365|http|www|casino|tipster|picks?$/i;
-const myProfile = async a => (await sb(`/rest/v1/profiles?select=handle,created&id=eq.${a.uid}`))[0] || null;
+const myProfile = async a => (await sb(`/rest/v1/profiles?select=id,handle,created,name,bio,avatar&id=eq.${a.uid}`))[0] || null;
 async function syncPrefs(a) { // My players follow you to every device (union of this browser and the account)
   const loc = (() => { try { return JSON.parse(localStorage.getItem(MY_K)) || []; } catch (e) { return []; } })();
   const row = (await sb(`/rest/v1/prefs?select=data&id=eq.${a.uid}`))[0], rem = (row && row.data.follow) || [];
@@ -71,40 +71,7 @@ async function accountPage() {
     return;
   }
   const n = await syncPrefs(a).catch(() => null);
-  /* X-style profile (owner, 2026-12-20): header, avatar, handle, joined, counts, tabs; calls as a timeline */
-  const [mine, sc, pl] = await Promise.all([sb("/rest/v1/calls?select=game_id,market,side,made_at,hit,model_hit&order=made_at.desc&limit=300").catch(() => []), get("schedule.json"), get("players.json")]);
-  const G = Object.fromEntries([...(sc.upcoming || []), ...(sc.results || [])].map(g => [g.id, g])), P = Object.fromEntries(pl.map(p => [p.id, p.name]));
-  const done = mine.filter(c => c.hit !== null), hits = done.filter(c => c.hit).length, mh = done.filter(c => c.model_hit).length;
-  const label = c => { const g = G[c.game_id]; if (c.market === "win") return g ? `${T(c.side === "home" ? g.home : g.away).short} to beat the ${T(c.side === "home" ? g.away : g.home).short}` : `Winner of game ${c.game_id}`;
-    const [pid, st, ln] = c.market.split("|"); return `${P[pid] || "Player"} ${c.side} ${ln} ${ST_N[st] || st}`; };
-  const post = c => `<li class="f-post"><span class="px-av sm" aria-hidden="true">${h(pr.handle[0].toUpperCase())}</span><div class="f-body"><p class="f-meta"><b>@${h(pr.handle)}</b><span>called · <time datetime="${h(c.made_at)}">${fAgoC(c.made_at)}</time></span></p>
-<p class="f-txt">${h(label(c))}</p><p class="px-res ${c.hit === null ? "" : c.hit ? "ok" : "no"}">${c.hit === null ? "Waiting for the final" : c.hit ? "Came true" : "Missed"}${c.model_hit === null ? "" : ` · our model ${c.model_hit ? "right" : "wrong"}`}</p></div></li>`;
-  const joined = pr.created ? new Date(pr.created).toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "";
-  app.innerHTML = `<div class="wrap pt40 f-wrap ac px"><div class="px-ban" aria-hidden="true"></div>
-<div class="px-top"><span class="px-av" aria-hidden="true">${h(pr.handle[0].toUpperCase())}</span><a class="px-btn" href="#/calls">Make calls</a></div>
-<h1 class="px-h">@${h(pr.handle)}</h1><p class="px-sub">${joined ? `Joined ${h(joined)}` : ""}${n != null ? ` · ${n} players followed` : ""}</p>
-<p class="px-stats"><span><b>${mine.length}</b> calls</span><span><b>${done.length ? Math.round(100 * hits / done.length) + "%" : "–"}</b> right</span><span><b>${done.length ? `${hits}–${mh}` : "–"}</b> you vs our model</span></p>
-<div class="f-tabs" role="group" aria-label="Show"><button type="button" data-pt="calls" aria-pressed="true">Calls</button><button type="button" data-pt="scored" aria-pressed="false">Scored</button><button type="button" data-pt="settings" aria-pressed="false">Settings</button></div>
-<div id="px-body"></div></div>`;
-  const body = app.querySelector("#px-body"), show = t => {
-    app.querySelectorAll("[data-pt]").forEach(x => x.setAttribute("aria-pressed", x.dataset.pt === t));
-    if (t === "settings") body.innerHTML = `<div class="ac-row"><button type="button" id="ac-csv">Download my calls (CSV)</button><button type="button" id="ac-out">Sign out</button><button type="button" id="ac-del" class="ac-danger">Delete my account</button></div><p class="ac-msg" role="status"></p><p class="ac-small">${h(a.email)} · 18+ · no prizes, no money · <a href="#/about">privacy</a></p>`;
-    else { const L = t === "scored" ? done : mine; body.innerHTML = L.length ? `<ol class="f-list">${L.map(post).join("")}</ol>` : `<p class="empty">${t === "scored" ? "Scored calls show here after the finals." : "No calls yet."} <a href="#/calls">Make tonight's calls</a></p>`; }
-    wire();
-  };
-  app.querySelectorAll("[data-pt]").forEach(x => x.onclick = () => show(x.dataset.pt));
-  const wire = () => { if (!app.querySelector("#ac-out")) return;
-  app.querySelector("#ac-out").onclick = () => { auSet(null); accountPage(); };
-  app.querySelector("#ac-del").onclick = async () => {
-    if (!confirm("Delete your account, handle and every call? This can't be undone.")) return;
-    try { await sb("/rest/v1/rpc/delete_me", { method: "POST", body: {} }); auSet(null); accountPage(); } catch (err) { app.querySelector(".ac-msg").textContent = "That didn't work. Try again."; }
-  };
-  app.querySelector("#ac-csv").onclick = async () => {
-    const rows = await sb("/rest/v1/calls?select=game_id,market,side,made_at,hit,model_hit&order=made_at");
-    const csv = ["game_id,market,side,made_at,hit,model_hit", ...rows.map(r => [r.game_id, r.market, r.side, r.made_at, r.hit, r.model_hit].join(","))].join("\n");
-    const u = URL.createObjectURL(new Blob([csv], { type: "text/csv" })), l = document.createElement("a"); l.href = u; l.download = "my-calls.csv"; l.click(); URL.revokeObjectURL(u);
-  };  };
-  show("calls");
+  await need("js/social.js"); await profileView(pr, a, n);
 }
 
 const fAgoC = t => { const d = new Date(t), m = Math.round((Date.now() - d) / 6e4); return m < 60 ? `${Math.max(m, 1)}m` : m < 1440 ? `${Math.round(m / 60)}h` : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
