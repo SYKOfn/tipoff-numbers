@@ -1557,3 +1557,4 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .px-stats b{color:var(--ink)}
 .px-res{margin:4px 0 0;font-size:14px;color:var(--muted)}
 .px-res.ok{color:#46a758}.px-res.no{color:#e5484d}
+:root body.gp #app .px-av,:root body.gp #app .f-av{border-radius:50%!important}
