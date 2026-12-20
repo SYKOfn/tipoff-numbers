@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T16:45+00:00",
-  "text": "Jokic and Morant fined $25,000 each for Tuesday's scuffle. Both play tonight: we have Denver 63% against Atlanta and Jokic at 24.9 points.",
-  "link": "#/news/2026-12-17-jokic-morant-fined-25k",
-  "team": "DEN"
- },
- {
   "at": "2026-12-17T16:10+00:00",
   "text": "Nuggets win 63 times in 100 against a Hawks side missing Jalen Johnson and CJ McCollum, up from 53% when we first priced it. Jokic projected 24.9 points.",
   "link": "#/news/2026-12-17-hawks-nuggets-preview",
@@ -298,5 +292,11 @@
   "text": "Cameron Boozer is close to a return from his ankle sprain, per ESPN. He averaged 21.0 points in five games without Ty Jerome, and Memphis already get 56% at New Orleans.",
   "link": "#/news/2026-12-20-boozer-nears-return",
   "team": "MEM"
+ },
+ {
+  "at": "2026-12-20T22:30+00:00",
+  "text": "Joel Embiid is out in Charlotte on Monday with an ankle sprain, and our number for Sixers at Hornets now sits at 50.2% Charlotte.",
+  "link": "#/news/2026-12-20-embiid-ankle-reevaluated",
+  "team": "PHI"
  }
 ]
