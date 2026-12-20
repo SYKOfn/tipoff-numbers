@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T12:05+00:00",
-  "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. Tonight versus Portland we have him at 13.4. One hot night should not rewrite a season.",
-  "link": "#/news/2026-12-17-take-oubre-one-hot-night",
-  "team": "IND"
- },
- {
   "at": "2026-12-17T13:10+00:00",
   "text": "Mavericks at 76ers is a coin flip in our numbers: Philadelphia 51%, projected 112.9-112.6. Dallas's back-to-back is the only reason the home side leads.",
   "link": "#/news/2026-12-17-mavericks-76ers-preview",
@@ -253,7 +247,7 @@
  },
  {
   "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Joki\u0107, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
  },
@@ -298,5 +292,11 @@
   "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
   "link": "#/news/2026-12-20-celtics-streak-is-real",
   "team": "BOS"
+ },
+ {
+  "at": "2026-12-20T13:00+00:00",
+  "text": "Atlanta are on a back-to-back, their third game in four nights, and we still have them at 56% against a Thunder side missing Mitchell and Caruso.",
+  "link": "#/news/2026-12-20-hawks-tired-legs-thunder",
+  "team": "ATL"
  }
 ]
