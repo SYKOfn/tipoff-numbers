@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T13:10+00:00",
-  "text": "Mavericks at 76ers is a coin flip in our numbers: Philadelphia 51%, projected 112.9-112.6. Dallas's back-to-back is the only reason the home side leads.",
-  "link": "#/news/2026-12-17-mavericks-76ers-preview",
-  "team": "PHI"
- },
- {
   "at": "2026-12-17T15:05+00:00",
   "text": "Celtics extend Brad Stevens. His 20-8 side has the league's best defence by our numbers and finishes top seed in the East 83% of the time.",
   "link": "#/news/2026-12-17-celtics-re-sign-brad-stevens",
@@ -298,5 +292,11 @@
   "text": "Atlanta are on a back-to-back, their third game in four nights, and we still have them at 56% against a Thunder side missing Mitchell and Caruso.",
   "link": "#/news/2026-12-20-hawks-tired-legs-thunder",
   "team": "ATL"
+ },
+ {
+  "at": "2026-12-20T17:04+00:00",
+  "text": "Siakam vs Garland at the Intuit Dome: we've got them a point apart, and Indiana at 58% even without Haliburton.",
+  "link": "#/news/2026-12-20-siakam-garland-pacers-clippers",
+  "team": "IND"
  }
 ]
