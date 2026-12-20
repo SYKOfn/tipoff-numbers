@@ -61,6 +61,7 @@ async function feedPage() {
 ${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : x === "people" ? "People" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
 ${typeof sComposer === "function" && sbOn() ? sComposer() : ""}<button type="button" class="f-new" hidden></button>
 ${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;
+  document.documentElement.style.setProperty("--toph", (document.querySelector(".top")?.offsetHeight || 0) + "px");
   const ol = app.querySelector(".f-list"), pill = app.querySelector(".f-new");
   app.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
     k = b.dataset.fk; app.querySelectorAll("[data-fk]").forEach(x => x.setAttribute("aria-pressed", x === b));
