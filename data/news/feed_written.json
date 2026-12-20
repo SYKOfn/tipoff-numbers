@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T06:55+00:00",
-  "text": "Lakers 121, Wolves 118. We had Minnesota at 51%. Austin Reaves scored 35 against our 22.3.",
-  "link": "#/news/2026-12-17-lakers-beat-wolves-121-118",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-17T08:00+00:00",
-  "text": "We gave Orlando a 60% chance at home. Tired Cleveland won 130-112 anyway, with Harden on 26 against our 18 and Mobley on 24 against our 14.3.",
-  "link": "#/news/2026-12-17-cavaliers-beat-magic-130-112",
-  "team": "CLE"
- },
- {
   "at": "2026-12-17T08:00+00:00",
   "text": "Pacers beat the Curry-less Warriors 129-106, as our 71% call expected. Kelly Oubre Jr. scored 33; we had him at 12.4.",
   "link": "#/news/2026-12-17-oubre-33-pacers-beat-warriors",
@@ -298,5 +286,17 @@
   "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-20T10:38+00:00",
+  "text": "The NBA takes two first-round picks off the Bucks over Gary Trent Jr.'s deal. We have Milwaukee finishing on about 22 wins.",
+  "link": "#/news/2026-12-20-bucks-lose-two-firsts-trent-cap-ruling",
+  "team": "MIL"
+ },
+ {
+  "at": "2026-12-20T10:38+00:00",
+  "text": "No Doncic, a back-to-back, and the Lakers still won 114-106 in Denver. We'd made the Nuggets 61% favourites; Quentin Grimes scored 25 against our 16.9.",
+  "link": "#/news/2026-12-20-lakers-beat-nuggets-without-doncic",
+  "team": "LAL"
  }
 ]
