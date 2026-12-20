@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-17T06:55+00:00",
-  "text": "Luka Doncic scored 31 in one quarter on his return, a Lakers record per ESPN. We had him at 30.3 for the whole night.",
-  "link": "#/news/2026-12-17-doncic-31-point-quarter",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-17T06:55+00:00",
   "text": "Lakers 121, Wolves 118. We had Minnesota at 51%. Austin Reaves scored 35 against our 22.3.",
   "link": "#/news/2026-12-17-lakers-beat-wolves-121-118",
   "team": "LAL"
@@ -298,5 +292,11 @@
   "text": "No Kyrie, no P.J. Washington: we project Cooper Flagg for 28 points tonight and make Dallas 61% to beat the Bulls.",
   "link": "#/news/2026-12-19-flagg-powell-bulls-mavericks",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-20T00:05+00:00",
+  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
+  "team": "GS"
  }
 ]
