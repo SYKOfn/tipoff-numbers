@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T08:15+00:00",
-  "text": "Kelly Oubre Jr. hit eight threes for 33 points against our 12.4. We still have him at 12.9 against Portland.",
-  "link": "#/news/2026-12-17-oubre-33-against-a-12-point-projection",
-  "team": "IND"
- },
- {
   "at": "2026-12-17T08:45+00:00",
   "text": "Devin Booker scored 40 in Detroit, 16.5 above our 23.5. Twelve free throws did it. Next: Milwaukee, where we have him at 27.8.",
   "link": "#/news/2026-12-17-booker-40-pistons-projection",
@@ -298,5 +292,11 @@
   "text": "Ja Morant scored 31 against our 19.2, and Portland won in overtime in Charlotte. We had the Blazers at 53%.",
   "link": "#/news/2026-12-20-morant-blazers-hornets-overtime",
   "team": "POR"
+ },
+ {
+  "at": "2026-12-20T11:04+00:00",
+  "text": "Three of four calls landed on Saturday. The one that didn't: Denver at 61%, beaten 114-106 by the Lakers.",
+  "link": "#/news/2026-12-20-friday-night-three-of-four",
+  "team": "LAL"
  }
 ]
