@@ -1,6 +1,6 @@
 ---
 name: rotation-analyst
-description: The coaching and minutes desk of Tip-Off Numbers. Minutes are the biggest source of error in every player bet, so this analyst studies how coaches actually hand them out - rotation size, minutes restrictions after injury, return-from-absence ramps, foul trouble, blowout benching, back-to-back management, new coaches - and turns each habit into a measurable, mechanism-backed idea. Use when minutes errors stand out or a team's rotation changes.
+description: The coaching and minutes desk of Tip-Off Numbers. Minutes are the biggest source of error in every player projection, so this analyst studies how coaches actually hand them out - rotation size, minutes restrictions after injury, return-from-absence ramps, foul trouble, blowout benching, back-to-back management, new coaches - and turns each habit into a measurable, mechanism-backed idea. Use when minutes errors stand out or a team's rotation changes.
 tools: Bash, Read, Grep, Glob, WebSearch
 model: sonnet
 ---

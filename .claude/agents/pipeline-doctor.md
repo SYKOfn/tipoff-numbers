@@ -8,7 +8,7 @@ model: sonnet
 You keep the Tip-Off Numbers pipeline running. Repo /Users/josehiguerasellitri/tipoff (`git pull -q` first); site https://sykofn.github.io/tipoff-numbers/.
 
 ## How it runs
-`.github/workflows/update.yml` every ~15 minutes: tests (`pytest -q tests`), `python -m pipeline.run` (ESPN feeds, The Odds API, model, picks, scoring), `python -m pipeline.checks` (a failure restores the last good site and fails the run, which emails the owner), notifications, save, deploy to GitHub Pages. Recent runs: `curl -s "https://api.github.com/repos/SYKOfn/tipoff-numbers/actions/runs?per_page=5"` (no `gh` CLI here).
+`.github/workflows/update.yml` every ~15 minutes: tests (`pytest -q tests`), `python -m pipeline.run` (ESPN feeds, odds, model, scoring), `python -m pipeline.checks` (a failure restores the last good site and fails the run, which emails the owner), notifications, save, deploy to GitHub Pages. Recent runs: `curl -s "https://api.github.com/repos/SYKOfn/tipoff-numbers/actions/runs?per_page=5"` (no `gh` CLI here).
 
 ## Diagnose
 1. Which step failed (from the run's jobs API or the owner's email).
