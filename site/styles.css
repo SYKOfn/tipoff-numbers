@@ -1579,3 +1579,7 @@ img.px-av{object-fit:cover;padding:0}
 .s-edit input#px-n{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:none;color:inherit}
 :root body.gp #app .f-act button[aria-pressed="true"]{background:none;color:#e5484d}
 :root body.gp #app .px-btn[aria-pressed="true"]{background:none;color:inherit}
+.ac-gb{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;font:600 15px/1 Inter,sans-serif;background:#fff;color:#1f1f1f;text-decoration:none;border:1px solid #dadce0}
+.ac-g[hidden],.ac-or[hidden]{display:none}
+.ac-or{color:var(--muted);font-size:14px;margin:4px 0}
+:root body.gp #app .ac-gb{border-radius:999px!important;color:#1f1f1f!important;background:#fff!important}

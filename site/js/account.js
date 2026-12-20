@@ -47,9 +47,11 @@ async function accountPage() {
   if (!sbOn()) { app.innerHTML = soon(); return; }
   const a = await auToken();
   if (!a) {
-    app.innerHTML = `<div class="wrap pt40 ac"><h1>Sign in</h1><p class="sub">Free. We email you a sign-in link, so there's no password. Your calls get scored against the results and against our model.</p>
+    app.innerHTML = `<div class="wrap pt40 ac"><h1>Sign in</h1><p class="sub">Free, no password. Your calls get scored against the results and against our model.</p>
+<p class="ac-g" hidden><a class="ac-gb" href="${SB.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}">Continue with Google</a></p><p class="ac-or" hidden>or get a sign-in link by email</p>
 <form class="ac-f" id="ac-mail"><label for="ac-em">Email</label><input id="ac-em" type="email" required autocomplete="email"><button type="submit">Email me a sign-in link</button></form><p class="ac-msg" role="status"></p>
-<p class="ac-small">18+ only. No prizes, no money, predictions only. We store your email, handle and calls in the EU (Supabase) and nothing else. See <a href="#/about">privacy</a>.</p></div>`;
+<p class="ac-small">18+ only. No prizes, no money, predictions only. We store your email, handle and calls in the EU (Supabase). With Google, Google also shares your name and picture with our sign-in records. See <a href="#/about">privacy</a>.</p></div>`;
+    fetch(`${SB.url}/auth/v1/settings`, { headers: { apikey: SB.key } }).then(r => r.json()).then(c => { if (c.external && c.external.google) app.querySelectorAll(".ac-g,.ac-or").forEach(x => x.hidden = false); }).catch(() => {});
     app.querySelector("#ac-mail").onsubmit = async e => {
       e.preventDefault(); const m = app.querySelector(".ac-msg");
       try { await fetch(`${SB.url}/auth/v1/otp?redirect_to=${encodeURIComponent(location.origin + location.pathname)}`, { method: "POST", headers: { apikey: SB.key, "Content-Type": "application/json" }, body: JSON.stringify({ email: app.querySelector("#ac-em").value, create_user: true }) }).then(r => { if (!r.ok) throw 0; }); m.textContent = "Check your inbox and open the link on this device."; }
