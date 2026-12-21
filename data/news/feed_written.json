@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-18T16:05+00:00",
-  "text": "Hawks came back from 19 down to win 122-115 in Denver. We had the Nuggets at 64%; Alexander-Walker scored 32 against our 22.1.",
-  "link": "#/news/2026-12-18-hawks-stun-nuggets",
-  "team": "ATL"
- },
- {
-  "at": "2026-12-18T16:05+00:00",
   "text": "76ers 111, Mavericks 108: our 59% call held. Santi Aldama scored 23 against our projection of 7.6.",
   "link": "#/news/2026-12-18-sixers-edge-mavericks",
   "team": "PHI"
@@ -298,5 +292,11 @@
   "text": "Spurs beat the Pelicans 109-96, as our 71% said they would. The surprise: Julian Champagnie's 24 points against our 10.8.",
   "link": "#/news/2026-12-21-champagnie-24-spurs-beat-pelicans",
   "team": "SA"
+ },
+ {
+  "at": "2026-12-21T09:55+00:00",
+  "text": "We had the Hawks at 54%. The Thunder won 120-110 in Atlanta as the Hawks went 15 for 48 from three, despite Onyeka Okongwu's 28 against our 15.2.",
+  "link": "#/news/2026-12-21-thunder-beat-hawks-120-110",
+  "team": "OKC"
  }
 ]
