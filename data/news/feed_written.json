@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-18T16:00+00:00",
-  "text": "Aaron Gordon leaves Denver averaging 10.0 points on .533 true shooting, but the Nuggets were +2.7 with him on the floor. Our model now has them at 51% to make the playoffs.",
-  "link": "#/news/2026-12-18-nuggets-gordon-trade-adelman",
-  "team": "DEN"
- },
- {
-  "at": "2026-12-18T16:00+00:00",
-  "text": "Three second-round picks to protect a whole roster from an expansion draft: ESPN reports the NBA's proposal. Why a model built on minutes favours keeping rotations together.",
-  "link": "#/news/2026-12-18-nba-expansion-draft-protection-proposal",
-  "team": "LAC"
- },
- {
   "at": "2026-12-18T16:05+00:00",
   "text": "Hawks came back from 19 down to win 122-115 in Denver. We had the Nuggets at 64%; Alexander-Walker scored 32 against our 22.1.",
   "link": "#/news/2026-12-18-hawks-stun-nuggets",
@@ -298,5 +286,17 @@
   "text": "Paul George scored 30 against Detroit, nearly double our 16.9. Boston held on 118-115, and we had them at 68%.",
   "link": "#/news/2026-12-21-george-30-celtics-edge-pistons",
   "team": "BOS"
+ },
+ {
+  "at": "2026-12-21T09:03+00:00",
+  "text": "Max Strus hit seven threes for a season-high 25, against our 8.4, but the Pacers still won 132-124. We had Indiana at 57%.",
+  "link": "#/news/2026-12-21-strus-seven-threes-pacers-beat-clippers",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-21T09:03+00:00",
+  "text": "Spurs beat the Pelicans 109-96, as our 71% said they would. The surprise: Julian Champagnie's 24 points against our 10.8.",
+  "link": "#/news/2026-12-21-champagnie-24-spurs-beat-pelicans",
+  "team": "SA"
  }
 ]
