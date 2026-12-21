@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-18T09:00+00:00",
-  "text": "Portland beat Indiana 108-100. We had the Pacers at 63%. Aaron Nesmith scored 22 against our 13.2, the one Pacer who beat his number by a distance.",
-  "link": "#/news/2026-12-18-blazers-beat-pacers-108-100",
-  "team": "POR"
- },
- {
-  "at": "2026-12-18T09:00+00:00",
-  "text": "One right from three: Hawks won in Denver (we had the Nuggets at 64%) and Blazers won in Indiana (63%). Santi Aldama scored 23 against our 7.6.",
-  "link": "#/news/2026-12-18-night-of-upsets-hawks-blazers",
-  "team": "ATL"
- },
- {
   "at": "2026-12-18T16:00+00:00",
   "text": "Santi Aldama scored 23 in Philadelphia against our 7.6, in 39 minutes against a projected 18. Our early number for Saturday against Chicago: 11.1.",
   "link": "#/news/2026-12-18-santi-aldama-23-points-against-our-7-6",
@@ -298,5 +286,17 @@
   "text": "Anthony Davis is averaging 24.7 points for Washington, yet they've won only nine of his games. He's on ESPN's list of deadline names, and he's the one our numbers find most intriguing.",
   "link": "#/news/2026-12-21-deadline-edwards-davis-irving",
   "team": "WSH"
+ },
+ {
+  "at": "2026-12-21T12:35+00:00",
+  "text": "Julian Champagnie scored 24 in New Orleans, more than double our 11.2. We still have him at 11.1 against Milwaukee tonight: the minutes haven't changed yet.",
+  "link": "#/news/2026-12-21-champagnie-24-still-11",
+  "team": "SA"
+ },
+ {
+  "at": "2026-12-21T12:35+00:00",
+  "text": "Seven right from ten on Sunday. Houston at 71% losing by two we'd defend; Memphis at 66% losing by nine we'll look at.",
+  "link": "#/news/2026-12-21-take-seven-of-ten",
+  "team": "TOR"
  }
 ]
