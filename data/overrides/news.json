@@ -1,4 +1,12 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Victor Wembanyama": {
+      "day": "2026-12-21",
+      "team": "SA",
+      "rest": true,
+      "quote": "Spurs ruled Wembanyama out vs. Bucks for rest, seventh game in 10 days.",
+      "source": "https://sports.yahoo.com/nba/articles/spurs-rule-victor-wembanyama-vs-195733769.html"
+    }
+  }
 }
