@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-18T17:40+00:00",
-  "text": "Rockets at Grizzlies is 51-49 Houston in our numbers. A week ago we had Memphis at 38%; three straight wins and a hot Cedric Coward have closed the gap.",
-  "link": "#/news/2026-12-18-rockets-grizzlies-preview",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-18T17:40+00:00",
   "text": "Our 12 favourites tonight add up to about 7.7 expected wins. That means we expect around four upsets, and we will count them in the morning.",
   "link": "#/news/2026-12-18-our-take-upsets-are-the-point",
   "team": "DEN"
@@ -145,7 +139,7 @@
  },
  {
   "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Joki\u0107, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
  },
@@ -298,5 +292,11 @@
   "text": "Grizzlies and Pelicans both played last night, so the tiredness cancels out. We still make Memphis 55% in New Orleans.",
   "link": "#/news/2026-12-21-grizzlies-pelicans-both-tired",
   "team": "MEM"
+ },
+ {
+  "at": "2026-12-21T23:20+00:00",
+  "text": "Nike has cut ties with Kevin Durant, ESPN reports. Our numbers don't blink: 20.9 points projected in Philadelphia, and Houston 71% to win.",
+  "link": "#/news/2026-12-22-durant-nike-split-rockets-numbers",
+  "team": "HOU"
  }
 ]
