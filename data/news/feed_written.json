@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-17T16:10+00:00",
-  "text": "Nuggets win 63 times in 100 against a Hawks side missing Jalen Johnson and CJ McCollum, up from 53% when we first priced it. Jokic projected 24.9 points.",
-  "link": "#/news/2026-12-17-hawks-nuggets-preview",
-  "team": "DEN"
- },
- {
-  "at": "2026-12-17T19:29+00:00",
-  "text": "Wembanyama is now No. 1 in ESPN's points-league rankings. Our numbers back it: 32.1 points, 12.6 rebounds and 3.6 blocks a game, and 31.5 points projected against Chicago.",
-  "link": "#/news/2026-12-17-wembanyama-tops-jokic-fantasy",
-  "team": "SA"
- },
- {
   "at": "2026-12-17T19:29+00:00",
   "text": "No Haliburton, second night of a back-to-back, and we still make the Pacers 63% to beat a Portland side missing Lillard, Holiday and Hansen.",
   "link": "#/news/2026-12-17-trail-blazers-pacers-preview",
@@ -298,5 +286,17 @@
   "text": "Joel Embiid is out in Charlotte on Monday with an ankle sprain, and our number for Sixers at Hornets now sits at 50.2% Charlotte.",
   "link": "#/news/2026-12-20-embiid-ankle-reevaluated",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-21T00:07+00:00",
+  "text": "Cedric Coward scored 31 against our 20.4, but Phoenix still won 105-96 in Memphis, where we had the Grizzlies at 66%.",
+  "link": "#/news/2026-12-21-suns-beat-grizzlies-coward-31",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-21T00:07+00:00",
+  "text": "Toronto came back from 16 down to beat Houston 108-106. We had the Rockets at 71%, and Murray-Boyles scored 20 against our 12.8.",
+  "link": "#/news/2026-12-21-raptors-beat-rockets-murray-boyles",
+  "team": "TOR"
  }
 ]
