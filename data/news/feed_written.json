@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-17T19:29+00:00",
-  "text": "No Haliburton, second night of a back-to-back, and we still make the Pacers 63% to beat a Portland side missing Lillard, Holiday and Hansen.",
-  "link": "#/news/2026-12-17-trail-blazers-pacers-preview",
-  "team": "IND"
- },
- {
   "at": "2026-12-18T15:07+00:00",
   "text": "Cleveland are 11-16 with the 25th-ranked defence in our numbers and a 32% playoff chance. The trade talk is about fixing the right end.",
   "link": "#/news/2026-12-18-cavs-trade-talk-our-numbers",
@@ -298,5 +292,11 @@
   "text": "Toronto came back from 16 down to beat Houston 108-106. We had the Rockets at 71%, and Murray-Boyles scored 20 against our 12.8.",
   "link": "#/news/2026-12-21-raptors-beat-rockets-murray-boyles",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-21T00:37+00:00",
+  "text": "Trey Murphy III scored 22, his best night as a Net. We still project him for 16.6 against Portland: one big game doesn't shift a 17-point baseline.",
+  "link": "#/news/2026-12-21-murphy-22-nets-clip",
+  "team": "BKN"
  }
 ]
