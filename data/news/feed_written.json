@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-18T15:07+00:00",
-  "text": "Cleveland are 11-16 with the 25th-ranked defence in our numbers and a 32% playoff chance. The trade talk is about fixing the right end.",
-  "link": "#/news/2026-12-18-cavs-trade-talk-our-numbers",
-  "team": "CLE"
- },
- {
-  "at": "2026-12-18T15:07+00:00",
-  "text": "Embiid scored 30 and says he isn't going anywhere. We project 17.8 points for him at Charlotte, and the 19-9 Sixers rank only 20th on net rating.",
-  "link": "#/news/2026-12-18-embiid-not-getting-traded",
-  "team": "PHI"
- },
- {
   "at": "2026-12-18T16:00+00:00",
   "text": "Aaron Gordon leaves Denver averaging 10.0 points on .533 true shooting, but the Nuggets were +2.7 with him on the floor. Our model now has them at 51% to make the playoffs.",
   "link": "#/news/2026-12-18-nuggets-gordon-trade-adelman",
@@ -298,5 +286,17 @@
   "text": "Trey Murphy III scored 22, his best night as a Net. We still project him for 16.6 against Portland: one big game doesn't shift a 17-point baseline.",
   "link": "#/news/2026-12-21-murphy-22-nets-clip",
   "team": "BKN"
+ },
+ {
+  "at": "2026-12-21T09:01+00:00",
+  "text": "Gary Trent Jr. scored 26 against Golden State; we had him at 8.1. The Warriors still won 116-101, as our 71% call said.",
+  "link": "#/news/2026-12-21-trent-26-warriors-beat-bucks",
+  "team": "MIL"
+ },
+ {
+  "at": "2026-12-21T09:01+00:00",
+  "text": "Paul George scored 30 against Detroit, nearly double our 16.9. Boston held on 118-115, and we had them at 68%.",
+  "link": "#/news/2026-12-21-george-30-celtics-edge-pistons",
+  "team": "BOS"
  }
 ]
