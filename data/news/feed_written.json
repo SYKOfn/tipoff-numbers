@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-18T16:00+00:00",
-  "text": "Santi Aldama scored 23 in Philadelphia against our 7.6, in 39 minutes against a projected 18. Our early number for Saturday against Chicago: 11.1.",
-  "link": "#/news/2026-12-18-santi-aldama-23-points-against-our-7-6",
-  "team": "DAL"
- },
- {
-  "at": "2026-12-18T16:00+00:00",
   "text": "Pistons 15-11, Cavaliers 11-16, and we still have Cleveland at 51% tonight. Without Cade Cunningham, Detroit miss about 21% of their production.",
   "link": "#/news/2026-12-18-cavaliers-at-pistons-51-49-preview",
   "team": "CLE"
@@ -298,5 +292,11 @@
   "text": "Seven right from ten on Sunday. Houston at 71% losing by two we'd defend; Memphis at 66% losing by nine we'll look at.",
   "link": "#/news/2026-12-21-take-seven-of-ten",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-21T14:05+00:00",
+  "text": "The 76ers are 19-9 and the Hornets 9-18, yet with Joel Embiid out we make Charlotte 57% favourites at home tonight.",
+  "link": "#/news/2026-12-21-sixers-hornets-record-vs-numbers",
+  "team": "CHA"
  }
 ]
