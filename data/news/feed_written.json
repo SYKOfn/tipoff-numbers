@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-18T16:00+00:00",
-  "text": "Pistons 15-11, Cavaliers 11-16, and we still have Cleveland at 51% tonight. Without Cade Cunningham, Detroit miss about 21% of their production.",
-  "link": "#/news/2026-12-18-cavaliers-at-pistons-51-49-preview",
-  "team": "CLE"
- },
- {
   "at": "2026-12-18T17:40+00:00",
   "text": "Rockets at Grizzlies is 51-49 Houston in our numbers. A week ago we had Memphis at 38%; three straight wins and a hot Cedric Coward have closed the gap.",
   "link": "#/news/2026-12-18-rockets-grizzlies-preview",
@@ -151,7 +145,7 @@
  },
  {
   "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
+  "text": "Stephen Curry is billed for a Christmas clash with Joki\u0107, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
   "team": "GS"
  },
@@ -298,5 +292,11 @@
   "text": "The 76ers are 19-9 and the Hornets 9-18, yet with Joel Embiid out we make Charlotte 57% favourites at home tonight.",
   "link": "#/news/2026-12-21-sixers-hornets-record-vs-numbers",
   "team": "CHA"
+ },
+ {
+  "at": "2026-12-21T16:08+00:00",
+  "text": "Grizzlies and Pelicans both played last night, so the tiredness cancels out. We still make Memphis 55% in New Orleans.",
+  "link": "#/news/2026-12-21-grizzlies-pelicans-both-tired",
+  "team": "MEM"
  }
 ]
