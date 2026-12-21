@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-18T16:05+00:00",
-  "text": "76ers 111, Mavericks 108: our 59% call held. Santi Aldama scored 23 against our projection of 7.6.",
-  "link": "#/news/2026-12-18-sixers-edge-mavericks",
-  "team": "PHI"
- },
- {
   "at": "2026-12-18T09:00+00:00",
   "text": "Portland beat Indiana 108-100. We had the Pacers at 63%. Aaron Nesmith scored 22 against our 13.2, the one Pacer who beat his number by a distance.",
   "link": "#/news/2026-12-18-blazers-beat-pacers-108-100",
@@ -298,5 +292,11 @@
   "text": "We had the Hawks at 54%. The Thunder won 120-110 in Atlanta as the Hawks went 15 for 48 from three, despite Onyeka Okongwu's 28 against our 15.2.",
   "link": "#/news/2026-12-21-thunder-beat-hawks-120-110",
   "team": "OKC"
+ },
+ {
+  "at": "2026-12-21T12:25+00:00",
+  "text": "Anthony Davis is averaging 24.7 points for Washington, yet they've won only nine of his games. He's on ESPN's list of deadline names, and he's the one our numbers find most intriguing.",
+  "link": "#/news/2026-12-21-deadline-edwards-davis-irving",
+  "team": "WSH"
  }
 ]
