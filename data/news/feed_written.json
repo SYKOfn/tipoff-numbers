@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T01:00+00:00",
-  "text": "Jalen Brunson's footwork got the NBA clip treatment. Our model has him at 27.9 points in Cleveland on Sunday, on a projected 39.5 minutes.",
-  "link": "#/news/2026-12-19-brunson-footwork-clip",
-  "team": "NY"
- },
- {
-  "at": "2026-12-19T09:45+00:00",
-  "text": "Bulls 111, Spurs 107. Chicago ended San Antonio's six-game streak; our model had the Spurs at 77% to win at home.",
-  "link": "#/news/2026-12-19-bulls-snap-spurs-streak",
-  "team": "CHI"
- },
- {
   "at": "2026-12-19T09:45+00:00",
   "text": "Precious Achiuwa had 21 points and 11 rebounds as the Kings won 123-112 in New Orleans. We had him at 8.6 points, and the Pelicans at 76% to win.",
   "link": "#/news/2026-12-19-kings-beat-pelicans-achiuwa",
@@ -298,5 +286,17 @@
   "text": "Cameron Boozer is back after a month out: 11 points in 20 minutes as Memphis won in New Orleans. We see 22.4 minutes for him against Toronto.",
   "link": "#/news/2026-12-22-boozer-returns-grizzlies",
   "team": "MEM"
+ },
+ {
+  "at": "2026-12-22T10:30+00:00",
+  "text": "We gave Minnesota a 72% chance. Then Phoenix made 33 of 36 free throws and Devin Booker scored 40 to win 119-113.",
+  "link": "#/news/2026-12-22-suns-rally-past-wolves",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-22T10:30+00:00",
+  "text": "Norman Powell scored 40 against his old team, nearly double our 21.5 projection. Miami still won 128-122, as our 70% said.",
+  "link": "#/news/2026-12-22-powell-40-heat-hold-on",
+  "team": "MIA"
  }
 ]
