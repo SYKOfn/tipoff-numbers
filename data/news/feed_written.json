@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T12:30+00:00",
-  "text": "Naz Reid wants to stay in Charlotte, ESPN reports. Our numbers: 16.6 points and 32.6 minutes a night, but 48.4% true shooting and 23% below projection over his last five.",
-  "link": "#/news/2026-12-19-naz-reid-wants-to-stay-hornets",
-  "team": "CHA"
- },
- {
-  "at": "2026-12-19T12:30+00:00",
-  "text": "Hornets 121, Thunder 109. We had OKC at 57%. Charlotte hit 23 threes and Grayson Allen scored 28 against our 12.9.",
-  "link": "#/news/2026-12-19-hornets-beat-thunder-121-109",
-  "team": "CHA"
- },
- {
   "at": "2026-12-19T12:10+00:00",
   "text": "Jalen Suggs scored a career-high 45 in Brooklyn. We had him at 13.8, our biggest miss of the night. For Atlanta on Saturday we have him at 15.0.",
   "link": "#/news/2026-12-19-suggs-45-magic-nets",
@@ -298,5 +286,17 @@
   "text": "Sam Merrill has taken 10 or more shots in three games this season and averaged almost 21 points in them. We have him at 11.8 in Washington.",
   "link": "#/news/2026-12-22-merrill-shots-wizards-next",
   "team": "CLE"
+ },
+ {
+  "at": "2026-12-22T12:05+00:00",
+  "text": "Aaron Gordon scored 13 on his Clippers debut, a 38-point loss to his old Denver team. We have him at 11.4 against Golden State on Wednesday.",
+  "link": "#/news/2026-12-22-gordon-nuggets-reunion-clip",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-22T12:05+00:00",
+  "text": "Shai Gilgeous-Alexander is down for 31.1 points tonight, Detroit are missing Cunningham and Duren, and we still can't make the Thunder better than 50% at home.",
+  "link": "#/news/2026-12-22-take-gilgeous-alexander-not-enough",
+  "team": "OKC"
  }
 ]
