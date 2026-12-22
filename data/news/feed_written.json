@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-20T10:15+00:00",
-  "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
-  "link": "#/news/2026-12-20-celtics-streak-is-real",
-  "team": "BOS"
- },
- {
-  "at": "2026-12-20T10:38+00:00",
-  "text": "The NBA takes two first-round picks off the Bucks over Gary Trent Jr.'s deal. We have Milwaukee finishing on about 22 wins.",
-  "link": "#/news/2026-12-20-bucks-lose-two-firsts-trent-cap-ruling",
-  "team": "MIL"
- },
- {
   "at": "2026-12-20T10:38+00:00",
   "text": "No Doncic, a back-to-back, and the Lakers still won 114-106 in Denver. We'd made the Nuggets 61% favourites; Quentin Grimes scored 25 against our 16.9.",
   "link": "#/news/2026-12-20-lakers-beat-nuggets-without-doncic",
@@ -298,5 +286,17 @@
   "text": "The Bucks have fired GM Jon Horst after 10 seasons, ESPN reports. They're 5-26 with eight straight defeats, and we give them a 0.1% chance of making the playoffs.",
   "link": "#/news/2026-12-22-bucks-fire-horst",
   "team": "MIL"
+ },
+ {
+  "at": "2026-12-22T23:35+00:00",
+  "text": "The Bucks' GM is out in the wake of a suspension over Gary Trent Jr.'s deal, ESPN reports. We project Trent for 8.9 points on Wednesday. The deal has already cost two first-round picks.",
+  "link": "#/news/2026-12-22-horst-firing-trent-suspension",
+  "team": "MIL"
+ },
+ {
+  "at": "2026-12-22T23:35+00:00",
+  "text": "Las Vegas has its NBA team, for a reported $10.5 billion. Bones Hyland scores 12.8 points in 18 minutes for Minnesota: that's the kind of player a new team should want.",
+  "link": "#/news/2026-12-22-las-vegas-expansion-approved",
+  "team": "MIN"
  }
 ]
