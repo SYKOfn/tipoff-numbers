@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T10:36+00:00",
-  "text": "Rockets 131, Grizzlies 104. We had Houston at just 51%; they led wire to wire and Marcus Smart scored 22 against our 5.8.",
-  "link": "#/news/2026-12-19-rockets-rout-grizzlies-smart",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-19T10:36+00:00",
-  "text": "Raptors 115, Warriors 112. We had Golden State at 62%; Immanuel Quickley scored 30 against our 18.2.",
-  "link": "#/news/2026-12-19-raptors-beat-warriors-quickley",
-  "team": "TOR"
- },
- {
   "at": "2026-12-19T11:05+00:00",
   "text": "Jalen Suggs scored a career-high 45 in Orlando's 101-97 win at Brooklyn. We had him at 13.8 points and the Nets at 53% to win.",
   "link": "#/news/2026-12-19-suggs-45-magic-beat-nets",
@@ -298,5 +286,17 @@
   "text": "Sam Merrill hit eight threes and scored 26 against a 9.3 projection. Cleveland beat the Knicks 107-100, as our 63% said.",
   "link": "#/news/2026-12-22-merrill-eight-threes-cavs-knicks",
   "team": "CLE"
+ },
+ {
+  "at": "2026-12-22T11:05+00:00",
+  "text": "Devin Booker scored 40, LaMelo Ball 39, and our 72% Wolves call went down with it. Eight of Monday's ten favourites still won.",
+  "link": "#/news/2026-12-22-booker-ball-night-eight-of-ten",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-22T11:05+00:00",
+  "text": "Norman Powell scored 40 in Miami, 17 of them from the foul line. He's back there on Wednesday and we have him at 23.8.",
+  "link": "#/news/2026-12-22-powell-free-throws-miami-rematch",
+  "team": "CHI"
  }
 ]
