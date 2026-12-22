@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-19T22:50+00:00",
-  "text": "No Kyrie, no P.J. Washington: we project Cooper Flagg for 28 points tonight and make Dallas 61% to beat the Bulls.",
-  "link": "#/news/2026-12-19-flagg-powell-bulls-mavericks",
-  "team": "DAL"
- },
- {
   "at": "2026-12-20T00:05+00:00",
   "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
   "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
@@ -298,5 +292,11 @@
   "text": "Kevin Durant's 21.4 points a game is his lowest in our files, back to 2017-18. His true shooting is 64.4%, better than it was that year. The job shrank; the shot didn't.",
   "link": "#/news/2026-12-22-durant-19-shoes-same-shot",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-22T22:35+00:00",
+  "text": "LeBron James is out against Houston on Wednesday, and so is Joel Embiid. We had the 76ers at 29% with James playing. Expect that to fall.",
+  "link": "#/news/2026-12-22-lebron-out-rockets",
+  "team": "PHI"
  }
 ]
