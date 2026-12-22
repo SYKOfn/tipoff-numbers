@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-19T16:35+00:00",
-  "text": "The Lakers are 21-6 and the Nuggets 14-11, yet we make Denver 56% favourites tonight: a back-to-back and three games in four nights cost Los Angeles about two points.",
-  "link": "#/news/2026-12-19-lakers-at-nuggets-preview",
-  "team": "DEN"
- },
- {
   "at": "2026-12-19T20:10+00:00",
   "text": "Ajay Mitchell is out for the season with a torn ACL and MCL. He was scoring 17.2 a night, and our 71.8% playoff chance for the Thunder still counts him as day-to-day.",
   "link": "#/news/2026-12-19-ajay-mitchell-acl-thunder",
@@ -298,5 +292,11 @@
   "text": "LeBron James and Kevin Durant meet in Philadelphia on Wednesday. We have Durant for 20.9 points, James for 16.8, and the Rockets winning 72 times in 100.",
   "link": "#/news/2026-12-22-lebron-durant-nike-wednesday",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-22T17:35+00:00",
+  "text": "Five road games in nine days, and now Stephen Curry's Warriors are home to a rested Dallas. We take about a point off them for the first night back and still have them winning 54 times in 100.",
+  "link": "#/news/2026-12-22-curry-home-mavericks-warriors",
+  "team": "GS"
  }
 ]
