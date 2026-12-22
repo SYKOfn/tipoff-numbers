@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T12:10+00:00",
-  "text": "Marcus Smart scored 22 in 23 minutes in Memphis; we had him at 5.8. Same minutes, hot shooting. We have him at 6.9 for Toronto.",
-  "link": "#/news/2026-12-19-smart-22-rockets-grizzlies",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-19T12:40+00:00",
-  "text": "Grayson Allen scored 28 as the Hornets beat the Thunder; we had him at 12.9. Tonight against Portland we have him at 14.5.",
-  "link": "#/news/2026-12-19-grayson-allen-28-vs-our-12-9",
-  "team": "CHA"
- },
- {
   "at": "2026-12-19T12:40+00:00",
   "text": "We called 4 of 12 on Friday, with favourites at 76-78% losing in San Antonio, New Orleans and Washington. Our take: a bad night, not a broken model.",
   "link": "#/news/2026-12-19-our-take-four-from-twelve",
@@ -54,6 +42,12 @@
   "team": "GS"
  },
  {
+  "at": "2026-12-20T10:15+00:00",
+  "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
+  "link": "#/news/2026-12-20-celtics-streak-is-real",
+  "team": "BOS"
+ },
+ {
   "at": "2026-12-20T10:38+00:00",
   "text": "The NBA takes two first-round picks off the Bucks over Gary Trent Jr.'s deal. We have Milwaukee finishing on about 22 wins.",
   "link": "#/news/2026-12-20-bucks-lose-two-firsts-trent-cap-ruling",
@@ -88,12 +82,6 @@
   "text": "Naz Reid scored 28 against our 15.2, but he played 43 minutes. We still have him at 16.2 against Philadelphia.",
   "link": "#/news/2026-12-20-naz-reid-28-minutes",
   "team": "CHA"
- },
- {
-  "at": "2026-12-20T10:15+00:00",
-  "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
-  "link": "#/news/2026-12-20-celtics-streak-is-real",
-  "team": "BOS"
  },
  {
   "at": "2026-12-20T13:00+00:00",
@@ -210,18 +198,6 @@
   "team": "HOU"
  },
  {
-  "at": "2026-12-22T09:40+00:00",
-  "text": "Rui Hachimura scored 23 in Denver's 126-88 win over the Clippers. We'd projected him for 12.9.",
-  "link": "#/news/2026-12-22-hachimura-23-nuggets-rout-clippers",
-  "team": "DEN"
- },
- {
-  "at": "2026-12-22T09:40+00:00",
-  "text": "Josh Hart warns trades are coming, but we still see the 15-14 Knicks winning about 46 games and reaching the playoffs 89% of the time.",
-  "link": "#/news/2026-12-22-josh-hart-knicks-trades-warning",
-  "team": "NY"
- },
- {
   "at": "2026-12-22T07:10+00:00",
   "text": "Klay Thompson's 3,000th three helped Miami past Chicago 128-122. He scored 18 against our 13.9, and we make him 15.7 in Wednesday's rematch.",
   "link": "#/news/2026-12-22-thompson-3000-heat-bulls",
@@ -232,6 +208,18 @@
   "text": "Cameron Boozer is back after a month out: 11 points in 20 minutes as Memphis won in New Orleans. We see 22.4 minutes for him against Toronto.",
   "link": "#/news/2026-12-22-boozer-returns-grizzlies",
   "team": "MEM"
+ },
+ {
+  "at": "2026-12-22T09:40+00:00",
+  "text": "Rui Hachimura scored 23 in Denver's 126-88 win over the Clippers. We'd projected him for 12.9.",
+  "link": "#/news/2026-12-22-hachimura-23-nuggets-rout-clippers",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-22T09:40+00:00",
+  "text": "Josh Hart warns trades are coming, but we still see the 15-14 Knicks winning about 46 games and reaching the playoffs 89% of the time.",
+  "link": "#/news/2026-12-22-josh-hart-knicks-trades-warning",
+  "team": "NY"
  },
  {
   "at": "2026-12-22T10:30+00:00",
@@ -298,5 +286,17 @@
   "text": "Klay Thompson gets Miami 14.2 points in under 25 minutes a night. ESPN has picked its All-Value Team; he's the bargain we'd point to first, and we say 15.7 against the Bulls on Wednesday.",
   "link": "#/news/2026-12-22-value-team-klay-lebron-doncic",
   "team": "MIA"
+ },
+ {
+  "at": "2026-12-22T14:05+00:00",
+  "text": "Rui Hachimura beat Aaron Gordon 23-13 on trade night. For Wednesday we have them at 11.8 and 11.4 points, so don't call a winner of that deal yet.",
+  "link": "#/news/2026-12-22-gordon-hachimura-next-game",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-22T14:05+00:00",
+  "text": "Immanuel Quickley 18.2 points, Trae Young 16.5: that's how we see the point guards in Washington tonight. We give the Raptors 55%, by about two.",
+  "link": "#/news/2026-12-22-quickley-young-raptors-wizards",
+  "team": "TOR"
  }
 ]
