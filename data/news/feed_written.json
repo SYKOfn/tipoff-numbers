@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-20T00:05+00:00",
-  "text": "Stephen Curry is billed for a Christmas clash with Jokić, but first Milwaukee: we have him at 25.6 points, under his 28.7 average, with a day-to-day tag.",
-  "link": "#/news/2026-12-20-curry-christmas-jokic-clip",
-  "team": "GS"
- },
- {
   "at": "2026-12-20T10:15+00:00",
   "text": "Boston have won nine straight and sit second in net rating. We have them at 71% against a Detroit side without Cade Cunningham tonight.",
   "link": "#/news/2026-12-20-celtics-streak-is-real",
@@ -298,5 +292,11 @@
   "text": "LeBron James is out against Houston on Wednesday, and so is Joel Embiid. We had the 76ers at 29% with James playing. Expect that to fall.",
   "link": "#/news/2026-12-22-lebron-out-rockets",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-22T23:08+00:00",
+  "text": "The Bucks have fired GM Jon Horst after 10 seasons, ESPN reports. They're 5-26 with eight straight defeats, and we give them a 0.1% chance of making the playoffs.",
+  "link": "#/news/2026-12-22-bucks-fire-horst",
+  "team": "MIL"
  }
 ]
