@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T09:45+00:00",
-  "text": "Precious Achiuwa had 21 points and 11 rebounds as the Kings won 123-112 in New Orleans. We had him at 8.6 points, and the Pelicans at 76% to win.",
-  "link": "#/news/2026-12-19-kings-beat-pelicans-achiuwa",
-  "team": "SAC"
- },
- {
-  "at": "2026-12-19T10:10+00:00",
-  "text": "Suns 119, Bucks 113: our 63% call came in, but Kel'el Ware scored 27 for short-handed Milwaukee against our projection of 14.3.",
-  "link": "#/news/2026-12-19-suns-beat-bucks-ware-27",
-  "team": "PHX"
- },
- {
   "at": "2026-12-19T10:36+00:00",
   "text": "Rockets 131, Grizzlies 104. We had Houston at just 51%; they led wire to wire and Marcus Smart scored 22 against our 5.8.",
   "link": "#/news/2026-12-19-rockets-rout-grizzlies-smart",
@@ -298,5 +286,17 @@
   "text": "Norman Powell scored 40 against his old team, nearly double our 21.5 projection. Miami still won 128-122, as our 70% said.",
   "link": "#/news/2026-12-22-powell-40-heat-hold-on",
   "team": "MIA"
+ },
+ {
+  "at": "2026-12-22T10:35+00:00",
+  "text": "Tyler Bilodeau had three points all season, then scored 19 as the tired, short-handed Nets beat Portland 112-95. We'd given the Blazers 81%.",
+  "link": "#/news/2026-12-22-bilodeau-nets-stun-blazers",
+  "team": "BKN"
+ },
+ {
+  "at": "2026-12-22T10:35+00:00",
+  "text": "Sam Merrill hit eight threes and scored 26 against a 9.3 projection. Cleveland beat the Knicks 107-100, as our 63% said.",
+  "link": "#/news/2026-12-22-merrill-eight-threes-cavs-knicks",
+  "team": "CLE"
  }
 ]
