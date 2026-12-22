@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-19T11:05+00:00",
-  "text": "Jalen Suggs scored a career-high 45 in Orlando's 101-97 win at Brooklyn. We had him at 13.8 points and the Nets at 53% to win.",
-  "link": "#/news/2026-12-19-suggs-45-magic-beat-nets",
-  "team": "ORL"
- },
- {
-  "at": "2026-12-19T11:05+00:00",
-  "text": "Wizards 108, Knicks 105. We gave New York a 78% chance; Washington never trailed, even without Anthony Davis.",
-  "link": "#/news/2026-12-19-wizards-beat-knicks-108-105",
-  "team": "WSH"
- },
- {
   "at": "2026-12-19T12:30+00:00",
   "text": "Naz Reid wants to stay in Charlotte, ESPN reports. Our numbers: 16.6 points and 32.6 minutes a night, but 48.4% true shooting and 23% below projection over his last five.",
   "link": "#/news/2026-12-19-naz-reid-wants-to-stay-hornets",
@@ -298,5 +286,17 @@
   "text": "Norman Powell scored 40 in Miami, 17 of them from the foul line. He's back there on Wednesday and we have him at 23.8.",
   "link": "#/news/2026-12-22-powell-free-throws-miami-rematch",
   "team": "CHI"
+ },
+ {
+  "at": "2026-12-22T11:35+00:00",
+  "text": "LaMelo Ball has averaged 24 shots and 29.5 points in four games since his ankle injury. We have him at 23.6 in Milwaukee on Wednesday.",
+  "link": "#/news/2026-12-22-lamelo-ball-39-bucks-next",
+  "team": "MIN"
+ },
+ {
+  "at": "2026-12-22T11:35+00:00",
+  "text": "Sam Merrill has taken 10 or more shots in three games this season and averaged almost 21 points in them. We have him at 11.8 in Washington.",
+  "link": "#/news/2026-12-22-merrill-shots-wizards-next",
+  "team": "CLE"
  }
 ]
