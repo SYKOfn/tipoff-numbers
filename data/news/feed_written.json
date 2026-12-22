@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-19T12:10+00:00",
-  "text": "Jalen Suggs scored a career-high 45 in Brooklyn. We had him at 13.8, our biggest miss of the night. For Atlanta on Saturday we have him at 15.0.",
-  "link": "#/news/2026-12-19-suggs-45-magic-nets",
-  "team": "ORL"
- },
- {
-  "at": "2026-12-19T12:10+00:00",
   "text": "Marcus Smart scored 22 in 23 minutes in Memphis; we had him at 5.8. Same minutes, hot shooting. We have him at 6.9 for Toronto.",
   "link": "#/news/2026-12-19-smart-22-rockets-grizzlies",
   "team": "HOU"
@@ -298,5 +292,11 @@
   "text": "Shai Gilgeous-Alexander is down for 31.1 points tonight, Detroit are missing Cunningham and Duren, and we still can't make the Thunder better than 50% at home.",
   "link": "#/news/2026-12-22-take-gilgeous-alexander-not-enough",
   "team": "OKC"
+ },
+ {
+  "at": "2026-12-22T12:35+00:00",
+  "text": "Klay Thompson gets Miami 14.2 points in under 25 minutes a night. ESPN has picked its All-Value Team; he's the bargain we'd point to first, and we say 15.7 against the Bulls on Wednesday.",
+  "link": "#/news/2026-12-22-value-team-klay-lebron-doncic",
+  "team": "MIA"
  }
 ]
