@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-18T19:55+00:00",
-  "text": "Nickeil Alexander-Walker scored 32 in Denver against our 21.8. Against Orlando on Saturday we have him at 21.1.",
-  "link": "#/news/2026-12-18-alexander-walker-32-clip",
-  "team": "ATL"
- },
- {
-  "at": "2026-12-18T20:15+00:00",
-  "text": "Haliburton faces an extended absence with a hamstring strain, ESPN reports. We had the Pacers 61.5% to win at the Clippers on Saturday with him on 22 minutes; expect that number to fall.",
-  "link": "#/news/2026-12-18-haliburton-hamstring-pacers-numbers",
-  "team": "IND"
- },
- {
   "at": "2026-12-19T01:00+00:00",
   "text": "Jalen Brunson's footwork got the NBA clip treatment. Our model has him at 27.9 points in Cleveland on Sunday, on a projected 39.5 minutes.",
   "link": "#/news/2026-12-19-brunson-footwork-clip",
@@ -298,5 +286,17 @@
   "text": "Josh Hart warns trades are coming, but we still see the 15-14 Knicks winning about 46 games and reaching the playoffs 89% of the time.",
   "link": "#/news/2026-12-22-josh-hart-knicks-trades-warning",
   "team": "NY"
+ },
+ {
+  "at": "2026-12-22T07:10+00:00",
+  "text": "Klay Thompson's 3,000th three helped Miami past Chicago 128-122. He scored 18 against our 13.9, and we make him 15.7 in Wednesday's rematch.",
+  "link": "#/news/2026-12-22-thompson-3000-heat-bulls",
+  "team": "MIA"
+ },
+ {
+  "at": "2026-12-22T07:10+00:00",
+  "text": "Cameron Boozer is back after a month out: 11 points in 20 minutes as Memphis won in New Orleans. We see 22.4 minutes for him against Toronto.",
+  "link": "#/news/2026-12-22-boozer-returns-grizzlies",
+  "team": "MEM"
  }
 ]
