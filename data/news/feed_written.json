@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-19T12:40+00:00",
-  "text": "We called 4 of 12 on Friday, with favourites at 76-78% losing in San Antonio, New Orleans and Washington. Our take: a bad night, not a broken model.",
-  "link": "#/news/2026-12-19-our-take-four-from-twelve",
-  "team": "SA"
- },
- {
   "at": "2026-12-19T13:10+00:00",
   "text": "Portland are the better team, Charlotte are at home on a back-to-back. Our model calls Trail Blazers at Hornets 52-48 Portland, with a total near 212.",
   "link": "#/news/2026-12-19-trail-blazers-hornets-preview",
@@ -298,5 +292,11 @@
   "text": "Immanuel Quickley 18.2 points, Trae Young 16.5: that's how we see the point guards in Washington tonight. We give the Raptors 55%, by about two.",
   "link": "#/news/2026-12-22-quickley-young-raptors-wizards",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-22T15:05+00:00",
+  "text": "Fifth in the East visits tenth in the West tonight, and we can't separate them: Pistons 50%, Thunder 50%. We expect Detroit to make 14.5 threes to Oklahoma City's 10.7.",
+  "link": "#/news/2026-12-22-pistons-thunder-fifth-v-tenth",
+  "team": "DET"
  }
 ]
