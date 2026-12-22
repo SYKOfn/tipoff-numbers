@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-19T13:10+00:00",
-  "text": "Portland are the better team, Charlotte are at home on a back-to-back. Our model calls Trail Blazers at Hornets 52-48 Portland, with a total near 212.",
-  "link": "#/news/2026-12-19-trail-blazers-hornets-preview",
-  "team": "POR"
- },
- {
   "at": "2026-12-19T16:35+00:00",
   "text": "The Lakers are 21-6 and the Nuggets 14-11, yet we make Denver 56% favourites tonight: a back-to-back and three games in four nights cost Los Angeles about two points.",
   "link": "#/news/2026-12-19-lakers-at-nuggets-preview",
@@ -298,5 +292,11 @@
   "text": "Fifth in the East visits tenth in the West tonight, and we can't separate them: Pistons 50%, Thunder 50%. We expect Detroit to make 14.5 threes to Oklahoma City's 10.7.",
   "link": "#/news/2026-12-22-pistons-thunder-fifth-v-tenth",
   "team": "DET"
+ },
+ {
+  "at": "2026-12-22T16:35+00:00",
+  "text": "LeBron James and Kevin Durant meet in Philadelphia on Wednesday. We have Durant for 20.9 points, James for 16.8, and the Rockets winning 72 times in 100.",
+  "link": "#/news/2026-12-22-lebron-durant-nike-wednesday",
+  "team": "PHI"
  }
 ]
