@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-20T22:30+00:00",
-  "text": "Joel Embiid is out in Charlotte on Monday with an ankle sprain, and our number for Sixers at Hornets now sits at 50.2% Charlotte.",
-  "link": "#/news/2026-12-20-embiid-ankle-reevaluated",
-  "team": "PHI"
- },
- {
   "at": "2026-12-21T00:07+00:00",
   "text": "Cedric Coward scored 31 against our 20.4, but Phoenix still won 105-96 in Memphis, where we had the Grizzlies at 66%.",
   "link": "#/news/2026-12-21-suns-beat-grizzlies-coward-31",
@@ -298,5 +292,11 @@
   "text": "Zion Williamson took five shots on Monday. If he gets to 25 points tonight, the Pelicans beat the Thunder 61% of the time in our simulations. Overall we have it 52-48 to New Orleans.",
   "link": "#/news/2026-12-23-zion-gilgeous-alexander-pelicans-thunder",
   "team": "NO"
+ },
+ {
+  "at": "2026-12-23T16:05+00:00",
+  "text": "Detroit have the better scoring margin this season, but they played in Oklahoma City last night and Atlanta have been off since Sunday. We make the Hawks 56% to win tonight.",
+  "link": "#/news/2026-12-23-cunningham-pistons-hawks-atlanta",
+  "team": "ATL"
  }
 ]
