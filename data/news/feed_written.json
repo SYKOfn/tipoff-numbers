@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:34+00:00",
-  "text": "Naz Reid scored 28 against our 15.2, but he played 43 minutes. We still have him at 16.2 against Philadelphia.",
-  "link": "#/news/2026-12-20-naz-reid-28-minutes",
-  "team": "CHA"
- },
- {
   "at": "2026-12-20T13:00+00:00",
   "text": "Atlanta are on a back-to-back, their third game in four nights, and we still have them at 56% against a Thunder side missing Mitchell and Caruso.",
   "link": "#/news/2026-12-20-hawks-tired-legs-thunder",
@@ -298,5 +292,11 @@
   "text": "RJ Barrett scored nine against our 22.3. He's made one of his last 14 threes and hasn't reached 20 in six games since coming back. We have him at 19.5 in Memphis.",
   "link": "#/news/2026-12-23-barrett-nine-points-cold-december",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-23T05:05+00:00",
+  "text": "Duncan Robinson scored 22 against our 13.6, Detroit hit 20 threes to the Thunder's 11, and our 51% lean to Oklahoma City went down 127-117.",
+  "link": "#/news/2026-12-23-robinson-pistons-20-threes-thunder",
+  "team": "DET"
  }
 ]
