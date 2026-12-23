@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-20T13:00+00:00",
-  "text": "Atlanta are on a back-to-back, their third game in four nights, and we still have them at 56% against a Thunder side missing Mitchell and Caruso.",
-  "link": "#/news/2026-12-20-hawks-tired-legs-thunder",
-  "team": "ATL"
- },
- {
-  "at": "2026-12-20T17:04+00:00",
-  "text": "Siakam vs Garland at the Intuit Dome: we've got them a point apart, and Indiana at 58% even without Haliburton.",
-  "link": "#/news/2026-12-20-siakam-garland-pacers-clippers",
-  "team": "IND"
- },
- {
   "at": "2026-12-20T20:55+00:00",
   "text": "Goga Bitadze is out for the season with a ruptured pectoral tendon. Orlando lose a 91-rated defender, but we still give them 75% against the Kings on Monday.",
   "link": "#/news/2026-12-20-bitadze-out-season-magic",
@@ -298,5 +286,17 @@
   "text": "Duncan Robinson scored 22 against our 13.6, Detroit hit 20 threes to the Thunder's 11, and our 51% lean to Oklahoma City went down 127-117.",
   "link": "#/news/2026-12-23-robinson-pistons-20-threes-thunder",
   "team": "DET"
+ },
+ {
+  "at": "2026-12-23T07:05+00:00",
+  "text": "Brandin Podziemski went 7 for 9 from three for 29 points and 11 assists, and the Warriors still lost 128-118. We had Dallas at 60%.",
+  "link": "#/news/2026-12-23-podziemski-29-11-mavericks-warriors",
+  "team": "GS"
+ },
+ {
+  "at": "2026-12-23T07:05+00:00",
+  "text": "Max Christie averages 12.9 points when he plays 20 minutes and 2.8 when he doesn't. On Tuesday he got 30, and scored 22 against our 5.6.",
+  "link": "#/news/2026-12-23-max-christie-22-six-threes-minutes",
+  "team": "DAL"
  }
 ]
