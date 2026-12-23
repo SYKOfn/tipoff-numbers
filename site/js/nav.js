@@ -166,7 +166,10 @@ else if (page === "about") await about();
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
 } catch (err) {
-app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page (${h(err.message)}).</p><p><a href="#/">Back home</a></p></div>`;
+const gone = /^404 /.test(err.message), net = !navigator.onLine || /fetch|network|load failed/i.test(err.message);
+if (!gone && !net) console.error(err);
+app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page. ${gone ? "We have nothing at this address: the game may be old, or the player may have left the league." : net ? "There is no connection right now." : "Something went wrong on our side."}</p><p class="err-go">${gone ? "" : `<button type="button" class="pill-btn" data-again>Try again</button>`}<a class="pill-btn" href="#/">Tonight's games</a></p></div>`;
+const again = app.querySelector("[data-again]"); if (again) again.onclick = () => route();
 }
 window.scrollTo(0, SCROLL[HERE] || 0);
 enhance(app);
@@ -305,3 +308,8 @@ pill.title = pill.textContent;
 pill.hidden = false;
 }
 }
+/* the next page starts loading on press, about a tenth of a second before the click counts */
+document.addEventListener("pointerdown", e => {
+const a = e.button ? null : e.target.closest && e.target.closest('a[href^="#/"]'), m = a && /^#\/(player|game|team)\/(\w+)$/.exec(a.getAttribute("href"));
+if (m) get(`${m[1]}/${m[2]}.json`).catch(() => {});
+}, { passive: true });

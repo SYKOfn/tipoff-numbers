@@ -54,3 +54,27 @@ def test_search_finds_pages_teams_and_players(page):
     assert "#/game/9" in hrefs(team["name"].lower()[:5], "[]", gs)
 
 
+
+
+def test_a_failed_load_can_be_tried_again(page):
+    # the signal drops, the page says so in plain words, and "Try again" works once it is back
+    page.route("**/data/standings.json*", lambda r: r.abort())
+    page.evaluate("delete cache['standings.json']; location.hash = '#/standings'")
+    page.wait_for_selector("[data-again]")
+    txt = page.inner_text("#app .empty")
+    assert "no connection" in txt.lower() and "fetch" not in txt.lower()
+    page.unroute("**/data/standings.json*")
+    page.click("[data-again]")
+    page.wait_for_selector("#app table")
+    # an address with nothing behind it offers a way on, not a retry
+    page.evaluate("location.hash = '#/player/0'")
+    page.wait_for_function("() => /nothing at this address/.test(document.querySelector('#app').innerText)")
+    assert page.query_selector("[data-again]") is None
+
+
+def test_pressing_a_link_starts_the_load(page):
+    page.evaluate("location.hash = '#/players'")
+    page.wait_for_selector('#app a[href^="#/player/"]')
+    href = page.evaluate("""() => { const a = document.querySelector('#app a[href^="#/player/"]');
+        a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })); return a.getAttribute('href'); }""")
+    assert page.evaluate("k => k in cache", href[2:] + ".json")

@@ -12,7 +12,7 @@ if (!cache[path]) {
 cache[path] = fetch(`data/${path}?v=${encodeURIComponent(version)}`).then(r => {
 if (!r.ok) throw new Error(`${r.status} ${path}`);
 return r.json();
-});
+}).catch(e => { delete cache[path]; throw e; });  // a failed load is not remembered, so "Try again" can work
 }
 return cache[path];
 }
@@ -66,7 +66,7 @@ document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(
 /* scripts loaded on demand (extras.js: follow list, compare, hot/cold) */
 const NEED = {};
 function need(src) {
-return NEED[src] || (NEED[src] = new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: r, onerror: r }))));
+return NEED[src] || (NEED[src] = new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: r, onerror: () => { delete NEED[src]; r(); } }))));
 }
 /* ---------------------------------------------------------------- helpers */
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
