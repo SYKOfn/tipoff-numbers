@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-21T00:07+00:00",
-  "text": "Cedric Coward scored 31 against our 20.4, but Phoenix still won 105-96 in Memphis, where we had the Grizzlies at 66%.",
-  "link": "#/news/2026-12-21-suns-beat-grizzlies-coward-31",
-  "team": "PHX"
- },
- {
-  "at": "2026-12-21T00:07+00:00",
   "text": "Toronto came back from 16 down to beat Houston 108-106. We had the Rockets at 71%, and Murray-Boyles scored 20 against our 12.8.",
   "link": "#/news/2026-12-21-raptors-beat-rockets-murray-boyles",
   "team": "TOR"
@@ -298,5 +292,11 @@
   "text": "Detroit have the better scoring margin this season, but they played in Oklahoma City last night and Atlanta have been off since Sunday. We make the Hawks 56% to win tonight.",
   "link": "#/news/2026-12-23-cunningham-pistons-hawks-atlanta",
   "team": "ATL"
+ },
+ {
+  "at": "2026-12-23T21:35+00:00",
+  "text": "The Pacers are 12-17 but have outscored teams by 87 points over their last ten games. The Suns' figure is 14. That's why Phoenix are only 54% to win tonight, even with Devin Booker this hot.",
+  "link": "#/news/2026-12-23-booker-suns-pacers-54",
+  "team": "PHX"
  }
 ]
