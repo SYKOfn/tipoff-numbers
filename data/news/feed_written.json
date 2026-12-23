@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-20T11:04+00:00",
-  "text": "Three of four calls landed on Saturday. The one that didn't: Denver at 61%, beaten 114-106 by the Lakers.",
-  "link": "#/news/2026-12-20-friday-night-three-of-four",
-  "team": "LAL"
- },
- {
   "at": "2026-12-20T11:34+00:00",
   "text": "Naz Reid scored 28 against our 15.2, but he played 43 minutes. We still have him at 16.2 against Philadelphia.",
   "link": "#/news/2026-12-20-naz-reid-28-minutes",
@@ -297,6 +291,12 @@
   "at": "2026-12-23T03:05+00:00",
   "text": "Immanuel Quickley scored 40 against our 19.2 and the Raptors still lost. They were 13 points up with him on the floor and 20 down without him.",
   "link": "#/news/2026-12-23-quickley-40-raptors-lose",
+  "team": "TOR"
+ },
+ {
+  "at": "2026-12-23T03:35+00:00",
+  "text": "RJ Barrett scored nine against our 22.3. He's made one of his last 14 threes and hasn't reached 20 in six games since coming back. We have him at 19.5 in Memphis.",
+  "link": "#/news/2026-12-23-barrett-nine-points-cold-december",
   "team": "TOR"
  }
 ]
