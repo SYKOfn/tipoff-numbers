@@ -41,7 +41,11 @@ def test_formatting(page):
 def test_search_finds_pages_teams_and_players(page):
     hrefs = lambda q, ps="[]", gs="[]": page.evaluate(f"searchHits({q!r}, {ps}, {gs}).map(x => x.href)")
     assert "#/standings" in hrefs("stand")
-    assert len(hrefs("")) == page.evaluate("PAGES.length")  # an empty search lists every page
+    pages = page.evaluate("PAGES.map(p => [p[0], p[1]])")
+    lab = [p for p in pages if p[1].startswith("#/lab/")]
+    # an empty search lists every page once; the Lab's tools sit behind its one entry but are found by name
+    assert hrefs("") == [u for _, u in pages if not u.startswith("#/lab/")] and "#/lab" in hrefs("")
+    assert len(lab) == 10 and all(u in hrefs(n.lower()) for n, u in lab)
     team = page.evaluate("Object.values(TEAMS)[0]")
     assert f"#/team/{team['abbr']}" in hrefs(team["name"].lower()[:5])
     ps = '[{"id": "7", "name": "Test Player", "team": "' + team["abbr"] + '", "ppg": 20}]'

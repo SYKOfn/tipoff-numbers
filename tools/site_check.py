@@ -73,7 +73,16 @@ PROBLEMS = """() => {
 }"""
 
 
-def pages():
+LAB = ["#/lab"] + [f"#/lab/{k}" for k in ("explore", "season", "finder", "whatif", "matchup", "teams", "lineups", "defence", "schedule", "injuries")]
+
+
+def pages(part="all"):
+    """part: "main", "lab" or "all" (parts can run side by side: --pages=lab --size=phone)."""
+    lab = LAB if (SITE / "data" / "lab" / "core.json").exists() else []
+    return lab if part == "lab" else main_pages() + (lab if part == "all" else [])
+
+
+def main_pages():
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pl = sorted(p.stem for p in (SITE / "data" / "player").glob("*.json"))
@@ -175,19 +184,23 @@ def keyboard(page, url):
 
 def main(argv):
     baseline, ci = "--baseline" in argv, "--ci" in argv
+    opt = lambda k, d: next((a.split("=", 1)[1] for a in argv if a.startswith(f"--{k}=")), d)
+    size1, part = opt("size", ""), opt("pages", "all")
     OUT.mkdir(parents=True, exist_ok=True)
     httpd, url = serve()
     prints, layouts, fails = [], {}, 0
     with sync_playwright() as p:
         browser = p.chromium.launch(**({} if ci else {"channel": "chrome"}))
         for size, opts in SIZES.items():
+            if size1 and size != size1:
+                continue
             ctx = browser.new_context(service_workers="block", **opts)
             ctx.add_init_script(axe_src())
             page = ctx.new_page()
             errors = []
             page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errors.append(m.text))
             page.on("pageerror", lambda e: errors.append(str(e)))
-            for hsh in pages():
+            for hsh in pages(part):
                 errors.clear()
                 page.goto(url + hsh)
                 page.wait_for_load_state("networkidle")
@@ -213,7 +226,7 @@ def main(argv):
                 bad = bool(errors or prob["overflow"] or any(i in ("serious", "critical") for i, *_ in ax))
                 fails += bad
                 prints.append((key, errors[:3], prob, ax))
-            if size == "desktop":
+            if size == "desktop" and part != "lab":
                 kb = keyboard(page, url)
                 fails += bool(kb)
                 prints.append(("desktop keyboard", kb, {"overflow": [], "tiny": []}, []))

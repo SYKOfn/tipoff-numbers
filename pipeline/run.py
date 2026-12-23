@@ -18,7 +18,7 @@ from pipeline import news as NEWS
 from model import effects, engine, explain, extras, parlay, prop_test, ratings
 from model import player_engine as PE
 from model import players as PM
-from model.features import Tracker
+from model.features import Tracker, is_cup_final
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
 from . import depth, pplay_map
@@ -306,6 +306,12 @@ def main(demo=False, now=None, collect_data=True):
     rank = lambda d: {ab: i + 1 for i, ab in enumerate(sorted(d, key=lambda k: -d[k]))}
     net_rank, off_rank, def_rank = rank(net), rank(off), rank(dfn)
     reg = games[(games["season"] == cur) & (games["stype"] == 2)]
+    reg = reg[[not is_cup_final(x) for x in reg.to_dict("records")]]  # the Cup final is not in the standings
+    for x in upcoming:  # the official record, as a check on ours
+        for side in ("home", "away"):
+            rec = [int(v) for v in str(x.get(side + "_record") or "").split("-") if v.isdigit()]
+            if len(rec) == 2 and x[side] in TEAMS and sum(tr.wl[cur][x[side]]) > sum(rec) and x.get("state") == "pre" and int(x.get("stype", 2)) == 2:
+                health.note("standings", f"{x[side]}: we count {tr.wl[cur][x[side]]}, official {rec}")
     for conf in ("East", "West"):
         tab = tr.conf_table(cur, conf)
         rows = []
@@ -1137,6 +1143,7 @@ def main(demo=False, now=None, collect_data=True):
                                        "ge": ({st: PM.at_least(st, pl[st], pl["disp"]) for st in ("pts", "reb", "ast", "tpm", "pra")
                                                if pl.get(st) is not None and isinstance(pl.get("disp"), dict) and st in pl["disp"]}
                                               if not pl.get("out") else None),
+                                       "disp": pl.get("disp") if not pl.get("out") else None,  # the Lab's what-if chances
                                        "why": _why(pl)}
     try:  # matchup panel: what each defence allows by position, and our chance at tonight's books' main line
         from . import dvp as dvp_mod
@@ -1241,6 +1248,11 @@ def main(demo=False, now=None, collect_data=True):
             spots.append({**tg, "game": cd["id"], "tip": cd["tip"], "home": cd["home"], "away": cd["away"]})
     spots.sort(key=lambda x: -abs(x["pts"]))
     write_json(SITE / "home.json", {"spots": spots[:10]})
+    try:  # the Lab's analyst tools (pipeline/lab.py)
+        from . import lab
+        lab.build(games, players, stints, cur, net, off, dfn, rt.home if rt else 2.5, c.eff.sd_margin)
+    except Exception as e:  # noqa: BLE001
+        health.note("lab", f"{type(e).__name__}: {e}")
     if not demo:
         try:  # share pages, sitemap and robots.txt for search engines and link previews (pipeline/seo.py)
             from . import seo

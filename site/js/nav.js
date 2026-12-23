@@ -5,13 +5,16 @@ Plain scripts loaded in order (index.html); they share one global scope, no buil
 /* search: players, teams, tonight's games and every page, fully usable from the keyboard (an ARIA combobox) */
 const PAGES = [["Tonight", "#/", "Tonight's games, chances and projections"],
 ["Games", "#/games", "Every upcoming game"], ["Players", "#/players", "Every player, projections and lines"],
+["Lab", "#/lab", "Ten analyst tools: explore, search, simulate"], ["Player explorer", "#/lab/explore", "Any stat against any stat"], ["Season simulator", "#/lab/season", "Playoff and lottery odds with your what-ifs"],
+["Game finder", "#/lab/finder", "Search every box score, streaks and records"], ["What if", "#/lab/whatif", "Change minutes, see the chances move"], ["Matchup machine", "#/lab/matchup", "Any two teams, any court"], ["Team map", "#/lab/teams", "Attack, defence, four factors, form"],
+["Lineups", "#/lab/lineups", "Best fives, pairs, on and off"], ["Defence map", "#/lab/defence", "What each defence allows by position"], ["Schedule strength", "#/lab/schedule", "Rest, back-to-backs, difficulty"], ["Injury report", "#/lab/injuries", "Every player out, by team"],
 ["Standings", "#/standings", "Both conferences"], ["Teams", "#/teams", "All 30 teams"],
 ["Model accuracy", "#/accuracy", "How often the chances came true"], ["Mind ranking", "#/mind", "Psychological edges by team"],
 ["How it works", "#/about", "Methods and tests"]];
 function searchHits(q, ps, games) {
 const has = (...xs) => xs.join(" ").toLowerCase().includes(q);
 const out = [];
-PAGES.filter(([n, , d]) => !q || has(n, d)).slice(0, q ? 4 : PAGES.length).forEach(([n, href, d]) => out.push({ href, kind: "Page", html: `<b>${h(n)}</b><span class="sub">${h(d)}</span>` }));
+PAGES.filter(([n, u, d]) => q ? has(n, d) : !u.startsWith("#/lab/")).slice(0, q ? 4 : PAGES.length).forEach(([n, href, d]) => out.push({ href, kind: "Page", html: `<b>${h(n)}</b><span class="sub">${h(d)}</span>` }));
 games.filter(g => !q || has(T(g.away).name, T(g.home).name, g.away, g.home)).slice(0, q ? 4 : 0)
 .forEach(g => out.push({ href: `#/game/${g.id}`, kind: "Game", html: `${disc(g.away, "xs")}${disc(g.home, "xs")}<b>${h(T(g.away).short)} at ${h(T(g.home).short)}</b><span class="sub">${tip(g.tip)}</span>` }));
 if (q) {
@@ -155,6 +158,7 @@ else if (page === "feed") { await need("js/account.js"); await need("js/social.j
 else if (page === "post" || page === "u") { await need("js/account.js"); await need("js/social.js"); await (page === "post" ? postPage(arg) : userPage(decodeURIComponent(arg || ""))); }
 else if (page === "account" || page === "calls" || page === "leaders") { await need("js/account.js"); await ({ account: accountPage, calls: callsPage, leaders: leadersPage })[page](); }
 else if (page === "props") { await need("js/props.js"); await props(); }
+else if (page === "lab") { await need("js/lab.js"); await labPage(arg, parts.slice(2).join("/")); }
 else if (page === "ask") await askPage(decodeURIComponent(arg || ""));
 else if (page === "accuracy") await accuracy();
 else if (page === "misses") { await need("js/fan.js"); await missesPage(); }

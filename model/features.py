@@ -23,6 +23,16 @@ def player_value(pts, reb, ast):
     return pts + 0.5 * reb + 1.0 * ast
 
 
+# The NBA Cup final is played on a neutral court in mid-December and does not count in the standings (each finalist
+# plays 83 games). The feed files it as a regular-season game, so it is named here: known finals, then the pattern.
+CUP_FINALS = {"401607495", "401734908", "401809839", "401909456"}
+
+
+def is_cup_final(g):
+    return str(g.get("game_id")) in CUP_FINALS or (
+        int(g["season"]) >= 2028 and int(g["stype"]) == 2 and bool(g.get("neutral")) and "12-08" <= str(g["day"])[5:10] <= "12-20")
+
+
 class Tracker:
     def __init__(self):
         self.last_day = {}
@@ -231,7 +241,7 @@ class Tracker:
                 resid = (margin - base_margin) * (1 if home else -1)
             self.season_res[season][team].append({"day": d, "opp": opp, "margin": m, "win": m > 0, "home": home,
                                                   "resid": resid, "opp_pct": opct})
-            if stype == 2:
+            if stype == 2 and not is_cup_final(g):
                 self.wl[season][team][0 if m > 0 else 1] += 1
             self.recent_days[team].append(d)
             self.last_day[team] = d
