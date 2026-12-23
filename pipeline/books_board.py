@@ -70,7 +70,7 @@ def board(players, season, min_n=200):
         y = (a.pts + a.reb + a.ast) if st == "pra" else getattr(a, st, None)
         if y is None or pd.isna(y) or y == r.line:
             continue
-        q, qr = over_prob(st, r.line, mu, p["disp"]), over_prob(st, r.line, raw, p["disp"])
+        q, qr = over_prob(st, r.line, mu, p["disp"]), over_prob(st, r.line, raw, {k: v for k, v in p["disp"].items() if k != "ch"})
         io, iu = 1 / float(r.over), 1 / float(r.under)
         b = io / (io + iu)
         s = acc.setdefault(r.book, [0, 0.0, 0.0, 0, 0.0, {}])

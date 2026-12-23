@@ -565,6 +565,13 @@ def over_prob(stat, line, mu, disp):
     k_max = int(math.floor(line))
     if k_max < 0:
         return 1.0
+    ch = (disp.get("ch") or {}).get(stat) if isinstance(disp, dict) else None
+    if ch:  # the tested shape of the chances (chance_shape below): mean factor, spread factor, short-night share and size
+        a, b, pi, rho = ch
+        m, dd = mu * a, 1 + (d - 1) * b
+        top = m / (1 - pi + pi * rho)
+        p = over_prob(stat, line, top, dd)
+        return p if not pi else (1 - pi) * p + pi * over_prob(stat, line, top * rho, dd)
     r = mu / (d - 1.0)
     q = 1.0 / d                    # success probability (scipy's p)
     pk = math.exp(r * math.log(q))  # P(X = 0)
@@ -654,6 +661,42 @@ def at_least(stat, proj, disp, lo=0.005):
             out.append(round(p, 3))
         k += 1
     return [k0 or 1, out]
+
+
+# Shape of the chances (research/model_plan.md 2026-12-23, backtest/shape.py and shape4.py). A bookmaker's main line is the
+# 50/50 point (a median), not an average, so the mean behind our chances is the one that puts 50% over the line. Points
+# also get a short night (injury, foul trouble, blowout): spread, share and size fitted on 2023-24..2025-26. The
+# projection shown, and the ranges, do not change. Only what passed is here: rebounds and threes did not.
+SHORT_NIGHT = {"pts": (0.877, 0.036, 0.164)}  # spread factor, share of nights, size of the mean on them
+AST_SHAPE = (0.962, 1.006)                    # mean factor, spread factor
+
+
+def _mean_at_line(stat, line, disp, extra=None):
+    """The mean whose chance of going over the line is 50%, with an optional short-night shape."""
+    d = {stat: disp.get(stat, 1.5)}
+    if extra:
+        d["ch"] = {stat: (1.0, *extra)}
+    return mu_for_over(stat, line, 0.5, d)
+
+
+def chance_shape(raw, shown, lines, disp, w):
+    """{stat: [mean factor against the shown projection, spread factor, short-night share, size]} for one player.
+    raw = our own projection, shown = the published one, lines = {stat: bookmakers' main line}, w = our blend weights."""
+    out, shift = {}, 0.0
+    for st, wt in w.items():
+        if raw.get(st) is None or not shown.get(st):
+            continue
+        ln = lines.get(st)
+        m1 = raw[st] if ln is None else wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp)
+        shift += m1 - raw[st]
+        if st == "pts" and ln is not None:
+            m4 = wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp, SHORT_NIGHT["pts"])
+            out[st] = [round(m4 / shown[st], 4), *SHORT_NIGHT["pts"]]
+        elif st == "ast":
+            out[st] = [round(m1 * AST_SHAPE[0] / shown[st], 4), AST_SHAPE[1], 0, 1]
+    if raw.get("pra") and shown.get("pra") and any(lines.get(s) is not None for s in w):
+        out["pra"] = [round((raw["pra"] + shift) / shown["pra"], 4), 1, 0, 1]
+    return out
 
 
 def mu_for_over(stat, line, p_over, disp, lo=0.05, hi=120.0):

@@ -155,7 +155,12 @@ def blend_market(proj, gid, now):
                 r["pra"] = round(r["pra"] + new - r[st], 1)
                 r[st] = new
                 done.append(st)
-            for st in done + (["pra"] if done else []):
+            if isinstance(r.get("disp"), dict):  # the tested shape of the chances (model/players.py chance_shape)
+                raw = {st: (r.get("model") or {}).get(st, r.get(st)) for st in (*BLEND_W, "pra")}
+                ch = P.chance_shape(raw, r, {st: pin.get((str(gid), norm_name(r["name"]), st)) for st in BLEND_W}, r["disp"], BLEND_W)
+                if ch:
+                    r["disp"]["ch"] = ch
+            for st in set(done + (["pra"] if done else []) + [s for s in ("ast",) if r.get(s) is not None and r.get("disp")]):
                 r["lines"][st] = P.lines_for(st, r[st], r["disp"])
                 r["rng"][st] = P.quant_range(st, r[st], r["disp"])
     return proj
