@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-20T10:39+00:00",
-  "text": "Cooper Flagg scored 48 in his last game as a teenager, against our 29.2. Dallas won 128-107, and we had them at 61%.",
-  "link": "#/news/2026-12-20-flagg-48-mavericks-bulls",
-  "team": "DAL"
- },
- {
-  "at": "2026-12-20T10:39+00:00",
-  "text": "Ja Morant scored 31 against our 19.2, and Portland won in overtime in Charlotte. We had the Blazers at 53%.",
-  "link": "#/news/2026-12-20-morant-blazers-hornets-overtime",
-  "team": "POR"
- },
- {
   "at": "2026-12-20T11:04+00:00",
   "text": "Three of four calls landed on Saturday. The one that didn't: Denver at 61%, beaten 114-106 by the Lakers.",
   "link": "#/news/2026-12-20-friday-night-three-of-four",
@@ -298,5 +286,17 @@
   "text": "Julius Randle averages 22.2 points this season but only 14.6 in nine games against the Spurs. They're in Brooklyn on Wednesday, and we have him at 16.5.",
   "link": "#/news/2026-12-23-randle-christmas-clip-spurs",
   "team": "BKN"
+ },
+ {
+  "at": "2026-12-23T03:05+00:00",
+  "text": "Kyshawn George and AJ Dybantsa had 23 points each as the Wizards beat Toronto 109-102. We'd given the Raptors 54%, and they took 15 more shots and still lost.",
+  "link": "#/news/2026-12-23-george-dybantsa-wizards-raptors",
+  "team": "WSH"
+ },
+ {
+  "at": "2026-12-23T03:05+00:00",
+  "text": "Immanuel Quickley scored 40 against our 19.2 and the Raptors still lost. They were 13 points up with him on the floor and 20 down without him.",
+  "link": "#/news/2026-12-23-quickley-40-raptors-lose",
+  "team": "TOR"
  }
 ]
