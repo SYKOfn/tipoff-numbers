@@ -102,7 +102,7 @@ def save_stints(df, season):
     df[STINT_COLS].to_csv(HIST / f"stints_{season}.csv", index=False)
 
 
-EVENT_COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot"]
+EVENT_COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y"]
 
 
 def load_events(min_season=None, seasons=None):
@@ -119,7 +119,8 @@ def load_events(min_season=None, seasons=None):
 def save_events(df, season):
     HIST.mkdir(parents=True, exist_ok=True)
     df = df.drop_duplicates(["game_id", "t", "kind", "pid", "made", "val"], keep="last").sort_values(["game_id", "t"])
-    df[EVENT_COLS].to_csv(HIST / f"events_{season}.csv.gz", index=False, compression="gzip")
+    df = df.reindex(columns=EVENT_COLS).astype({"x": "Int64", "y": "Int64"})
+    df.to_csv(HIST / f"events_{season}.csv.gz", index=False, compression="gzip")
 
 
 def load_players():

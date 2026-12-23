@@ -7,7 +7,7 @@ import re
 
 from .stints import _plen, _pstart, _secs
 
-COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot"]
+COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y"]
 _DIST = re.compile(r"(\d+)-foot")
 _CLOSE = ("layup", "dunk", "tip", "putback", "alley oop", "finger roll")
 
@@ -21,6 +21,15 @@ def _from_xy(c):
     if abs(x) > 100 or abs(y) > 100:
         return None
     return int(round(((x - 25) ** 2 + y ** 2) ** 0.5))
+
+
+def _spot(c):
+    """(x, y) in feet: x across the court from the shooter's left (0) to his right (50) as he faces the basket, which is
+    at (25, 0); y is the distance out from it. (-99, -99) when ESPN has none, so the game is not asked for again.
+    Direction checked on shots everybody remembers: Leonard 2019 (right), Allen 2013 (right), Irving 2016 (right),
+    Doncic 2020 (left)."""
+    d = _from_xy(c)
+    return (-99, -99) if d is None else (int(round(float(c["x"]))), int(round(float(c["y"]))))
 
 
 def build(summary, game_id=None):
@@ -44,7 +53,7 @@ def build(summary, game_id=None):
         typ = str((p.get("type") or {}).get("text") or "")
         text = str(p.get("text") or "").lower()
         row = {"game_id": str(game_id or ""), "t": t, "side": side, "pid": ids[0], "made": 0, "val": 0, "dist": None,
-               "ast": None, "shot": None}
+               "ast": None, "shot": None, "x": None, "y": None}
         if "Free Throw" in typ:
             row.update(kind="ft", made=int(bool(p.get("scoringPlay"))), val=1)
         elif p.get("shootingPlay"):
@@ -54,6 +63,7 @@ def build(summary, game_id=None):
             made = int(bool(p.get("scoringPlay")))
             row.update(kind="fg", made=made, val=int(val), dist=dist, shot=typ[:40],
                        ast=ids[1] if made and len(ids) > 1 else None)
+            row["x"], row["y"] = _spot(p.get("coordinate"))
         elif "Offensive Rebound" in typ:
             row.update(kind="oreb")
         elif "Defensive Rebound" in typ:

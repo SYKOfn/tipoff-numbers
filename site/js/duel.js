@@ -52,7 +52,7 @@ ${o.last5.length ? `<p class="sub small mt">Last ${o.last5.length} for the ${nm}
 }
 
 function zonesHtml(p) {
-  const z = p.zones, o = p.opp; if (!z) return "";
+  const z = p.zones, o = p.opp; if (p.court) return `<div class="panel pxw" id="ctp"></div>`; if (!z) return "";
   const oz = o && o.zones, nm = o ? h(T(o.abbr).short) : "";
   return `<div class="panel pxw"><h3>Where he shoots</h3><div class="tscroll"><table><tr><th>Zone</th><th class="n">Shots</th><th class="n">His FG%</th>${oz ? `<th class="n">${nm} allow</th>` : ""}<th class="n">League</th></tr>
 ${["rim", "short", "mid", "three"].filter(k => z[k]).map(k => `<tr><td>${ZN[k]}</td><td class="n">${fx(z[k][0])}</td><td class="n">${fx(z[k][1])}%</td>${oz ? `<td class="n">${oz[k] ? `${fx(oz[k][0])}% <span class="sub">(${ord(oz[k][1])} highest)</span>` : "–"}</td>` : ""}<td class="n">${o && o.lg[k] != null ? fx(o.lg[k]) + "%" : "–"}</td></tr>`).join("")}</table></div>
@@ -73,6 +73,8 @@ ${glance.length ? `<ul class="pxl">${glance.map(x => `<li>${x}</li>`).join("")}<
 ${oppHtml(p)}${zonesHtml(p)}</div></section>`;
 };
 window.pxWire = p => {
+  const ct = document.getElementById("ctp");
+  if (ct) need("js/court.js").then(() => courtPanel(ct, p)).catch(() => { ct.outerHTML = zonesHtml({ ...p, court: null }); });
   const t = document.getElementById("pxt");
   if (t) t.onclick = e => { const b = e.target.closest("button"); if (!b) return; t.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("pxbars").innerHTML = bars(p, b.dataset.k); };
 };
