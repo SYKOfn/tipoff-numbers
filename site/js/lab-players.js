@@ -32,7 +32,7 @@ async function labExplore(el, q) {
   const S = Object.assign({ x: "usg", y: "ts", pos: "", team: "", min: "20", set: "game", p: "", q: "", s: "", d: "" }, q);
   if (!LP[S.x]) S.x = "usg"; if (!LP[S.y]) S.y = "ts"; if (!LP_SETS[S.set]) S.set = "game";
   const opts = LP_G.map(([g, ks]) => [g, ks.map(k => [k, LP[k][0]])]);
-  el.innerHTML = `<div class="lb-chips" aria-label="Ready-made views">${LP_PRE.map(([n, x, y]) => `<button type="button" class="lb-b" data-pre="${x},${y}">${h(n)}</button>`).join("")}</div>
+  el.innerHTML = `<p class="lb-lead">Put any two stats against each other and see who stands out.</p><div class="lb-chips" aria-label="Ready-made views">${LP_PRE.map(([n, x, y]) => `<button type="button" class="lb-b" data-pre="${x},${y}">${h(n)}</button>`).join("")}</div>
 <div class="lb-bar">${labSel("x", "Across", opts, S.x)}${labSel("y", "Up", opts, S.y)}${labSel("pos", "Position", [["", "All positions"], ...Object.entries(POS_N)], S.pos)}${labSel("team", "Team", labTeamsOpt("All teams"), S.team)}
 <label class="lb-f"><span>Find a player</span><input type="search" data-in="q" list="lb-pl" value="${h(S.q)}" placeholder="Name" autocomplete="off"></label>${labRange("min", "Minutes a game, at least", 0, 34, 2, S.min, v => v)}</div>
 <datalist id="lb-pl">${all.map(p => `<option value="${h(p.name)}"></option>`).join("")}</datalist>
@@ -101,7 +101,7 @@ async function labFinder(el, q) {
   if (q.p && !q.c) S.c = "";
   const conds = () => S.c.split(",").filter(Boolean).map(s => { const [k, o, v] = [s.split(".")[0], s.split(".")[1], s.split(".").slice(2).join(".")]; return [k, o, +v]; }).filter(x => GF[x[0]]);
   const sel = (id, label, o) => labSel(id, label, o, S[id]);
-  el.innerHTML = `<div class="lb-chips" aria-label="Example searches">${GF_EX.map(([n, c]) => `<button type="button" class="lb-b" data-ex="${c}">${h(n)}</button>`).join("")}</div>
+  el.innerHTML = `<p class="lb-lead">Set the numbers and get every game that matches, back to 2017.</p><div class="lb-chips" aria-label="Example searches">${GF_EX.map(([n, c]) => `<button type="button" class="lb-b" data-ex="${c}">${h(n)}</button>`).join("")}</div>
 <div id="gc" role="group" aria-label="Conditions"></div>
 <div class="lb-bar mt16"><label class="lb-f"><span>Player</span><input type="search" data-in="p" list="gf-pl" value="${h(S.p)}" placeholder="Anyone" autocomplete="off"></label><datalist id="gf-pl"></datalist>
 ${sel("y", "Season", [...seasons].sort((a, b) => b - a).map(y => [y, seasonLabel(y)]).concat([["5", "Last 5 seasons"], ["all", "Since 2017-18"]]))}</div><details class="lb-more"${innerWidth > 700 || S.team || S.opp || S.at || S.role || S.res || S.po ? " open" : ""}><summary>More filters</summary><div class="lb-bar">${sel("team", "Team", labTeamsOpt("Any team"))}${sel("opp", "Against", labTeamsOpt("Any team"))}${sel("at", "Where", [["", "Home or away"], ["h", "Home"], ["a", "Away"]])}${sel("role", "Role", [["", "Starter or bench"], ["s", "Started"], ["b", "Off the bench"]])}${sel("res", "Result", [["", "Win or loss"], ["w", "Won"], ["l", "Lost"]])}${sel("po", "Stage", [["", "All games"], ["r", "Regular season"], ["p", "Playoffs"]])}</div></details>
@@ -161,7 +161,7 @@ async function labWhatIf(el, q) {
   if (!all.length) { el.innerHTML = `<p class="empty">No projections right now. They return with the next games on the schedule.</p>`; return; }
   const S = Object.assign({ p: all[0].id, m: "", v: "100", st: "pts", k: "", b: "" }, q); if (!all.some(p => p.id === S.p)) S.p = all[0].id; if (!WI[S.st]) S.st = "pts";
   const po = [...all].sort((a, b) => a.name.localeCompare(b.name)).map(p => [p.id, `${p.name}, ${p.team}`]);
-  el.innerHTML = `<p class="lb-lead">Our projection keeps a player's per-minute rate. Move his minutes or his share of the shots and every chance is worked out again.</p><div class="lb-bar">${labSel("p", "Player", po, S.p)}<span id="wm"></span>${labRange("v", "Shots against normal", 60, 150, 5, S.v, v => v + "%")}<button type="button" class="lb-b" data-reset>Back to our projection</button></div><div class="lb-2"><div id="wl"></div><aside class="lb-side" id="wr" aria-label="Every stat"></aside></div>`;
+  el.innerHTML = `<p class="lb-lead">Change a player's minutes or his share of the shots, and see every chance move.</p><div class="lb-bar">${labSel("p", "Player", po, S.p)}<span id="wm"></span>${labRange("v", "Shots against normal", 60, 150, 5, S.v, v => v + "%")}<button type="button" class="lb-b" data-reset>Back to our projection</button></div><div class="lb-2"><div id="wl"></div><aside class="lb-side" id="wr" aria-label="Every stat"></aside></div>`;
   const $ = id => el.querySelector("#" + id); let P, N;
   const load = async () => { P = all.find(p => p.id === S.p); const j = await get(`player/${S.p}.json`); N = j.next || {}; N.log = (j.log || []).filter(g => g.min); if (S.m === "" || isNaN(+S.m)) S.m = String(N.proj.min); $("wm").innerHTML = labRange("m", "Minutes", 4, 48, .5, S.m, v => fx(v)); };
   const mus = (pr, min, vol) => { const f = min / Math.max(pr.min, 1), o = {}; for (const s of ["pts", "reb", "ast", "tpm"]) o[s] = pr[s] * f * (s === "pts" || s === "tpm" ? vol : 1); o.pra = pr.pra * f + (o.pts - pr.pts * f); return o; };

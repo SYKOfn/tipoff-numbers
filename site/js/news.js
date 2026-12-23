@@ -32,7 +32,7 @@ if (!arts.length) { app.innerHTML = `<div class="wrap pt40"><h1>News</h1><p clas
 const [lead, ...rest] = arts;
 app.innerHTML = `<div class="gp news">
 <a class="n-lead" href="#/news/${h(lead.id)}">${nPic(lead, nba, true)}<div class="n-lead-t wrap">${nMeta(lead)}<h1>${h(lead.title)}</h1><p class="n-dek">${h(lead.dek)}</p></div></a>
-<div class="wrap"><div class="n-sh"><h2>Latest</h2><span class="n-meta">Written with AI from our numbers and linked sources</span></div>
+<div class="wrap"><div class="n-sh"><h2>Latest</h2><span class="n-meta">Previews, recaps and streaks, written with AI from our numbers and linked sources</span></div>
 <div class="n-grid">${rest.map(a => nCard(a, nba)).join("")}</div></div></div>`;
 nPaint(app);
 }

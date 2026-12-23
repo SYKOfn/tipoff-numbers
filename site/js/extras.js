@@ -99,7 +99,7 @@ ${sec("Rank at his position (1 = most)")}${[["pts", "Points"], ["reb", "Rebounds
 ${h2h.length ? `<h3 class="mt">When they met</h3><div class="tscroll"><table><tr><th>Date</th><th class="n">${h(pa.name)}</th><th class="n">${h(pb.name)}</th></tr>${h2h.map(([rb, ra]) => `<tr><td>${day(rb.day)}</td><td class="n">${ra.pts} pts, ${ra.reb} reb, ${ra.ast} ast</td><td class="n">${rb.pts} pts, ${rb.reb} reb, ${rb.ast} ast</td></tr>`).join("")}</table></div>` : ""}
 <p class="sub small mt">Green: the higher number. Form against our projection is not a prediction.</p>`;
   }
-  app.innerHTML = `<div class="wrap tn"><section class="pb24 tn-hero"><div class="lead"><h1>Compare players</h1></div></section>
+  app.innerHTML = `<div class="wrap tn"><section class="pb24 tn-hero"><div class="lead"><h1>Compare players</h1><p class="sub">Two players side by side: this season, their form and what we expect next.</p></div></section>
 <section class="section"><div class="xcmp-pick">${pick(1, pa)}${pick(2, pb)}</div><datalist id="xcl">${list.map(p => `<option value="${h(p.name)}">`).join("")}</datalist>${body}</section></div>`;
   app.onchange = e => {
     if (!e.target.matches("#xc1, #xc2")) return;

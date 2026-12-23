@@ -35,8 +35,7 @@ const i = keys.indexOf(cur);
 const win = keys.slice(Math.max(0, i - 3), i + 6);
 const list = days.get(cur) || [];
 const fbar = `<div class="filters" id="gf">${FILTERS.map(f => `<button class="${f[3] || ""}" data-f="${f[0]}" aria-pressed="${GFILTER === f[0]}">${f[1]}</button>`).join("")}</div>`;
-app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">The next two weeks and the last three</p><h1>Games</h1>
-<p class="sublede">Every estimate updates until tip-off and is then frozen. Results show whether the estimate called the winner.</p></div></section>
+app.innerHTML = `<div class="wrap tn">${demoBanner()}<section class="pb24 tn-hero"><div class="lead"><h1>Games</h1><p class="sub">Our win chance and score for every game, two weeks ahead and three weeks back.</p></div></section>
 <nav class="daytabs" aria-label="Days">${i > 3 ? `<a href="#/games/${keys[Math.max(0, i - 7)]}" aria-label="Earlier days">←</a>` : ""}${win.map(k => `<a href="#/games/${k}" aria-current="${k === cur ? "page" : "false"}">${day(k)}</a>`).join("")}${i + 6 < keys.length ? `<a href="#/games/${keys[Math.min(keys.length - 1, i + 7)]}" aria-label="Later days">→</a>` : ""}</nav>
 ${fbar}
 ${cur ? `<section class="mt36 tn-sec"><div class="hd"><h2>${h(longDay(cur))}</h2><span class="sub">${list.length} game${list.length === 1 ? "" : "s"}</span></div>
@@ -48,7 +47,7 @@ async function standings() {
 const st = await get("standings.json");
 setTitle("Standings");
 const mode = LS.get("stMode", "std");
-app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Standings</h1><p class="sub">${h(st.season)} season. Playoff chances come from 4,000 simulations of the rest of the schedule.</p>
+app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Standings</h1><p class="sub">Who is where in ${h(st.season)}, and each team's playoff chance from playing out the season 4,000 times.</p>
 <div class="seg mt12" role="group" aria-label="Columns"><button type="button" data-m="std" aria-pressed="${mode === "std"}">Standard</button><button type="button" data-m="full" aria-pressed="${mode === "full"}">Detailed</button></div>
 <div class="st-confs">${["East", "West"].map(cf => `<section><h2>${cf}ern Conference</h2>${standingsTable(st[cf], mode === "full" ? false : "std")}</section>`).join("")}</div>
 <div class="legend"><span><i class="bg-up"></i>Playoff spots (1-6)</span><span><i class="bg-body"></i>Play-in (7-10)</span></div>
@@ -61,7 +60,7 @@ const list = await get("teams.json");
 setTitle("Teams");
 const div = (cf, dv) => list.filter(t => t.conf === cf && t.div === dv).sort((a, b) => a.name.localeCompare(b.name));
 const D = { East: ["Atlantic", "Central", "Southeast"], West: ["Northwest", "Pacific", "Southwest"] };
-app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Teams</h1><p class="sub">All 30 teams by division. Each team page has its roster, form, next games and stories.</p>
+app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Teams</h1><p class="sub">Open a team for its roster, form, next games and stories.</p>
 <div class="tm-confs">${["East", "West"].map(cf => `<section><h2>${cf}ern Conference</h2>${D[cf].map(dv => `<div class="tm-div"><h3 class="h2t">${dv}</h3><ul>${div(cf, dv).map(t => `<li><a class="tm-row" href="#/team/${t.abbr}">${t.logo ? `<img src="${h(t.logo)}" alt="" width="44" height="44" loading="lazy">` : disc(t.abbr, "sm")}<span><b>${h(t.name)}</b><small>${h(t.record)}${t.seed ? ` · ${t.seed}${["th", "st", "nd", "rd"][t.seed % 10 > 3 || [11, 12, 13].includes(t.seed % 100) ? 0 : t.seed % 10]} in the ${cf}` : ""}</small></span><span class="tm-go">Roster, games, news</span></a></li>`).join("")}</ul></div>`).join("")}</section>`).join("")}</div></div>`;
 }
 function respRow(label, p, help) {
@@ -566,8 +565,7 @@ let wk7 = "";
 const cut = last ? new Date(new Date(last + "T12:00:00Z") - 6 * 864e5).toISOString().slice(0, 10) : "", w = rc.filter(r => r.day >= cut);
 if (w.length) { const hit = w.filter(r => (r.margin >= 0) === (r.home_pts > r.away_pts)).length, miss = w.reduce((s_, r) => s_ + Math.abs(r.margin - (r.home_pts - r.away_pts)), 0) / w.length;
 wk7 = `<section class="mt12 rec-tiles"><div class="tile"><p class="k">Last 7 days · winners called</p><p class="v num">${hit}/${w.length}</p><p class="s">${pct(hit / w.length)} of games scored</p></div><div class="tile"><p class="k">Last 7 days · average score miss</p><p class="v num">${fx(miss, 1)} pts</p><p class="s">margin of the final score</p></div></section>`; } }
-app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><p class="eyebrow">Frozen at tip-off, scored after the buzzer</p><h1>Track record</h1><p class="sub small">Updated ${h(ago(META.updated))} · <a href="data/record.csv" download>Download every game prediction (CSV)</a></p>${healthLine}
-<p class="sublede">Every estimate is locked at tip-off and scored after the game. Nothing is changed afterwards.</p></div></section>
+app.innerHTML = `<div class="pb0 wrap tn"><section class="pb24 tn-hero"><div class="lead"><h1>Track record</h1><p class="sub">How often our predictions came true: every one locked at tip-off, none changed after.</p><p class="sub small">Updated ${h(ago(META.updated))} · <a href="data/record.csv" download>Download every game prediction (CSV)</a></p>${healthLine}</div></section>
 <div id="fanrec"></div><p class="fn-lk"><a href="#/misses">Our biggest misses, and why</a></p>
 <section class="rec-tiles">
 <div class="tile big"><p class="k">Live record · winners called</p>${a.live && a.live.n ? `<p class="v num">${Math.round(a.live.hit * a.live.n)}/${a.live.n}</p><p class="s">${pct(a.live.hit)} · frozen estimates only</p>` : `<p class="fs30 v">Starts tonight</p><p class="s">The first frozen estimates are scored after tonight's games.</p>`}</div>

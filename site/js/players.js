@@ -60,7 +60,7 @@ const firstDay = tips.length ? new Date(tips[0]).getTime() : null;
 const tonight = firstDay ? list.filter(p => p.next_tip && !p.out && p.next_pts != null && new Date(p.next_tip).getTime() - firstDay < 20 * 3600e3) : [];
 const mode = location.hash.includes("/all") || !tonight.length ? "all" : "tonight";
 const teamsTonight = [...new Set(tonight.map(p => p.team))].sort((a, b) => T(a).short.localeCompare(T(b).short));
-app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}<div class="tph"><h1>Players</h1><p>${mode === "tonight" ? `${tonight.length} players in tonight's games: projections and likeliest overs` : "Every player this season: per-game numbers, efficiency, usage and the next-game projection"}</p></div>
+app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}<div class="tph"><h1>Players</h1><p>${mode === "tonight" ? `What we expect from the ${tonight.length} players in action tonight, and who is likeliest to reach each number.` : "Every player's season so far, and what we expect in the next game."}</p></div>
 <nav class="daytabs" aria-label="View"><a href="#/players" aria-current="${mode === "tonight" ? "page" : "false"}">Tonight</a><a href="#/players/all" aria-current="${mode === "all" ? "page" : "false"}">All players</a></nav>
 <div id="pview" class="mt16"></div><div id="xhc" class="mt32"></div></div></div>`;
 need("js/extras.js").then(() => { const x = document.getElementById("xhc"); if (x && window.xHotCold) xHotCold(x, list); });
