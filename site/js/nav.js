@@ -124,7 +124,10 @@ let NAVIGATED = false;
 let LAST_GAME = null;
 let LAST_PLAYER = null;  // the player page we came from (its name flies back into the list)  // the game page we came from (its card grows back on the way home)
 const SCROLL = {};
-async function route() {
+let ROUTE = 0, SHOWN = 0;  // the newest page asked for, and the newest one drawn
+async function route(quiet) {
+quiet = quiet === true;  // redraw without motion (hashchange passes its event here)
+const MINE = ++ROUTE;
 if (/^#(access_token|error)=/.test(location.hash)) { await need("js/account.js"); return authCallback(); }
 if (LAST_HASH !== null) SCROLL[LAST_HASH] = window.scrollY;
 const HERE = location.hash || "#/";
@@ -171,11 +174,16 @@ if (!gone && !net) console.error(err);
 app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page. ${gone ? "We have nothing at this address: the game may be old, or the player may have left the league." : net ? "There is no connection right now." : "Something went wrong on our side."}</p><p class="err-go">${gone ? "" : `<button type="button" class="pill-btn" data-again>Try again</button>`}<a class="pill-btn" href="#/">Tonight's games</a></p></div>`;
 const again = app.querySelector("[data-again]"); if (again) again.onclick = () => route();
 }
+if (MINE !== ROUTE) {  // a slow page finished after the visitor had moved on: put back the one they chose
+if (SHOWN === ROUTE) await route(true);
+return;
+}
+SHOWN = MINE;
 window.scrollTo(0, SCROLL[HERE] || 0);
 enhance(app);
 if (VT) nameNew(page, prev);
 };
-const VT = !!(document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk, .loading"));
+const VT = !!(!quiet && document.startViewTransition && !REDUCED && app.firstElementChild && !app.querySelector(".sk, .loading"));
 const depth = depthOf(page, arg), root = document.documentElement, prev = { page: LAST_PAGE, depth: LAST_DEPTH, player: LAST_PLAYER, game: LAST_GAME };
 LAST_DEPTH = depth; LAST_PAGE = page || "home";
 LAST_GAME = page === "game" ? arg : LAST_GAME;
@@ -191,6 +199,9 @@ if (CUR_TR === tr) {  // a newer navigation owns the names and the direction now
 document.querySelectorAll("[style*='view-transition-name']").forEach(e => { e.style.viewTransitionName = ""; });
 delete root.dataset.dir;
 }
+} else if (quiet) {
+app.classList.remove("entering", "leaving");
+await render();
 } else {
 app.classList.remove("entering");
 app.classList.add("leaving");
@@ -198,15 +209,18 @@ const leaveDone = new Promise(r => setTimeout(r, REDUCED ? 0 : 140));
 if (!app.firstElementChild || app.querySelector(".loading")) app.innerHTML = skeleton();
 await leaveDone;
 await render();
+if (MINE !== ROUTE) return;
 app.classList.remove("leaving");
 void app.offsetWidth;  // restart the entrance animation
 app.classList.add("entering");
 document.querySelectorAll("[style*='view-transition-name']").forEach(e => { e.style.viewTransitionName = ""; });
 }
-if (NAVIGATED) app.focus({ preventScroll: true });
+const first = !NAVIGATED;
 NAVIGATED = true;
+if (MINE !== ROUTE || quiet) return;  // only the page on screen takes the focus and is announced
+if (!first) app.focus({ preventScroll: true });
 const ann = document.getElementById("announce");
-if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.textContent.replace(/\s+/g, " ").trim() : document.title}, page loaded`; }
+if (ann) { const h1 = app.querySelector("h1"); ann.textContent = `${h1 ? h1.innerText.replace(/\s+/g, " ").trim() : document.title}, page loaded`; }
 }
 /* ---------------------------------------------------------------- motion */
 /* slide-over and morph (design 2026-12-19): a deeper page slides in over the last one and back slides it away; the

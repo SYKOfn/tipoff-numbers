@@ -10,9 +10,11 @@ Screenshots go to /tmp/site_check/. The layout baseline (every element's box and
 clean-up safe: zero differences means nothing on screen moved.
 """
 import json
+import os
 import socket
 import sys
 import threading
+import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -111,6 +113,16 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def until(page, js, timeout=30000):
+    """Wait until the page function js is true. Playwright's own wait_for_function re-runs its code on a timer inside the
+    page, which older versions (GitHub's) cannot do under the site's CSP; asking again from here always works."""
+    end = time.monotonic() + timeout / 1000
+    while not page.evaluate(js):
+        if time.monotonic() > end:
+            raise TimeoutError(f"still waiting on {page.url.split('#')[-1]} for: {js[:120]}")
+        page.wait_for_timeout(50)
+
+
 def keyboard(page, url):
     """Keyboard-only use of the header: skip link, "/" search with arrows and Enter, Escape on the menu,
     page announcements, plus an accessibility scan with the search results and the menu open."""
@@ -120,7 +132,7 @@ def keyboard(page, url):
             out.append(what)
     page.goto(url + "#/")
     page.reload()  # a fresh load: changing only the hash keeps the old page's state
-    page.wait_for_function("() => document.querySelector('#app h1')")
+    until(page, "() => document.querySelector('#app h1')")
     page.add_style_tag(content=QUIET)  # animations off, so contrast is measured on the settled page
     page.keyboard.press("Tab")
     check(page.evaluate("document.activeElement.textContent.trim()") == "Skip to content", "Tab does not reach the skip link first")
@@ -140,9 +152,9 @@ def keyboard(page, url):
     except Exception:
         pass
     page.keyboard.press("Enter")
-    page.wait_for_function("() => location.hash === '#/standings' && document.querySelector('#app h1')")
+    until(page, "() => location.hash === '#/standings' && document.querySelector('#app h1')")
     try:
-        page.wait_for_function("() => { const h = document.querySelector('#app h1'); return h && document.getElementById('announce').textContent.includes(h.textContent.trim()); }", timeout=5000)
+        until(page, "() => { const h = document.querySelector('#app h1'); return h && document.getElementById('announce').textContent.includes(h.textContent.trim()); }", timeout=5000)
     except Exception:
         pass
     ann, h1 = page.evaluate("[document.getElementById('announce').textContent, document.querySelector('#app h1').textContent.trim()]")
@@ -182,6 +194,39 @@ def keyboard(page, url):
     return out
 
 
+def report(prints, layouts, baseline, failed):
+    for key, errs, prob, ax in prints:
+        flag = "OK " if not (errs or prob["overflow"] or prob["tiny"] or ax) else "!! "
+        why = [e[:160] for e in errs] + ["scrolls sideways: " + ", ".join(prob["overflow"])] * bool(prob["overflow"]) + [
+            f"{rid} ({n}, e.g. {tgt})" for imp, rid, n, tgt in ax if imp in ("serious", "critical")]
+        if why and os.environ.get("GITHUB_ACTIONS"):  # shown on the run's page, readable without signing in
+            print(f"::error title=site-check {key}::" + " | ".join(why).replace("\n", " "))
+        print(f"{flag}{key}")
+        for e in errs:
+            print("    problem:" if key.endswith("keyboard") else "    script error:", e[:160])
+        if prob["overflow"]:
+            print("    scrolls sideways because of:", ", ".join(prob["overflow"]))
+        if prob["tiny"]:
+            print(f"    {len(prob['tiny'])} text elements under 11px, e.g.", "; ".join(prob["tiny"][:3]))
+        for imp, rid, n, tgt in ax:
+            print(f"    a11y {imp}: {rid} ({n} element{'s' if n != 1 else ''}, e.g. {tgt})")
+    if baseline:
+        BASE.write_text(json.dumps(layouts))
+        print(f"\nbaseline saved: {sum(len(v) for v in layouts.values())} elements on {len(layouts)} page views")
+    elif BASE.exists():
+        old = json.loads(BASE.read_text())
+        moved = 0
+        for k, cur in layouts.items():
+            a, b = {tuple(x) for x in old.get(k, [])}, {tuple(x) for x in cur}
+            d = len(a ^ b)
+            if d:
+                moved += 1
+                print(f"layout changed: {k}: {d} element entries differ, e.g. {sorted(a - b)[:1]} -> {sorted(b - a)[:1]}")
+        print(f"\nlayout vs baseline: {'no change' if not moved else f'{moved} page views changed'}")
+    print(f"screenshots: {OUT}", flush=True)
+    return 1 if failed else 0
+
+
 def main(argv):
     baseline, ci = "--baseline" in argv, "--ci" in argv
     opt = lambda k, d: next((a.split("=", 1)[1] for a in argv if a.startswith(f"--{k}=")), d)
@@ -204,7 +249,7 @@ def main(argv):
                 errors.clear()
                 page.goto(url + hsh)
                 page.wait_for_load_state("networkidle")
-                page.wait_for_function("() => document.querySelector('#app') && !document.querySelector('#app .sk') && document.querySelector('#app').children.length")
+                until(page, "() => document.querySelector('#app') && !document.querySelector('#app .sk') && document.querySelector('#app').children.length")
                 page.add_style_tag(content=QUIET)
                 page.evaluate("document.getElementById('app').classList.remove('entering','leaving')")
                 page.wait_for_timeout(150)
@@ -231,35 +276,21 @@ def main(argv):
                 fails += bool(kb)
                 prints.append(("desktop keyboard", kb, {"overflow": [], "tiny": []}, []))
             ctx.close()
+        code = report(prints, layouts, baseline, ci and fails)
+        # Chrome sometimes never answers "close" when several checks run side by side; the results are out by now
+        t = threading.Timer(20, lambda: os._exit(code))
+        t.daemon = True
+        t.start()
         browser.close()
+    t.cancel()
     httpd.shutdown()
-    for key, errs, prob, ax in prints:
-        flag = "OK " if not (errs or prob["overflow"] or prob["tiny"] or ax) else "!! "
-        print(f"{flag}{key}")
-        for e in errs:
-            print("    problem:" if key.endswith("keyboard") else "    script error:", e[:160])
-        if prob["overflow"]:
-            print("    scrolls sideways because of:", ", ".join(prob["overflow"]))
-        if prob["tiny"]:
-            print(f"    {len(prob['tiny'])} text elements under 11px, e.g.", "; ".join(prob["tiny"][:3]))
-        for imp, rid, n, tgt in ax:
-            print(f"    a11y {imp}: {rid} ({n} element{'s' if n != 1 else ''}, e.g. {tgt})")
-    if baseline:
-        BASE.write_text(json.dumps(layouts))
-        print(f"\nbaseline saved: {sum(len(v) for v in layouts.values())} elements on {len(layouts)} page views")
-    elif BASE.exists():
-        old = json.loads(BASE.read_text())
-        moved = 0
-        for k, cur in layouts.items():
-            a, b = {tuple(x) for x in old.get(k, [])}, {tuple(x) for x in cur}
-            d = len(a ^ b)
-            if d:
-                moved += 1
-                print(f"layout changed: {k}: {d} element entries differ, e.g. {sorted(a - b)[:1]} -> {sorted(b - a)[:1]}")
-        print(f"\nlayout vs baseline: {'no change' if not moved else f'{moved} page views changed'}")
-    print(f"screenshots: {OUT}")
-    return 1 if (ci and fails) else 0
+    return code
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Exception as e:
+        if os.environ.get("GITHUB_ACTIONS"):
+            print("::error title=site-check stopped::" + f"{type(e).__name__}: {e}".replace("\n", " ")[:600], flush=True)
+        raise

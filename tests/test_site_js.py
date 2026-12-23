@@ -78,3 +78,37 @@ def test_pressing_a_link_starts_the_load(page):
     href = page.evaluate("""() => { const a = document.querySelector('#app a[href^="#/player/"]');
         a.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })); return a.getAttribute('href'); }""")
     assert page.evaluate("k => k in cache", href[2:] + ".json")
+
+
+def test_a_slow_page_never_covers_the_one_you_moved_to(page):
+    # found 2026-12-23: a player whose data came late was drawn over the next page, under that page's address
+    page.evaluate("location.hash = '#/teams'")
+    page.wait_for_function("() => document.querySelector('#app h1')?.innerText === 'Teams'")
+    pid = page.evaluate("fetch('data/players.json').then(r => r.json()).then(p => p[p.length - 1].id)")
+    page.evaluate("""pid => { window._f = window.fetch; delete cache[`player/${pid}.json`];
+        window.fetch = (u, ...a) => String(u.url || u).includes(`player/${pid}.json`) ? new Promise(r => setTimeout(() => r(_f(u, ...a)), 900)) : _f(u, ...a); }""", pid)
+    page.evaluate(f"location.hash = '#/player/{pid}'")
+    page.wait_for_timeout(150)
+    page.evaluate("location.hash = '#/standings'")
+    page.wait_for_timeout(1900)
+    got = page.evaluate("""() => { window.fetch = window._f; return [document.querySelector('#app h1').innerText, document.getElementById('announce').textContent,
+        document.activeElement.id, location.hash]; }""")
+    assert got == ["Standings", "Standings, page loaded", "app", "#/standings"]
+
+
+def test_court_shows_every_shot_and_works_from_the_keyboard(page):
+    from pipeline.profile import COURT, pack
+    shots = {"rim": [(25, 1, 1), (25, 1, 0), (26, 2, 1)], "mL": [(12, 8, 0)], "cR": [(48, 3, 1), (49, 2, 0)]}
+    p = {"gp": [2, 2], "next": {"game": "1"}, "opp": {"abbr": "BOS", "court": {"rim": [61.0, 2]}},
+         "court": {"z": {k: [len(v), sum(m for *_, m in v)] for k, v in shots.items()}, "lg": {k: 40.0 for k in COURT},
+                   "s": "".join(pack(*t) for k in COURT for t in shots.get(k, []))}}
+    page.evaluate("""async p => { await need('js/court.js'); const d = document.createElement('div'); d.id = 'ctest'; document.body.appendChild(d); courtPanel(d, p); }""", p)
+    seen = page.evaluate("""() => Object.fromEntries([...document.querySelectorAll('#ctest .z')].map(z => { z.focus();
+        z.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        return [z.dataset.z, [document.querySelectorAll('#ctest .dots circle').length, document.querySelectorAll('#ctest .dots .in').length, z.getAttribute('aria-pressed'), z.getAttribute('aria-label')]]; }))""")
+    assert set(seen) == set(COURT)
+    for k in COURT:
+        n, m = p["court"]["z"].get(k, [0, 0])
+        assert seen[k][:3] == [n, m, "true"], k
+    assert seen["cR"][3] == "Right corner three: 1 of 2 made, 33% of his shots" and "no shots" in seen["tC"][3]
+    page.evaluate("document.getElementById('ctest').remove()")
