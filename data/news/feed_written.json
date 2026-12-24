@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T23:20+00:00",
-  "text": "Nike has cut ties with Kevin Durant, ESPN reports. Our numbers don't blink: 20.9 points projected in Philadelphia, and Houston 71% to win.",
-  "link": "#/news/2026-12-22-durant-nike-split-rockets-numbers",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-22T07:10+00:00",
-  "text": "Klay Thompson's 3,000th three helped Miami past Chicago 128-122. He scored 18 against our 13.9, and we make him 15.7 in Wednesday's rematch.",
-  "link": "#/news/2026-12-22-thompson-3000-heat-bulls",
-  "team": "MIA"
- },
- {
   "at": "2026-12-22T07:10+00:00",
   "text": "Cameron Boozer is back after a month out: 11 points in 20 minutes as Memphis won in New Orleans. We see 22.4 minutes for him against Toronto.",
   "link": "#/news/2026-12-22-boozer-returns-grizzlies",
@@ -298,5 +286,17 @@
   "text": "Charter and Spectrum SportsNet have sued the Lakers over their TV deal, ESPN reports. On the court, we make them favourites in each of their next six games.",
   "link": "#/news/2026-12-24-lakers-charter-tv-lawsuit",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-24T16:05+00:00",
+  "text": "Aaron Gordon scored 19 against our 13 and the Clippers have a sixth win. We still don't make them favourites in any of their next eight games.",
+  "link": "#/news/2026-12-24-gordon-19-clippers-sixth-win",
+  "team": "LAC"
+ },
+ {
+  "at": "2026-12-24T16:05+00:00",
+  "text": "Obi Toppin came off the bench for 25 when we'd projected 9.8, and Indiana won by 29 in Phoenix. We had the Suns at 56%.",
+  "link": "#/news/2026-12-24-toppin-25-pacers-end-suns-streak",
+  "team": "IND"
  }
 ]
