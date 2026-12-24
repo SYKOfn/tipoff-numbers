@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-21T00:37+00:00",
-  "text": "Trey Murphy III scored 22, his best night as a Net. We still project him for 16.6 against Portland: one big game doesn't shift a 17-point baseline.",
-  "link": "#/news/2026-12-21-murphy-22-nets-clip",
-  "team": "BKN"
- },
- {
   "at": "2026-12-21T09:01+00:00",
   "text": "Gary Trent Jr. scored 26 against Golden State; we had him at 8.1. The Warriors still won 116-101, as our 71% call said.",
   "link": "#/news/2026-12-21-trent-26-warriors-beat-bucks",
@@ -298,5 +292,11 @@
   "text": "Mikel Brown Jr. has scored 20 or more in four straight games and just cracked the top five of the NBA's Rookie Ladder. We give him a 31% chance of doing it again against the Spurs.",
   "link": "#/news/2026-12-24-mikel-brown-rookie-ladder-spurs",
   "team": "BKN"
+ },
+ {
+  "at": "2026-12-24T02:35+00:00",
+  "text": "Keegan Murray is out at least another week, ESPN reports. The Kings are 2-9 without him this season, and we give them 46% against Utah on 27 December.",
+  "link": "#/news/2026-12-24-keegan-murray-ankle-kings-week",
+  "team": "SAC"
  }
 ]
