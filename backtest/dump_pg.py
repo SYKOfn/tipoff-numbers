@@ -5,7 +5,6 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.
 import pandas as pd
 from model import engine, player_engine as PE, players as P
 from pipeline.store import load_games, load_players, load_stints
-P.OT_NORM, P.EARLY_EXIT = os.environ.get("OT") == "1", float(os.environ.get("EARLY") or 0)  # tests only
 own = {}
 _note = P.note_disp
 def note(q, actual, proj):
