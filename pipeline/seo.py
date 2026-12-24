@@ -438,7 +438,7 @@ def nights_page(keep, name, sh, now):
     if not d or not any(c["rows"] for c in d["cats"]):
         return []
     day, cats = _md(d["day"]), {c["k"]: c for c in d["cats"]}
-    pc = lambda p: f"{p * 100:.1f}%" if p < 0.095 else f"{round(p * 100)}%"
+    pc = lambda p: f"{p * 100:.1f}%" if p < 0.095 else f"{int(p * 100 + 0.5)}%"  # halves up, as the site rounds
     lead = [f"{cats[k]['rows'][0]['name']} {pc(cats[k]['rows'][0]['p'])} for {w}" for k, w in (("fb", "the first basket"), ("dd", "a double-double"),
             ("td", "a triple-double"), ("p40", "40 points")) if cats.get(k, {}).get("rows")]
     title = f"First basket, double-double and triple-double chances, {day}"
