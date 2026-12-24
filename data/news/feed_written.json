@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T12:35+00:00",
-  "text": "Julian Champagnie scored 24 in New Orleans, more than double our 11.2. We still have him at 11.1 against Milwaukee tonight: the minutes haven't changed yet.",
-  "link": "#/news/2026-12-21-champagnie-24-still-11",
-  "team": "SA"
- },
- {
-  "at": "2026-12-21T12:35+00:00",
-  "text": "Seven right from ten on Sunday. Houston at 71% losing by two we'd defend; Memphis at 66% losing by nine we'll look at.",
-  "link": "#/news/2026-12-21-take-seven-of-ten",
-  "team": "TOR"
- },
- {
   "at": "2026-12-21T14:05+00:00",
   "text": "The 76ers are 19-9 and the Hornets 9-18, yet with Joel Embiid out we make Charlotte 57% favourites at home tonight.",
   "link": "#/news/2026-12-21-sixers-hornets-record-vs-numbers",
@@ -298,5 +286,17 @@
   "text": "Kevin Durant says he wants to patch things up with Nike, ESPN reports. He scored 26 in Philadelphia the same day, when we'd projected 20.4.",
   "link": "#/news/2026-12-24-durant-nike-heart-26-philadelphia",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-24T15:23+00:00",
+  "text": "Stephen Curry scored 32 on an injured shooting elbow, six above our number, and the Warriors still lost. We give them 40% against Denver on Christmas night.",
+  "link": "#/news/2026-12-24-curry-elbow-32-clippers-christmas",
+  "team": "GS"
+ },
+ {
+  "at": "2026-12-24T15:23+00:00",
+  "text": "Donte DiVincenzo is set to return eight months after tearing his Achilles, ESPN reports. He started all 86 of his games last season, at 30 minutes a night.",
+  "link": "#/news/2026-12-24-divincenzo-achilles-return-wolves",
+  "team": "MIN"
  }
 ]
