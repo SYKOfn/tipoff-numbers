@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T11:05+00:00",
-  "text": "Devin Booker scored 40, LaMelo Ball 39, and our 72% Wolves call went down with it. Eight of Monday's ten favourites still won.",
-  "link": "#/news/2026-12-22-booker-ball-night-eight-of-ten",
-  "team": "PHX"
- },
- {
-  "at": "2026-12-22T11:05+00:00",
-  "text": "Norman Powell scored 40 in Miami, 17 of them from the foul line. He's back there on Wednesday and we have him at 23.8.",
-  "link": "#/news/2026-12-22-powell-free-throws-miami-rematch",
-  "team": "CHI"
- },
- {
   "at": "2026-12-22T11:35+00:00",
   "text": "LaMelo Ball has averaged 24 shots and 29.5 points in four games since his ankle injury. We have him at 23.6 in Milwaukee on Wednesday.",
   "link": "#/news/2026-12-22-lamelo-ball-39-bucks-next",
@@ -298,5 +286,17 @@
   "text": "Jaylen Brown has a global ANTA deal for his 741 brand, ESPN reports. On court he's 18 of 47 since his hamstring injury, and we have him at 20.5 points against the Lakers on Christmas Day.",
   "link": "#/news/2026-12-24-jaylen-brown-anta-741-christmas",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-24T22:08+00:00",
+  "text": "Anthony Edwards is targeting a mid-to-late January return, ESPN reports. Minnesota are 18-9 without him, and we have them at 68% against Oklahoma City on Christmas night.",
+  "link": "#/news/2026-12-24-edwards-january-return-18-9-without",
+  "team": "MIN"
+ },
+ {
+  "at": "2026-12-24T22:08+00:00",
+  "text": "Cooper Flagg had 15 assists in Sacramento, a career high and nearly double our 7.8. He also took 23 free throws, and Dallas needed them in a 117-111 win.",
+  "link": "#/news/2026-12-24-flagg-23-free-throws-kings",
+  "team": "DAL"
  }
 ]
