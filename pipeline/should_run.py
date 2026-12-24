@@ -39,6 +39,9 @@ def lock_due(now, par_dir=None):
 
 
 RECENT_MIN = 10   # a data update this recent makes another one in the same slot pointless
+# ... except in the last half hour before a tip. An update takes about 7 minutes, so the 10-minute rule skipped every
+# second slot and games at half past got their last update 22 minutes out, before ESPN lists the starters (2026-12-24).
+FINAL_MIN, FINAL_RECENT = 32, 1
 
 
 def data_age_min(now, last=None):
@@ -75,6 +78,18 @@ def _games_near(now, ups):
     return soon, near
 
 
+def final_window(now, ups):
+    """The next game tips off within FINAL_MIN minutes: the update that catches the starters and late scratches."""
+    for g in ups:
+        try:
+            left = (datetime.fromisoformat(g["date"].replace("Z", "+00:00")) - now).total_seconds() / 60
+        except (KeyError, ValueError):
+            continue
+        if 0 < left <= FINAL_MIN:
+            return True
+    return False
+
+
 def decide(now=None, ups=None, par_dir=None, last=None):
     """When the age of the last data update is known, decide by it, so any trigger minute works (GitHub's
     schedule drifts and drops runs; the external timer may fire at other minutes):
@@ -84,9 +99,10 @@ def decide(now=None, ups=None, par_dir=None, last=None):
     if lock_due(now, par_dir):
         return True, "the day's tickets are due to be locked"
     age = data_age_min(now, last)
-    if age is not None and age < RECENT_MIN:
-        return False, f"data updated less than {RECENT_MIN} minutes ago"
     ups = (read_json(STATE / "upcoming.json", []) or []) if ups is None else ups
+    recent = FINAL_RECENT if final_window(now, ups) else RECENT_MIN
+    if age is not None and age < recent:
+        return False, f"data updated less than {recent} minutes ago"
     if age is not None:
         soon, near = _games_near(now, ups)
         if soon:
