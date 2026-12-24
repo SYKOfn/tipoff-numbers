@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T09:01+00:00",
-  "text": "Gary Trent Jr. scored 26 against Golden State; we had him at 8.1. The Warriors still won 116-101, as our 71% call said.",
-  "link": "#/news/2026-12-21-trent-26-warriors-beat-bucks",
-  "team": "MIL"
- },
- {
-  "at": "2026-12-21T09:01+00:00",
-  "text": "Paul George scored 30 against Detroit, nearly double our 16.9. Boston held on 118-115, and we had them at 68%.",
-  "link": "#/news/2026-12-21-george-30-celtics-edge-pistons",
-  "team": "BOS"
- },
- {
   "at": "2026-12-21T09:03+00:00",
   "text": "Max Strus hit seven threes for a season-high 25, against our 8.4, but the Pacers still won 132-124. We had Indiana at 57%.",
   "link": "#/news/2026-12-21-strus-seven-threes-pacers-beat-clippers",
@@ -298,5 +286,17 @@
   "text": "Keegan Murray is out at least another week, ESPN reports. The Kings are 2-9 without him this season, and we give them 46% against Utah on 27 December.",
   "link": "#/news/2026-12-24-keegan-murray-ankle-kings-week",
   "team": "SAC"
+ },
+ {
+  "at": "2026-12-24T03:05+00:00",
+  "text": "Brandon Miller scored 35 in Orlando, nearly double the 18.4 we projected. We had the Magic at 61% and Charlotte beat them by 15.",
+  "link": "#/news/2026-12-24-brandon-miller-35-hornets-magic",
+  "team": "CHA"
+ },
+ {
+  "at": "2026-12-24T03:05+00:00",
+  "text": "Lu Dort's 27 points were a season high, and we'd projected 11.2. Our 56% on Atlanta came in, by 27 points rather than the two we expected.",
+  "link": "#/news/2026-12-24-dort-27-hawks-pistons-80-half",
+  "team": "ATL"
  }
 ]
