@@ -194,6 +194,16 @@ def keyboard(page, url):
     return out
 
 
+def outside(text, where):
+    """A console error that isn't ours. ESPN refuses automated browsers, which this check is, while visitors' browsers get
+    the live scores (checked 2026-12-24). We don't disguise the check. A request our own security rules block reads
+    differently and still counts."""
+    if "404" in text or where.startswith("https://cdn.nba.com/"):
+        return True
+    espn = "https://site.api.espn.com/"
+    return text.startswith(f"Access to fetch at '{espn}") or (text.startswith("Failed to load resource") and where.startswith(espn))
+
+
 def report(prints, layouts, baseline, failed):
     for key, errs, prob, ax in prints:
         flag = "OK " if not (errs or prob["overflow"] or prob["tiny"] or ax) else "!! "
@@ -243,7 +253,7 @@ def main(argv):
             ctx.add_init_script(axe_src())
             page = ctx.new_page()
             errors = []
-            page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errors.append(m.text))
+            page.on("console", lambda m: m.type == "error" and not outside(m.text, (m.location or {}).get("url", "")) and errors.append(m.text))
             page.on("pageerror", lambda e: errors.append(str(e)))
             for hsh in pages(part):
                 errors.clear()
