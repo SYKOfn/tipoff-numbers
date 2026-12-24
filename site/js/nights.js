@@ -73,7 +73,9 @@ const proof = (d, c) => {
 };
 
 window.nightsPage = async k => {
-  const [d, ph] = await Promise.all([get("nights.json"), get("photos.json").catch(() => ({}))]), c = d.cats.find(x => x.k === k) || d.cats[0];
+  const [d, ph] = await Promise.all([get("nights.json").catch(() => null), get("photos.json").catch(() => ({}))]);
+  if (!d || !d.cats.length) { setTitle("Big nights"); app.innerHTML = `<div class="gp"><div class="wrap tm-page nt-h"><h1>Big nights</h1><p class="sub">No chances yet for the next game day. They appear with the next update, within 3 hours.</p></div></div>`; return; }
+  const c = d.cats.find(x => x.k === k) || d.cats[0];
   setTitle(c.k === "fb" ? "First basket chances tonight" : `${c.n} chances tonight`);
   app.innerHTML = `<div class="wrap tm-page nt-h">${demoBanner()}<h1>Big nights</h1><p class="sub">The chance of a rare night for every player on ${h(longDay(d.day))}: first basket, double-double, triple-double, 40 points.</p>
 <div class="seg nt-seg" role="group" aria-label="Which big night">${d.cats.map(x => `<button type="button" data-k="${x.k}" aria-pressed="${x === c}">${h(x.n)}</button>`).join("")}</div>
