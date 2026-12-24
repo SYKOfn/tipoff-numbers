@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-22T10:35+00:00",
-  "text": "Sam Merrill hit eight threes and scored 26 against a 9.3 projection. Cleveland beat the Knicks 107-100, as our 63% said.",
-  "link": "#/news/2026-12-22-merrill-eight-threes-cavs-knicks",
-  "team": "CLE"
- },
- {
   "at": "2026-12-22T11:05+00:00",
   "text": "Devin Booker scored 40, LaMelo Ball 39, and our 72% Wolves call went down with it. Eight of Monday's ten favourites still won.",
   "link": "#/news/2026-12-22-booker-ball-night-eight-of-ten",
@@ -298,5 +292,11 @@
   "text": "Buddy Hield and Obi Toppin both scored 25 on Wednesday. Hield's projection went up 0.1. Toppin's went up 2.2, to 12 points in Utah on Saturday.",
   "link": "#/news/2026-12-24-take-hield-toppin-same-25",
   "team": "CHI"
+ },
+ {
+  "at": "2026-12-24T18:05+00:00",
+  "text": "Jaylen Brown has a global ANTA deal for his 741 brand, ESPN reports. On court he's 18 of 47 since his hamstring injury, and we have him at 20.5 points against the Lakers on Christmas Day.",
+  "link": "#/news/2026-12-24-jaylen-brown-anta-741-christmas",
+  "team": "PHI"
  }
 ]
