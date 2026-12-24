@@ -19,8 +19,6 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
-
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 OUT = Path("/tmp/site_check")
@@ -243,6 +241,7 @@ def main(argv):
     size1, part = opt("size", ""), opt("pages", "all")
     OUT.mkdir(parents=True, exist_ok=True)
     httpd, url = serve()
+    from playwright.sync_api import sync_playwright  # here, so the tests can import this file on GitHub, which has no browser tool
     prints, layouts, fails = [], {}, 0
     with sync_playwright() as p:
         browser = p.chromium.launch(**({} if ci else {"channel": "chrome"}))
