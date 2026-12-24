@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T09:55+00:00",
-  "text": "We had the Hawks at 54%. The Thunder won 120-110 in Atlanta as the Hawks went 15 for 48 from three, despite Onyeka Okongwu's 28 against our 15.2.",
-  "link": "#/news/2026-12-21-thunder-beat-hawks-120-110",
-  "team": "OKC"
- },
- {
-  "at": "2026-12-21T12:25+00:00",
-  "text": "Anthony Davis is averaging 24.7 points for Washington, yet they've won only nine of his games. He's on ESPN's list of deadline names, and he's the one our numbers find most intriguing.",
-  "link": "#/news/2026-12-21-deadline-edwards-davis-irving",
-  "team": "WSH"
- },
- {
   "at": "2026-12-21T12:35+00:00",
   "text": "Julian Champagnie scored 24 in New Orleans, more than double our 11.2. We still have him at 11.1 against Milwaukee tonight: the minutes haven't changed yet.",
   "link": "#/news/2026-12-21-champagnie-24-still-11",
@@ -298,5 +286,17 @@
   "text": "Buddy Hield had 0 points in Miami on Monday and 25 there on Wednesday, when we'd projected 10.2. The Heat's 13-game home streak ended by 33.",
   "link": "#/news/2026-12-24-hield-bulls-heat-home-streak",
   "team": "CHI"
+ },
+ {
+  "at": "2026-12-24T05:36+00:00",
+  "text": "Luka Doncic left Wednesday's game with a bruised right quad, ESPN reports. Our 83% on the Lakers for Christmas Day assumes he plays. They're 4-1 without him.",
+  "link": "#/news/2026-12-24-doncic-quad-lakers-christmas",
+  "team": "LAL"
+ },
+ {
+  "at": "2026-12-24T05:36+00:00",
+  "text": "Kevin Durant says he wants to patch things up with Nike, ESPN reports. He scored 26 in Philadelphia the same day, when we'd projected 20.4.",
+  "link": "#/news/2026-12-24-durant-nike-heart-26-philadelphia",
+  "team": "HOU"
  }
 ]
