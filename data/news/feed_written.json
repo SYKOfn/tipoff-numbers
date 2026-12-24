@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T14:05+00:00",
-  "text": "The 76ers are 19-9 and the Hornets 9-18, yet with Joel Embiid out we make Charlotte 57% favourites at home tonight.",
-  "link": "#/news/2026-12-21-sixers-hornets-record-vs-numbers",
-  "team": "CHA"
- },
- {
-  "at": "2026-12-21T16:08+00:00",
-  "text": "Grizzlies and Pelicans both played last night, so the tiredness cancels out. We still make Memphis 55% in New Orleans.",
-  "link": "#/news/2026-12-21-grizzlies-pelicans-both-tired",
-  "team": "MEM"
- },
- {
   "at": "2026-12-21T23:20+00:00",
   "text": "Nike has cut ties with Kevin Durant, ESPN reports. Our numbers don't blink: 20.9 points projected in Philadelphia, and Houston 71% to win.",
   "link": "#/news/2026-12-22-durant-nike-split-rockets-numbers",
@@ -298,5 +286,17 @@
   "text": "Donte DiVincenzo is set to return eight months after tearing his Achilles, ESPN reports. He started all 86 of his games last season, at 30 minutes a night.",
   "link": "#/news/2026-12-24-divincenzo-achilles-return-wolves",
   "team": "MIN"
+ },
+ {
+  "at": "2026-12-24T15:36+00:00",
+  "text": "Donte DiVincenzo returns on Christmas night, sources told ESPN. The five Wolves games after it are all tight: we have them between 43% and 59% in every one.",
+  "link": "#/news/2026-12-24-divincenzo-christmas-thunder-date",
+  "team": "MIN"
+ },
+ {
+  "at": "2026-12-24T15:36+00:00",
+  "text": "Charter and Spectrum SportsNet have sued the Lakers over their TV deal, ESPN reports. On the court, we make them favourites in each of their next six games.",
+  "link": "#/news/2026-12-24-lakers-charter-tv-lawsuit",
+  "team": "LAL"
  }
 ]
