@@ -2,7 +2,8 @@
 Run: ~/.venvs/tipoff/bin/python tools/ux_check.py [--ci]"""
 import sys
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
-from site_check import SITE, SIZES, QUIET, serve, json, sync_playwright  # noqa: E402
+from playwright.sync_api import sync_playwright  # noqa: E402
+from site_check import SITE, SIZES, QUIET, serve, json  # noqa: E402
 
 # JS+CSS bytes on home, measured 2026-11-29 at BUDGET_BASE; budget is 80% of it.
 BASE_BYTES = 303305  # raw JS+CSS bytes of site/js/*.js + styles.css

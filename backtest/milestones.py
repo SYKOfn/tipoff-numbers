@@ -128,3 +128,22 @@ for (s, l), n in zip(MARKS, names):
     F[n] = (F[s] > l).astype(int)
 for nt in (0, 1):
     verdict(F, "frozen 2026-27 pages", nt)
+
+
+# ---- his own rate on top of ours (rule: model_plan.md 2026-12-24, third idea)
+from scipy.optimize import minimize
+lg = lambda p: np.log(np.clip(p, 1e-4, 1 - 1e-4) / (1 - np.clip(p, 1e-4, 1 - 1e-4)))
+T = R[(R.season >= 2021) & (R.season <= 2025)]
+cT, c26, cF = chances(T, 1, True), chances(R[R.season == 2026], 1, True), chances(F, 1, True)
+print("\nBLEND with his own rate, fitted on 2020-21..2024-25")
+for n in names:
+    fx = lambda c, X: np.column_stack([np.ones(len(X)), lg(c[n]), lg(X["own_" + n])])
+    A, y = fx(cT, T), T[n].to_numpy()
+    w = minimize(lambda w: (np.logaddexp(0, A @ w) - y * (A @ w)).mean(), [0, 1, 0.0], method="BFGS").x
+    out = [f"  {n:6s} w {np.round(w, 3)}"]
+    for lab, c, X in (("2025-26", c26, R[R.season == 2026]), ("frozen", cF, F)):
+        q = 1 / (1 + np.exp(-(fx(c, X) @ w))); d = ll(X[n], c[n]) - ll(X[n], q)
+        out.append(f"{lab} {1000 * ll(X[n], c[n]).mean():.1f} -> {1000 * ll(X[n], q).mean():.1f} (t {tstat(d, X.gid):+.1f}) {bands(X[n], q)}")
+    print(" | ".join(out))
+x = F[F.pid.astype(str).isin([str(i) for i in ("3945274", "5104157", "3975", "4278073")])]
+print("Doncic, Wembanyama, Curry, Gilgeous-Alexander 40+: said", round(cF["pts40"][x.index].sum() if hasattr(cF["pts40"], "index") else np.asarray(cF["pts40"])[x.index].sum(), 1), "landed", x.pts40.sum(), "of", len(x))

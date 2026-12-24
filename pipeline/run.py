@@ -21,10 +21,10 @@ from model import players as PM
 from model.features import Tracker, is_cup_final
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
-from . import depth, pplay_map
+from . import depth, nights, pplay_map
 from . import health, ladder
 from . import espn, espn_odds
-from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_games, load_players, load_stints, read_json, write_json)
+from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_events, load_games, load_players, load_stints, read_json, write_json)
 from .teams import TEAMS, info
 
 STAT_NAMES = {"tpm": "Threes made", "reb": "Rebounds", "ast": "Assists"}
@@ -437,6 +437,15 @@ def main(demo=False, now=None, collect_data=True):
     market_blend_on = not (blend_stats and blend_stats["n"] >= 150 and blend_stats["brier_blend"] > blend_stats["brier_model"])
     trc = tr.clone()
     upcoming_payloads = {}
+    big_ev = big_hist = big_own = None
+    if not demo:
+        try:  # who takes his team's first shots, for the first-basket chance (pipeline/nights.py)
+            big_ev = load_events(seasons=range(cur - 3, cur + 1))
+            big_pl = nights.dated(players, games)
+            big_hist, _ = nights.early_history(big_ev, big_pl)
+            big_own = nights.own_rates(big_pl)
+        except Exception as e:  # noqa: BLE001
+            health.note("big nights", str(e))
     seen = set()
     # physical + technical profiles of this season's players (box scores + ESPN rosters) for the matchup panel
     from model import matchup as MU
@@ -563,6 +572,11 @@ def main(demo=False, now=None, collect_data=True):
             pplay_map.apply(proj_players, *pmap_)
         except Exception as e:
             health.note("pplay map", str(e))
+        if big_hist and (tip - now).days < 3:
+            try:  # chances of a big night and of the first basket (pipeline/nights.py)
+                nights.attach(proj_players, big_hist, {sd: (g.get("starters") or {}).get(g[sd]) for sd in ("home", "away")}, big_own)
+            except Exception as e:  # noqa: BLE001
+                health.note("big nights", str(e))
         payload = game_payload(g, ctx, est, "estimate", {t: injuries.get(t, []) for t in (g["home"], g["away"])} if news else None)
         payload["news"] = news
         payload["refs"] = g.get("refs")
@@ -1157,6 +1171,8 @@ def main(demo=False, now=None, collect_data=True):
                 for pl in (payload.get("players") or {}).get(side, []):
                     key_ = (str(gid), norm_name(pl["name"]))
                     n_, bl_, o_ = next_proj.get(pl["id"]), ml_.get(key_), op_.get(key_) or {}
+                    if n_ and pl.get("big") and n_["game"] == gid:
+                        n_["big"] = pl["big"]
                     if n_ and bl_ and n_["game"] == gid and pl.get("disp") and not pl.get("out"):
                         n_["bl"] = {st: [ln, round(over_prob(st, ln, pl[st], pl["disp"]), 3), o_.get(st)] for st, ln in bl_.items()
                                     if st in ("pts", "reb", "ast", "tpm") and pl.get(st) is not None}
@@ -1240,6 +1256,12 @@ def main(demo=False, now=None, collect_data=True):
     write_json(SITE / "teams.json", team_list)
     write_json(SITE / "standings.json", {"season": season_label(cur), "East": standings["East"], "West": standings["West"]})
     d0 = min((g["day"] for g, _, _ in upcoming_payloads.values()), default=None)
+    try:
+        if d0 and big_ev is not None:
+            write_json(SITE / "nights.json", nights.build(d0, [(g, pay) for g, pay, _ in upcoming_payloads.values() if g["day"] == d0],
+                                                          big_pl, big_ev, PRED / str(cur)))
+    except Exception as e:  # noqa: BLE001
+        health.note("big nights page", str(e))
     t3 = d0 and _top3("tonight", [pay for g, pay, _ in upcoming_payloads.values() if g["day"] == d0])
     write_json(SITE / "schedule.json", {"upcoming": cards_up, "results": cards_res, "top3": t3 and {"day": d0, **t3}})
     spots = []

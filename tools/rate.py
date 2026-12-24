@@ -110,7 +110,8 @@ def sitemap_sample():
 def phone_fit():
     """S6: words on the first phone screen (home, a player page), the player search on the first screen, props chances."""
     sys.path.insert(0, str(ROOT / "tools"))
-    from site_check import SIZES, serve, sync_playwright
+    from playwright.sync_api import sync_playwright
+    from site_check import SIZES, serve
     sched = json.loads((ROOT / "site" / "data" / "schedule.json").read_text())
     players = json.loads((ROOT / "site" / "data" / "players.json").read_text())
     pid = next((p["id"] for p in players if p.get("next_pts") is not None), players[0]["id"])

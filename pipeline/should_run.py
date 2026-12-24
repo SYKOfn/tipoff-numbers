@@ -45,15 +45,22 @@ FINAL_MIN, FINAL_RECENT = 32, 1
 
 
 def data_age_min(now, last=None):
-    """Minutes since the last data update (env LAST_DATA_COMMIT: "<unix time> <subject>" of the newest commit),
-    or None when the newest commit is not a data update (a code push, which runs the full update anyway)."""
+    """Minutes since the last data update (env LAST_DATA_COMMIT: "<unix time> <subject>" of the newest commit). When a
+    story or a fix is the newest commit, the site data's own time stamp says it: on 2026-12-24 a broken push left the
+    numbers 12 hours old, and the gate, blind behind news commits, then waited for its next fixed slot. None if unknown."""
     last = os.environ.get("LAST_DATA_COMMIT", "") if last is None else last
     try:
         ts, subject = last.split(" ", 1)
         age = (now.timestamp() - int(ts)) / 60
     except ValueError:
         return None
-    return age if subject.startswith("Data update") and age >= 0 else None
+    if not subject.startswith("Data update"):
+        try:
+            made = datetime.fromisoformat((read_json(ROOT / "site" / "data" / "meta.json", {}) or {})["updated"])
+            age = (now - made).total_seconds() / 60
+        except (KeyError, TypeError, ValueError):
+            return None
+    return age if age >= 0 else None
 
 
 def recent_update(now, last=None):
