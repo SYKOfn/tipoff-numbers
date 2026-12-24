@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-21T09:03+00:00",
-  "text": "Max Strus hit seven threes for a season-high 25, against our 8.4, but the Pacers still won 132-124. We had Indiana at 57%.",
-  "link": "#/news/2026-12-21-strus-seven-threes-pacers-beat-clippers",
-  "team": "LAC"
- },
- {
-  "at": "2026-12-21T09:03+00:00",
-  "text": "Spurs beat the Pelicans 109-96, as our 71% said they would. The surprise: Julian Champagnie's 24 points against our 10.8.",
-  "link": "#/news/2026-12-21-champagnie-24-spurs-beat-pelicans",
-  "team": "SA"
- },
- {
   "at": "2026-12-21T09:55+00:00",
   "text": "We had the Hawks at 54%. The Thunder won 120-110 in Atlanta as the Hawks went 15 for 48 from three, despite Onyeka Okongwu's 28 against our 15.2.",
   "link": "#/news/2026-12-21-thunder-beat-hawks-120-110",
@@ -298,5 +286,17 @@
   "text": "Lu Dort's 27 points were a season high, and we'd projected 11.2. Our 56% on Atlanta came in, by 27 points rather than the two we expected.",
   "link": "#/news/2026-12-24-dort-27-hawks-pistons-80-half",
   "team": "ATL"
+ },
+ {
+  "at": "2026-12-24T03:35+00:00",
+  "text": "The Knicks were 69% to beat a 7-23 Jazz side and lost by 13. Keyonte George had 17 assists against a projection of six. Next for New York: the Spurs on Christmas Day.",
+  "link": "#/news/2026-12-24-jazz-knicks-markkanen-garden",
+  "team": "UTAH"
+ },
+ {
+  "at": "2026-12-24T03:35+00:00",
+  "text": "Buddy Hield had 0 points in Miami on Monday and 25 there on Wednesday, when we'd projected 10.2. The Heat's 13-game home streak ended by 33.",
+  "link": "#/news/2026-12-24-hield-bulls-heat-home-streak",
+  "team": "CHI"
  }
 ]
