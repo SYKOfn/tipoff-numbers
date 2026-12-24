@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T10:30+00:00",
-  "text": "Norman Powell scored 40 against his old team, nearly double our 21.5 projection. Miami still won 128-122, as our 70% said.",
-  "link": "#/news/2026-12-22-powell-40-heat-hold-on",
-  "team": "MIA"
- },
- {
-  "at": "2026-12-22T10:35+00:00",
-  "text": "Tyler Bilodeau had three points all season, then scored 19 as the tired, short-handed Nets beat Portland 112-95. We'd given the Blazers 81%.",
-  "link": "#/news/2026-12-22-bilodeau-nets-stun-blazers",
-  "team": "BKN"
- },
- {
   "at": "2026-12-22T10:35+00:00",
   "text": "Sam Merrill hit eight threes and scored 26 against a 9.3 projection. Cleveland beat the Knicks 107-100, as our 63% said.",
   "link": "#/news/2026-12-22-merrill-eight-threes-cavs-knicks",
@@ -298,5 +286,17 @@
   "text": "Brandon Miller has five games of 30-plus and five below 10 this season. We've got him at 20.6 in Atlanta on Saturday, and we miss on him by seven on average.",
   "link": "#/news/2026-12-24-brandon-miller-five-thirties-five-duds",
   "team": "CHA"
+ },
+ {
+  "at": "2026-12-24T17:36+00:00",
+  "text": "Lu Dort had made 11 of his last 38 shots before he scored 27 on Wednesday. He's played 29 minutes or more in five straight, and we've got him at 11 points on Saturday.",
+  "link": "#/news/2026-12-24-dort-before-27-hawks-minutes",
+  "team": "ATL"
+ },
+ {
+  "at": "2026-12-24T17:36+00:00",
+  "text": "Buddy Hield and Obi Toppin both scored 25 on Wednesday. Hield's projection went up 0.1. Toppin's went up 2.2, to 12 points in Utah on Saturday.",
+  "link": "#/news/2026-12-24-take-hield-toppin-same-25",
+  "team": "CHI"
  }
 ]
