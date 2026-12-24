@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://a.espncdn.com; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tip-Off Numbers card</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--rule:#d9dce1;--ink:#0d0e10;--mid:#50555d;--hot:#c2410c;--bar:#c9ced6}
+:root[data-t=dark]{color-scheme:dark;--bg:#0d0e10;--rule:#26292e;--ink:#f2f4f7;--mid:#a3a9b3;--hot:#ff6a2b;--bar:#51565e}
+@media (prefers-color-scheme:dark){:root:not([data-t=light]){color-scheme:dark;--bg:#0d0e10;--rule:#26292e;--ink:#f2f4f7;--mid:#a3a9b3;--hot:#ff6a2b;--bar:#51565e}}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+#c{position:relative;display:flex;flex-direction:column;min-height:100%;border:1px solid var(--rule);padding:14px 16px 10px;overflow:hidden}
+h1{font-size:18px;line-height:1.2;letter-spacing:-.02em;margin:0}p{margin:0}.m{color:var(--mid);font-size:13px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.top{display:flex;justify-content:space-between;gap:12px}.top>div{min-width:0}.top img{width:96px;height:70px;object-fit:contain;object-position:bottom;margin:-2px -6px 0 0;flex:none}
+dl{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--rule)}dl div{padding:9px 0 8px}dt{color:var(--mid);font-size:12px}dd{margin:0;font-size:25px;font-weight:600;letter-spacing:-.03em;line-height:1.15}dl div:first-child dd{color:var(--hot)}
+.g{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;margin:12px 0 10px}.g img{width:32px;height:32px}.g b{font-size:16px;font-weight:600}.g .w{font-size:26px;font-weight:600;letter-spacing:-.03em;text-align:right}.g .s{color:var(--mid);text-align:right}.g .f{color:var(--hot)}
+.b{display:flex;gap:2px;height:8px;margin:0 0 10px}.b i{background:var(--bar)}.b i.f{background:var(--hot)}
+.x{padding:8px 0 10px;border-top:1px solid var(--rule)}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:9px;border-top:1px solid var(--rule);font-size:12px;color:var(--mid)}footer a{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body><main id="c"><p class="m">Loading…</p></main><script src="js/embed.js"></script></body>
+</html>

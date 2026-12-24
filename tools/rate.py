@@ -52,6 +52,35 @@ def run(cmd, timeout=900):
         return f"ERROR {e}"
 
 
+def site_and_tests():
+    """The whole site check (every size, main and Lab pages) and the whole test suite, as independent parts, four at a time.
+    A part that dies counts as a problem: silence must never read as a pass."""
+    from concurrent.futures import ThreadPoolExecutor
+    sys.path.insert(0, str(ROOT / "tools"))
+    from site_check import SIZES
+    files = sorted(str(f.relative_to(ROOT)) for f in (ROOT / "tests").glob("test_*.py"))
+    half = len(files) // 2
+    jobs = [("site", [PY, "-m", "tools.site_check", f"--size={s}", f"--pages={p}"]) for p in ("main", "lab") for s in SIZES]
+    jobs += [("tests", [PY, "-m", "pytest", "-q", *part]) for part in (files[:half], files[half:])]
+
+    def one(job):
+        try:
+            r = subprocess.run(job[1], cwd=ROOT, capture_output=True, text=True, timeout=900)
+            out, code = r.stdout, r.returncode
+        except subprocess.TimeoutExpired:
+            out, code = "", "timeout"
+        if job[0] == "site" and (code or not out.strip()):
+            out += f"\nERROR {' '.join(job[1][3:])} stopped (exit {code}), counts as an axe problem"
+        return job[0], out, code
+
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(one, jobs))
+    site = "\n".join(o for k, o, _ in res if k == "site")
+    tails = [(o.strip().splitlines() or ["no output"])[-1] for k, o, _ in res if k == "tests"]
+    bad = any(c for k, _, c in res if k == "tests")
+    return site, ("failed: " if bad else "") + " + ".join(tails)
+
+
 # ---------------------------------------------------------------- website
 def s1_s10_runs():
     """Update and test runs over the last 14 days from the public GitHub API."""
@@ -244,7 +273,7 @@ def main(argv):
     ps = [psi(p) for p in ("",)]
     lh = ps[0]
     ux = "" if quick else run([PY, "-m", "tools.ux_check"])
-    sc = "" if quick else run([PY, "-m", "tools.site_check"])
+    sc, tests = ("", "") if quick else site_and_tests()  # after ux_check, which times the page and must run alone
     fails = [l for l in ux.splitlines() if l.startswith("FAIL")]
     probs = [l for l in sc.splitlines() if l.strip() and not l.startswith(("OK", "screenshots"))]
     a11y = [l for l in probs if re.search(r"axe|contrast|aria|label|focus|keyboard", l, re.I)]
@@ -272,7 +301,7 @@ def main(argv):
         miss = [k for k, v in d.items() if not v]
         add("site", cid, name, f"{len(d) - len(miss)} of {len(d)}" + (f" (missing: {', '.join(miss)})" if miss else ""), f"all {len(d)}",
             round(10 * (len(d) - len(miss)) / len(d)))
-    pt = "skipped" if quick else run([PY, "-m", "pytest", "-q", "tests"], 900).strip().splitlines()[-1:]
+    pt = "skipped" if quick else [tests]
     pt_ok = (not quick) and pt and "failed" not in pt[0] and "passed" in pt[0]
     add("site", "S10", "Code health", f"pytest: {pt if quick else pt[0]}; CI tests {tok:.0%} of {n_t}" if tok is not None else f"pytest {pt}", "all pass, CI >= 99%",
         None if quick else (10 if pt_ok and (tok or 0) >= 0.99 else 8 if pt_ok else 3))

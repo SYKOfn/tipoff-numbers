@@ -5,7 +5,7 @@ Plain scripts loaded in order (index.html); they share one global scope, no buil
 /* search: players, teams, tonight's games and every page, fully usable from the keyboard (an ARIA combobox) */
 const PAGES = [["Tonight", "#/", "Tonight's games, chances and projections"],
 ["Games", "#/games", "Every upcoming game"], ["Players", "#/players", "Every player, projections and lines"],
-["Big nights", "#/nights", "First basket, double-double, triple-double, 40 points"], ["Lab", "#/lab", "Ten analyst tools: explore, search, simulate"], ["Player explorer", "#/lab/explore", "Any stat against any stat"], ["Season simulator", "#/lab/season", "Playoff and lottery odds with your what-ifs"],
+["Big nights", "#/nights", "First basket, double-double, triple-double, 40 points"], ["Lab", "#/lab", "Ten analyst tools: explore, search, simulate"], ["Put a card on your site", "#/embed", "Free game and player cards that update themselves"], ["Player explorer", "#/lab/explore", "Any stat against any stat"], ["Season simulator", "#/lab/season", "Playoff and lottery odds with your what-ifs"],
 ["Game finder", "#/lab/finder", "Search every box score, streaks and records"], ["What if", "#/lab/whatif", "Change minutes, see the chances move"], ["Matchup machine", "#/lab/matchup", "Any two teams, any court"], ["Team map", "#/lab/teams", "Attack, defence, four factors, form"],
 ["Lineups", "#/lab/lineups", "Best fives, pairs, on and off"], ["Defence map", "#/lab/defence", "What each defence allows by position"], ["Schedule strength", "#/lab/schedule", "Rest, back-to-backs, difficulty"], ["Injury report", "#/lab/injuries", "Every player out, by team"],
 ["Standings", "#/standings", "Both conferences"], ["Teams", "#/teams", "All 30 teams"],
@@ -166,6 +166,7 @@ else if (page === "lab") { await need("js/lab.js"); await labPage(arg, parts.sli
 else if (page === "ask") await askPage(decodeURIComponent(arg || ""));
 else if (page === "accuracy") await accuracy();
 else if (page === "misses") { await need("js/fan.js"); await missesPage(); }
+else if (page === "embed") { await need("js/embed-make.js"); await embedPage(parts[1], parts[2]); }
 else if (page === "about") await about();
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
@@ -303,7 +304,8 @@ const el = document.getElementById("status");
 if (!el || !META.updated) return;
 const st = META.status || {};
 let chk = null, blocked = null;
-try { blocked = await get("checks_failed.json"); } catch (e) { blocked = null; }
+// this file exists only after a failed safety check, which also stops the data: ask only when the data is late
+if (Date.now() - new Date(META.updated) > 40 * 60000) try { blocked = await get("checks_failed.json"); } catch (e) { blocked = null; }
 try { chk = await get("checks.json"); } catch (e) { chk = null; }
 const hm = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 const ageMin = (Date.now() - new Date(META.updated)) / 60000;

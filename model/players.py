@@ -23,6 +23,9 @@ SHOW = ["pts", "reb", "ast", "tpm", "stl", "blk", "tov"]
 LABEL = {"pts": "Points", "reb": "Rebounds", "ast": "Assists", "tpm": "Threes", "stl": "Steals", "blk": "Blocks",
          "tov": "Turnovers", "pra": "Pts+Reb+Ast", "min": "Minutes"}
 MIN_HL = 8          # games, minutes
+# Minutes history only (research/model_plan.md 2026-12-24): overtime scaled to 48 minutes, and how far a game a 24+ minute player
+# left early (under half his average) is pulled back to his average (1 = the game says nothing about his role).
+OT_NORM, EARLY_EXIT = False, 0.0
 RATE_HL = 30        # games, per-minute rates
 RATE_HL_STAT = {"reb": 80.0}   # rebounding is a steadier skill: a longer memory fits better (Nov 2026 test)
 # Threes = attempts per minute x a separately stabilised make rate. Volume settles within a few games, the
@@ -142,6 +145,15 @@ def ew_add(state, key, value, hl):
     a = 0.5 ** (1 / hl)
     s = state.get(key, (0.0, 0.0))
     state[key] = (s[0] * a + value, s[1] * a + 1.0)
+
+
+def role_history_minutes(mn, ot, usual):
+    """The minutes a game adds to a player's history: what it says about his role, not the raw count."""
+    if OT_NORM and ot is not None and ot == ot and ot > 0:
+        mn = mn * 48.0 / (48.0 + 5.0 * float(ot))
+    if EARLY_EXIT and usual is not None and usual >= 24.0 and mn < 0.5 * usual:
+        mn += EARLY_EXIT * (usual - mn)
+    return mn
 
 
 def ew_get(state, key):
@@ -420,11 +432,12 @@ class PlayerTracker:
                 q["b3"] = 2 if gap >= 3 else max(q.get("b3", 0) - 1, 0)  # conviction L4: games back after missing 3+
                 q["last_team_game"][team] = self.team_games[team]
                 q["gp"] += 1
-                ew_add(q["ew_min"], "m", mn, MIN_HL)
-                ew_add(q["ew3"], "m", mn, 3)
-                q["last_min"] = mn
+                m_role = role_history_minutes(mn, g.get("ot"), ew_get(q["ew_min"], "m"))
+                ew_add(q["ew_min"], "m", m_role, MIN_HL)
+                ew_add(q["ew3"], "m", m_role, 3)
+                q["last_min"] = m_role
                 q["started"] = int(r.get("starter") == 1 or r.get("starter") is True)
-                q["smin"][0] += mn
+                q["smin"][0] += m_role
                 q["smin"][1] += 1
                 gid_ = str(g.get("game_id"))
                 if (gid_, None) in self.pbp:  # fourth-quarter court time, close and blowout (recency-weighted)
