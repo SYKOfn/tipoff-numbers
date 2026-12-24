@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-21T00:07+00:00",
-  "text": "Toronto came back from 16 down to beat Houston 108-106. We had the Rockets at 71%, and Murray-Boyles scored 20 against our 12.8.",
-  "link": "#/news/2026-12-21-raptors-beat-rockets-murray-boyles",
-  "team": "TOR"
- },
- {
   "at": "2026-12-21T00:37+00:00",
   "text": "Trey Murphy III scored 22, his best night as a Net. We still project him for 16.6 against Portland: one big game doesn't shift a 17-point baseline.",
   "link": "#/news/2026-12-21-murphy-22-nets-clip",
@@ -298,5 +292,11 @@
   "text": "The Pacers are 12-17 but have outscored teams by 87 points over their last ten games. The Suns' figure is 14. That's why Phoenix are only 54% to win tonight, even with Devin Booker this hot.",
   "link": "#/news/2026-12-23-booker-suns-pacers-54",
   "team": "PHX"
+ },
+ {
+  "at": "2026-12-24T00:05+00:00",
+  "text": "Mikel Brown Jr. has scored 20 or more in four straight games and just cracked the top five of the NBA's Rookie Ladder. We give him a 31% chance of doing it again against the Spurs.",
+  "link": "#/news/2026-12-24-mikel-brown-rookie-ladder-spurs",
+  "team": "BKN"
  }
 ]
