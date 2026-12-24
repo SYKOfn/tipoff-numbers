@@ -425,8 +425,7 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                 proj = {k: v * r_ for k, v in proj.items()}
             # starting role changed (posted five, or a start/bench report): measured minutes for a role change
             role = (None if STARTERS_ROLE else pid in five) if five else (True if sg.get("start") else False if sg.get("bench") else None)
-            late_scratch = bool(five) and pid not in five and q.get("started") and not status
-            if role is not None and role != bool(q.get("started")) and not late_scratch and proj["min"] > 0:
+            if role is not None and role != bool(q.get("started")) and proj["min"] > 0:
                 r_ = max(0.3, role_minutes(proj["min"], role)) / proj["min"]
                 proj = {k: v * r_ for k, v in proj.items()}
             if proj["min"] < 6:
@@ -458,9 +457,7 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                 if pid in five:
                     row_lineup = "starting"
                 elif q.get("started"):
-                    row_lineup = "not in the starting five"
-                    if not status:  # a regular starter left out with no report: may be a late scratch
-                        proj = {k: v * 0.5 for k, v in proj.items()}
+                    row_lineup = "not in the starting five"  # halving him was worse than the bench line (backtest/five.py)
                 else:
                     row_lineup = None
             else:

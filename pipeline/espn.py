@@ -9,7 +9,7 @@ import urllib.request
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from .teams import canon
+from .teams import TEAMS, canon
 
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 ET = ZoneInfo("America/New_York")
@@ -398,6 +398,19 @@ def now_utc():
 
 # ------------------------------------------------------------------ coaches
 CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba"
+
+
+def starting_fives(game_id, teams):
+    """{team: [5 player ids]} once ESPN lists both starting fives (9-25 min before tip, measured 2026-12-23), else None.
+    The game summary only has them after tip."""
+    out = {}
+    for ab in teams:
+        d = fetch(f"{CORE}/events/{game_id}/competitions/{game_id}/competitors/{TEAMS[ab][0]}/roster", retries=2, timeout=15)
+        five = [str(e["playerId"]) for e in (d or {}).get("entries") or [] if e.get("starter") and e.get("playerId")]
+        if len(five) != 5:
+            return None
+        out[ab] = five
+    return out
 
 
 def coaches(season):

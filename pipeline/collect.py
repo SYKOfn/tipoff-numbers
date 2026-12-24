@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta
 
 import pandas as pd
 
-from . import espn
+from . import espn, fives
 from .store import (BOX, EVENT_COLS, STATE, load_events, load_games, load_players, load_stints, read_json, save_events, save_games,
                     save_players, save_stints, write_json)
 
@@ -202,10 +202,9 @@ def collect(today=None):
         espn.CALLS["errors"].append(f"rosters: {e}")
     from . import oddsapi
     ups = sorted(upcoming.values(), key=lambda g: g["date"])
-    # games in the next 36 hours: the game's own injury report (player ids, report time); in the last
-    # 90 minutes, the starting fives once ESPN posts them
+    # games in the next 36 hours: the game's own injury report (player ids, report time)
     now_ = espn.now_utc()
-    game_inj = {}
+    game_inj, soon_ = {}, []
     for g in ups:
         try:
             left = (datetime.fromisoformat(g["date"].replace("Z", "+00:00")) - now_).total_seconds() / 3600
@@ -213,19 +212,18 @@ def collect(today=None):
             continue
         if not 0 < left <= 36:
             continue
+        if left <= 0.75:
+            soon_.append((g, left))
         s = espn.summary(g["game_id"])
         if not s:
             continue
         for ab, lst in (s.get("injuries") or {}).items():
             if ab in (g["home"], g["away"]):
                 game_inj[ab] = lst
-        if left <= 1.5 and s.get("players"):
-            st = {}
-            for p in s["players"]:
-                if p.get("starter"):
-                    st.setdefault(p["team"], []).append(str(p["player_id"]))
-            if all(len(st.get(t, [])) == 5 for t in (g["home"], g["away"])):
-                g["starters"] = st
+    try:  # in the last 45 minutes, the starting fives once ESPN lists them (never blocks the update)
+        fives.attach(soon_, players, now_)
+    except Exception as e:  # noqa: BLE001
+        print("starting fives skipped:", e)
     if game_inj:
         inj_all = read_json(STATE / "injuries.json", {}) or {}
         teams_ = inj_all.get("teams", {}) or {}
