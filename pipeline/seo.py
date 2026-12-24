@@ -137,6 +137,7 @@ def write(now=None):
     urls += news_pages(keep, teams, fresh)
     urls += team_pages(keep, teams, sched)
     urls += report_pages(keep)
+    urls += nights_page(keep, name, sh, now)
     arts = (json.loads((SITE / "news.json").read_text()) if (SITE / "news.json").exists() else {}).get("articles") or []
     _write(WEB / "news-sitemap.xml", news_sitemap(arts, now), set())
     _write(WEB / "feed.xml", rss(arts), set())
@@ -428,6 +429,34 @@ def team_pages(keep, teams, sched):
 def _ord(k):
     k = int(k)
     return f"{k}{'th' if 11 <= k % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(k % 10, 'th')}"
+
+
+def nights_page(keep, name, sh, now):
+    """One page that is refreshed every game day: first basket, double-double, triple-double, 40 points (site/s/r/big-nights.html)."""
+    f = SITE / "nights.json"
+    d = json.loads(f.read_text()) if f.exists() else None
+    if not d or not any(c["rows"] for c in d["cats"]):
+        return []
+    day, cats = _md(d["day"]), {c["k"]: c for c in d["cats"]}
+    pc = lambda p: f"{p * 100:.1f}%" if p < 0.095 else f"{round(p * 100)}%"
+    lead = [f"{cats[k]['rows'][0]['name']} {pc(cats[k]['rows'][0]['p'])} for {w}" for k, w in (("fb", "the first basket"), ("dd", "a double-double"),
+            ("td", "a triple-double"), ("p40", "40 points")) if cats.get(k, {}).get("rows")]
+    title = f"First basket, double-double and triple-double chances, {day}"
+    desc = f"Highest chances on {day}: {'; '.join(lead)}. From a model tested on games it had not seen."
+    body = f'<p class="dek">{html.escape(desc)}</p>'
+    for c in d["cats"]:
+        if c["rows"]:
+            body += f"<h2>{html.escape(c['n'])}</h2>" + _table(["Player", "Game", "Chance", "This season"], [
+                [r["name"], f"{sh(r['team'])} {'vs' if r['home'] else 'at'} {sh(r['opp'])}", pc(r["p"]), f"{r['seen'][0]} of {r['seen'][1]}"] for r in c["rows"][:10]])
+    t = d["test"]
+    body += (f"<p>Each chance assumes the player plays (first basket: that he starts). On {t['dd'][2]:,} player games from 2025-26 the model had not seen, we"
+             f" said {t['dd'][0]}% for a double-double on average and {t['dd'][1]}% came true. The first basket is mostly luck: our top name scored it in"
+             f" {t['fb'][1]}% of {t['fb'][2]:,} games, against 10% for a blind guess.</p>")
+    path = "s/r/big-nights.html"
+    _write(WEB / "s" / "r" / "big-nights.html", _page(title, desc, "nights", path, body, None, data={
+        "@type": "Article", "headline": title, "description": desc, "url": BASE + path, "dateModified": now.isoformat(timespec="seconds"),
+        "author": {"@type": "Organization", "name": "Tip-Off Numbers"}}), keep)
+    return [BASE + path]
 
 
 def report_pages(keep):

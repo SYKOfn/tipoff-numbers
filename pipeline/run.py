@@ -1256,14 +1256,16 @@ def main(demo=False, now=None, collect_data=True):
     write_json(SITE / "teams.json", team_list)
     write_json(SITE / "standings.json", {"season": season_label(cur), "East": standings["East"], "West": standings["West"]})
     d0 = min((g["day"] for g, _, _ in upcoming_payloads.values()), default=None)
+    big_top = None
     try:
         if d0 and big_ev is not None:
-            write_json(SITE / "nights.json", nights.build(d0, [(g, pay) for g, pay, _ in upcoming_payloads.values() if g["day"] == d0],
-                                                          big_pl, big_ev, PRED / str(cur)))
+            nt_ = nights.build(d0, [(g, pay) for g, pay, _ in upcoming_payloads.values() if g["day"] == d0], big_pl, big_ev, PRED / str(cur))
+            write_json(SITE / "nights.json", nt_)
+            big_top = [{"k": c_["k"], "n": c_["n"], **{k: c_["rows"][0][k] for k in ("id", "name", "team", "p")}} for c_ in nt_["cats"] if c_["rows"]]
     except Exception as e:  # noqa: BLE001
         health.note("big nights page", str(e))
     t3 = d0 and _top3("tonight", [pay for g, pay, _ in upcoming_payloads.values() if g["day"] == d0])
-    write_json(SITE / "schedule.json", {"upcoming": cards_up, "results": cards_res, "top3": t3 and {"day": d0, **t3}})
+    write_json(SITE / "schedule.json", {"upcoming": cards_up, "results": cards_res, "top3": t3 and {"day": d0, **t3}, "big": big_top})
     spots = []
     for cd in cards_up[:40]:
         for tg in cd["tags"]:
