@@ -1,4 +1,12 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Donte DiVincenzo": {
+      "day": "2026-12-25",
+      "team": "MIN",
+      "returning": true,
+      "quote": "Sources told ESPN he will make his season debut vs Thunder on Christmas after torn Achilles.",
+      "source": "https://www.espn.com/nba/story/_/id/50872471/wolves-divincenzo-make-season-debut-christmas"
+    }
+  }
 }
