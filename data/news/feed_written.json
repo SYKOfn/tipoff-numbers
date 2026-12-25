@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T12:05+00:00",
-  "text": "Aaron Gordon scored 13 on his Clippers debut, a 38-point loss to his old Denver team. We have him at 11.4 against Golden State on Wednesday.",
-  "link": "#/news/2026-12-22-gordon-nuggets-reunion-clip",
-  "team": "LAC"
- },
- {
-  "at": "2026-12-22T12:05+00:00",
-  "text": "Shai Gilgeous-Alexander is down for 31.1 points tonight, Detroit are missing Cunningham and Duren, and we still can't make the Thunder better than 50% at home.",
-  "link": "#/news/2026-12-22-take-gilgeous-alexander-not-enough",
-  "team": "OKC"
- },
- {
   "at": "2026-12-22T12:35+00:00",
   "text": "Klay Thompson gets Miami 14.2 points in under 25 minutes a night. ESPN has picked its All-Value Team; he's the bargain we'd point to first, and we say 15.7 against the Bulls on Wednesday.",
   "link": "#/news/2026-12-22-value-team-klay-lebron-doncic",
@@ -298,5 +286,17 @@
   "text": "Karl-Anthony Towns has a $220m extension and 13.5 rebounds a night. The Knicks also have a 15-15 record and a 33% chance against the Spurs today.",
   "link": "#/news/2026-12-25-towns-knicks-extension-220m",
   "team": "NY"
+ },
+ {
+  "at": "2026-12-25T20:08+00:00",
+  "text": "Jamal Murray went 12 of 16 for 39 points in 30 minutes, and the Lakers, our 58% pick, lost by 22. We have him at 23.7 against Golden State tonight.",
+  "link": "#/news/2026-12-25-murray-12-of-16-lakers",
+  "team": "DEN"
+ },
+ {
+  "at": "2026-12-25T20:08+00:00",
+  "text": "Caleb Martin averages 10.9 points on the road and 4.6 in Dallas. After 26 in Sacramento he's back home on Saturday, and we have him at 8.7.",
+  "link": "#/news/2026-12-25-caleb-martin-road-scorer",
+  "team": "DAL"
  }
 ]
