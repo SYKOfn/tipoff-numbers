@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T11:35+00:00",
-  "text": "LaMelo Ball has averaged 24 shots and 29.5 points in four games since his ankle injury. We have him at 23.6 in Milwaukee on Wednesday.",
-  "link": "#/news/2026-12-22-lamelo-ball-39-bucks-next",
-  "team": "MIN"
- },
- {
-  "at": "2026-12-22T11:35+00:00",
-  "text": "Sam Merrill has taken 10 or more shots in three games this season and averaged almost 21 points in them. We have him at 11.8 in Washington.",
-  "link": "#/news/2026-12-22-merrill-shots-wizards-next",
-  "team": "CLE"
- },
- {
   "at": "2026-12-22T12:05+00:00",
   "text": "Aaron Gordon scored 13 on his Clippers debut, a 38-point loss to his old Denver team. We have him at 11.4 against Golden State on Wednesday.",
   "link": "#/news/2026-12-22-gordon-nuggets-reunion-clip",
@@ -298,5 +286,17 @@
   "text": "Cooper Flagg had 15 assists in Sacramento, a career high and nearly double our 7.8. He also took 23 free throws, and Dallas needed them in a 117-111 win.",
   "link": "#/news/2026-12-24-flagg-23-free-throws-kings",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-25T10:03+00:00",
+  "text": "Luka Doncic is out on Christmas Day, and the Lakers drop from 83% to 70% against the 76ers. Austin Reaves goes up to 27.4 points.",
+  "link": "#/news/2026-12-25-doncic-out-christmas-sixers",
+  "team": "LAL"
+ },
+ {
+  "at": "2026-12-25T10:03+00:00",
+  "text": "Karl-Anthony Towns has a $220m extension and 13.5 rebounds a night. The Knicks also have a 15-15 record and a 33% chance against the Spurs today.",
+  "link": "#/news/2026-12-25-towns-knicks-extension-220m",
+  "team": "NY"
  }
 ]
