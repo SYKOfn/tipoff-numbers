@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T12:35+00:00",
-  "text": "Klay Thompson gets Miami 14.2 points in under 25 minutes a night. ESPN has picked its All-Value Team; he's the bargain we'd point to first, and we say 15.7 against the Bulls on Wednesday.",
-  "link": "#/news/2026-12-22-value-team-klay-lebron-doncic",
-  "team": "MIA"
- },
- {
-  "at": "2026-12-22T14:05+00:00",
-  "text": "Rui Hachimura beat Aaron Gordon 23-13 on trade night. For Wednesday we have them at 11.8 and 11.4 points, so don't call a winner of that deal yet.",
-  "link": "#/news/2026-12-22-gordon-hachimura-next-game",
-  "team": "LAC"
- },
- {
   "at": "2026-12-22T14:05+00:00",
   "text": "Immanuel Quickley 18.2 points, Trae Young 16.5: that's how we see the point guards in Washington tonight. We give the Raptors 55%, by about two.",
   "link": "#/news/2026-12-22-quickley-young-raptors-wizards",
@@ -298,5 +286,17 @@
   "text": "Caleb Martin averages 10.9 points on the road and 4.6 in Dallas. After 26 in Sacramento he's back home on Saturday, and we have him at 8.7.",
   "link": "#/news/2026-12-25-caleb-martin-road-scorer",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-25T20:36+00:00",
+  "text": "Victor Wembanyama made 19 free throws in New York. The Knicks made 13 as a team. He finished with 41 against our 29.1, and the Spurs, our 67% pick, got home 93-91.",
+  "link": "#/news/2026-12-25-wembanyama-41-free-throws-knicks",
+  "team": "SA"
+ },
+ {
+  "at": "2026-12-25T20:36+00:00",
+  "text": "Golden State have beaten Denver by 20 and by 25 this season. We still give the Nuggets a 64% chance at Chase Center tonight.",
+  "link": "#/news/2026-12-25-warriors-beat-nuggets-twice-64",
+  "team": "GS"
  }
 ]
