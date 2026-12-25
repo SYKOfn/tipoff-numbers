@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T14:05+00:00",
-  "text": "Immanuel Quickley 18.2 points, Trae Young 16.5: that's how we see the point guards in Washington tonight. We give the Raptors 55%, by about two.",
-  "link": "#/news/2026-12-22-quickley-young-raptors-wizards",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-22T15:05+00:00",
-  "text": "Fifth in the East visits tenth in the West tonight, and we can't separate them: Pistons 50%, Thunder 50%. We expect Detroit to make 14.5 threes to Oklahoma City's 10.7.",
-  "link": "#/news/2026-12-22-pistons-thunder-fifth-v-tenth",
-  "team": "DET"
- },
- {
   "at": "2026-12-22T16:35+00:00",
   "text": "LeBron James and Kevin Durant meet in Philadelphia on Wednesday. We have Durant for 20.9 points, James for 16.8, and the Rockets winning 72 times in 100.",
   "link": "#/news/2026-12-22-lebron-durant-nike-wednesday",
@@ -298,5 +286,17 @@
   "text": "Golden State have beaten Denver by 20 and by 25 this season. We still give the Nuggets a 64% chance at Chase Center tonight.",
   "link": "#/news/2026-12-25-warriors-beat-nuggets-twice-64",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-25T21:06+00:00",
+  "text": "Tyrese Maxey has 35 points across his last two games. We expect 24.3 from him tonight in Los Angeles, with Joel Embiid out.",
+  "link": "#/news/2026-12-25-maxey-christmas-la-clip",
+  "team": "PHI"
+ },
+ {
+  "at": "2026-12-25T21:06+00:00",
+  "text": "The 76ers are 19-11, but 3-7 in their last ten with an average defeat of nearly 22 points. We think the record is living on old wins.",
+  "link": "#/news/2026-12-25-take-76ers-flattering-record",
+  "team": "PHI"
  }
 ]
