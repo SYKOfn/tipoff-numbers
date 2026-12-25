@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T16:35+00:00",
-  "text": "LeBron James and Kevin Durant meet in Philadelphia on Wednesday. We have Durant for 20.9 points, James for 16.8, and the Rockets winning 72 times in 100.",
-  "link": "#/news/2026-12-22-lebron-durant-nike-wednesday",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-22T17:35+00:00",
-  "text": "Five road games in nine days, and now Stephen Curry's Warriors are home to a rested Dallas. We take about a point off them for the first night back and still have them winning 54 times in 100.",
-  "link": "#/news/2026-12-22-curry-home-mavericks-warriors",
-  "team": "GS"
- },
- {
   "at": "2026-12-22T18:05+00:00",
   "text": "Kevin Durant's attorney is fighting Nike, ESPN reports. His scoring hasn't budged at 21.4 a game, but he's averaging only 3.1 rebounds over his last 10.",
   "link": "#/news/2026-12-22-durant-nike-attorney-rebounds",
@@ -298,5 +286,17 @@
   "text": "The 76ers are 19-11, but 3-7 in their last ten with an average defeat of nearly 22 points. We think the record is living on old wins.",
   "link": "#/news/2026-12-25-take-76ers-flattering-record",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-25T22:06+00:00",
+  "text": "Gary Trent Jr. has made 13 threes in his last four games, and ESPN reports he's leaving the Bucks for Portland. The Blazers could use the shooting.",
+  "link": "#/news/2026-12-25-trent-bucks-release-blazers",
+  "team": "POR"
+ },
+ {
+  "at": "2026-12-25T22:06+00:00",
+  "text": "We expect Shai Gilgeous-Alexander to outscore LaMelo Ball by eight tonight, and we still have the Timberwolves winning 66 times in 100.",
+  "link": "#/news/2026-12-25-shai-lamelo-thunder-timberwolves",
+  "team": "MIN"
  }
 ]
