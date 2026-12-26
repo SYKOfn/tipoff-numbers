@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T23:35+00:00",
-  "text": "Las Vegas has its NBA team, for a reported $10.5 billion. Bones Hyland scores 12.8 points in 18 minutes for Minnesota: that's the kind of player a new team should want.",
-  "link": "#/news/2026-12-22-las-vegas-expansion-approved",
-  "team": "MIN"
- },
- {
-  "at": "2026-12-23T00:05+00:00",
-  "text": "Julius Randle averages 22.2 points this season but only 14.6 in nine games against the Spurs. They're in Brooklyn on Wednesday, and we have him at 16.5.",
-  "link": "#/news/2026-12-23-randle-christmas-clip-spurs",
-  "team": "BKN"
- },
- {
   "at": "2026-12-23T03:05+00:00",
   "text": "Kyshawn George and AJ Dybantsa had 23 points each as the Wizards beat Toronto 109-102. We'd given the Raptors 54%, and they took 15 more shots and still lost.",
   "link": "#/news/2026-12-23-george-dybantsa-wizards-raptors",
@@ -298,5 +286,17 @@
   "text": "VJ Edgecombe scored 21 against the Lakers when we'd expected 12.3. The 76ers are 4-0 when he gets to 20 this season.",
   "link": "#/news/2026-12-26-edgecombe-21-76ers-lakers",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-26T08:35+00:00",
+  "text": "Our least certain Christmas pick, Boston at 62%, won by 46. Our most certain, the Lakers at 69%, lost by 22. Three right from five.",
+  "link": "#/news/2026-12-26-christmas-celtics-46-lakers-22",
+  "team": "BOS"
+ },
+ {
+  "at": "2026-12-26T08:35+00:00",
+  "text": "Jared McCain has hit 47% of his threes over nine games after 31% in his first 22. We have him at 16.7 points in Houston on Sunday.",
+  "link": "#/news/2026-12-26-mccain-threes-31-to-47-percent",
+  "team": "OKC"
  }
 ]
