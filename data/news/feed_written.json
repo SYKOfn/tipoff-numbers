@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-23T05:05+00:00",
-  "text": "Duncan Robinson scored 22 against our 13.6, Detroit hit 20 threes to the Thunder's 11, and our 51% lean to Oklahoma City went down 127-117.",
-  "link": "#/news/2026-12-23-robinson-pistons-20-threes-thunder",
-  "team": "DET"
- },
- {
-  "at": "2026-12-23T07:05+00:00",
-  "text": "Brandin Podziemski went 7 for 9 from three for 29 points and 11 assists, and the Warriors still lost 128-118. We had Dallas at 60%.",
-  "link": "#/news/2026-12-23-podziemski-29-11-mavericks-warriors",
-  "team": "GS"
- },
- {
   "at": "2026-12-23T07:05+00:00",
   "text": "Max Christie averages 12.9 points when he plays 20 minutes and 2.8 when he doesn't. On Tuesday he got 30, and scored 22 against our 5.6.",
   "link": "#/news/2026-12-23-max-christie-22-six-threes-minutes",
@@ -298,5 +286,17 @@
   "text": "The 76ers won by 22 hours after we doubted them. They're 4-7 since a 16-4 start, and our ratings only move them from 23rd to 20th.",
   "link": "#/news/2026-12-26-take-76ers-half-sorry",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-26T21:55+00:00",
+  "text": "Will Riley's best this season was 15. He scored 24 against Portland, and our 73% call on the Trail Blazers went with it.",
+  "link": "#/news/2026-12-26-riley-24-wizards-blazers",
+  "team": "WSH"
+ },
+ {
+  "at": "2026-12-26T21:55+00:00",
+  "text": "Ja Morant scored 35 five days after breaking his nose, and we'd projected 18.9. Portland lost again: they're 7-8 with him and 10-6 without.",
+  "link": "#/news/2026-12-26-morant-35-blazers-record",
+  "team": "POR"
  }
 ]
