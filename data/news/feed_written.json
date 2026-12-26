@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-23T15:05+00:00",
-  "text": "Zion Williamson took five shots on Monday. If he gets to 25 points tonight, the Pelicans beat the Thunder 61% of the time in our simulations. Overall we have it 52-48 to New Orleans.",
-  "link": "#/news/2026-12-23-zion-gilgeous-alexander-pelicans-thunder",
-  "team": "NO"
- },
- {
   "at": "2026-12-23T16:05+00:00",
   "text": "Detroit have the better scoring margin this season, but they played in Oklahoma City last night and Atlanta have been off since Sunday. We make the Hawks 56% to win tonight.",
   "link": "#/news/2026-12-23-cunningham-pistons-hawks-atlanta",
@@ -298,5 +292,11 @@
   "text": "Deni Avdija has made four of his last 35 threes, and he scored nine in Washington when we expected 23.3. We've trimmed him to 20.1 for Detroit on Sunday.",
   "link": "#/news/2026-12-26-avdija-4-for-35-threes",
   "team": "POR"
+ },
+ {
+  "at": "2026-12-26T22:35+00:00",
+  "text": "Detroit were 10-6 up to Cade Cunningham's last game and they're 7-7 since. That's why a 17-13 team is only 52% with us at the 13-17 Bulls tonight.",
+  "link": "#/news/2026-12-26-powell-40-12-pistons-bulls",
+  "team": "DET"
  }
 ]
