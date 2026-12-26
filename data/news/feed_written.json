@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-23T03:05+00:00",
-  "text": "Immanuel Quickley scored 40 against our 19.2 and the Raptors still lost. They were 13 points up with him on the floor and 20 down without him.",
-  "link": "#/news/2026-12-23-quickley-40-raptors-lose",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-23T03:35+00:00",
-  "text": "RJ Barrett scored nine against our 22.3. He's made one of his last 14 threes and hasn't reached 20 in six games since coming back. We have him at 19.5 in Memphis.",
-  "link": "#/news/2026-12-23-barrett-nine-points-cold-december",
-  "team": "TOR"
- },
- {
   "at": "2026-12-23T05:05+00:00",
   "text": "Duncan Robinson scored 22 against our 13.6, Detroit hit 20 threes to the Thunder's 11, and our 51% lean to Oklahoma City went down 127-117.",
   "link": "#/news/2026-12-23-robinson-pistons-20-threes-thunder",
@@ -298,5 +286,17 @@
   "text": "Jared McCain averages 17.6 points on the road and 13.8 at home. Sunday's game is in Houston, and we have him at 16.7.",
   "link": "#/news/2026-12-26-mccain-road-scoring-family-christmas",
   "team": "OKC"
+ },
+ {
+  "at": "2026-12-26T13:43+00:00",
+  "text": "Keyonte George had 17 assists in New York on Wednesday. Utah are home tonight, but we have the Pacers winning 59 times in 100.",
+  "link": "#/news/2026-12-26-george-17-assists-pacers-jazz",
+  "team": "IND"
+ },
+ {
+  "at": "2026-12-26T13:43+00:00",
+  "text": "The 76ers won by 22 hours after we doubted them. They're 4-7 since a 16-4 start, and our ratings only move them from 23rd to 20th.",
+  "link": "#/news/2026-12-26-take-76ers-half-sorry",
+  "team": "PHI"
  }
 ]
