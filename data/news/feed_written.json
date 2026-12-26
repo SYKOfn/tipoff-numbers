@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-23T03:05+00:00",
-  "text": "Kyshawn George and AJ Dybantsa had 23 points each as the Wizards beat Toronto 109-102. We'd given the Raptors 54%, and they took 15 more shots and still lost.",
-  "link": "#/news/2026-12-23-george-dybantsa-wizards-raptors",
-  "team": "WSH"
- },
- {
-  "at": "2026-12-23T03:05+00:00",
   "text": "Immanuel Quickley scored 40 against our 19.2 and the Raptors still lost. They were 13 points up with him on the floor and 20 down without him.",
   "link": "#/news/2026-12-23-quickley-40-raptors-lose",
   "team": "TOR"
@@ -297,6 +291,12 @@
   "at": "2026-12-26T08:35+00:00",
   "text": "Jared McCain has hit 47% of his threes over nine games after 31% in his first 22. We have him at 16.7 points in Houston on Sunday.",
   "link": "#/news/2026-12-26-mccain-threes-31-to-47-percent",
+  "team": "OKC"
+ },
+ {
+  "at": "2026-12-26T09:05+00:00",
+  "text": "Jared McCain averages 17.6 points on the road and 13.8 at home. Sunday's game is in Houston, and we have him at 16.7.",
+  "link": "#/news/2026-12-26-mccain-road-scoring-family-christmas",
   "team": "OKC"
  }
 ]
