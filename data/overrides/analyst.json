@@ -1,121 +1,128 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401909097": {
-   "text": "New York come into Christmas at 15-15 after a 127-114 home loss to a 7-23 Utah side, their ninth defeat in 12 games. Mike Brown took about 35 minutes to appear afterwards and said his players 'have pride, but you have to show it', while Josh Hart has already warned that struggling teams tend to make trades. Jalen Brunson is back from his wrist issue (29 points against Utah) and the Spurs are without De'Aaron Fox, but the mood clearly leans toward San Antonio in this Finals rematch, with only a pride-and-holiday-stage bounce for the Knicks to hope for.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/knicks-crushed-lowly-jazz-fall-031952127.html",
-    "https://heavy.com/sports/nba/new-york-knicks/knicks-mike-brown-uncomfortable-question-postgame-delay/",
-    "https://sports.yahoo.com/nba/articles/nba-christmas-check-summarizing-status-113607067.html"
-   ],
-   "written_at": "2026-12-24T08:30:00Z"
-  },
-  "401909098": {
-   "text": "Miami arrive off their most lopsided loss of the season, 143-110 at home to Chicago, which also ended their 13-game home winning streak; Pelle Larsson called it 'absolutely' a wake-up call. Giannis Antetokounmpo called Boston 'the best team in the East' and asked for 'mano a mano' defence. Boston were among the last teams in the Giannis trade race before he went to Miami, which adds an edge. A stung Heat side should bring effort, but the mental angle still leans toward the Celtics, who have won 11 straight.",
-   "sources": [
-    "https://heatnation.com/videos/giannis-calls-celtics-best-team-in-the-east-ahead-of-christmas-matchup/",
-    "https://bleacherreport.com/articles/25470332-giannis-confident-heat-will-get-win-against-celtics-nba-christmas-day-matchup"
-   ],
-   "written_at": "2026-12-24T08:30:00Z"
-  },
-  "401909099": {
-   "text": "This was billed as LeBron James' return to Los Angeles after eight years as a Laker ('it's going to be fun, man, just to go back and see my old teammates'), but he is listed out with a back injury and declined to speak after the loss at Charlotte. Joel Embiid is reported out at least a week with his ankle, and Philadelphia have been routed in Houston. Luka Doncic left Wednesday's loss to Denver with a right quad contusion; ESPN's source says no imaging is expected, but Redick gave no timetable. The lean is clearly toward the Lakers, more so if James sits and Doncic plays.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/think-going-fun-man-just-102526111.html",
-    "https://sports.yahoo.com/nba/breaking-news/article/76ers-c-joel-embiid-reportedly-out-at-least-1-week-with-ankle-injury-wont-play-vs-lakers-on-christmas-221414480.html",
-    "https://wire.report/article/lebron-james-returns-to-los-angeles-as-76ers-visit-doncic-la-2026-12-23",
-    "https://lakersdaily.com/report-luka-doncic-not-expected-to-need-imaging-after-collision-with-rui-hachimura/"
-   ],
-   "written_at": "2026-12-24T08:30:00Z"
-  },
-  "401909100": {
-   "text": "It is the first Christmas game in Timberwolves history, and Minnesota have kept winning without Anthony Edwards (knee) behind LaMelo Ball, who has averaged 29.5 points since returning from his ankle injury; Donte DiVincenzo is expected to make his season debut about eight months after tearing his Achilles. Oklahoma City have lost Ajay Mitchell for the season, on top of Jalen Williams, Cason Wallace and Chet Holmgren, though Alex Caruso is back from his ankle injury. Shai Gilgeous-Alexander is carrying a heavy load on the third game in four nights. The news angle leans toward Minnesota.",
-   "sources": [
-    "https://www.nba.com/news/christmas-day-spotlight-thunder-wolves",
-    "https://www.si.com/nba/thunder/ajay-mitchell-injury-makes-snakebitten-thunder-trade-deadline-most-interesting-team",
-    "https://sports.yahoo.com/nba/articles/nba-christmas-check-summarizing-status-113607067.html",
-    "https://www.hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
-   ],
-   "written_at": "2026-12-25T08:30:00Z"
-  },
-  "401909101": {
-   "text": "Golden State's availability is the story: Stephen Curry is questionable with his right (shooting) elbow and Draymond Green has been coming back from a left abdominal injury, with Jimmy Butler (ACL) and Kristaps Porzingis out and a Porzingis trade expected. Denver will be without DeMar DeRozan, who is away from the team for personal reasons, but come in buoyed by their remade rotation (Hachimura, Dunn, Jones Jr.) and a win over the Lakers. Steve Kerr calls hosting on Christmas an 'honor', and the Warriors are 2-0 against Denver this season. The lean lands on Denver unless Curry is clearly fit.",
-   "sources": [
-    "https://www.talkbasket.net/235996-warriors-expect-steph-curry-and-draymond-green-to-play",
-    "https://www.archyde.com/steve-kerr-calls-christmas-games-honor-home-suck-road/",
-    "https://www.nba.com/warriors/news/gameday-preview-2026125",
-    "https://sports.yahoo.com/nba/articles/nba-christmas-check-summarizing-status-113607067.html",
-    "https://www.hoopsrumors.com/2026/12/injury-notes-doncic-curry-nuggets-knicks-caruso-kuminga.html"
-   ],
-   "written_at": "2026-12-25T08:30:00Z"
-  },
   "401910187": {
-   "text": "Both teams are missing their headline star. Washington rule out Anthony Davis again with mid-back soreness amid steady trade talk; Chris Haynes reports he is expected to decline his $62.7 million player option if not moved by Feb. 11. The Wizards are 1-3 without him, but their young core (Dybantsa, George, Sarr) has been playing with confidence. Portland are on their fifth straight road game without Ja Morant (nasal fracture, no timetable) and Damian Lillard (calf). That makes it a fairly even mental spot, with a slight lean toward the rested home side.",
+   "text": "Deni Avdija is back in Washington, where he spent his first four seasons, as Portland close a six-game road trip on a two-game skid. Damian Lillard is still waiting on NBA clearance over a possible calf clot he says he does not have, so the Blazers remain without him. Washington are playing hard for interim-turned-head coach Adam Caporn, but the former-team angle and a road-weary group that 'competes' per Micah Nori lean slightly toward Portland's motivation.",
    "sources": [
-    "https://www.hoopsrumors.com/2026/12/wizards-notes-davis-coulibaly-george-riley-dybantsa-ukomadu.html",
-    "https://www.yardbarker.com/nba/articles/anthony_davis_expected_to_opt_out_of_contract_if_wizards_dont_trade_him/s1_17038_44741210",
-    "https://sports.yahoo.com/nba/articles/blazers-ja-morant-announcement-amid-224519341.html"
+    "https://www.cbssports.com/nba/gametracker/live/NBA_20261226_POR@WAS/",
+    "https://www.opb.org/article/2026/12/16/portland-trail-blazers-damian-lillard-says-no-blood-clot/"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910188": {
-   "text": "Charlotte arrive having won six of seven, with Brandon Miller fresh off 35 at Orlando and Charles Lee talking about 'winning by committee'. Atlanta have won both meetings this season, including the 128-81 rout in October that was the biggest win in franchise history, so the Hornets have a clear score to settle. The Hawks remain without Jalen Johnson, while Charlotte's Coby White (groin) and Grayson Allen (knee) left Wednesday's game hurt and are worth checking before tip. The mood leans slightly toward Charlotte, the hungrier side.",
+   "text": "Atlanta have already beaten Charlotte by 47 and 14 this season, but they are thin: Jalen Johnson (ankle, 10-14 day re-evaluation), CJ McCollum and Aaron Wiggins are out. Charlotte are missing Coby White, Kon Knueppel and Moussa Diabate, with Grayson Allen questionable. Two lopsided defeats give the Hornets a pride angle, but the Hawks' depth edge on the injury report leans Atlanta.",
    "sources": [
-    "https://www.640wxsm.com/2026/12/24/surging-hornets-seek-first-win-over-hawks-this-season/",
-    "https://www.talkbasket.net/236022-brandon-miller-scores-35-as-hornets-hold-off-magic"
+    "https://sports.yahoo.com/nba/articles/hawks-rule-jalen-johnson-cj-021527780.html"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910189": {
-   "text": "Indiana are on a confident road trip, playing without Tyrese Haliburton but coming off a 111-82 rout of a Phoenix side that had won five straight. Utah are home after a four-game East Coast trip that ended with an upset in New York, still without No. 2 pick Darryn Peterson (groin strain, described as not serious). The mental edge leans toward Indiana's form, with the Jazz's homecoming the main counterweight.",
+   "text": "Utah come home off a much-needed 127-114 win at New York to end a four-game road trip, and they are healthier than they have been, though Lauri Markkanen (calf) and Jusuf Nurkic (foot) are questionable and Darryn Peterson is still out. Indiana have had Tyrese Haliburton for only 8 of 30 games and are also without Ben Sheppard. The Jazz's lift from the Knicks win leans slightly their way if Markkanen plays.",
    "sources": [
-    "https://www.brightsideofthesun.com/suns-scores-results/116555/indiana-pacers-111-82-loss-devin-booker-season-low-scoring-offensive-collapse-winning-streak",
-    "https://andscape.com/features/darryn-peterson-diary-jazz-rookie-christmas-bulls-kobe-mj-ohio/"
+    "https://www.nba.com/jazz/news/preview-utah-jazz-return-home-to-host-indiana-pacers"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910190": {
-   "text": "This is the first meeting since the Dec. 11 trade that sent Trey Murphy III and Jordan Poole to Brooklyn for Michael Porter Jr. and Terance Mann, so four players face their former team. New Orleans are in a gloomy spot: six straight losses, 0-5 on the homestand that just ended with fans chanting 'OKC', and 0-4 without Zion Williamson, who missed Wednesday for a family matter. The mood leans clearly toward Brooklyn, with the revenge-game energy of Porter Jr. the Pelicans' best hope.",
+   "text": "First meeting since the trade that sent Michael Porter Jr. to New Orleans and Trey Murphy III and Jordan Poole to Brooklyn, so both headline players face their former team. New Orleans have lost six straight since Porter's debut and Zion Williamson missed Wednesday's game for personal reasons, while Brooklyn are 3-4 since the deal. The Pelicans' slide and the uncertainty around Zion lean toward Brooklyn, with Murphy's revenge spot an added push.",
    "sources": [
-    "https://bleacherreport.com/articles/25543996-new-zion-williamson-trade-rumors-pelicans-nba-deadline-stance-amid-mpj-trey-murphy-deal",
-    "https://crescentcitysports.com/thunder-pull-away-late-to-hand-pelicans-sixth-straight-loss/",
-    "https://www.espn.com/nba/recap?gameId=401910182"
+    "https://www.cbssports.com/nba/gametracker/live/NBA_20261226_NO@BKN/"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910191": {
-   "text": "Toronto are reeling after a 141-104 loss in Memphis. Darko Rajakovic admitted the Grizzlies 'had more energy, they had more pop', and the Raptors have lost five of seven without Scottie Barnes and Jakob Poeltl, with Collin Murray-Boyles playing center out of necessity. Orlando are only 15-14 after a 129-114 home loss to Charlotte and are still without Franz Wagner. Both sides are flat, but the Raptors' injury list is longer, so the lean is toward Orlando.",
+   "text": "Both sides are badly depleted: Scottie Barnes (knee hyperextension) misses a fifth straight game and Jakob Poeltl is out for Toronto, while Orlando are without both Paolo Banchero and Franz Wagner. Toronto arrive off a 141-104 beating in Memphis and two straight losses, but Orlando are only 3-9 at home. Neither side has a clear mental edge; the Raptors' recent collapse leans slightly toward Orlando.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/raptors-may-found-help-center-230235592.html",
-    "https://www.talkbasket.net/236022-brandon-miller-scores-35-as-hornets-hold-off-magic"
+    "https://athlonsports.com/nba/toronto-raptors/scottie-barnes-injury-status-raptors-magic-december-26-2026",
+    "https://www.espn.com/nba/game/_/gameId/401910191/raptors-magic"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910192": {
-   "text": "Detroit come off their worst loss of the season, 129-102 in Atlanta on the second night of a back-to-back. J.B. Bickerstaff insisted 'I don't think there's a problem, we just had a bad night', saying his team was 'a step slow'. Chicago return home buoyed by a 143-110 rout in Miami in which their bench scored 93 points. The rivalry and Detroit's pride point to a sharper Pistons effort, but momentum leans slightly toward Chicago.",
+   "text": "Detroit are without Cade Cunningham (knee tendinopathy), Jalen Duren and Taurean Prince, and come in off a 27-point loss in Atlanta. Chicago return home after a franchise-record 93 bench points in a 143-110 rout at Miami, and Caleb Wilson (broken hand, out since Nov. 11) is questionable to return. Home confidence plus Cunningham's absence lean Chicago.",
    "sources": [
-    "https://detroitsportsnation.com/jb-bickerstaff-pistons-defense-hawks-loss/gkaplan/detroit-pistons/12/24/2026/518359/",
-    "https://www.cbsnews.com/miami/news/bulls-heat-143-110-buddy-hield-25-off-bench-home-streak-ends-dancer-stretcher/"
+    "https://sports.yahoo.com/nba/articles/bulls-change-caleb-wilsons-status-230412906.html",
+    "https://sports.yahoo.com/nba/articles/3-takeaways-chicago-bulls-143-035900799.html"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910193": {
-   "text": "Phoenix's five-game winning streak ended in a 111-82 collapse at Indiana: Devin Booker scored 20 in the first quarter, then the Suns were outscored 70-32 over the next two. Jordan Ott had stressed staying 'locked in' over the holidays. Dallas have won three straight without Kyrie Irving (left knee management), with Cooper Flagg posting 39 points and a career-high 15 assists against Sacramento. Both teams are short-handed, and the mood leans toward Dallas and Flagg's form.",
+   "text": "Dallas have won three straight under first-year coach Dusty May, with Cooper Flagg (who just turned 20) shrugging off questions about his status as a top player. Kyrie Irving (knee, four games missed) and P.J. Washington (finger) are still out, while Phoenix are without Dillon Brooks and coming off a 29-point loss to Indiana that Jordan Ott wants to 'flush'. Momentum and mood lean Dallas.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/miles-bridges-says-suns-ve-065223537.html",
-    "https://www.brightsideofthesun.com/suns-scores-results/116555/indiana-pacers-111-82-loss-devin-booker-season-low-scoring-offensive-collapse-winning-streak",
-    "https://sports.yahoo.com/nba/articles/winners-losers-cooper-flagg-sets-054915121.html"
+    "https://www.yardbarker.com/nba/articles/cooper_flagg_surging_mavs_seek_fourth_straight_win_against_suns/s1_17045_44759990"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
   },
   "401910194": {
-   "text": "The Clippers finally ended an eight-game losing streak by beating Golden State 114-109; Tyronn Lue had called this the toughest season of his career, and they are still near the bottom of the league at 6-23. Darius Garland sprained his left ankle in the first quarter of that win with no timetable, and Aaron Gordon has been asked to mentor the young roster while he is floated as a deadline chip. Memphis come in after a 37-point rout of Toronto with the Lakers next, a possible look-ahead spot. The lean is toward Memphis, with some relief-win lift for the Clippers.",
+   "text": "The Clippers just snapped an eight-game losing streak against Golden State, with Tyronn Lue praising new arrival Aaron Gordon's leadership, but Darius Garland sprained his ankle in that game. Memphis are 12-3 on the road and shot a franchise-record 64.4% against Toronto, though this is the front end of a Los Angeles back-to-back with the Lakers next. The Grizzlies' form leans their way, with a small risk of looking ahead.",
    "sources": [
-    "https://www.thesportingtribune.com/2026/12/24/clippers-finally-closed-game-rookie-baba-miller-warriors",
-    "https://www.hoopsrumors.com/2026/12/los-angeles-notes-gordon-lue-buss-kessler.html",
-    "https://sports.yahoo.com/nba/articles/raptors-may-found-help-center-230235592.html"
+    "https://www.cbssports.com/nba/gametracker/preview/NBA_20261226_MEM@LAC/"
    ],
-   "written_at": "2026-12-25T08:30:00Z"
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910198": {
+   "text": "The Knicks have lost four straight and Mike Brown spent his Christmas postgame complaining about officiating after the 93-91 loss to San Antonio, a sign of rising pressure after an 'uncomfortable' run of defeats. Jalen Brunson struck a more upbeat tone after his 32 points. Brooklyn play the second night of a back-to-back, so the Knicks' need to stop the slide at home leans New York, with the frustration a risk if things start badly.",
+   "sources": [
+    "https://bleacherreport.com/articles/25548999-knicks-mike-brown-calls-out-refs-after-christmas-day-loss-wembanyama-spurs",
+    "https://clutchpoints.com/nba/new-york-knicks/knicks-news-jalen-brunson-optimistic-take-christmas-loss-spurs"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910197": {
+   "text": "Miami were routed 131-85 in Boston on Christmas, the second straight game Erik Spoelstra called 'horrible basketball', and he demanded more physicality. Charlotte are on a back-to-back and missing Coby White and Moussa Diabate. A wounded but proud home team after back-to-back embarrassments leans Miami toward a response.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/heat-coach-erik-spoelstra-sends-045820930.html",
+    "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910199": {
+   "text": "Milwaukee have lost nine straight and fired general manager Jon Horst on Dec. 22, with Tyler Herro and Jaime Jaquez Jr. sidelined and a league-high 17 starting lineups used. Orlando are short too, without Paolo Banchero and Franz Wagner. Front-office upheaval and a long skid lean against the Bucks' focus, so the mood favours Orlando.",
+   "sources": [
+    "https://www.yardbarker.com/nba/articles/timberwolves_hang_on_hand_bucks_ninth_straight_loss/s1_17045_44754676",
+    "https://www.espn.com/nba/game/_/gameId/401910191/raptors-magic"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910202": {
+   "text": "San Antonio come in off a 93-91 Christmas win at New York, where Victor Wembanyama scored 41 but tweaked an ankle in the third quarter before returning; De'Aaron Fox was out. Atlanta are on a back-to-back and missing Jalen Johnson and CJ McCollum. Watch Wembanyama's ankle on the injury report; if he is fine, the spot leans San Antonio.",
+   "sources": [
+    "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights",
+    "https://sports.yahoo.com/nba/articles/hawks-rule-jalen-johnson-cj-021527780.html"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910201": {
+   "text": "Portland finish a draining six-game trip on the second night of a back-to-back, still without Damian Lillard while he awaits league clearance. Detroit are also on a back-to-back and without Cade Cunningham (knee tendinopathy). With both stars out and both tired, there is no strong mental edge; Detroit's return home leans slightly their way.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/bulls-change-caleb-wilsons-status-230412906.html",
+    "https://www.opb.org/article/2026/12/16/portland-trail-blazers-damian-lillard-says-no-blood-clot/"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910204": {
+   "text": "Both teams lost on Christmas: Golden State 116-108 to Denver, Minnesota 114-107 to Oklahoma City in their first Christmas home game. Draymond Green left the Denver game early with his abdominal issue before returning, so his status is one to watch. Minnesota have the better record, but a Warriors side on a three-game skid at home has more to prove; the lean is slight toward Golden State if Green plays.",
+   "sources": [
+    "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights",
+    "https://www.cbssports.com/fantasy/basketball/news/warriors-draymond-green-returns-to-fridays-contest/"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910206": {
+   "text": "Luka Doncic (right quad contusion) is day-to-day and expected by some observers to return Sunday; Quentin Grimes starts if he cannot. The Lakers lost 126-104 to LeBron James and Philadelphia on Christmas, and Memphis play the second night of a back-to-back after facing the Clippers. A Lakers bounce-back at home with a possible Doncic return leans Los Angeles, depending on his status.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/lakers-luka-doncic-return-timeline-140031090.html",
+    "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
+  },
+  "401910205": {
+   "text": "The Clippers ended an eight-game losing streak against Golden State and are integrating Aaron Gordon, acquired from Denver on Dec. 16, but Darius Garland's ankle is a concern. Philadelphia, without Joel Embiid, come off a statement 126-104 Christmas win over the Lakers, a classic letdown spot against a 6-23 team. The letdown risk narrows the gap, though the Sixers still hold the edge.",
+   "sources": [
+    "https://www.cbssports.com/nba/gametracker/preview/NBA_20261226_MEM@LAC/",
+    "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights"
+   ],
+   "written_at": "2026-12-26T08:10:00Z"
   }
  }
 }
