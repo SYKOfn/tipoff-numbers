@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-23T07:05+00:00",
-  "text": "Max Christie averages 12.9 points when he plays 20 minutes and 2.8 when he doesn't. On Tuesday he got 30, and scored 22 against our 5.6.",
-  "link": "#/news/2026-12-23-max-christie-22-six-threes-minutes",
-  "team": "DAL"
- },
- {
-  "at": "2026-12-23T12:05+00:00",
-  "text": "The Clippers are 5-23 and we still make them 55% against the Warriors. Golden State are 4-9 without Stephen Curry. If he plays, forget that number.",
-  "link": "#/news/2026-12-23-take-clippers-favourites-curry",
-  "team": "LAC"
- },
- {
   "at": "2026-12-23T15:05+00:00",
   "text": "Zion Williamson took five shots on Monday. If he gets to 25 points tonight, the Pelicans beat the Thunder 61% of the time in our simulations. Overall we have it 52-48 to New Orleans.",
   "link": "#/news/2026-12-23-zion-gilgeous-alexander-pelicans-thunder",
@@ -297,6 +285,18 @@
   "at": "2026-12-26T21:55+00:00",
   "text": "Ja Morant scored 35 five days after breaking his nose, and we'd projected 18.9. Portland lost again: they're 7-8 with him and 10-6 without.",
   "link": "#/news/2026-12-26-morant-35-blazers-record",
+  "team": "POR"
+ },
+ {
+  "at": "2026-12-26T22:05+00:00",
+  "text": "Will Riley averaged under nine minutes through 19 games and nearly 25 over the last ten. After his 24 against Portland, we project 12.3 points in Cleveland on Sunday.",
+  "link": "#/news/2026-12-26-riley-one-minute-to-42",
+  "team": "WSH"
+ },
+ {
+  "at": "2026-12-26T22:05+00:00",
+  "text": "Deni Avdija has made four of his last 35 threes, and he scored nine in Washington when we expected 23.3. We've trimmed him to 20.1 for Detroit on Sunday.",
+  "link": "#/news/2026-12-26-avdija-4-for-35-threes",
   "team": "POR"
  }
 ]
