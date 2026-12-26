@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T23:08+00:00",
-  "text": "The Bucks have fired GM Jon Horst after 10 seasons, ESPN reports. They're 5-26 with eight straight defeats, and we give them a 0.1% chance of making the playoffs.",
-  "link": "#/news/2026-12-22-bucks-fire-horst",
-  "team": "MIL"
- },
- {
-  "at": "2026-12-22T23:35+00:00",
-  "text": "The Bucks' GM is out in the wake of a suspension over Gary Trent Jr.'s deal, ESPN reports. We project Trent for 8.9 points on Wednesday. The deal has already cost two first-round picks.",
-  "link": "#/news/2026-12-22-horst-firing-trent-suspension",
-  "team": "MIL"
- },
- {
   "at": "2026-12-22T23:35+00:00",
   "text": "Las Vegas has its NBA team, for a reported $10.5 billion. Bones Hyland scores 12.8 points in 18 minutes for Minnesota: that's the kind of player a new team should want.",
   "link": "#/news/2026-12-22-las-vegas-expansion-approved",
@@ -298,5 +286,17 @@
   "text": "Nikola Jokic has seven triple-doubles this season and Denver are 6-1 in those games. In his other 22 appearances they're 11-11.",
   "link": "#/news/2026-12-26-jokic-seven-triple-doubles-westbrook-list",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-26T08:05+00:00",
+  "text": "Jared McCain scored 31 in Minneapolis when we'd expected 15.8. The Thunder beat a Timberwolves side we had at 65%.",
+  "link": "#/news/2026-12-26-mccain-31-thunder-timberwolves",
+  "team": "OKC"
+ },
+ {
+  "at": "2026-12-26T08:05+00:00",
+  "text": "VJ Edgecombe scored 21 against the Lakers when we'd expected 12.3. The 76ers are 4-0 when he gets to 20 this season.",
+  "link": "#/news/2026-12-26-edgecombe-21-76ers-lakers",
+  "team": "PHI"
  }
 ]
