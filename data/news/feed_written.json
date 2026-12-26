@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-22T20:05+00:00",
-  "text": "Kevin Durant's 21.4 points a game is his lowest in our files, back to 2017-18. His true shooting is 64.4%, better than it was that year. The job shrank; the shot didn't.",
-  "link": "#/news/2026-12-22-durant-19-shoes-same-shot",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-22T22:35+00:00",
-  "text": "LeBron James is out against Houston on Wednesday, and so is Joel Embiid. We had the 76ers at 29% with James playing. Expect that to fall.",
-  "link": "#/news/2026-12-22-lebron-out-rockets",
-  "team": "PHI"
- },
- {
   "at": "2026-12-22T23:08+00:00",
   "text": "The Bucks have fired GM Jon Horst after 10 seasons, ESPN reports. They're 5-26 with eight straight defeats, and we give them a 0.1% chance of making the playoffs.",
   "link": "#/news/2026-12-22-bucks-fire-horst",
@@ -298,5 +286,17 @@
   "text": "Luka Doncic missed Christmas but still had a gift for the Lakers' arena staff, ESPN reports. If he's out again on Sunday, we have the Lakers at just 53% against Memphis.",
   "link": "#/news/2026-12-25-doncic-luka-claus-lakers-staff",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-26T07:51+00:00",
+  "text": "We had the Lakers at 69% to beat the 76ers. LeBron James had 24 points and 12 rebounds on his return, and Philadelphia won by 22.",
+  "link": "#/news/2026-12-26-lebron-24-lakers-return-76ers",
+  "team": "PHI"
+ },
+ {
+  "at": "2026-12-26T07:51+00:00",
+  "text": "Nikola Jokic has seven triple-doubles this season and Denver are 6-1 in those games. In his other 22 appearances they're 11-11.",
+  "link": "#/news/2026-12-26-jokic-seven-triple-doubles-westbrook-list",
+  "team": "DEN"
  }
 ]
