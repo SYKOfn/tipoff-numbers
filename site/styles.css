@@ -1345,7 +1345,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .pr-t td{border:0!important;padding:0!important;position:static!important;background:none!important;text-align:left}
 :root body.gp .pr-t td:first-child{grid-column:1/-1;min-width:0;font-weight:600}
 :root body.gp .pr-t td.pr-st{grid-column:1/-1;color:var(--v-mid);font-size:14px}
-:root body.gp .pr-t td[data-l]::before{content:attr(data-l);display:block;font:500 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--v-dim)}
+:root body.gp .pr-t td[data-l]::before{content:attr(data-l);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--v-dim)}
 :root body.gp .pr-bar .seg{max-width:100%;overflow-x:auto}}
 :root body.gp .hr-ch{position:relative;display:flex;gap:4px;height:190px;margin:8px 0 18px;padding-top:20px}
 :root body.gp .hr-b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}

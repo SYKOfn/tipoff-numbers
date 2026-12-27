@@ -188,9 +188,13 @@ const muLab = s => s >= 0.85 ? ["Very strong", "up"] : s >= 0.65 ? ["Strong", "u
 const muCol = rk => rk <= 12 ? "up" : rk <= 18 ? "mu" : "dn";
 /* His team's attack from a position and this opponent's defence of it, in one: the share of all 900 team pairs it beats. */
 function muBoth(d, tm, op, g, k) {
+  const m = d.mu = d.mu || {}, c = m[g + k] = m[g + k] || muPairs(d, g, k), v = c.w * c.a[tm] + (1 - c.w) * c.f[op];
+  return isNaN(v) ? null : c.all.filter(y => y < v).length / c.all.length;
+}
+function muPairs(d, g, k) {
   const zs = side => { const e = Object.entries(d[side]).filter(([, v]) => v[g] && v[g][k]).map(([t, v]) => [t, v[g][k][0]]), m = e.reduce((a, x) => a + x[1], 0) / e.length, sd = Math.sqrt(e.reduce((a, x) => a + (x[1] - m) ** 2, 0) / e.length) || 1; return Object.fromEntries(e.map(([t, v]) => [t, (v - m) / sd])); };
-  const a = zs("attack"), f = zs("teams"), w = MU_W[k], v = w * a[tm] + (1 - w) * f[op], all = Object.values(a).flatMap(x => Object.values(f).map(y => w * x + (1 - w) * y));
-  return all.filter(y => y < v).length / all.length;
+  const a = zs("attack"), f = zs("teams"), w = MU_W[k];
+  return { a, f, w, all: Object.values(a).flatMap(x => Object.values(f).map(y => w * x + (1 - w) * y)) };
 }
 const ordn = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
 function muHtml(d, p, n) {
