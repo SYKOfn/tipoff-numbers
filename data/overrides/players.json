@@ -17,11 +17,11 @@
   },
   "Michael Porter Jr.": {
    "contract_year": true,
-   "note": "Expiring deal; faces Brooklyn, his former team, Dec 26. Pelicans 0-6 since his debut."
+   "note": "Expiring deal; 19 points against his former team Brooklyn in the 113-110 loss (Dec 26). Pelicans have lost seven straight."
   },
   "Draymond Green": {
    "contract_year": true,
-   "note": "Left the Christmas game early with an abdominal issue, then returned; status to watch."
+   "note": "Likely to sit one night of the Dec 27-28 back-to-back (Kerr: 'we're tired')."
   },
   "Anthony Black": {
    "contract_year": true
@@ -69,7 +69,7 @@
    "note": "Out (illness) and away from the team; a trade is expected before the Feb. 11 deadline."
   },
   "Victor Wembanyama": {
-   "note": "41 and 13 on Christmas at New York; tweaked an ankle in the third quarter but returned."
+   "note": "Left ankle sprain on Christmas (landed on Towns' foot) in a 41-point night; doubtful Dec 27 vs Atlanta."
   },
   "Trae Young": {
    "note": "Brian Keefe was fired Nov 28; called the 30-point deficit in Adam Caporn's debut 'unacceptable'."
@@ -109,10 +109,10 @@
    "note": "Contract year; double-digit rebounds in four straight games."
   },
   "Stephen Curry": {
-   "note": "Questionable Christmas vs Denver (right elbow)."
+   "note": "Kerr cited fatigue after the Christmas loss; likely to sit one night of the Dec 27-28 back-to-back."
   },
   "James Harden": {
-   "note": "Cleveland.com reports friction with teammates; challenged in a team meeting after the 50-point loss at Miami."
+   "note": "26 points and 11 rebounds in the Dec 23 win at Washington; Cleveland have won three straight after reported friction with teammates."
   },
   "Franz Wagner": {
    "note": "Sprained left ankle; out of the walking boot by Dec 20, but no return timeline yet."
@@ -130,7 +130,7 @@
    "note": "Out with right knee tendinopathy (Dec 26)."
   },
   "Zion Williamson": {
-   "note": "Missed Dec 23 for personal reasons."
+   "note": "29 points on 12-of-23 at Brooklyn (Dec 26); Pelicans have lost seven straight."
   },
   "Ty Jerome": {
    "note": "Hamstring strain (Dec 5); out at least three weeks. Led Memphis at 21.9 ppg.",
@@ -200,7 +200,7 @@
    "note": "Sat Dec 13 vs the Clippers with right ankle soreness after playing through it in the Cup final."
   },
   "Jonathan Kuminga": {
-   "note": "Right shoulder contusion, no timetable; holds a $6.4M player option for 2027.",
+   "note": "First return to Golden State since being traded (Dec 27); averaging 14.4 points for Minnesota. Holds a $6.4M player option for 2027.",
    "contract_year": true
   },
   "Mo Bamba": {
@@ -214,7 +214,7 @@
   },
   "Julius Randle": {
    "contract_year": true,
-   "note": "First game back in Minnesota since being traded to Brooklyn; leads the Nets at 21.1 ppg."
+   "note": "33 points in the 113-110 win over New Orleans (Dec 26); leads the Nets in scoring."
   },
   "CJ McCollum": {
    "note": "Out at least four weeks with a calf strain; had already lost his starting job to Kingston Flemings."
@@ -250,7 +250,7 @@
    "note": "30 points in back-to-back wins over the Clippers and Lakers."
   },
   "Desmond Bane": {
-   "note": "30 points as Orlando beat Sacramento by 33 without Banchero and Wagner (Dec 21)."
+   "note": "29 points as Orlando came back to beat Toronto 94-84 (Dec 26)."
   },
   "Kenrich Williams": {
    "contract_year": true
@@ -278,17 +278,17 @@
    "note": "Now with Chicago; holds 'no ill will' toward the Nets after the rout in Brooklyn."
   },
   "Trey Murphy III": {
-   "note": "Faces New Orleans, his former team, for the first time since the Porter trade (Dec 26)."
+   "note": "27 points in his first game against New Orleans since the trade, a 113-110 Nets win (Dec 26)."
   },
   "Shai Gilgeous-Alexander": {
-   "note": "Thunder below .500 for the first time since 2023 without Holmgren, J. Williams and Wallace: 'the cards we were dealt'."
+   "note": "Right ankle sprain; out Dec 27 at Houston, one of nine Thunder absentees."
   },
   "DeMar DeRozan": {
    "note": "Away from Denver for personal reasons; out Christmas at Golden State.",
    "contract_year": true
   },
   "Luka Doncic": {
-   "note": "Right quad contusion Dec 23; missed Christmas, day-to-day for Dec 27 vs Memphis."
+   "note": "Quad injury; doubtful Dec 27 vs Memphis, Grimes expected to start again."
   },
   "Josh Hart": {
    "note": "Warned after the Dec 21 loss that struggling teams tend to make moves; Knicks have lost nine of 12."
@@ -340,7 +340,7 @@
    "note": "Expected to miss 8-10 weeks with a hamstring strain."
   },
   "Cameron Boozer": {
-   "note": "Out about a month with a right ankle sprain suffered Nov 26 against Golden State."
+   "note": "Back from his ankle sprain; 11 points in 20 minutes in his third game back (Dec 26)."
   },
   "De'Aaron Fox": {
    "note": "Out several weeks with a right hamstring injury from the Dec 11 NBA Cup final."
@@ -355,13 +355,13 @@
    "contract_year": true
   },
   "Quentin Grimes": {
-   "note": "Career-high 47 vs Charlotte while starting for the injured Austin Reaves."
+   "note": "Expected to start next to Austin Reaves again with Doncic doubtful (Dec 27)."
   },
   "Nikola Jokic": {
    "note": "Denver have lost four of five; Jokic says getting better 'starts with me'. Turned down an extension in July."
   },
   "Giannis Antetokounmpo": {
-   "note": "Called Boston 'the best team in the East' after Miami's 33-point home loss to Chicago ended their 13-game home streak."
+   "note": "First time in 13 seasons losing two straight by 30+ (Chicago, Boston on Christmas): 'Hopefully, we can respond on Sunday.'"
   },
   "OG Anunoby": {
    "note": "Questionable Dec 12 at Miami (right hamstring strain)."
@@ -424,7 +424,8 @@
    "note": "Right knee pain; out Nov 28."
   },
   "Taylor Hendricks": {
-   "contract_year": true
+   "contract_year": true,
+   "note": "Career-high 23 off the bench in the win at the Clippers (Dec 26)."
   },
   "Kris Murray": {
    "contract_year": true
@@ -439,13 +440,13 @@
    "note": "Out of the rotation and fined after reportedly refusing to check in under Christie; Woodson calls him 'a big piece', trade talk continues."
   },
   "Darius Garland": {
-   "note": "Sprained left ankle Dec 23 vs Golden State."
+   "note": "Ankle; missed Dec 26 vs Memphis."
   },
   "Ace Bailey": {
    "note": "26 points in Utah's comeback win at Golden State on Dec 1."
   },
   "Isaiah Joe": {
-   "note": "Got a tribute video in his return to Oklahoma City (Dec 22); 11 first-half points in the Pistons win."
+   "note": "Season-best 28 points, including a key late three, in the Pistons' win at Chicago (Dec 26)."
   },
   "Dennis Schroder": {
    "note": "Off the injury report after missing about a month with a hamstring injury."
@@ -557,6 +558,9 @@
   },
   "Donte DiVincenzo": {
    "note": "Expected season debut Christmas at home vs OKC, about eight months after a torn right Achilles."
+  },
+  "Will Riley": {
+   "note": "24 points (4 of 5 from three) in Washington's short-handed win over Portland (Dec 26)."
   }
  }
 }
