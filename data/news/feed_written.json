@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T03:05+00:00",
-  "text": "Brandon Miller scored 35 in Orlando, nearly double the 18.4 we projected. We had the Magic at 61% and Charlotte beat them by 15.",
-  "link": "#/news/2026-12-24-brandon-miller-35-hornets-magic",
-  "team": "CHA"
- },
- {
-  "at": "2026-12-24T03:05+00:00",
-  "text": "Lu Dort's 27 points were a season high, and we'd projected 11.2. Our 56% on Atlanta came in, by 27 points rather than the two we expected.",
-  "link": "#/news/2026-12-24-dort-27-hawks-pistons-80-half",
-  "team": "ATL"
- },
- {
   "at": "2026-12-24T03:35+00:00",
   "text": "The Knicks were 69% to beat a 7-23 Jazz side and lost by 13. Keyonte George had 17 assists against a projection of six. Next for New York: the Spurs on Christmas Day.",
   "link": "#/news/2026-12-24-jazz-knicks-markkanen-garden",
@@ -298,5 +286,17 @@
   "text": "Naz Reid scored 31 and Charlotte beat an Atlanta side we had at 69%. The Hawks had won the first two meetings by 47 and 14.",
   "link": "#/news/2026-12-27-reid-31-hornets-hawks",
   "team": "CHA"
+ },
+ {
+  "at": "2026-12-27T08:32+00:00",
+  "text": "Onyeka Okongwu scored 29 where we'd expected 14.4, and Atlanta still lost. He's averaging 19.7 in the nine games Jalen Johnson has missed.",
+  "link": "#/news/2026-12-27-okongwu-29-without-johnson",
+  "team": "ATL"
+ },
+ {
+  "at": "2026-12-27T08:32+00:00",
+  "text": "Cooper Flagg had 41 points and 15 assists without making a three. We expect 30.8 and nine assists when Miami visit on Tuesday.",
+  "link": "#/news/2026-12-27-flagg-41-15-no-threes",
+  "team": "DAL"
  }
 ]
