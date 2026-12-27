@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-24T03:35+00:00",
-  "text": "Buddy Hield had 0 points in Miami on Monday and 25 there on Wednesday, when we'd projected 10.2. The Heat's 13-game home streak ended by 33.",
-  "link": "#/news/2026-12-24-hield-bulls-heat-home-streak",
-  "team": "CHI"
- },
- {
   "at": "2026-12-24T05:36+00:00",
   "text": "Luka Doncic left Wednesday's game with a bruised right quad, ESPN reports. Our 83% on the Lakers for Christmas Day assumes he plays. They're 4-1 without him.",
   "link": "#/news/2026-12-24-doncic-quad-lakers-christmas",
@@ -298,5 +292,11 @@
   "text": "The Lakers and Grizzlies are both 7-3 in their last ten. Memphis outscored teams by 77 in that run, the Lakers by nothing at all. We still make the Lakers 54% tonight.",
   "link": "#/news/2026-12-27-take-grizzlies-lakers-level-on-points",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-27T13:05+00:00",
+  "text": "Darius Acuff Jr. at 25.0 points, Keyonte George at 20.6. Acuff is rested, George played 35 minutes last night, and we can't split the Kings and Jazz: 50% each.",
+  "link": "#/news/2026-12-27-acuff-george-jazz-kings",
+  "team": "SAC"
  }
 ]
