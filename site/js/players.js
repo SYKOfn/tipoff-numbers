@@ -183,20 +183,30 @@ return `<tr><td class="n">${r.rank}</td><td>${tlink(r.abbr)}<br><span class="sub
    already accounts for the opponent. */
 const MU_G = pos => { const q = String(pos || "").toUpperCase(); return q.startsWith("C") ? "C" : q.includes("F") ? "F" : q.includes("G") ? "G" : null; };
 const MU_N = { G: "guards", F: "forwards", C: "centres" }, MU_S = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"]];
-const muLab = rk => rk <= 6 ? ["Very easy", "up"] : rk <= 12 ? ["Easy", "up"] : rk <= 18 ? ["Average", "mu"] : rk <= 24 ? ["Hard", "dn"] : ["Very hard", "dn"];
+const MU_W = { pts: 0.96, reb: 0.95, ast: 0.92, tpm: 0.93 };  // the attack's weight, the rest is the defence's: measured on 60,594 team-positions (backtest/posweight.py)
+const muLab = s => s >= 0.85 ? ["Very strong", "up"] : s >= 0.65 ? ["Strong", "up"] : s >= 0.35 ? ["Average", "mu"] : s >= 0.15 ? ["Weak", "dn"] : ["Very weak", "dn"];
+const muCol = rk => rk <= 12 ? "up" : rk <= 18 ? "mu" : "dn";
+/* His team's attack from a position and this opponent's defence of it, in one: the share of all 900 team pairs it beats. */
+function muBoth(d, tm, op, g, k) {
+  const zs = side => { const e = Object.entries(d[side]).filter(([, v]) => v[g] && v[g][k]).map(([t, v]) => [t, v[g][k][0]]), m = e.reduce((a, x) => a + x[1], 0) / e.length, sd = Math.sqrt(e.reduce((a, x) => a + (x[1] - m) ** 2, 0) / e.length) || 1; return Object.fromEntries(e.map(([t, v]) => [t, (v - m) / sd])); };
+  const a = zs("attack"), f = zs("teams"), w = MU_W[k], v = w * a[tm] + (1 - w) * f[op], all = Object.values(a).flatMap(x => Object.values(f).map(y => w * x + (1 - w) * y));
+  return all.filter(y => y < v).length / all.length;
+}
 const ordn = k => k + (k % 100 >= 11 && k % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][k % 10] || "th");
 function muHtml(d, p, n) {
   const g = MU_G(p.pos), tm = d && d.teams && d.teams[n.opp], dv = tm && g && tm[g];
   if (!dv) return "";
-  const bl = n.bl || {}, opp = T(n.opp).short, rows = MU_S.filter(([k]) => dv[k]).map(([k, l]) => {
-    const [v, rk] = dv[k], [lab, c] = muLab(rk), b = bl[k];
-    return `<div class="mur"><span class="mus">${l}</span><span class="mub"><i class="${c}" data-w="${Math.round((31 - rk) / 30 * 100)}"></i></span><b class="mul ${c}">${lab}</b>
-<span class="tsub">allows ${fx(v)} a game to ${MU_N[g]} · ${ordn(rk)} most of 30</span><span class="muc">${b ? `Over ${fx(b[0])}: <b>${pct(b[1])}</b>` : `<span class="tsub">no line yet</span>`}</span></div>`; }).join("");
+  const bl = n.bl || {}, opp = T(n.opp).short, own = T(p.team).short, at = ((d.attack || {})[p.team] || {})[g];
+  const bar = (who, v, rk) => `<span class="mu2"><span>${who}</span><span class="mub"><i class="${muCol(rk)}" data-w="${Math.round((31 - rk) / 30 * 100)}"></i></span><b class="num">${fx(v)}</b><span class="tsub">${ordn(rk)}</span></span>`;
+  const rows = MU_S.filter(([k]) => dv[k]).map(([k, l]) => {
+    const b = bl[k], x = at && at[k], [lab, c] = x ? muLab(muBoth(d, p.team, n.opp, g, k)) : ["", "mu"];
+    return `<div class="mur"><div class="muh"><span class="mus">${l}</span>${x ? `<span class="tsub">${x[2]}% of the team's ${l.toLowerCase()}</span>` : ""}<b class="mul ${c}">${lab}</b></div>
+${x ? bar(`${h(own)} make`, x[0], x[1]) : ""}${bar(`${h(opp)} allow`, dv[k][0], dv[k][1])}${b ? `<span class="muc">Over ${fx(b[0])}: <b>${pct(b[1])}</b></span>` : ""}</div>`; }).join("");
   const rec = ((d.recent || {})[n.opp] || {})[g] || [], cell = (v, ln) => ln == null ? `<td class="n">${v}</td>` : `<td class="n ${v > ln ? "up" : "dn"}">${v > ln ? "▲" : "▼"} ${v} <span class="tsub">${fx(ln)}</span></td>`;
   const tbl = rec.length ? `<h3 class="h2t mt16">Recent ${MU_N[g]} against ${h(opp)} <span class="tsub">result, then the books' line</span></h3><div class="tw" tabindex="0" role="region" aria-label="Recent ${MU_N[g]} against ${h(opp)}"><table class="dt"><thead><tr><th>Player</th><th>Date</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>
 ${rec.map(r => `<tr><td>${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></td><td>${day(r[2])}</td>${cell(r[3], r[7].pts)}${cell(r[4], r[7].reb)}${cell(r[5], r[7].ast)}${cell(r[6], r[7].tpm)}</tr>`).join("")}</tbody></table></div>` : "";
-  return `<h2 class="h2t">Matchup: ${h(opp)} against ${MU_N[g]} <span class="tsub">their last ${d.n} games</span></h2>${rows}${tbl}
-<p class="tsub mt8">How the matchup looks, not a prediction: our projection already accounts for the opponent. The chance is ours of going over the books' main line tonight.</p>`;
+  return `<h2 class="h2t">Matchup: ${at ? `${h(own)} ${MU_N[g]} against the ${h(opp)}` : `${h(opp)} against ${MU_N[g]}`} <span class="tsub">a game, last ${d.n}, rank of 30</span></h2>${rows}${tbl}
+<p class="tsub mt8">How the matchup looks, not a prediction: our projection already accounts for both teams.${at ? ` The word is about 95% his team's side and 5% the opponent's, which is how much each has counted since 2017.` : ""} The chance is ours of going over the books' main line tonight.</p>`;
 }
 
 /* Hit rate against any line (2026-12-11): how often he cleared a line in his last 5 and 10 games, this season and

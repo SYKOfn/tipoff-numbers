@@ -1063,18 +1063,20 @@ svg.gapb{border-radius:5px;overflow:hidden}
 :root .hsearch input::placeholder,:root .hq-key{color:var(--mu)}
 :root .brand b{color:var(--br)}
 :root .statuspill{background:var(--s2);color:var(--tx);border:1px solid var(--ln)}
-.mur{display:grid;grid-template-columns:88px 1fr 92px;grid-template-areas:'s b l' 'd d c';gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
-.mus{grid-area:s;font-weight:600}
-.mub{grid-area:b;height:8px;border-radius:4px;background:var(--s3);overflow:hidden}
+.mur{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.muh{display:flex;align-items:baseline;gap:4px 10px}
+.mus{font-weight:600}
+.mu2{display:grid;grid-template-columns:126px 1fr 36px 32px;gap:8px;align-items:center;font-size:13px;white-space:nowrap}
+.mu2 .num,.mu2 .tsub{text-align:right;margin:0;line-height:inherit;vertical-align:baseline;position:static}
+.mub{height:8px;border-radius:4px;background:var(--s3);overflow:hidden}
 .mub i{display:block;height:100%;border-radius:4px;background:var(--mu)}
 .mub i.up{background:var(--up)}
 .mub i.dn{background:var(--dn)}
-.mul{grid-area:l;text-align:right;font-size:13px}
+.mul{margin-left:auto;text-align:right;font-size:13px;white-space:nowrap}
 .mul.up{color:var(--up)}
 .mul.dn{color:var(--dn)}
 .mul.mu{color:var(--mu)}
-.mur>.tsub{grid-area:d}
-.muc{grid-area:c;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.muc{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dt td.up{color:var(--up)}
 .dt td.dn{color:var(--dn)}
 .panel2 .tw:not(:last-child){margin-bottom:8px}
