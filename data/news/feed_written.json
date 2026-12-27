@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-23T16:05+00:00",
-  "text": "Detroit have the better scoring margin this season, but they played in Oklahoma City last night and Atlanta have been off since Sunday. We make the Hawks 56% to win tonight.",
-  "link": "#/news/2026-12-23-cunningham-pistons-hawks-atlanta",
-  "team": "ATL"
- },
- {
-  "at": "2026-12-23T21:35+00:00",
-  "text": "The Pacers are 12-17 but have outscored teams by 87 points over their last ten games. The Suns' figure is 14. That's why Phoenix are only 54% to win tonight, even with Devin Booker this hot.",
-  "link": "#/news/2026-12-23-booker-suns-pacers-54",
-  "team": "PHX"
- },
- {
   "at": "2026-12-24T00:05+00:00",
   "text": "Mikel Brown Jr. has scored 20 or more in four straight games and just cracked the top five of the NBA's Rookie Ladder. We give him a 31% chance of doing it again against the Spurs.",
   "link": "#/news/2026-12-24-mikel-brown-rookie-ladder-spurs",
@@ -297,6 +285,18 @@
   "at": "2026-12-26T22:35+00:00",
   "text": "Detroit were 10-6 up to Cade Cunningham's last game and they're 7-7 since. That's why a 17-13 team is only 52% with us at the 13-17 Bulls tonight.",
   "link": "#/news/2026-12-26-powell-40-12-pistons-bulls",
+  "team": "DET"
+ },
+ {
+  "at": "2026-12-27T08:28+00:00",
+  "text": "Chicago are 1-10 when Caleb Wilson plays and 12-8 when he doesn't. He's back from a broken hand, coming off the bench, and we expect 12.3 points from him in Atlanta.",
+  "link": "#/news/2026-12-27-caleb-wilson-bench-return-bulls",
+  "team": "CHI"
+ },
+ {
+  "at": "2026-12-27T08:28+00:00",
+  "text": "John Collins lasted one minute in Chicago before his ankle went. We've cut him from 13.4 points to 8.9 for Sunday, and still make Detroit 57% against Portland.",
+  "link": "#/news/2026-12-27-john-collins-ankle-pistons",
   "team": "DET"
  }
 ]
