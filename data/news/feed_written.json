@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T00:05+00:00",
-  "text": "Mikel Brown Jr. has scored 20 or more in four straight games and just cracked the top five of the NBA's Rookie Ladder. We give him a 31% chance of doing it again against the Spurs.",
-  "link": "#/news/2026-12-24-mikel-brown-rookie-ladder-spurs",
-  "team": "BKN"
- },
- {
-  "at": "2026-12-24T02:35+00:00",
-  "text": "Keegan Murray is out at least another week, ESPN reports. The Kings are 2-9 without him this season, and we give them 46% against Utah on 27 December.",
-  "link": "#/news/2026-12-24-keegan-murray-ankle-kings-week",
-  "team": "SAC"
- },
- {
   "at": "2026-12-24T03:05+00:00",
   "text": "Brandon Miller scored 35 in Orlando, nearly double the 18.4 we projected. We had the Magic at 61% and Charlotte beat them by 15.",
   "link": "#/news/2026-12-24-brandon-miller-35-hornets-magic",
@@ -298,5 +286,17 @@
   "text": "John Collins lasted one minute in Chicago before his ankle went. We've cut him from 13.4 points to 8.9 for Sunday, and still make Detroit 57% against Portland.",
   "link": "#/news/2026-12-27-john-collins-ankle-pistons",
   "team": "DET"
+ },
+ {
+  "at": "2026-12-27T08:30+00:00",
+  "text": "Isaiah Joe made seven threes in Chicago and the Bulls made five between them. He scored 28 where we'd expected 15.3, and Detroit won 115-106.",
+  "link": "#/news/2026-12-27-joe-seven-threes-pistons-bulls",
+  "team": "DET"
+ },
+ {
+  "at": "2026-12-27T08:30+00:00",
+  "text": "Naz Reid scored 31 and Charlotte beat an Atlanta side we had at 69%. The Hawks had won the first two meetings by 47 and 14.",
+  "link": "#/news/2026-12-27-reid-31-hornets-hawks",
+  "team": "CHA"
  }
 ]
