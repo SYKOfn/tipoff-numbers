@@ -1,40 +1,19 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
   "players": {
-    "Karlo Matkovic": {
-      "day": "2026-12-26",
-      "team": "NO",
+    "Robert Williams III": {
+      "day": "2026-12-27",
+      "team": "POR",
+      "rest": true,
+      "quote": "Getting the night off in the second leg of the back-to-back at Detroit.",
+      "source": "https://www.nba.com/stats/fantasynews?Team=pistons"
+    },
+    "Caris LeVert": {
+      "day": "2026-12-27",
+      "team": "MIL",
       "returning": true,
-      "quote": "Listed available vs Nets on NBA injury report after missing eight games with left Achilles tendinitis.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/karlo-matkovic-achilles-available-vs-brooklyn"
-    },
-    "Dennis Schröder": {
-      "day": "2026-12-26",
-      "team": "CHA",
-      "start": true,
-      "quote": "Starts vs Hawks with Coby White and Grayson Allen out injured.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/dennis-schroder-christian-anderson-to-start"
-    },
-    "Christian Anderson": {
-      "day": "2026-12-26",
-      "team": "CHA",
-      "start": true,
-      "quote": "Starts vs Hawks after coming off the bench Wednesday; White and Allen out.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/dennis-schroder-christian-anderson-to-start"
-    },
-    "Will Riley": {
-      "day": "2026-12-26",
-      "team": "WSH",
-      "start": true,
-      "quote": "Usual reserve starts vs Trail Blazers in Kyshawn George's spot.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/was-starts-young-riley-dybantsa-coulibaly-sarr"
-    },
-    "Bilal Coulibaly": {
-      "day": "2026-12-26",
-      "team": "WSH",
-      "start": true,
-      "quote": "Starts vs Trail Blazers with Anthony Davis out; bench role when lineup healthy.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-26/was-starts-young-riley-dybantsa-coulibaly-sarr"
+      "quote": "Returns vs Magic from a four-game absence (left patellar tendinopathy) after a probable tag.",
+      "source": "https://www.nba.com/stats/fantasynews?Team=pistons"
     }
   }
 }
