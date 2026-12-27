@@ -1,12 +1,15 @@
-"""Matchup panel data (2026-12-05, owner request): what each defence allows to guards, forwards and centres, and how
+"""Matchup panel data (2026-12-05, owner request): what each defence allows to guards, forwards and centres, what each
+team makes from them (2026-12-27: "attack"), and how
 recent players at each position did against it next to the books' main line.
 
 Descriptive only: opponent defence adds no accuracy beyond what the model already uses (cheap check 2026-11-30,
 corr -0.03), so the panel shows our chance at the book line as the "how likely" number, not the label.
 
 site/data/dvp.json = {"asof": day, "n": games per team, "teams": {ABBR: {G|F|C: {stat: [allowed a game, rank]}}},
+                      "attack": {ABBR: {G|F|C: {stat: [made a game, rank, % of the team's total]}}},
                       "recent": {ABBR: {G|F|C: [[name, team, day, pts, reb, ast, tpm, {stat: line}], ...]}}}
-rank 1 = allows the most (easiest matchup), 30 = allows the least.
+rank 1 = allows (or makes) the most, 30 = the least. Positions are ESPN's, one per player. Attack by position is
+description too: six tests, none improved a projection (backtest/attackpos.py).
 """
 import pandas as pd
 
@@ -71,6 +74,20 @@ def build(box, games, season):
             rk = a[st].rank(ascending=False, method="min").astype(int)
             for t, v in a[st].items():
                 teams.setdefault(t, {}).setdefault(grp, {})[st] = [round(float(v), 1), int(rk[t])]
+    # each team's own last LAST games: what it makes from each position, and that position's part of its total
+    own = (b[["team", "game_id", "day"]].drop_duplicates().sort_values("day")
+           .groupby("team").tail(LAST)[["team", "game_id"]])
+    n = own.groupby("team").size()
+    made = (b.merge(own, on=["team", "game_id"]).groupby(["team", "grp"])[list(STATS)].sum()
+            .reindex(pd.MultiIndex.from_product([n.index, ("G", "F", "C")], names=["team", "grp"]), fill_value=0))
+    attack = {}
+    for st in STATS:
+        a = made[st].unstack("grp")
+        per_g, part = a.div(n, axis=0), a.div(a.sum(axis=1).clip(lower=1), axis=0) * 100
+        rk = per_g.rank(ascending=False, method="min").astype(int)
+        for t in a.index:
+            for grp in ("G", "F", "C"):
+                attack.setdefault(t, {}).setdefault(grp, {})[st] = [round(float(per_g.at[t, grp]), 1), int(rk.at[t, grp]), round(float(part.at[t, grp]))]
     # recent opposing players at each position (20+ minutes), with the books' main line when we stored one
     rec = bl[bl["min"] >= 20].sort_values(["day", "pts"], ascending=[False, False])
     rec = rec.groupby(["opp", "grp"]).head(RECENT)
@@ -81,4 +98,4 @@ def build(box, games, season):
         recent.setdefault(r.opp, {}).setdefault(r.grp, []).append(
             [r.name, r.team, r.day, int(r.pts), int(r.reb), int(r.ast), int(r.tpm),
              {k: v for k, v in lines.items() if k in STATS}])
-    return {"asof": str(b.day.max()), "n": LAST, "teams": teams, "recent": recent}
+    return {"asof": str(b.day.max()), "n": LAST, "teams": teams, "attack": attack, "recent": recent}

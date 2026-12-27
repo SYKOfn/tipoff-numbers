@@ -104,10 +104,19 @@ ${respRow("On a back-to-back", m.b2b, "second night")}${respRow("Revenge games",
 ${t.upcoming.length ? `<section class="section"><h2>Next games</h2><div class="cards">${t.upcoming.map(fcard).join("")}</div><p class="tsub mt8"><a href="${"webcal://" + location.host + location.pathname.replace(/[^/]*$/, "")}cal/${h(ab)}.ics">Add all ${h(t.short || ab)} games to your calendar</a> (with our win chance, updated daily) · <a href="feeds/${h(ab)}.xml">${h(t.short || ab)} news feed</a></p></section>` : ""}
 ${t.results.length ? `<section class="section"><h2>Recent results</h2><div class="cards">${t.results.map(fcard).join("")}</div></section>` : ""}
 ${teamExtras(t)}
+<section class="section" id="tpos" hidden></section>
 ${rotChart(t)}
 <section class="section"><h2>Players <span class="sub">this season</span></h2>${teamPlayers(t)}</section>
 <section class="section grid2"><div><h2>Rotation share</h2>${roster}</div><div><h2 class="body">Injury list</h2><div class="panel">${inj}</div></div></section>
 </div>`;
+const tp = document.getElementById("tpos"); get("dvp.json").then(d => { const o = posTable(d, ab, "attack"), f = posTable(d, ab, "teams"); if (!o && !f) return;
+tp.innerHTML = `<h2>By position <span class="sub">last ${d.n} games, rank of 30</span></h2><div class="grid2"><div>${o}</div><div>${f}</div></div><p class="tsub mt8">${POS_NOTE}</p>`; tp.hidden = false; }).catch(() => {});
+}
+const POS_NOTE = "1st is the most. Green: among the 12 highest. Red: among the 12 lowest. Positions as ESPN lists them.";
+function posTable(d, ab, side) {  // what a team makes (side "attack") or allows (side "teams") by position
+const t = (d[side] || {})[ab], nm = h(T(ab).short), at = side === "attack"; if (!t) return "";
+const cell = x => x ? `<td class="n ${x[1] <= 12 ? "up" : x[1] >= 19 ? "dn" : ""}">${fx(x[0])} <span class="tsub">${ordn(x[1])}</span></td>` : `<td class="n">–</td>`;
+return `<h3 class="h2t">${nm} ${at ? "produce" : "allow"}, a game</h3><div class="tw" tabindex="0" role="region" aria-label="${nm} ${at ? "attack" : "defence"} by position"><table class="dt"><thead><tr><th>${at ? "From" : "To"}</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>${["G", "F", "C"].map(q => t[q] ? `<tr><td>${MU_N[q]}${at ? `<span class="tsub pshare">${t[q].pts[2]}% of points</span>` : ""}</td>${MU_S.map(([k]) => cell(t[q][k])).join("")}</tr>` : "").join("")}</tbody></table></div>`;
 }
 function rotChart(t) {
 const r = t.rot; if (!r || !(r.players || []).length || !r.grid) return "";
@@ -351,10 +360,8 @@ ${others ? sec("Other numbers", `<div class="grid">${others}</div>`) : ""}
 ${g.analyst ? sec("Analyst view", `<p class="call">${h(g.analyst.text || g.analyst.overall || "")}</p>`) : ""}
 ${g.made_at ? `<p class="tsub">Estimate made ${ago(g.made_at)}.</p>` : ""}</div>
 </div></div>`;
-{ const gd = document.getElementById("gdvp"); if (gd && !res) get("dvp.json").then(d => { const tb = ab => { const t = d.teams && d.teams[ab]; if (!t) return "";
-const cell = x => { if (!x) return `<td class="n">–</td>`; const c = x[1] <= 12 ? "up" : x[1] >= 19 ? "dn" : ""; return `<td class="n ${c}">${fx(x[0])} <span class="tsub">${ordn(x[1])}</span></td>`; };
-return `<div><h3 class="h2t">${h(T(ab).short)} allow, a game</h3><div class="tw" tabindex="0" role="region" aria-label="${h(T(ab).short)} defence by position"><table class="dt"><thead><tr><th>To</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>${["G", "F", "C"].map(q => t[q] ? `<tr><td>${MU_N[q]}</td>${MU_S.map(([k]) => cell(t[q][k])).join("")}</tr>` : "").join("")}</tbody></table></div></div>`; };
-const x = tb(A) + tb(H); if (!x) return; gd.innerHTML = `<h2 class="h2t">Defence by position <span class="tsub">last ${d.n} games, rank of 30 (1st allows the most)</span></h2><div class="grid2">${x}</div><p class="tsub mt8">Green: among the 12 that allow the most. Red: among the 12 that allow the least. Our projections already account for this.</p>`; gd.hidden = false; }).catch(() => {}); }
+{ const gd = document.getElementById("gdvp"); if (gd && !res) get("dvp.json").then(d => { const x = [[A, H], [H, A]].map(([o, f]) => { const p = posTable(d, o, "attack") + posTable(d, f, "teams"); return p && `<div>${p}</div>`; }).join(""); if (!x) return;
+gd.innerHTML = `<h2 class="h2t">Attack and defence by position <span class="tsub">last ${d.n} games, rank of 30</span></h2><div class="grid2">${x}</div><p class="tsub mt8">${POS_NOTE} Our projections already account for this.</p>`; gd.hidden = false; }).catch(() => {}); }
 need("js/fan.js").then(() => { const x = document.getElementById("fcall"); if (x && window.fanCall) fanCall(x, g, res); }).catch(() => {});
 app.querySelectorAll(".ss-e").forEach(x => { x.style.setProperty("--pw", x.dataset.pw + "%"); x.style.setProperty("--c", x.dataset.c); });
 { const sl = document.getElementById("gslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); sizeBars(sl);

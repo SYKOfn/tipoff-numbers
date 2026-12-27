@@ -1078,8 +1078,11 @@ svg.gapb{border-radius:5px;overflow:hidden}
 .dt td.up{color:var(--up)}
 .dt td.dn{color:var(--dn)}
 .panel2 .tw:not(:last-child){margin-bottom:8px}
-#gdvp .tw{margin:0;border:1px solid var(--ln);border-radius:var(--rr)}
-#gdvp .dt td{padding:6px 8px}
+#gdvp .tw,#tpos .tw{margin:0;border:1px solid var(--ln);border-radius:var(--rr)}
+#gdvp .dt td,#tpos .dt td{padding:6px 8px}
+.pshare{display:block;white-space:nowrap;line-height:1.3}
+#gdvp .tw+.h2t{margin-top:16px}
+@media (max-width:760px){#gdvp .dt .tsub,#tpos .dt .tsub{display:block;line-height:1.3}}
 .tk.fin em{font-weight:600}
 .tk.fin em.ok{color:var(--tx)}
 .tk.fin em.no{color:var(--mu)}

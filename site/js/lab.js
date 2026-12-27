@@ -10,7 +10,7 @@ const LAB_TOOLS = [
   { k: "matchup", n: "Matchup machine", d: "Any two teams, any court, one game or seven", src: "js/lab-league.js", run: () => labMatchup },
   { k: "teams", n: "Team map", d: "Attack against defence, the factors behind it, form over time", src: "js/lab-league.js", run: () => labTeams },
   { k: "lineups", n: "Lineups", d: "Best fives, pairs that work, and teams without a player", src: "js/lab-league.js", run: () => labLineups },
-  { k: "defence", n: "Defence map", d: "What each defence gives up to guards, forwards and centres", src: "js/lab-league.js", run: () => labDefence },
+  { k: "defence", n: "Position map", d: "What each team scores and allows by guards, forwards and centres", src: "js/lab-league.js", run: () => labDefence },
   { k: "schedule", n: "Schedule", d: "Two weeks ahead: rest, back-to-backs, difficulty", src: "js/lab-league.js", run: () => labSchedule },
   { k: "injuries", n: "Injuries", d: "Who is out and what each team is missing", src: "js/lab-league.js", run: () => labInjuries },
 ];

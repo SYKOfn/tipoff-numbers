@@ -186,16 +186,17 @@ async function labLineups(el, q) {
 
 /* ================================================================ defence map */
 async function labDefence(el, q) {
-  const [dvp, sch] = await Promise.all([get("dvp.json"), get("schedule.json")]), ST = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" }, PO = { G: "Guards", F: "Forwards", C: "Centres" }, S = Object.assign({ v: "pos", st: "pts", p: "G", o: "" }, q), ids = Object.keys(dvp.teams);
+  const [dvp, sch] = await Promise.all([get("dvp.json"), get("schedule.json")]), ST = { pts: "Points", reb: "Rebounds", ast: "Assists", tpm: "Threes" }, PO = { G: "Guards", F: "Forwards", C: "Centres" }, S = Object.assign({ v: "pos", st: "pts", p: "G", o: "", w: "d" }, q), ids = Object.keys(dvp.teams), W = { d: "Allows", a: "Makes", s: "Share of its total" };
+  if (!dvp.attack || !W[S.w]) S.w = "d";
   const d0 = ((sch.upcoming || [])[0] || {}).day, opp = {}; (sch.upcoming || []).filter(g => g.day === d0).forEach(g => { opp[g.home] = g.away; opp[g.away] = g.home; });
-  el.innerHTML = `<p class="lb-lead">What each team gives up to every position, last ${h(dvp.n)} games: orange the most, blue the least. So few games hold a lot of luck.</p><div class="lb-bar">${labSeg("v", "Compare", [["pos", "One stat, all positions"], ["st", "One position, all stats"]], S.v)}<span id="dc"></span><label class="lb-f lb-ck"><input type="checkbox" data-in="o"${S.o ? " checked" : ""}><span>Playing next only</span></label></div><div id="dg"></div>`;
+  el.innerHTML = `<p class="lb-lead">What each team allows, or makes, at every position, last ${h(dvp.n)} games: orange the most, blue the least. So few games hold a lot of luck. Positions as ESPN lists them.</p><div class="lb-bar">${dvp.attack ? labSeg("w", "Show", Object.entries(W), S.w) : ""}${labSeg("v", "Compare", [["pos", "One stat, all positions"], ["st", "One position, all stats"]], S.v)}<span id="dc"></span><label class="lb-f lb-ck"><input type="checkbox" data-in="o"${S.o ? " checked" : ""}><span>Playing next only</span></label></div><div id="dg"></div>`;
   const $ = id => el.querySelector("#" + id);
   const ctl = () => { $("dc").innerHTML = S.v === "pos" ? labSeg("st", "Stat", Object.entries(ST), S.st) : labSeg("p", "Position", Object.entries(PO), S.p); };
   function draw() {
-    const cols = S.v === "pos" ? Object.keys(PO).map(p => [p, S.st, PO[p]]) : Object.keys(ST).map(s => [S.p, s, ST[s]]), val = (t, [p, s]) => ((dvp.teams[t][p] || {})[s] || [])[0], av = cols.map(c => mean(ids.map(t => val(t, c)).filter(v => v != null)));
+    const cols = S.v === "pos" ? Object.keys(PO).map(p => [p, S.st, PO[p]]) : Object.keys(ST).map(s => [S.p, s, ST[s]]), src = S.w === "d" ? dvp.teams : dvp.attack, ix = S.w === "s" ? 2 : 0, u = ix ? "%" : "", val = (t, [p, s]) => (((src[t] || {})[p] || {})[s] || [])[ix], av = cols.map(c => mean(ids.map(t => val(t, c)).filter(v => v != null)));
     const rows = ids.filter(t => !S.o || opp[t]).map(t => ({ id: t, name: T(t).name, opp: opp[t] || "", ...Object.fromEntries(cols.map((c, i) => ["c" + i, val(t, c)])), sum: cols.reduce((a, c, i) => a + (val(t, c) - av[i]) / (av[i] || 1), 0) }));
-    labTable($("dg"), { rows, label: "Allowed by position", sort: "c0", limit: 30, csv: "defence", cols: [{ k: "name", l: "Defence", txt: 1, html: r => labTeam(r.id) }, ...cols.map((c, i) => ({ k: "c" + i, l: c[2], heat: 1, html: r => r["c" + i] == null ? "–" : `${fx(r["c" + i])} <span class="tsub">${sgn(r["c" + i] - av[i])}</span>` })), { k: "opp", l: `Next, ${day(d0)}`, txt: 1, html: r => r.opp ? labTeam(r.opp) : `<span class="tsub">–</span>` }], note: "Small figures: against the league average." });
-    labSave("defence", { ...S, v: S.v === "pos" ? "" : S.v });
+    labTable($("dg"), { rows, label: `${W[S.w]}, by position`, sort: "c0", limit: 30, csv: S.w === "d" ? "defence" : "attack", cols: [{ k: "name", l: "Team", txt: 1, html: r => labTeam(r.id) }, ...cols.map((c, i) => ({ k: "c" + i, l: c[2], heat: 1, html: r => r["c" + i] == null ? "–" : `${fx(r["c" + i], ix ? 0 : 1)}${u} <span class="tsub">${sgn(r["c" + i] - av[i], ix ? 0 : 1)}</span>` })), { k: "opp", l: `Next, ${day(d0)}`, txt: 1, html: r => r.opp ? labTeam(r.opp) : `<span class="tsub">–</span>` }], note: "Small figures: against the league average." });
+    labSave("defence", { ...S, v: S.v === "pos" ? "" : S.v, w: S.w === "d" ? "" : S.w });
   }
   labBind(el, S, id => { if (id === "v") ctl(); draw(); }); ctl(); draw();
 }

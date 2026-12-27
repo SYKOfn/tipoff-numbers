@@ -7,7 +7,7 @@ const PAGES = [["Tonight", "#/", "Tonight's games, chances and projections"],
 ["Games", "#/games", "Every upcoming game"], ["Players", "#/players", "Every player, projections and lines"],
 ["Big nights", "#/nights", "First basket, double-double, triple-double, 40 points"], ["Lab", "#/lab", "Ten analyst tools: explore, search, simulate"], ["Put a card on your site", "#/embed", "Free game and player cards that update themselves"], ["Player explorer", "#/lab/explore", "Any stat against any stat"], ["Season simulator", "#/lab/season", "Playoff and lottery odds with your what-ifs"],
 ["Game finder", "#/lab/finder", "Search every box score, streaks and records"], ["What if", "#/lab/whatif", "Change minutes, see the chances move"], ["Matchup machine", "#/lab/matchup", "Any two teams, any court"], ["Team map", "#/lab/teams", "Attack, defence, four factors, form"],
-["Lineups", "#/lab/lineups", "Best fives, pairs, on and off"], ["Defence map", "#/lab/defence", "What each defence allows by position"], ["Schedule strength", "#/lab/schedule", "Rest, back-to-backs, difficulty"], ["Injury report", "#/lab/injuries", "Every player out, by team"],
+["Lineups", "#/lab/lineups", "Best fives, pairs, on and off"], ["Position map", "#/lab/defence", "How each team attacks and defends by position"], ["Schedule strength", "#/lab/schedule", "Rest, back-to-backs, difficulty"], ["Injury report", "#/lab/injuries", "Every player out, by team"],
 ["Standings", "#/standings", "Both conferences"], ["Teams", "#/teams", "All 30 teams"],
 ["Model accuracy", "#/accuracy", "How often the chances came true"], ["Mind ranking", "#/mind", "Psychological edges by team"],
 ["How it works", "#/about", "Methods and tests"]];
