@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-24T05:36+00:00",
-  "text": "Luka Doncic left Wednesday's game with a bruised right quad, ESPN reports. Our 83% on the Lakers for Christmas Day assumes he plays. They're 4-1 without him.",
-  "link": "#/news/2026-12-24-doncic-quad-lakers-christmas",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-24T05:36+00:00",
   "text": "Kevin Durant says he wants to patch things up with Nike, ESPN reports. He scored 26 in Philadelphia the same day, when we'd projected 20.4.",
   "link": "#/news/2026-12-24-durant-nike-heart-26-philadelphia",
   "team": "HOU"
@@ -298,5 +292,11 @@
   "text": "Darius Acuff Jr. at 25.0 points, Keyonte George at 20.6. Acuff is rested, George played 35 minutes last night, and we can't split the Kings and Jazz: 50% each.",
   "link": "#/news/2026-12-27-acuff-george-jazz-kings",
   "team": "SAC"
+ },
+ {
+  "at": "2026-12-27T15:35+00:00",
+  "text": "Stephen Curry missed the first night of the Warriors' last back-to-back. Tonight starts another. We think he'll probably play, and still have the Timberwolves at 53%.",
+  "link": "#/news/2026-12-27-curry-back-to-back-wolves-warriors",
+  "team": "GS"
  }
 ]
