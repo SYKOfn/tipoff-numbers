@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-24T03:35+00:00",
-  "text": "The Knicks were 69% to beat a 7-23 Jazz side and lost by 13. Keyonte George had 17 assists against a projection of six. Next for New York: the Spurs on Christmas Day.",
-  "link": "#/news/2026-12-24-jazz-knicks-markkanen-garden",
-  "team": "UTAH"
- },
- {
-  "at": "2026-12-24T03:35+00:00",
   "text": "Buddy Hield had 0 points in Miami on Monday and 25 there on Wednesday, when we'd projected 10.2. The Heat's 13-game home streak ended by 33.",
   "link": "#/news/2026-12-24-hield-bulls-heat-home-streak",
   "team": "CHI"
@@ -298,5 +292,11 @@
   "text": "Cooper Flagg had 41 points and 15 assists without making a three. We expect 30.8 and nine assists when Miami visit on Tuesday.",
   "link": "#/news/2026-12-27-flagg-41-15-no-threes",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-27T12:05+00:00",
+  "text": "The Lakers and Grizzlies are both 7-3 in their last ten. Memphis outscored teams by 77 in that run, the Lakers by nothing at all. We still make the Lakers 54% tonight.",
+  "link": "#/news/2026-12-27-take-grizzlies-lakers-level-on-points",
+  "team": "LAL"
  }
 ]
