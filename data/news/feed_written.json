@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-25T20:36+00:00",
-  "text": "Victor Wembanyama made 19 free throws in New York. The Knicks made 13 as a team. He finished with 41 against our 29.1, and the Spurs, our 67% pick, got home 93-91.",
-  "link": "#/news/2026-12-25-wembanyama-41-free-throws-knicks",
-  "team": "SA"
- },
- {
-  "at": "2026-12-25T20:36+00:00",
   "text": "Golden State have beaten Denver by 20 and by 25 this season. We still give the Nuggets a 64% chance at Chase Center tonight.",
   "link": "#/news/2026-12-25-warriors-beat-nuggets-twice-64",
   "team": "GS"
@@ -298,5 +292,11 @@
   "text": "ESPN's guide names five possible homes for Anthony Davis. We'd pick Portland: they've lost eight of ten, and we have them at 52% to make the playoffs. No one else on the list is so close to the line.",
   "link": "#/news/2026-12-28-davis-trade-guide-five-teams",
   "team": "WSH"
+ },
+ {
+  "at": "2026-12-28T14:34+00:00",
+  "text": "The Pelicans have lost seven straight, yet Toronto are only 58% to beat them tonight. Two weeks ago we had it at 66%. Scottie Barnes and his 28.1 points a game are still missing.",
+  "link": "#/news/2026-12-28-raptors-pelicans-58",
+  "team": "TOR"
  }
 ]
