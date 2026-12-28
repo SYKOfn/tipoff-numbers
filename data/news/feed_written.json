@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-25T20:36+00:00",
-  "text": "Golden State have beaten Denver by 20 and by 25 this season. We still give the Nuggets a 64% chance at Chase Center tonight.",
-  "link": "#/news/2026-12-25-warriors-beat-nuggets-twice-64",
-  "team": "GS"
- },
- {
   "at": "2026-12-25T21:06+00:00",
   "text": "Tyrese Maxey has 35 points across his last two games. We expect 24.3 from him tonight in Los Angeles, with Joel Embiid out.",
   "link": "#/news/2026-12-25-maxey-christmas-la-clip",
@@ -298,5 +292,11 @@
   "text": "The Pelicans have lost seven straight, yet Toronto are only 58% to beat them tonight. Two weeks ago we had it at 66%. Scottie Barnes and his 28.1 points a game are still missing.",
   "link": "#/news/2026-12-28-raptors-pelicans-58",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-28T15:04+00:00",
+  "text": "Donovan Mitchell scored 34 on Sunday and plays again in Boston tonight. We've got him down for 23, Jayson Tatum for 27, and the Celtics at 66% to make it 13 wins in a row.",
+  "link": "#/news/2026-12-28-mitchell-tatum-cavaliers-celtics",
+  "team": "BOS"
  }
 ]
