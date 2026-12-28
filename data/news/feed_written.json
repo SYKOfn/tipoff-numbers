@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T16:35+00:00",
-  "text": "Nate Bittle had 13 points all season, then made six threes and scored 20 in Memphis. We'd projected 3.3. The Raptors still lost by 37.",
-  "link": "#/news/2026-12-24-bittle-six-threes-grizzlies-rout-raptors",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-24T16:35+00:00",
-  "text": "Road teams won nine of Wednesday's 12 games. We called eight winners, and all four misses were home favourites beaten by 13 or more.",
-  "link": "#/news/2026-12-24-road-teams-nine-of-12-miller-35",
-  "team": "CHA"
- },
- {
   "at": "2026-12-24T17:05+00:00",
   "text": "Nate Bittle was 1 of 11 from three this season, then hit 6 of 7 in Memphis. With Toronto short of centres, we've got him at 7.1 points on Saturday, up from 3.3.",
   "link": "#/news/2026-12-24-bittle-one-of-11-raptors-centres",
@@ -298,5 +286,17 @@
   "text": "Kevin Porter Jr. scored 27 against the Bucks team that released him in October. We had him at 10.3. Orlando won by 21.",
   "link": "#/news/2026-12-28-porter-27-bucks-magic",
   "team": "ORL"
+ },
+ {
+  "at": "2026-12-28T09:28+00:00",
+  "text": "Stephen Curry is out in Phoenix and having an MRI on his knee. Golden State have lost nine of the 13 games he's missed. We give them 25%.",
+  "link": "#/news/2026-12-28-curry-knee-mri-warriors-suns",
+  "team": "GS"
+ },
+ {
+  "at": "2026-12-28T09:28+00:00",
+  "text": "Tyrese Maxey scored 39 when we'd expected about 25. The 76ers needed it: they beat the six-win Clippers by two.",
+  "link": "#/news/2026-12-28-maxey-39-sixers-clippers",
+  "team": "PHI"
  }
 ]
