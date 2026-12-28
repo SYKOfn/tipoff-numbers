@@ -21,7 +21,7 @@
   },
   "Draymond Green": {
    "contract_year": true,
-   "note": "Likely to sit one night of the Dec 27-28 back-to-back (Kerr: 'we're tired')."
+   "note": "Status 'to be determined' for Dec 28 at Phoenix (back-to-back); collided with Curry on the play that hurt his knee."
   },
   "Anthony Black": {
    "contract_year": true
@@ -69,7 +69,7 @@
    "note": "Out (illness) and away from the team; a trade is expected before the Feb. 11 deadline."
   },
   "Victor Wembanyama": {
-   "note": "Left ankle sprain on Christmas (landed on Towns' foot) in a 41-point night; doubtful Dec 27 vs Atlanta."
+   "note": "Left ankle sprain on Christmas; sat Dec 27 vs Atlanta. Mitch Johnson: 'we'll see how he wakes up' in Memphis (Dec 29)."
   },
   "Trae Young": {
    "note": "Brian Keefe was fired Nov 28; called the 30-point deficit in Adam Caporn's debut 'unacceptable'."
@@ -84,7 +84,7 @@
    "note": "Out again Dec 22 and Dec 23 (left knee management); Dallas 13-7 with him, 3-4 without."
   },
   "Anthony Edwards": {
-   "note": "Still out after his knee scope; Minnesota have lost three straight without him."
+   "note": "Still out (knee); Minnesota have lost four of five."
   },
   "Jordan Poole": {
    "note": "Joined Brooklyn with Trey Murphy III in the Dec 11 trade; expiring $34M deal, role undecided (Fernandez wants him to be a veteran 'voice').",
@@ -109,7 +109,7 @@
    "note": "Contract year; double-digit rebounds in four straight games."
   },
   "Stephen Curry": {
-   "note": "Kerr cited fatigue after the Christmas loss; likely to sit one night of the Dec 27-28 back-to-back."
+   "note": "Hyperextended his right knee (same knee as last season) in the 105-104 win over Minnesota (Dec 27); not travelling to Phoenix."
   },
   "James Harden": {
    "note": "26 points and 11 rebounds in the Dec 23 win at Washington; Cleveland have won three straight after reported friction with teammates."
@@ -188,7 +188,7 @@
    "note": "Hamstring; not yet working with teammates. Charles Lee: 'making great progress', 5-on-5 'in maybe the coming weeks'."
   },
   "Joel Embiid": {
-   "note": "Reported out at least a week with his left ankle; misses Christmas at the Lakers. Says he is not getting traded."
+   "note": "Missed three games with a left ankle sprain and bone bruise; doubtful Dec 27 at the Clippers."
   },
   "Paolo Banchero": {
    "note": "Out with a high right ankle sprain; back to limited practice."
@@ -200,7 +200,7 @@
    "note": "Sat Dec 13 vs the Clippers with right ankle soreness after playing through it in the Cup final."
   },
   "Jonathan Kuminga": {
-   "note": "First return to Golden State since being traded (Dec 27); averaging 14.4 points for Minnesota. Holds a $6.4M player option for 2027.",
+   "note": "Warm welcome in his first return to Golden State (Dec 27, one-point loss); day-to-day with a shoulder issue. Holds a $6.4M player option for 2027.",
    "contract_year": true
   },
   "Mo Bamba": {
@@ -288,7 +288,7 @@
    "contract_year": true
   },
   "Luka Doncic": {
-   "note": "Quad injury; doubtful Dec 27 vs Memphis, Grimes expected to start again."
+   "note": "Quad contusion; out since Christmas, no assurance of a return for Houston (Dec 29)."
   },
   "Josh Hart": {
    "note": "Warned after the Dec 21 loss that struggling teams tend to make moves; Knicks have lost nine of 12."
@@ -361,7 +361,7 @@
    "note": "Denver have lost four of five; Jokic says getting better 'starts with me'. Turned down an extension in July."
   },
   "Giannis Antetokounmpo": {
-   "note": "First time in 13 seasons losing two straight by 30+ (Chicago, Boston on Christmas): 'Hopefully, we can respond on Sunday.'"
+   "note": "After Miami's third straight loss (at home to Charlotte, Dec 27): 'our spirit just disappeared'."
   },
   "OG Anunoby": {
    "note": "Questionable Dec 12 at Miami (right hamstring strain)."
@@ -385,7 +385,7 @@
    "note": "29 points in his return from a seven-game ankle absence (Dec 14 vs Utah)."
   },
   "LeBron James": {
-   "note": "Listed out (back) for his Christmas return to Los Angeles; declined to speak after the loss at Charlotte."
+   "note": "Sat Dec 23 and Dec 27 (lower back/sciatica); hasn't played both games of a back-to-back this season."
   },
   "Buddy Hield": {
    "note": "25 points off the bench (seven threes) two nights after going scoreless in Miami, as Chicago won by 33."
@@ -461,7 +461,7 @@
    "note": "Called the Cavs' effort in the loss to Indiana 'unacceptable', saying they stopped fighting at times."
   },
   "Donovan Mitchell": {
-   "note": "Marc Stein: Cleveland have made clear they won't trade Mitchell or Mobley, or fire Kenny Atkinson."
+   "note": "34 points as Cleveland won a season-high fourth straight (123-104 vs Washington, Dec 27). Stein: Cleveland won't trade him."
   },
   "Tobias Harris": {
    "note": "Practised fully Dec 6 but still ruled out (left calf strain) for the Dec 8 Cup semifinal at Memphis."
@@ -539,7 +539,7 @@
    "note": "Torn left ACL and MCL (Dec 18 at Charlotte); out for the season."
   },
   "Ivica Zubac": {
-   "note": "First game in Los Angeles as a Pacer (Dec 20), against the Clippers who traded him."
+   "note": "16 points and 13 rebounds in his first game against the Clippers (Dec 20); faces them again Dec 29."
   },
   "Jeremiah Fears": {
    "note": "1-of-10 against Sacramento; Mosley says second-year guards often struggle but he 'works his tail off'."
@@ -561,6 +561,9 @@
   },
   "Will Riley": {
    "note": "24 points (4 of 5 from three) in Washington's short-handed win over Portland (Dec 26)."
+  },
+  "Jared McCain": {
+   "note": "29 points to lead the short-handed Thunder to a 119-102 win at Houston (Dec 27): 'how deep our team is'."
   }
  }
 }
