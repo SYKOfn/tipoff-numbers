@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T16:05+00:00",
-  "text": "Aaron Gordon scored 19 against our 13 and the Clippers have a sixth win. We still don't make them favourites in any of their next eight games.",
-  "link": "#/news/2026-12-24-gordon-19-clippers-sixth-win",
-  "team": "LAC"
- },
- {
-  "at": "2026-12-24T16:05+00:00",
-  "text": "Obi Toppin came off the bench for 25 when we'd projected 9.8, and Indiana won by 29 in Phoenix. We had the Suns at 56%.",
-  "link": "#/news/2026-12-24-toppin-25-pacers-end-suns-streak",
-  "team": "IND"
- },
- {
   "at": "2026-12-24T16:35+00:00",
   "text": "Nate Bittle had 13 points all season, then made six threes and scored 20 in Memphis. We'd projected 3.3. The Raptors still lost by 37.",
   "link": "#/news/2026-12-24-bittle-six-threes-grizzlies-rout-raptors",
@@ -298,5 +286,17 @@
   "text": "LeBron James is out against the Clippers with his lower back. The 76ers are 5-2 without him this season, and we make them 69% to win this one.",
   "link": "#/news/2026-12-28-lebron-back-clippers-five-two",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-28T02:05+00:00",
+  "text": "Domantas Sabonis went 10 for 10 and Darius Acuff Jr. scored 37. The Kings still lost 122-117 to Utah, in a game we had at 50-50.",
+  "link": "#/news/2026-12-28-sabonis-perfect-kings-jazz",
+  "team": "SAC"
+ },
+ {
+  "at": "2026-12-28T02:05+00:00",
+  "text": "Kevin Porter Jr. scored 27 against the Bucks team that released him in October. We had him at 10.3. Orlando won by 21.",
+  "link": "#/news/2026-12-28-porter-27-bucks-magic",
+  "team": "ORL"
  }
 ]
