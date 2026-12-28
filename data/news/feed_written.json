@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-24T15:36+00:00",
-  "text": "Charter and Spectrum SportsNet have sued the Lakers over their TV deal, ESPN reports. On the court, we make them favourites in each of their next six games.",
-  "link": "#/news/2026-12-24-lakers-charter-tv-lawsuit",
-  "team": "LAL"
- },
- {
   "at": "2026-12-24T16:05+00:00",
   "text": "Aaron Gordon scored 19 against our 13 and the Clippers have a sixth win. We still don't make them favourites in any of their next eight games.",
   "link": "#/news/2026-12-24-gordon-19-clippers-sixth-win",
@@ -298,5 +292,11 @@
   "text": "Gary Trent Jr. went 0 for 7 on his Blazers return, days after making 13 threes in his last four Bucks games. We have him at 6.7 points on Tuesday.",
   "link": "#/news/2026-12-28-trent-jenkins-bucks-decision",
   "team": "MIL"
+ },
+ {
+  "at": "2026-12-28T01:47+00:00",
+  "text": "LeBron James is out against the Clippers with his lower back. The 76ers are 5-2 without him this season, and we make them 69% to win this one.",
+  "link": "#/news/2026-12-28-lebron-back-clippers-five-two",
+  "team": "PHI"
  }
 ]
