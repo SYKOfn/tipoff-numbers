@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T17:05+00:00",
-  "text": "Nate Bittle was 1 of 11 from three this season, then hit 6 of 7 in Memphis. With Toronto short of centres, we've got him at 7.1 points on Saturday, up from 3.3.",
-  "link": "#/news/2026-12-24-bittle-one-of-11-raptors-centres",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-24T17:05+00:00",
-  "text": "Brandon Miller has five games of 30-plus and five below 10 this season. We've got him at 20.6 in Atlanta on Saturday, and we miss on him by seven on average.",
-  "link": "#/news/2026-12-24-brandon-miller-five-thirties-five-duds",
-  "team": "CHA"
- },
- {
   "at": "2026-12-24T17:36+00:00",
   "text": "Lu Dort had made 11 of his last 38 shots before he scored 27 on Wednesday. He's played 29 minutes or more in five straight, and we've got him at 11 points on Saturday.",
   "link": "#/news/2026-12-24-dort-before-27-hawks-minutes",
@@ -298,5 +286,17 @@
   "text": "Tyrese Maxey scored 39 when we'd expected about 25. The 76ers needed it: they beat the six-win Clippers by two.",
   "link": "#/news/2026-12-28-maxey-39-sixers-clippers",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-28T09:48+00:00",
+  "text": "Carter Bryant scored 21 when we'd expected 6.4, and the Spurs beat Atlanta by 36 with Wembanyama out. We'd had it at four.",
+  "link": "#/news/2026-12-28-bryant-21-spurs-without-wembanyama",
+  "team": "SA"
+ },
+ {
+  "at": "2026-12-28T09:48+00:00",
+  "text": "Mikal Bridges' last three games: 27, 0, 27. We'd said 12.6 for the latest one, and it helped the Knicks end a four-game skid.",
+  "link": "#/news/2026-12-28-bridges-27-0-27-knicks-nets",
+  "team": "NY"
  }
 ]
