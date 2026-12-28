@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-25T10:03+00:00",
-  "text": "Karl-Anthony Towns has a $220m extension and 13.5 rebounds a night. The Knicks also have a 15-15 record and a 33% chance against the Spurs today.",
-  "link": "#/news/2026-12-25-towns-knicks-extension-220m",
-  "team": "NY"
- },
- {
   "at": "2026-12-25T20:08+00:00",
   "text": "Jamal Murray went 12 of 16 for 39 points in 30 minutes, and the Lakers, our 58% pick, lost by 22. We have him at 23.7 against Golden State tonight.",
   "link": "#/news/2026-12-25-murray-12-of-16-lakers",
@@ -298,5 +292,11 @@
   "text": "Jay Huff averages 15.5 points when he plays 20 minutes or more, and 3.9 when he doesn't. He got 23 in Denver and scored 21.",
   "link": "#/news/2026-12-28-huff-21-pacers-minutes",
   "team": "IND"
+ },
+ {
+  "at": "2026-12-28T11:34+00:00",
+  "text": "Austin Reaves averages 30.9 points in seven games without Luka Doncic this season, and 23.8 in the rest. We have him at 24.6 against Houston on Tuesday.",
+  "link": "#/news/2026-12-28-reaves-40-clip-without-doncic",
+  "team": "LAL"
  }
 ]
