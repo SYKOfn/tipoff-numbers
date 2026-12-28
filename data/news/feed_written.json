@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T05:36+00:00",
-  "text": "Kevin Durant says he wants to patch things up with Nike, ESPN reports. He scored 26 in Philadelphia the same day, when we'd projected 20.4.",
-  "link": "#/news/2026-12-24-durant-nike-heart-26-philadelphia",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-24T15:23+00:00",
-  "text": "Stephen Curry scored 32 on an injured shooting elbow, six above our number, and the Warriors still lost. We give them 40% against Denver on Christmas night.",
-  "link": "#/news/2026-12-24-curry-elbow-32-clippers-christmas",
-  "team": "GS"
- },
- {
   "at": "2026-12-24T15:23+00:00",
   "text": "Donte DiVincenzo is set to return eight months after tearing his Achilles, ESPN reports. He started all 86 of his games last season, at 30 minutes a night.",
   "link": "#/news/2026-12-24-divincenzo-achilles-return-wolves",
@@ -298,5 +286,17 @@
   "text": "Stephen Curry missed the first night of the Warriors' last back-to-back. Tonight starts another. We think he'll probably play, and still have the Timberwolves at 53%.",
   "link": "#/news/2026-12-27-curry-back-to-back-wolves-warriors",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-28T00:23+00:00",
+  "text": "Josh Hart says he could be extended or traded tomorrow. Before Sunday the Knicks were 12-14 with him and 3-2 without, and he's fifth in rebounds among the guards we track.",
+  "link": "#/news/2026-12-28-hart-extended-or-traded",
+  "team": "NY"
+ },
+ {
+  "at": "2026-12-28T00:23+00:00",
+  "text": "Tyler Herro is back for the Bucks. Ryan Rollins averaged 21 points in the four games he missed, up from 12.9 for the season. We have Herro at 18.4 on Tuesday.",
+  "link": "#/news/2026-12-28-herro-back-rollins-21",
+  "team": "MIL"
  }
 ]
