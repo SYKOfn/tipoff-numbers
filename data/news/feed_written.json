@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-25T21:06+00:00",
-  "text": "Tyrese Maxey has 35 points across his last two games. We expect 24.3 from him tonight in Los Angeles, with Joel Embiid out.",
-  "link": "#/news/2026-12-25-maxey-christmas-la-clip",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-25T21:06+00:00",
   "text": "The 76ers are 19-11, but 3-7 in their last ten with an average defeat of nearly 22 points. We think the record is living on old wins.",
   "link": "#/news/2026-12-25-take-76ers-flattering-record",
   "team": "PHI"
@@ -298,5 +292,11 @@
   "text": "Donovan Mitchell scored 34 on Sunday and plays again in Boston tonight. We've got him down for 23, Jayson Tatum for 27, and the Celtics at 66% to make it 13 wins in a row.",
   "link": "#/news/2026-12-28-mitchell-tatum-cavaliers-celtics",
   "team": "BOS"
+ },
+ {
+  "at": "2026-12-28T20:05+00:00",
+  "text": "ESPN reports Denver are granting DeMar DeRozan his release. He averaged 9.8 points in 26 games, all off the bench. We still have the Nuggets at 68% to beat Minnesota tonight.",
+  "link": "#/news/2026-12-28-derozan-nuggets-release",
+  "team": "DEN"
  }
 ]
