@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-25T20:08+00:00",
-  "text": "Jamal Murray went 12 of 16 for 39 points in 30 minutes, and the Lakers, our 58% pick, lost by 22. We have him at 23.7 against Golden State tonight.",
-  "link": "#/news/2026-12-25-murray-12-of-16-lakers",
-  "team": "DEN"
- },
- {
-  "at": "2026-12-25T20:08+00:00",
   "text": "Caleb Martin averages 10.9 points on the road and 4.6 in Dallas. After 26 in Sacramento he's back home on Saturday, and we have him at 8.7.",
   "link": "#/news/2026-12-25-caleb-martin-road-scorer",
   "team": "DAL"
@@ -298,5 +292,11 @@
   "text": "Austin Reaves averages 30.9 points in seven games without Luka Doncic this season, and 23.8 in the rest. We have him at 24.6 against Houston on Tuesday.",
   "link": "#/news/2026-12-28-reaves-40-clip-without-doncic",
   "team": "LAL"
+ },
+ {
+  "at": "2026-12-28T12:05+00:00",
+  "text": "Golden State are 0-7 on the road without Stephen Curry this season, losing by 23 on average. He's out in Phoenix tonight, and we give them a 29% chance.",
+  "link": "#/news/2026-12-28-take-warriors-road-without-curry",
+  "team": "GS"
  }
 ]
