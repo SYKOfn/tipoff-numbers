@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-24T18:05+00:00",
-  "text": "Jaylen Brown has a global ANTA deal for his 741 brand, ESPN reports. On court he's 18 of 47 since his hamstring injury, and we have him at 20.5 points against the Lakers on Christmas Day.",
-  "link": "#/news/2026-12-24-jaylen-brown-anta-741-christmas",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-24T22:08+00:00",
-  "text": "Anthony Edwards is targeting a mid-to-late January return, ESPN reports. Minnesota are 18-9 without him, and we have them at 68% against Oklahoma City on Christmas night.",
-  "link": "#/news/2026-12-24-edwards-january-return-18-9-without",
-  "team": "MIN"
- },
- {
   "at": "2026-12-24T22:08+00:00",
   "text": "Cooper Flagg had 15 assists in Sacramento, a career high and nearly double our 7.8. He also took 23 free throws, and Dallas needed them in a 117-111 win.",
   "link": "#/news/2026-12-24-flagg-23-free-throws-kings",
@@ -298,5 +286,17 @@
   "text": "Alperen Sengun had 36 and 18, almost 16 points above our forecast. The other Rockets shot 20 of 54 and Houston lost by 17.",
   "link": "#/news/2026-12-28-sengun-36-18-rockets-thunder",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-28T10:32+00:00",
+  "text": "Austin Reaves scored 40 to beat our Memphis pick, but Houston hurt more: we had them at 93% to win by about 18, and they lost by 17.",
+  "link": "#/news/2026-12-28-reaves-40-houston-93-sunday",
+  "team": "LAL"
+ },
+ {
+  "at": "2026-12-28T10:32+00:00",
+  "text": "Kevin Porter Jr. has made 13 of 22 threes in Orlando and none of seven away. Charlotte is next, and we have him at 11.1 points.",
+  "link": "#/news/2026-12-28-porter-threes-home-away",
+  "team": "ORL"
  }
 ]
