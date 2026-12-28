@@ -1,19 +1,4 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {
-    "Robert Williams III": {
-      "day": "2026-12-27",
-      "team": "POR",
-      "rest": true,
-      "quote": "Out Sunday at Detroit due to rest; Branden Carlson backs up at center.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/robert-williams-rest-out-sunday-vs-pistons"
-    },
-    "Caris LeVert": {
-      "day": "2026-12-27",
-      "team": "MIL",
-      "returning": true,
-      "quote": "Returns vs Magic from a four-game absence (left patellar tendinopathy) after a probable tag.",
-      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-27/caris-levert-knee-available-sunday-vs-magic"
-    }
-  }
+  "players": {}
 }
