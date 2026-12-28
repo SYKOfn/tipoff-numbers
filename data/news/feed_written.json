@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-25T20:08+00:00",
-  "text": "Caleb Martin averages 10.9 points on the road and 4.6 in Dallas. After 26 in Sacramento he's back home on Saturday, and we have him at 8.7.",
-  "link": "#/news/2026-12-25-caleb-martin-road-scorer",
-  "team": "DAL"
- },
- {
   "at": "2026-12-25T20:36+00:00",
   "text": "Victor Wembanyama made 19 free throws in New York. The Knicks made 13 as a team. He finished with 41 against our 29.1, and the Spurs, our 67% pick, got home 93-91.",
   "link": "#/news/2026-12-25-wembanyama-41-free-throws-knicks",
@@ -298,5 +292,11 @@
   "text": "Golden State are 0-7 on the road without Stephen Curry this season, losing by 23 on average. He's out in Phoenix tonight, and we give them a 29% chance.",
   "link": "#/news/2026-12-28-take-warriors-road-without-curry",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-28T12:34+00:00",
+  "text": "ESPN's guide names five possible homes for Anthony Davis. We'd pick Portland: they've lost eight of ten, and we have them at 52% to make the playoffs. No one else on the list is so close to the line.",
+  "link": "#/news/2026-12-28-davis-trade-guide-five-teams",
+  "team": "WSH"
  }
 ]
