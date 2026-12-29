@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-26T07:51+00:00",
-  "text": "We had the Lakers at 69% to beat the 76ers. LeBron James had 24 points and 12 rebounds on his return, and Philadelphia won by 22.",
-  "link": "#/news/2026-12-26-lebron-24-lakers-return-76ers",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-26T07:51+00:00",
-  "text": "Nikola Jokic has seven triple-doubles this season and Denver are 6-1 in those games. In his other 22 appearances they're 11-11.",
-  "link": "#/news/2026-12-26-jokic-seven-triple-doubles-westbrook-list",
-  "team": "DEN"
- },
- {
   "at": "2026-12-26T08:05+00:00",
   "text": "Jared McCain scored 31 in Minneapolis when we'd expected 15.8. The Thunder beat a Timberwolves side we had at 65%.",
   "link": "#/news/2026-12-26-mccain-31-thunder-timberwolves",
@@ -298,5 +286,17 @@
   "text": "Payton Pritchard hit seven threes and scored 28, double our 14, as the Celtics made it 12 wins in a row against Cleveland.",
   "link": "#/news/2026-12-29-pritchard-seven-threes-celtics-12",
   "team": "BOS"
+ },
+ {
+  "at": "2026-12-29T10:05+00:00",
+  "text": "Jakob Poeltl made 10 of his 11 shots and scored 20, double our 10, as Toronto handed the Pelicans an eighth straight defeat. Zion Williamson got six shots.",
+  "link": "#/news/2026-12-29-zion-six-shots-poeltl-raptors-pelicans",
+  "team": "TOR"
+ },
+ {
+  "at": "2026-12-29T10:05+00:00",
+  "text": "Brandon Williams scored 34 in Phoenix a night after going two for 10. We expect 13 against Houston on Wednesday, and his minutes are the reason.",
+  "link": "#/news/2026-12-29-brandon-williams-after-34-rockets",
+  "team": "GS"
  }
 ]
