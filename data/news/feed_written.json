@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-25T22:06+00:00",
-  "text": "We expect Shai Gilgeous-Alexander to outscore LaMelo Ball by eight tonight, and we still have the Timberwolves winning 66 times in 100.",
-  "link": "#/news/2026-12-25-shai-lamelo-thunder-timberwolves",
-  "team": "MIN"
- },
- {
-  "at": "2026-12-25T22:38+00:00",
-  "text": "Luka Doncic missed Christmas but still had a gift for the Lakers' arena staff, ESPN reports. If he's out again on Sunday, we have the Lakers at just 53% against Memphis.",
-  "link": "#/news/2026-12-25-doncic-luka-claus-lakers-staff",
-  "team": "LAL"
- },
- {
   "at": "2026-12-26T07:51+00:00",
   "text": "We had the Lakers at 69% to beat the 76ers. LeBron James had 24 points and 12 rebounds on his return, and Philadelphia won by 22.",
   "link": "#/news/2026-12-26-lebron-24-lakers-return-76ers",
@@ -298,5 +286,17 @@
   "text": "Rudy Gobert had 20 rebounds, we expected 12, and Minnesota won 113-101 in a Denver game we gave them a 22% chance in.",
   "link": "#/news/2026-12-29-gobert-20-rebounds-wolves-nuggets",
   "team": "MIN"
+ },
+ {
+  "at": "2026-12-29T09:34+00:00",
+  "text": "Brandon Williams scored 34 points in 22 minutes off the Warriors' bench. We expected 12, and Phoenix, 74% to win, only got home by three.",
+  "link": "#/news/2026-12-29-brandon-williams-34-warriors-suns",
+  "team": "GS"
+ },
+ {
+  "at": "2026-12-29T09:34+00:00",
+  "text": "Payton Pritchard hit seven threes and scored 28, double our 14, as the Celtics made it 12 wins in a row against Cleveland.",
+  "link": "#/news/2026-12-29-pritchard-seven-threes-celtics-12",
+  "team": "BOS"
  }
 ]
