@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-25T21:06+00:00",
-  "text": "The 76ers are 19-11, but 3-7 in their last ten with an average defeat of nearly 22 points. We think the record is living on old wins.",
-  "link": "#/news/2026-12-25-take-76ers-flattering-record",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-25T22:06+00:00",
-  "text": "Gary Trent Jr. has made 13 threes in his last four games, and ESPN reports he's leaving the Bucks for Portland. The Blazers could use the shooting.",
-  "link": "#/news/2026-12-25-trent-bucks-release-blazers",
-  "team": "POR"
- },
- {
   "at": "2026-12-25T22:06+00:00",
   "text": "We expect Shai Gilgeous-Alexander to outscore LaMelo Ball by eight tonight, and we still have the Timberwolves winning 66 times in 100.",
   "link": "#/news/2026-12-25-shai-lamelo-thunder-timberwolves",
@@ -298,5 +286,17 @@
   "text": "ESPN reports Denver are granting DeMar DeRozan his release. He averaged 9.8 points in 26 games, all off the bench. We still have the Nuggets at 68% to beat Minnesota tonight.",
   "link": "#/news/2026-12-28-derozan-nuggets-release",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-29T09:11+00:00",
+  "text": "ESPN reports Jonathan Kuminga is expected to miss three to four weeks with a shoulder sprain. That's at least seven Wolves games, and we have Ayo Dosunmu up to 37 minutes on Thursday.",
+  "link": "#/news/2026-12-29-kuminga-shoulder-seven-games",
+  "team": "MIN"
+ },
+ {
+  "at": "2026-12-29T09:11+00:00",
+  "text": "Rudy Gobert had 20 rebounds, we expected 12, and Minnesota won 113-101 in a Denver game we gave them a 22% chance in.",
+  "link": "#/news/2026-12-29-gobert-20-rebounds-wolves-nuggets",
+  "team": "MIN"
  }
 ]
