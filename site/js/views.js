@@ -335,7 +335,7 @@ const meta = [kind, stypeLabel(g.stype) + series.replace(/<[^>]+>/g, ""), g.venu
 const sec = (title, html) => html ? `<section class="panel2"><h2 class="h2t">${title}</h2>${html.replace(/<h2[^>]*>.*?<\/h2>/s, "")}</section>` : "";
 const TABS = [["ov", "Overview"], ["pl", "Players"], ["mu", "Matchup"], ["rc", "Model and record"]];
 app.innerHTML = `<div class="gp"><div class="wrap tn">${demoBanner()}
-<section class="slab" id="gslab" data-a="${h(cA)}" data-h="${h(cH)}" aria-label="${h(T(A).short)} at ${h(T(H).short)}">
+<section class="slab" id="gslab" data-a="${h(teamSet(A).bg)}" data-h="${h(teamSet(H).bg)}" aria-label="${h(T(A).short)} at ${h(T(H).short)}">
 <div class="sl-t">${lg(A)}<div><h1><a href="#/team/${A}">${h(T(A).name || T(A).short)}</a></h1><small>${h(g.away.record || "")}${g.away.seed ? ` · ${h(g.away.conf)} #${g.away.seed}` : ""}</small></div><b class="pctb num">${pct(pa)}</b></div>
 <div class="sl-m">${mid}${winBar(pa)}<small>${meta}</small></div>
 <div class="sl-t r"><b class="pctb num">${pct(e.win_home)}</b><div><h1><a href="#/team/${H}">${h(T(H).name || T(H).short)}</a></h1><small>${h(g.home.record || "")}${g.home.seed ? ` · ${h(g.home.conf)} #${g.home.seed}` : ""}</small></div>${lg(H)}</div></section>

@@ -1,12 +1,13 @@
 """Design and product card (plan of 2026-12-30). Every bar was written before any fix; each one is pass or fail.
 
     python -m tools.design_check                          every part, side by side; one line per bar, then a JSON line
-    python -m tools.design_check --part=look --size=phone  one part: look, shift, weight, func, signed, empty
+    python -m tools.design_check --part=look --size=phone  one part: look, shift, weight, func, signed, empty, read
 
 The accounts service is always the local stand-in (tests/standin/accounts.py): no request of these checks reaches it.
 
 D1 layout shift, D2 text sizes (text meant to be read: decoration marked aria-hidden is not counted), D3 shapes, D4 page length, D5 first-load code, D7 controls and links, D8 empty states,
-D9 story pictures, D10 feature list. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
+D9 story pictures, D10 feature list, D11 every word readable against what is really painted behind it. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
+import io
 import json
 import os
 import re
@@ -40,6 +41,22 @@ FEATURES = [  # the rival prop tools' list, minus what needs paid data: (name, p
     ("line check", ["#/check"], r"break-even"),
     ("my card", ["#/card"], r"my card"),
 ]
+# D11 (added 2026-12-30, after the axe check passed pages whose names were black on black: it cannot judge pictures and tints).
+READ = """() => { const o = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while (n = w.nextNode()) { const t = n.nodeValue.trim(), p = n.parentElement;
+    if (!t || p.closest('script,style,noscript,option,[aria-hidden="true"],[disabled],[aria-disabled="true"],.sr')) continue;
+    const c = getComputedStyle(p); if (c.visibility !== 'visible' || !p.checkVisibility({checkOpacity: true})) continue;
+    let a = 1; for (let q = p; q; q = q.parentElement) a *= +getComputedStyle(q).opacity;
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const b of r.getClientRects()) { let x0 = b.left, y0 = b.top, x1 = b.right, y1 = b.bottom;
+      for (let q = p; q && q !== document.body; q = q.parentElement) { const s = getComputedStyle(q); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const g = q.getBoundingClientRect(); x0 = Math.max(x0, g.left); x1 = Math.min(x1, g.right); y0 = Math.max(y0, g.top); y1 = Math.min(y1, g.bottom); }
+      x0 = Math.max(x0, 0); x1 = Math.min(x1, innerWidth); y0 = Math.max(y0, 0); y1 = Math.min(y1, innerHeight);
+      if (x1 - x0 < 4 || y1 - y0 < 4 || (x1 - x0) * (y1 - y0) < .6 * b.width * b.height) continue;
+      const m = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (!m || !(m === p || m.contains(p) || p.contains(m))) continue;
+      o.push([x0, y0, x1, y1].map(Math.round).concat([p.closest('svg') ? c.fill : c.color, a, parseFloat(c.fontSize), +c.fontWeight, t.slice(0, 36), n1(p)])); } }
+  return o; function n1(e) { const k = e.closest('[class]'); return k ? '.' + String(k.className.baseVal ?? k.className).trim().split(/\\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase(); } }"""
+NOTEXT = ("*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;"
+          "text-decoration-color:transparent!important;transition:none!important}svg text,svg tspan{fill:transparent!important}")
 ERR = r"Couldn't load this page|nothing at this address|Something went wrong"
 
 LOOK = """(minpx) => {
@@ -95,9 +112,9 @@ def open_page(page, url, h, wait=1200):
     page.wait_for_timeout(wait)
 
 
-def new_page(b, size, signed=False, stub=False):
+def new_page(b, size, signed=False, stub=False, **more):
     """A page whose accounts service is the stand-in. Signed in, the clock stands an hour before the next game, so calls are open."""
-    cx = b.new_context(service_workers="block", reduced_motion="reduce", **SIZES[size])
+    cx = b.new_context(service_workers="block", reduced_motion="reduce", **{**SIZES[size], **more})
     up = json.loads((SITE / "data" / "schedule.json").read_text()).get("upcoming") or []
     tip = [datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) for g in up]
     now = min(tip) - timedelta(hours=1) if tip else datetime.now(timezone.utc)
@@ -251,6 +268,77 @@ def part_empty(pw, url, size):
 PARTS = {"look": part_look, "shift": part_shift, "weight": part_weight, "func": part_func, "signed": part_signed, "empty": part_empty}
 
 
+def _rgba(s):
+    """'rgb(1 2 3 / .5)', 'rgba(1,2,3,.5)' or 'color(srgb .1 .2 .3)' as [r, g, b, a]; None for anything else."""
+    m = re.match(r"(rgba?|color)\((?:srgb )?(.+)\)$", s)
+    if not m:
+        return None
+    v = [float(x) for x in re.split(r"[\s,/]+", m.group(2).strip())]
+    k = 255 if m.group(1) == "color" else 1
+    return [x * k for x in v[:3]] + [v[3] if len(v) > 3 else 1]
+
+
+def _lum(c):
+    f = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in (x / 255 for x in c)]
+    return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]
+
+
+def hard_to_read(image, boxes):
+    """Lines of text with more than 5% of the pixels behind them under 4.5:1 (3:1 for large text, as WCAG counts it)."""
+    bad = []
+    for x0, y0, x1, y1, col, op, fs, wt, text, name in boxes:
+        c = _rgba(col)
+        if c is None or x1 > image.width or y1 > image.height:
+            continue
+        a, need = c[3] * op, 3 if fs >= 24 or (fs >= 18.66 and wt >= 700) else 4.5
+        px = list(image.crop((x0, y0, x1, y1)).resize((min(24, x1 - x0), min(8, y1 - y0)), 0).getdata())
+        got = sorted((max(u, v) + .05) / (min(u, v) + .05) for u, v in ((_lum([c[i] * a + q[i] * (1 - a) for i in range(3)]), _lum(q)) for q in px))
+        low = sum(x < need - .05 for x in got) / len(got)
+        if low > .05:
+            bad.append([round(low, 2), name, fs, text, round(got[len(got) // 2], 1), col])
+    return bad
+
+
+def part_read(pw, url, size, slice_=(0, 1), only=None):
+    """D11: hide the words, photograph what is behind them, compare. Both themes; bars fixed to the screen are read on their own."""
+    from PIL import Image
+    b = pw.chromium.launch(channel="chrome")
+    n, bad = 0, []
+    for theme in ("dark", "light"):
+        pg = new_page(b, size, device_scale_factor=1)
+        pg.context.add_init_script(f"localStorage.setItem('tipoff-theme', '{theme}')")
+        vw = SIZES[size]["viewport"]
+        for h in (only or all_pages())[slice_[0]::slice_[1]]:
+            pg.set_viewport_size(vw)
+            open_page(pg, url, h, 500)
+            for fixed in (True, False):
+                if fixed and h not in MAIN:
+                    continue
+                css = "" if fixed else "[data-fx]{visibility:hidden!important}"
+                pg.evaluate("document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'fixed') e.dataset.fx = 1; })")
+                if fixed:
+                    pg.evaluate("scrollTo(0, 420)")
+                else:
+                    pg.set_viewport_size({"width": vw["width"], "height": min(9000, pg.evaluate("document.documentElement.scrollHeight"))})
+                    pg.evaluate("scrollTo(0, 0)")
+                on = pg.add_style_tag(content=css) if css else None
+                pg.wait_for_timeout(350)
+                t = pg.evaluate(READ)
+                off = pg.add_style_tag(content=NOTEXT)
+                im = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+                off.evaluate("e => e.remove()")
+                if on:
+                    on.evaluate("e => e.remove()")
+                n += len(t)
+                bad += [[size, theme, h, *x] for x in hard_to_read(im, t)]
+            print(f"read {size} {theme} {h}: {len(bad)} so far", file=sys.stderr, flush=True)
+        pg.context.close()
+    return {"lines": n, "bad": bad}
+
+
+PARTS["read"] = part_read
+
+
 def run_part(part, size, slice_=None):
     """Print one part's result as JSON, then leave at once: closing Chrome can hang for minutes after the work is done."""
     _, url = serve()
@@ -263,7 +351,7 @@ def run_part(part, size, slice_=None):
 def card():
     """All parts side by side (each its own process), then the bars. Returns {bar: (ok, text)}."""
     jobs = [("look", s, None) for s in SIZES] + [("shift", s, None) for s in SIZES] + [("weight", "desktop", None), ("empty", "phone", None)]
-    jobs += [("func", s, f"{i}/3") for s in SIZES for i in range(3)] + [("signed", s, None) for s in SIZES]
+    jobs += [("func", s, f"{i}/3") for s in SIZES for i in range(3)] + [("signed", s, None) for s in SIZES] + [("read", s, f"{i}/3") for s in SIZES for i in range(3)]
 
     def go(j):
         cmd = [sys.executable, "-m", "tools.design_check", f"--part={j[0]}", f"--size={j[1]}"] + ([f"--slice={j[2]}"] if j[2] else [])
@@ -312,6 +400,10 @@ def card():
     ft = look["phone"]["features"]
     miss = [k for k, v in ft.items() if not v]
     out["D10"] = (not miss, f"{len(ft) - len(miss)} of {len(ft)} features" + (f" (missing: {', '.join(miss)})" if miss else ""), f"all {len(ft)}")
+    rd = [r for rs in got["read"].values() for r in rs]
+    hard = [x for r in rd for x in r["bad"]]
+    out["D11"] = (not hard, f"{len(hard)} of {sum(r['lines'] for r in rd)} lines of text hard to read" + (f" ({'; '.join(f'{x[0]} {x[1]} {x[2]} {x[4]}' for x in hard[:4])})" if hard else ""),
+                  "0: 95% of the pixels behind every line at 4.5:1, or 3:1 for large text, dark and light")
     return out
 
 

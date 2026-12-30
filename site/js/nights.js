@@ -6,7 +6,7 @@ const css = `.nt-seg{margin:14px 0 0}
 .nt-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
 .nt-top li{position:relative;background:var(--v-panel);overflow:hidden;min-height:236px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
 .nt-top img{position:absolute;right:-6%;bottom:0;height:88%;width:auto;max-width:none;z-index:-1;-webkit-mask:linear-gradient(90deg,transparent 0,#000 46%);mask:linear-gradient(90deg,transparent 0,#000 46%)}
-.nt-top li>div{padding:16px 0 16px 18px;max-width:54%}
+.nt-top li>div{padding:16px 0 16px 18px;max-width:47%}
 :root body.gp .nt-h h1+.sub{margin-top:8px}
 :root body.gp .nt-top .p{font:600 56px/.95 var(--display,var(--text));letter-spacing:-.045em;margin:0 0 10px;font-variant-numeric:tabular-nums}
 :root body.gp .nt-top li:first-child .p{color:var(--v-hot)}
@@ -27,7 +27,7 @@ const css = `.nt-seg{margin:14px 0 0}
 @media (prefers-reduced-motion:no-preference){.nt-bar i{animation:ntg .45s cubic-bezier(.2,.8,.2,1) both}.nt-b .a i{transform-origin:right}.nt-b .h i{transform-origin:left}@keyframes ntg{from{transform:scaleX(0)}}}
 .nt-t{margin-top:30px;max-width:720px}
 @media (max-width:760px){
-.nt-top{grid-template-columns:minmax(0,1fr)}.nt-top li{min-height:148px}.nt-top li>div{max-width:62%;padding:14px 16px}.nt-top img{height:100%;right:-2%}
+.nt-top{grid-template-columns:minmax(0,1fr)}.nt-top li{min-height:148px}.nt-top li>div{max-width:52%;padding:14px 0 14px 16px}.nt-top img{height:100%;right:-7%}
 :root body.gp .nt-top .p{font-size:36px;margin-bottom:6px}
 .nt-l li{grid-template-columns:46px minmax(0,1fr) auto;gap:0 12px;padding:8px 0}.nt-l .dots{display:none}.nt-l .s{display:none}
 .nt-b .a li,.nt-b .h li{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}.nt-b .h .nt-bar{order:2}
