@@ -957,7 +957,7 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 :root body.gp .hello .hello-a{display:flex;gap:6px;margin-left:auto}
 :root body.gp .hello-a a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--v-rule);color:var(--v-ink);font:500 13px/1 var(--text);text-decoration:none}
 :root body.gp .hello [data-hello]{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:var(--v-mid);font-size:18px;line-height:1;cursor:pointer}
-@media (max-width:860px){:root body.gp .hello{margin-top:12px}:root body.gp .hello .hello-a{margin-left:0}:root body.gp .hello-w+.news .h-lead{display:none}}
+@media (max-width:860px){:root body.gp .hello{margin-top:12px}:root body.gp .hello .hello-a{margin-left:0}:root body.gp .hello-w~.news .h-lead{display:none}}
 /* More menu in five groups (2026-12-30): scrolls on a phone, two columns on a wide screen */
 .more-menu{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
 :root body.gp .more-menu a{align-items:flex-start;text-align:left}
