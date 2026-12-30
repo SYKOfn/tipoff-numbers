@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-26T22:05+00:00",
-  "text": "Will Riley averaged under nine minutes through 19 games and nearly 25 over the last ten. After his 24 against Portland, we project 12.3 points in Cleveland on Sunday.",
-  "link": "#/news/2026-12-26-riley-one-minute-to-42",
-  "team": "WSH"
- },
- {
-  "at": "2026-12-26T22:05+00:00",
-  "text": "Deni Avdija has made four of his last 35 threes, and he scored nine in Washington when we expected 23.3. We've trimmed him to 20.1 for Detroit on Sunday.",
-  "link": "#/news/2026-12-26-avdija-4-for-35-threes",
-  "team": "POR"
- },
- {
   "at": "2026-12-26T22:35+00:00",
   "text": "Detroit were 10-6 up to Cade Cunningham's last game and they're 7-7 since. That's why a 17-13 team is only 52% with us at the 13-17 Bulls tonight.",
   "link": "#/news/2026-12-26-powell-40-12-pistons-bulls",
@@ -298,5 +286,17 @@
   "text": "Sixers by 43 in Sacramento: our 69% call landed, but Dominick Barlow's 22 points blew past the 8.4 we projected.",
   "link": "#/news/2026-12-30-sixers-kings-barlow-22-lebron-triple-double",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-30T18:05+00:00",
+  "text": "Carter Bryant scored 18 in 21 minutes as the Spurs won 123-104 in Memphis. We had him at 5.0.",
+  "link": "#/news/2026-12-30-bryant-18-spurs-grizzlies",
+  "team": "SA"
+ },
+ {
+  "at": "2026-12-30T18:05+00:00",
+  "text": "Giannis Antetokounmpo made 4 of 15 shots in Dallas and finished on 12 points. We'd projected 26.5.",
+  "link": "#/news/2026-12-30-giannis-12-heat-mavericks",
+  "team": "MIA"
  }
 ]
