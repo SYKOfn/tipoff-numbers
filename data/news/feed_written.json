@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-26T08:35+00:00",
-  "text": "Our least certain Christmas pick, Boston at 62%, won by 46. Our most certain, the Lakers at 69%, lost by 22. Three right from five.",
-  "link": "#/news/2026-12-26-christmas-celtics-46-lakers-22",
-  "team": "BOS"
- },
- {
-  "at": "2026-12-26T08:35+00:00",
   "text": "Jared McCain has hit 47% of his threes over nine games after 31% in his first 22. We have him at 16.7 points in Houston on Sunday.",
   "link": "#/news/2026-12-26-mccain-threes-31-to-47-percent",
   "team": "OKC"
@@ -298,5 +292,11 @@
   "text": "Anthony Davis is a Warrior and Draymond Green is a Wizard. Golden State got the better player, but we have them at 18% to make the playoffs.",
   "link": "#/news/2026-12-30-davis-green-trade-warriors-wizards",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-30T13:35+00:00",
+  "text": "LeBron James left the Draymond Green question to the Sixers' front office. Green's at 4.2 points and 5.7 assists a night; we have Philadelphia at 90% to make the playoffs without him.",
+  "link": "#/news/2026-12-30-green-sixers-lebron-defers",
+  "team": "PHI"
  }
 ]
