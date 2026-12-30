@@ -403,7 +403,7 @@ def main(argv):
 
     # ---- design and product card
     names = {"D1": "Layout stays still", "D2": "One type scale", "D3": "One shape system", "D4": "Page length", "D5": "First-load code", "D6": "Speed next to rivals",
-             "D7": "Everything works", "D8": "Empty states", "D9": "Story pictures", "D10": "Rival feature list"}
+             "D7": "Everything works", "D8": "Empty states", "D9": "Story pictures", "D10": "Rival feature list", "D11": "Readable text"}
     rivals_out = ""
     if not quick:
         dc, dc_out = side_card("tools.design_check")

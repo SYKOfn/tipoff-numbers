@@ -91,6 +91,7 @@ def test_post_like_reply_report_and_delete(world):
     pg.click(like)
     pg.wait_for_function("s => document.querySelector(s).textContent === 'Like'", arg=like)
     assert st.t["likes"] == []
+    pg.click('[data-fk="people"]')  # our own posts push an older one off the first page on a busy night
     pg.click('[data-srep="1"]')
     pg.wait_for_function("() => document.querySelector('[data-srep=\"1\"]').textContent === 'Reported'")
     assert st.t["reports"][0]["reason"] == "spam"
