@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-27T08:32+00:00",
-  "text": "Cooper Flagg had 41 points and 15 assists without making a three. We expect 30.8 and nine assists when Miami visit on Tuesday.",
-  "link": "#/news/2026-12-27-flagg-41-15-no-threes",
-  "team": "DAL"
- },
- {
   "at": "2026-12-27T12:05+00:00",
   "text": "The Lakers and Grizzlies are both 7-3 in their last ten. Memphis outscored teams by 77 in that run, the Lakers by nothing at all. We still make the Lakers 54% tonight.",
   "link": "#/news/2026-12-27-take-grizzlies-lakers-level-on-points",
@@ -298,5 +292,11 @@
   "text": "LeBron James turns 42 with 20 or more points in 12 of his 25 games. We've got him at 14.6 in Phoenix, because we don't expect his usual minutes.",
   "link": "#/news/2026-12-30-lebron-42-birthday-clip-numbers",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-30T20:05+00:00",
+  "text": "Houston have lost their last two by 35 points combined. Over their last ten they're still 39 points up, and we're sticking with 68% for them at Golden State tonight.",
+  "link": "#/news/2026-12-30-take-rockets-two-defeats-still-68",
+  "team": "HOU"
  }
 ]
