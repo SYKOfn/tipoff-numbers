@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-27T15:35+00:00",
-  "text": "Stephen Curry missed the first night of the Warriors' last back-to-back. Tonight starts another. We think he'll probably play, and still have the Timberwolves at 53%.",
-  "link": "#/news/2026-12-27-curry-back-to-back-wolves-warriors",
-  "team": "GS"
- },
- {
   "at": "2026-12-28T00:23+00:00",
   "text": "Josh Hart says he could be extended or traded tomorrow. Before Sunday the Knicks were 12-14 with him and 3-2 without, and he's fifth in rebounds among the guards we track.",
   "link": "#/news/2026-12-28-hart-extended-or-traded",
@@ -298,5 +292,11 @@
   "text": "The Warriors' title odds have shortened since the Anthony Davis trade. We have them 11th in the West and 17% just to make the playoffs.",
   "link": "#/news/2026-12-30-warriors-title-odds-davis-17-playoffs",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-30T22:05+00:00",
+  "text": "Kevin Durant and Fred VanVleet are out at Golden State tonight. That's 32.4 projected points gone, and our 68% for Houston, made with both playing, is now too high.",
+  "link": "#/news/2026-12-30-durant-vanvleet-sit-warriors-68-too-high",
+  "team": "HOU"
  }
 ]
