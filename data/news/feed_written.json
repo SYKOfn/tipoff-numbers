@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-28T00:23+00:00",
-  "text": "Josh Hart says he could be extended or traded tomorrow. Before Sunday the Knicks were 12-14 with him and 3-2 without, and he's fifth in rebounds among the guards we track.",
-  "link": "#/news/2026-12-28-hart-extended-or-traded",
-  "team": "NY"
- },
- {
-  "at": "2026-12-28T00:23+00:00",
   "text": "Tyler Herro is back for the Bucks. Ryan Rollins averaged 21 points in the four games he missed, up from 12.9 for the season. We have Herro at 18.4 on Tuesday.",
   "link": "#/news/2026-12-28-herro-back-rollins-21",
   "team": "MIL"
@@ -297,6 +291,12 @@
   "at": "2026-12-30T22:05+00:00",
   "text": "Kevin Durant and Fred VanVleet are out at Golden State tonight. That's 32.4 projected points gone, and our 68% for Houston, made with both playing, is now too high.",
   "link": "#/news/2026-12-30-durant-vanvleet-sit-warriors-68-too-high",
+  "team": "HOU"
+ },
+ {
+  "at": "2026-12-30T22:59+00:00",
+  "text": "With Durant and VanVleet out, Houston are down from 68% to 61% at Golden State. We have Alperen Sengun at 23.6 points and Yaxel Lendeborg at 18.4.",
+  "link": "#/news/2026-12-30-sengun-lendeborg-rockets-warriors-61",
   "team": "HOU"
  }
 ]
