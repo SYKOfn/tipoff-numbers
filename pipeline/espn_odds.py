@@ -47,6 +47,12 @@ def market(books):
     return have[0]
 
 
+def line(books, odds):
+    """A game's line, from market(books) where we have one and else from ESPN's scoreboard (the game's "odds", kept as odds_last)."""
+    said = lambda d: {k: v for k, v in (d or {}).items() if v is not None}
+    return {**said(odds), **said(market(books))}
+
+
 def _num(x):
     try:
         return float(str(x).replace("+", ""))

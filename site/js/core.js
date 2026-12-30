@@ -44,7 +44,7 @@ const myPlayers = () => { try { const a = JSON.parse(localStorage.getItem(MY_K) 
 (() => { const m = location.hash.match(/[?&]my=([\d,]+)/); if (!m) return;  // a "Copy link for another device" link: merge, then tidy the address
   try { localStorage.setItem(MY_K, JSON.stringify([...new Set([...myPlayers(), ...m[1].split(",").filter(Boolean)])].slice(0, 60))); } catch (e) { /* storage full or blocked */ }
   history.replaceState(null, "", location.href.replace(/[?&]my=[\d,]+/, "")); })();
-const starBtn = (id, name) => { const on = myPlayers().includes(String(id)); return `<button type="button" class="star" data-star="${h(id)}" aria-pressed="${on}" aria-label="${h(name)} in My players">${on ? "★" : "☆"}</button>`; };
+const starBtn = (id, name) => { const on = myPlayers().includes(String(id)); return `<button type="button" class="star" data-star="${h(id)}" aria-pressed="${on}" aria-label="Follow ${h(name)}" title="Follow">${on ? "★" : "☆"}</button>`; };
 document.addEventListener("click", e => {
 const b = e.target.closest && e.target.closest("[data-star]");
 if (!b) return;

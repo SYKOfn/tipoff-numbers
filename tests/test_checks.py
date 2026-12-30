@@ -43,3 +43,17 @@ def test_missing_or_broken_core_file_fails(tmp_path, monkeypatch):
     monkeypatch.setattr(checks, "SITE", site)
     fails = " | ".join(checks.run(compare=False)["fails"])
     assert "schedule.json: missing" in fails and "players.json: not valid JSON" in fails
+
+
+def _game(**est):
+    return {"id": "9", "home": "BOS", "away": "TOR", "players": {"home": [], "away": []}, "est": {"win_home": 0.6, "margin": 3.0, "total": 220.0, **est}}
+
+
+def test_a_blended_chance_lies_between_ours_and_the_markets_and_our_margin_is_kept(tmp_path, monkeypatch):
+    site = _site(tmp_path, [_ticket()])
+    monkeypatch.setattr(checks, "SITE", site)
+    put = lambda **e: (site / "game" / "9.json").write_text(json.dumps(_game(**e))) and " | ".join(checks.run(compare=False)["fails"])
+    assert put(win_home_model=0.66, win_home_market=0.56, margin_market=3.5, margin_model=2.1) == ""
+    assert put(win_home_model=0.66) == ""  # no market line yet
+    assert "not between ours" in put(win_home_model=0.75, win_home_market=0.7)
+    assert "our own margin" in put(margin_market=3.5)

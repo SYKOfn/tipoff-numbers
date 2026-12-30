@@ -22,7 +22,7 @@ from model.features import Tracker, is_cup_final
 from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
 from . import depth, nights, pplay_map
-from . import health, ladder
+from . import health, ladder, player_record
 from . import espn, espn_odds
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_events, load_games, load_players, load_stints, read_json, write_json)
 from .teams import TEAMS, info
@@ -112,8 +112,17 @@ def hist_day(h_):
             "singles": [{**leg(l), "wmx": l.get("wmx")} for l in h_.get("singles", [])]}
 
 
+def _watch_market(near, vs, newest):
+    """Say so when a comparison with the bookmakers stands still (it did for 18 days in December 2026, unnoticed).
+    near: estimates of the games tipping off within 6 hours; vs: _vs_market's summary; newest: day of the last finished game."""
+    if len(near) >= 3 and not any(e.get("win_home_market") is not None for e in near):
+        health.note("market line in win chances", f"none of the {len(near)} games of the next 6 hours has one")
+    if vs and newest and (date.fromisoformat(newest) - date.fromisoformat(vs["to"])).days > 4:
+        health.note("comparison with the bookmakers", f"no player lines since {vs['to']}")
+
+
 def _vs_market(players, season):
-    """Our frozen player projections against Pinnacle's closing player lines (pipeline/vsmarket.py)."""
+    """Our frozen player projections against the bookmakers' last player lines (pipeline/vsmarket.py)."""
     try:
         from .vsmarket import summary
         return summary(players, season)
@@ -191,6 +200,16 @@ RECORD_COLS = ["game_id", "tip", "made_at", "away", "home", "our_home_win", "mar
                "our_total", "market_total", "away_pts", "home_pts", "winner_called"]
 
 
+def _market_home(pj):
+    """The bookmakers' chance of a home win for a stored game, their margin taken out: the one used that day, else from the last line
+    before tip-off (no game between 2026-12-13 and 12-30 had one used; research/model_plan.md, W1)."""
+    p = ((pj.get("payload") or {}).get("est") or {}).get("win_home_market")
+    if p is not None:
+        return p
+    o = espn_odds.line(pj.get("books_last"), pj.get("odds_last"))
+    return parlay.novig(o.get("ml_home"), o.get("ml_away"))
+
+
 def _record_csv(scored):
     """Every frozen game prediction with its result, as a download (research 2026-12-19: a record anyone can check).
     The market columns are the bookmakers' numbers we blended or compared against, unnamed (owner, 2026-12-19)."""
@@ -201,9 +220,9 @@ def _record_csv(scored):
     w.writerow(RECORD_COLS)
     for pj in sorted(scored, key=lambda p: (p.get("tip") or "", p["game_id"])):
         e, r = pj["payload"].get("est") or {}, pj["result"]
-        wh = e.get("win_home")
+        wh, mk = e.get("win_home"), _market_home(pj)
         w.writerow([pj["game_id"], pj.get("tip"), pj["payload"].get("made_at") or pj.get("made_at"), pj.get("away"), pj.get("home"),
-                    wh, e.get("win_home_market"), e.get("away_pts"), e.get("home_pts"), e.get("total"), e.get("total_market"),
+                    wh, None if mk is None else round(mk, 3), e.get("away_pts"), e.get("home_pts"), e.get("total"), e.get("total_market"),
                     r["away_pts"], r["home_pts"], "" if wh is None or wh == 0.5 else int((wh > 0.5) == (r["home_pts"] > r["away_pts"]))])
     SITE.mkdir(parents=True, exist_ok=True)
     (SITE / "record.csv").write_text(buf.getvalue())
@@ -268,15 +287,8 @@ def main(demo=False, now=None, collect_data=True):
     # ------------------------------------------------------------ players
     raw_notes = {**((read_json(STATE / "demo_player_notes.json", {}) or {}) if demo else {}),
                  **((read_json(OVR / "players.json", {}) or {}).get("players", {}) or {})}
-    pt, pe, pdisp, plogs, ptrack, byg = PE.walk(c, players, raw_notes, cur)
-    by_name = {(q["name"] or "").lower(): pid for pid, q in pt.p.items()}
-    notes = {}
-    for k, v in raw_notes.items():
-        pid = k if k in pt.p else by_name.get(str(k).lower())
-        if pid:
-            notes[pid] = v
-    if notes != raw_notes:
-        pt, pe, pdisp, plogs, ptrack, byg = PE.walk(c, players, notes, cur)
+    notes = PE.notes_by_id(raw_notes, players, games)
+    pt, pe, pdisp, plogs, ptrack, byg = PE.walk(c, players, notes, cur)
     try:  # trades: ESPN's current rosters (refreshed daily) beat the last team a player appeared for
         ro_ = read_json(STATE / "rosters.json", {}) or {}
         if ro_.get("as_of") and datetime.now(timezone.utc) - datetime.fromisoformat(ro_["as_of"]) < timedelta(days=3):
@@ -366,6 +378,7 @@ def main(demo=False, now=None, collect_data=True):
                "win_home_nomind": r1(est["win_home_nomind"], 3), "margin_nomind": r1(est["margin_nomind"]),
                "win_home_model": r1(est.get("win_home_model"), 3), "win_home_market": r1(est.get("win_home_market"), 3),
                "total_model": r1(est.get("total_model", est["total"])), "total_market": r1(est.get("total_market")),
+               "margin_model": r1(est.get("margin_model", est["margin"])), "margin_market": r1(est.get("margin_market")),
                "baseline": {k: r1(v, 3 if k == "win_home" else 1) for k, v in est["baseline"].items()},
                "parts": parts,
                "total_lines": lines_around(est["total"], sdt, 5.0),
@@ -419,8 +432,9 @@ def main(demo=False, now=None, collect_data=True):
         pj = read_json(path) or {}
         e = ((pj.get("payload") or {}).get("est") or {})
         gg = c.meta.get(pj.get("game_id"))
-        if pj.get("frozen") and gg is not None and e.get("win_home_model") is not None and e.get("win_home_market") is not None:
-            blend_items.append((e["win_home_model"], e["win_home_market"], 1.0 if gg["home_pts"] > gg["away_pts"] else 0.0))
+        mk_ = _market_home(pj) if pj.get("frozen") and gg is not None and e.get("win_home_model") is not None else None
+        if mk_ is not None:
+            blend_items.append((e["win_home_model"], mk_, 1.0 if gg["home_pts"] > gg["away_pts"] else 0.0))
     def _bl(a, b):
         lo = lambda x: math.log(max(x, 1e-6) / max(1 - x, 1e-6))
         return 1 / (1 + math.exp(-(BLEND_W * lo(a) + (1 - BLEND_W) * lo(b))))
@@ -546,7 +560,9 @@ def main(demo=False, now=None, collect_data=True):
                 sg_ = None if s1 is None or s2 is None else s1 - s2
             lf = engine.player_features((sh_[0] - sa_[0], sh_[1] - sa_[1], rh_ - ra_), sg_)
         est = engine.predict(c, g, ctx, rts, lineup_feat=lf)
-        pin = espn_odds.market(g.get("odds_books"))
+        # Pinnacle where we have it, else the free line from ESPN's scoreboard. From 2026-12-13 to 12-30 the free line fed only the
+        # total: a decision on 31 games that 3,015 past games contradict and 107 later ones did too (research/model_plan.md, W1).
+        pin = espn_odds.line(g.get("odds_books"), g.get("odds"))
         p_mkt = parlay.novig(pin.get("ml_home"), pin.get("ml_away"))
         est["win_home_model"] = est["win_home"]
         est["win_home_market"] = p_mkt
@@ -557,12 +573,6 @@ def main(demo=False, now=None, collect_data=True):
         if pin.get("spread_home") is not None:
             est["margin_market"] = -float(pin["spread_home"])
             est["margin"] = MARGIN_BLEND_W * est["margin"] + (1 - MARGIN_BLEND_W) * est["margin_market"]
-        # Odds API cancelled 2026-12-11: odds_books is empty, so the total falls back to DraftKings' via ESPN (g["odds"]).
-        # Win chance and margin stay model-only then: on the 31 games without a blend (12-13 to 12-15) DraftKings' line
-        # made both slightly worse (Brier 0.2065 -> 0.2107, margin 9.49 -> 9.72) while the total improved (12.76 -> 12.42).
-        tot_src = pin if pin.get("total") else (g.get("odds") or {})
-        if tot_src.get("total"):
-            pin = {**pin, "total": tot_src["total"]}
         if pin.get("total"):
             est["total_market"] = float(pin["total"])
             est["total"] = TOTAL_BLEND_W * est["total"] + (1 - TOTAL_BLEND_W) * est["total_market"]
@@ -681,6 +691,12 @@ def main(demo=False, now=None, collect_data=True):
         shutil.rmtree(SITE)
     (SITE / "game").mkdir(parents=True, exist_ok=True)
     _record_csv(live_scored)  # after the reset above, or it is deleted
+    player_file, player_live = None, None
+    try:  # every player projection with what he did, one download (pipeline/player_record.py)
+        player_file = player_record.write(live_scored, players)
+        player_live = player_record.said_and_came(live_scored, players)
+    except Exception as e:  # a download never breaks the update
+        health.note("player record file", e)
     (SITE / "team").mkdir(parents=True, exist_ok=True)
     (SITE / "player").mkdir(parents=True, exist_ok=True)
     if (STATE / "photos.json").exists():  # NBA.com cutout ids (pipeline.photos)
@@ -838,12 +854,16 @@ def main(demo=False, now=None, collect_data=True):
         except Exception as e:  # noqa: BLE001
             health.note("misses page", f"{type(e).__name__}: {e}")
             return {}
+    vs_market = _vs_market(players, cur)
+    tips_in = lambda g: 0 < (datetime.fromisoformat(g["date"].replace("Z", "+00:00")) - now).total_seconds() < 6 * 3600
+    _watch_market([pay.get("est") or {} for g, pay, _ in upcoming_payloads.values() if tips_in(g)], vs_market,
+                  max((p["payload"].get("day") or "" for p in live_scored), default=""))
     write_json(SITE / "accuracy.json", {
         "months": months, "misses": _misses_safe(live_scored, byg),
         "live": summarise(live_items), "checks": summarise(check_items), "recent": recent_scored,
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},
-        "vs_market": _vs_market(players, cur),
+        "vs_market": vs_market, "player_file": player_file, "player_live": player_live,
         "games_vs_pin": _games_vs_pin(live_scored),
         "vs_books": _vs_books(players, cur),
         "top3": _top3("score", _nights(live_scored, cur), players, STATE / "top3_scored.json"),

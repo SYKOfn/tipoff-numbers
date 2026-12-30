@@ -91,3 +91,17 @@ def test_only_changes_are_stored(tmp_path):
     assert [r["fetched_at"] for r in rows] == ["t0", "t2", "t4"] and rows[0]["over"] == "" and list(rows[0]) == E.PROP_COLS
     assert not E.moved(["20.5", "1.91", "1.87"], ["20.5", "1.92", "1.86"], 0.02) and E.moved(["20.5", "1.91", "1.87"], ["20.5", "1.95", "1.83"], 0.02)
     assert E.moved(["20.5", "", ""], ["20.5", "1.91", "1.87"], 0.02)                       # a price where there was none counts
+
+
+def test_the_line_for_the_sum_moves_the_number_and_not_its_chances(tmp_path, monkeypatch):
+    r = blend(tmp_path, monkeypatch, ROWS)
+    parts = blend(tmp_path, monkeypatch, "".join(x for x in ROWS.splitlines(True) if ",pra," not in x))
+    p = (1 / 1.8) / (1 / 1.8 + 1 / 2.0)
+    assert parts["pra"] == pytest.approx(parts["pts"] + parts["reb"] + parts["ast"], abs=0.11)
+    assert r["pra"] == pytest.approx(0.25 * parts["pra"] + 0.75 * (33.5 + 4.5 * math.log(p / (1 - p))), abs=0.06)
+    assert (r["pts"], r["reb"], r["ast"], r["model"]["pra"]) == (parts["pts"], parts["reb"], parts["ast"], 34.0)
+    monkeypatch.setattr(V, "PRA_W", 1.0)
+    still = blend(tmp_path, monkeypatch, ROWS)  # our parts added up, the chances through the price as before
+    for ln in (24.5, 33.5, 44.5):
+        assert P.over_prob("pra", ln, r["pra"], r["disp"]) == pytest.approx(P.over_prob("pra", ln, still["pra"], still["disp"]), abs=0.002)
+    assert abs(r["rng"]["pra"][0] - still["rng"]["pra"][0]) <= 1 and abs(r["rng"]["pra"][1] - still["rng"]["pra"][1]) <= 1

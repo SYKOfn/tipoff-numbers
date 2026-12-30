@@ -244,7 +244,22 @@ def lock_side(pt, team, opp, is_home, b2b, missing, notes, sts, exp_margin=None,
         for r in lst:
             fc = fav_cut(r["proj"]["min"], exp_margin)
             r["proj"] = {kk: v * fc for kk, v in r["proj"].items()}
+    if FLOOR:  # as live; missing here until the parity test found it (tests/test_live_replay.py)
+        floor_apply(pt, team, [(r["id"], r["proj"]) for r in lst])
     return lst, absent
+
+
+def notes_by_id(raw, players, games):
+    """{player id: note}: the notes file may give a name instead of an id. Two players of one name: the one who appeared last. (Until
+    2026-12-30 the names came from a first walk through every season, which was then walked again: a minute of every update.)"""
+    if not raw or not len(players):
+        return {}
+    d = players[["game_id", "player_id", "name"]].assign(day=players["game_id"].astype(str).map(dict(zip(games["game_id"].astype(str), games["day"]))))
+    d = d[d["day"].notna()].sort_values("day", kind="stable")
+    name = dict(zip(d["player_id"], d["name"]))
+    by = {str(name[pid] or "").lower(): pid for pid in d["player_id"].drop_duplicates()}
+    got = {(k if k in name else by.get(str(k).lower())): v for k, v in raw.items()}
+    return {pid: v for pid, v in got.items() if pid}
 
 
 def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=True):

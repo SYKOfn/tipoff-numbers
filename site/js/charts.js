@@ -26,7 +26,7 @@ async function marginPlot(el, recent) {
   const d = (recent || []).filter(r => r.home_pts != null && r.margin != null).map(r => ({ ...r, real: r.home_pts - r.away_pts, ok: (r.win_home >= .5) === (r.home_pts > r.away_pts) }));
   if (d.length < 5 || !(await plotReady())) { el.innerHTML = ""; return; }
   const m = Math.max(...d.map(r => Math.max(Math.abs(r.real), Math.abs(r.margin)))) + 2;
-  el.replaceChildren(plotFix(Plot.plot({ ...plotBase(el), height: 300, aspectRatio: 1, marginLeft: 40, ariaLabel: `Our projected home margin against the final margin, last ${d.length} games`,
+  el.replaceChildren(plotFix(Plot.plot({ ...plotBase(el), height: 300, aspectRatio: 1, marginLeft: 40, marginBottom: 44, ariaLabel: `Our projected home margin against the final margin, last ${d.length} games`,
     x: { domain: [-m, m], label: "Our projected home margin", grid: true }, y: { domain: [-m, m], label: "Final home margin", grid: true },
     marks: [Plot.ruleX([0], { stroke: tok("--line") }), Plot.ruleY([0], { stroke: tok("--line") }),
       Plot.line([[-m, -m], [m, m]], { stroke: tok("--mu"), strokeDasharray: "4 4" }),

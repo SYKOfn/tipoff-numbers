@@ -45,7 +45,7 @@ const ink = teamInk(p.team);
 return `<article class="pc" data-s="--c:${ink}">
 <div class="pc-top">${shot(p.id)}<div class="grow"><a class="pc-name" href="#/player/${h(p.id)}">${h(p.name)}</a>
 <span class="sub small">${p.next_home ? "vs" : "at"} ${h(T(p.next_opp).short)} · ${tipTime(p.next_tip)}${p.pos ? ` · ${h(p.pos)}` : ""}</span></div>
-${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}</div>
+${newsTag(p.news)}${p.status ? `<span class="ptag q">${h(p.status)}</span>` : ""}${starBtn(p.id, p.name)}</div>
 ${p.fl ? `<div class="pc-form"><span>Points vs our projection, last ${p.fl.length}</span>${formBars(p.fl)}</div>` : ""}
 <div class="pc-nums">${[["Points", p.next_pts], ["Rebounds", p.next_reb], ["Assists", p.next_ast], ["Threes", p.next_tpm]].map(([k, v]) => `<div><b class="num">${v == null ? "–" : fx(v, 1)}</b><span>${k}</span></div>`).join("")}</div>
 ${(p.next_best || []).length ? `<div class="pc-legs">${p.next_best.map(b => `<div class="pc-leg"><span>${Math.ceil(b.line)}+ ${STATW[b.stat] || b.stat}</span><b class="num">${pct(b.over)}</b></div>`).join("")}</div>` : ""}
@@ -220,7 +220,7 @@ function muHtml(d, p, n) {
 ${x ? bar(`${h(own)} make`, x[0], x[1]) : ""}${bar(`${h(opp)} allow`, dv[k][0], dv[k][1])}${b ? `<span class="muc">Over ${fx(b[0])}: <b>${pct(b[1])}</b></span>` : ""}</div>`; }).join("");
   const rec = ((d.recent || {})[n.opp] || {})[g] || [], cell = (v, ln) => ln == null ? `<td class="n">${v}</td>` : `<td class="n ${v > ln ? "up" : "dn"}">${v > ln ? "▲" : "▼"} ${v} <span class="tsub">${fx(ln)}</span></td>`;
   const tbl = rec.length ? `<h3 class="h2t mt16">Recent ${MU_N[g]} against ${h(opp)} <span class="tsub">result, then the books' line</span></h3><div class="tw" tabindex="0" role="region" aria-label="Recent ${MU_N[g]} against ${h(opp)}"><table class="dt"><thead><tr><th>Player</th><th>Date</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th></tr></thead><tbody>
-${rec.map(r => `<tr><td>${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></td><td>${day(r[2])}</td>${cell(r[3], r[7].pts)}${cell(r[4], r[7].reb)}${cell(r[5], r[7].ast)}${cell(r[6], r[7].tpm)}</tr>`).join("")}</tbody></table></div>` : "";
+${rec.map(r => `<tr><td class="nm">${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></td><td>${day(r[2])}</td>${cell(r[3], r[7].pts)}${cell(r[4], r[7].reb)}${cell(r[5], r[7].ast)}${cell(r[6], r[7].tpm)}</tr>`).join("")}</tbody></table></div>` : "";
   return `<h2 class="h2t">Matchup: ${at ? `${h(own)} ${MU_N[g]} against the ${h(opp)}` : `${h(opp)} against ${MU_N[g]}`} <span class="tsub">a game, last ${d.n}, rank of 30</span></h2>${rows}${tbl}
 <p class="tsub mt8">How the matchup looks, not a prediction: our projection already accounts for both teams.${at ? ` The word is about 95% his team's side and 5% the opponent's, which is how much each has counted since 2017.` : ""} The chance is ours of going over the books' main line tonight.</p>`;
 }

@@ -13,7 +13,7 @@ from model.players import over_prob
 
 from .oddsapi import norm_name
 from .store import PRED, read_json
-from .vsmarket import LINES
+from .vsmarket import ESPN_LINES, LINES
 
 NAMES = {"pinnacle": "Pinnacle", "draftkings": "Main US book", "fanduel": "FanDuel", "betmgm": "BetMGM",
          "williamhill_us": "Caesars", "betrivers": "BetRivers", "bovada": "Bovada", "betonlineag": "BetOnline",
@@ -36,8 +36,9 @@ def _t(xs):
 
 
 def board(players, season, min_n=200):
-    """[{book, name, n, ours, book_ll, closer}] sorted by n, or None before there is enough data."""
-    if not LINES.exists():
+    """[{book, name, n, ours, book_ll, closer, to (last day with lines)}] sorted by n, or None before there is enough data. The paid feed
+    ended on 2026-12-11; the free feed's prices are stored since 2026-12-30 and count as the main US book, whose lines they are."""
+    if not LINES.exists() and not ESPN_LINES.exists():
         return None
     box = players[players.season == season] if "season" in players else players
     act = {(str(r.game_id), str(r.player_id)): r for r in box.itertuples() if not pd.isna(r.min) and r.min > 0}
@@ -53,11 +54,15 @@ def board(players, season, min_n=200):
                 a = act.get((gid, str(p.get("id"))))
                 if a is not None and not p.get("out") and p.get("disp"):
                     ours[(gid, norm_name(p["name"]))] = (p, a)
-    L = pd.read_csv(LINES, dtype={"game_id": str}).dropna(subset=["over", "under", "line"])
+    cols = ["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"]
+    L = [pd.read_csv(f, dtype={"game_id": str}).reindex(columns=cols) for f in (LINES, ESPN_LINES) if f.exists()]
+    if ESPN_LINES.exists():
+        L[-1]["book"] = "draftkings"
+    L = pd.concat(L).dropna(subset=["over", "under", "line"])
     L = L[L.game_id.isin(tips)]
     L = L[[f < tips[g] for f, g in zip(L.fetched_at, L.game_id)]]
     L = L.sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat", "book", "line"], keep="last")
-    acc = {}
+    acc, to = {}, {}
     for r in L.itertuples():
         hit = ours.get((r.game_id, norm_name(r.player)))
         if hit is None:
@@ -74,6 +79,7 @@ def board(players, season, min_n=200):
         io, iu = 1 / float(r.over), 1 / float(r.under)
         b = io / (io + iu)
         s = acc.setdefault(r.book, [0, 0.0, 0.0, 0, 0.0, {}])
+        to[r.book] = max(to.get(r.book, ""), tips[r.game_id][:10])
         lq, lb = _ll(q, y > r.line), _ll(b, y > r.line)
         s[0] += 1
         s[1] += lq
@@ -84,6 +90,6 @@ def board(players, season, min_n=200):
         gd[0] += lb - lq
         gd[1] += 1
     out = [{"book": k, "name": NAMES.get(k, k), "n": n, "ours": round(a / n, 4), "model": round(m / n, 4),
-            "book_ll": round(b / n, 4), "closer": round(c / n, 3), "t": _t([v / k_ for v, k_ in gs.values()])}
+            "book_ll": round(b / n, 4), "closer": round(c / n, 3), "t": _t([v / k_ for v, k_ in gs.values()]), "to": to[k]}
            for k, (n, a, b, c, m, gs) in acc.items() if n >= min_n]
     return sorted(out, key=lambda x: -x["n"]) or None

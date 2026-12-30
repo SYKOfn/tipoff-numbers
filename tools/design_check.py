@@ -6,7 +6,7 @@
 The accounts service is always the local stand-in (tests/standin/accounts.py): no request of these checks reaches it.
 
 D1 layout shift, D2 text sizes (text meant to be read: decoration marked aria-hidden is not counted), D3 shapes, D4 page length, D5 first-load code, D7 controls and links, D8 empty states,
-D9 story pictures, D10 feature list, D11 every word readable against what is really painted behind it. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
+D9 story pictures, D10 feature list, D11 every word readable against what is really painted behind it, and none drawn over another. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
 import io
 import json
 import os
@@ -304,11 +304,25 @@ def hard_to_read(image, boxes):
     return bad
 
 
+def on_top(lines):
+    """Texts drawn over each other: more than 2 px across and 45% of the smaller one's height (added 2026-12-30: a long name ran into the date beside it)."""
+    out, L = [], sorted(lines, key=lambda x: x[1])
+    for i, a in enumerate(L):
+        for b in L[i + 1:]:
+            if b[1] >= a[3] - 3:
+                break
+            if a[8] == b[8] and a[:2] == b[:2]:
+                continue  # one name cut short with "...": the browser reports it twice
+            if min(a[2], b[2]) - max(a[0], b[0]) > 2 and min(a[3], b[3]) - max(a[1], b[1]) > .45 * min(a[3] - a[1], b[3] - b[1]):
+                out.append(f"'{a[8]}' and '{b[8]}'")
+    return out
+
+
 def part_read(pw, url, size, slice_=(0, 1), only=None):
     """D11: hide the words, photograph what is behind them, compare. Both themes; bars fixed to the screen are read on their own."""
     from PIL import Image
     b = pw.chromium.launch(channel="chrome")
-    n, bad = 0, []
+    n, bad, over = 0, [], []
     for theme in ("dark", "light"):
         pg = new_page(b, size, device_scale_factor=1)
         pg.context.add_init_script(f"localStorage.setItem('tipoff-theme', '{theme}')")
@@ -335,10 +349,11 @@ def part_read(pw, url, size, slice_=(0, 1), only=None):
                 if on:
                     on.evaluate("e => e.remove()")
                 n += len(t)
+                over += [f"{size} {h} {x}" for x in on_top(t)] if theme == "dark" and not fixed else []
                 bad += [[size, theme, h, *x] for x in hard_to_read(im, t)]
             print(f"read {size} {theme} {h}: {len(bad)} so far", file=sys.stderr, flush=True)
         pg.context.close()
-    return {"lines": n, "bad": bad}
+    return {"lines": n, "bad": bad, "over": over}
 
 
 PARTS["read"] = part_read
@@ -407,9 +422,10 @@ def card():
     miss = [k for k, v in ft.items() if not v]
     out["D10"] = (not miss, f"{len(ft) - len(miss)} of {len(ft)} features" + (f" (missing: {', '.join(miss)})" if miss else ""), f"all {len(ft)}")
     rd = [r for rs in got["read"].values() for r in rs]
-    hard = [x for r in rd for x in r["bad"]]
-    out["D11"] = (not hard, f"{len(hard)} of {sum(r['lines'] for r in rd)} lines of text hard to read" + (f" ({'; '.join(f'{x[0]} {x[1]} {x[2]} {x[4]}' for x in hard[:4])})" if hard else ""),
-                  "0: 95% of the pixels behind every line at 4.5:1, or 3:1 for large text, dark and light")
+    hard, over_ = [x for r in rd for x in r["bad"]], [x for r in rd for x in r["over"]]
+    out["D11"] = (not hard and not over_, f"{len(hard)} of {sum(r['lines'] for r in rd)} lines of text hard to read" + (f" ({'; '.join(f'{x[0]} {x[1]} {x[2]} {x[4]}' for x in hard[:4])})" if hard else "")
+                  + f", {len(over_)} drawn over another" + (f" ({'; '.join(over_[:3])})" if over_ else ""),
+                  "0: 95% of the pixels behind every line at 4.5:1, or 3:1 for large text, dark and light; none over another")
     return out
 
 

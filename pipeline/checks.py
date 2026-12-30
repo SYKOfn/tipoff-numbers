@@ -102,6 +102,11 @@ def run(compare=True):
         w = e.get("win_home")
         if w is None or not 0.01 <= w <= 0.99:
             fails.append(f"{name}: win chance {w}")
+        ours, line = e.get("win_home_model"), e.get("win_home_market")
+        if None not in (w, ours, line) and not min(ours, line) - 0.01 <= w <= max(ours, line) + 0.01:
+            fails.append(f"{name}: win chance {w} is not between ours ({ours}) and the market's ({line})")
+        if e.get("margin_market") is not None and e.get("margin_model") is None:  # the record compares our own margin with the line
+            fails.append(f"{name}: our own margin is not stored next to the blended one")
         if e.get("margin") is not None and abs(e["margin"]) > 35:
             fails.append(f"{name}: margin {e['margin']:.1f}")
         if e.get("total") is not None and not 180 <= e["total"] <= 290:

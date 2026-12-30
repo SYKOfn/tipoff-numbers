@@ -127,7 +127,7 @@ const SCROLL = {};
 let ROUTE = 0, SHOWN = 0;  // the newest page asked for, and the newest one drawn
 /* "On this page" (2026-12-30): long pages get a row of section links that stays under the header and marks where you are.
    Built from the page's own headings, so a new section appears in it without more code. */
-const JUMP = { "Last games against our projection": "Last games", "Chance of at least": "Chances", "Hit rate against a line": "Hit rate", "With a teammate off the floor": "Teammates", "Stories about him": "News", "Against each opponent": "By opponent", "Season by season": "Seasons", "Live record": "Live record", "Player projections vs Pinnacle": "Against the market", "This season's model checks": "Checks", "What each factor is worth": "Factors" };
+const JUMP = { "Last games against our projection": "Last games", "Chance of at least": "Chances", "Hit rate against a line": "Hit rate", "With a teammate off the floor": "Teammates", "Stories about him": "News", "Against each opponent": "By opponent", "Season by season": "Seasons", "Live record": "Live record", "Player projections vs the bookmakers' line": "Against the market", "Player chances": "Said and came", "This season's model checks": "Checks", "What each factor is worth": "Factors" };
 let JUMP_OFF = null;
 function jumpBar(page, again) {
   if (JUMP_OFF) { JUMP_OFF(); JUMP_OFF = null; }

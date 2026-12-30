@@ -64,7 +64,9 @@ WHY_STATS = ("pts", "reb", "ast", "tpm")  # parts: rate x minutes, opponent, tea
 # Applied only where out-of-sample tests (fit on earlier seasons, scored on the next) showed a gain.
 # "Teammates out" and "home" are still measured and shown, but the minutes model already covers the first,
 # and applying either made projections worse. The overall bias term helps points only.
-APPLY = {"hot", "vs_opp", "returning", "former_team", "contract_year", "b2b", "without", "without_min"}
+# 2026-12-30 (model_plan L1): the whole step, fitted on earlier seasons, improves minutes, points, rebounds and assists on 2024-27 (t +9.7,
+# +12.5, +4.1, +3.0). "contract_year" is out (L2): its flag is this season's, was measured over ten, and made points worse (t -4.5).
+APPLY = {"hot", "vs_opp", "returning", "former_team", "b2b", "without", "without_min"}
 ONLY_FOR = {"without": {"pts", "min"}, "without_min": {"pts", "min"}}  # tested: helped points and minutes, not rebounds/assists
 KEY_TEAMMATE_MIN = 26.0  # a teammate whose absence is tracked
 WO_K = 4.0               # shrinkage: games of evidence needed for half weight

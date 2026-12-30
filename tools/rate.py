@@ -347,7 +347,7 @@ def main(argv):
 
     acc = json.loads(get(LIVE + "data/accuracy.json"))
     mb = acc.get("market_blend") or {}
-    add("model", "M1", "Win chances vs market", f"Brier {mb.get('brier_blend')} vs {mb.get('brier_market')}, t {mb.get('t')}, {mb.get('need')} more games to prove",
+    add("model", "M1", "Win chances vs market", f"our own Brier {mb.get('brier_model')} vs the line {mb.get('brier_market')} (t {mb.get('t')}, {mb.get('need')} games to prove); mixed {mb.get('brier_blend')}",
         "t >= 2", band(mb.get("t")))
     per, gm, (mb_, mn), (rin, rn), (cal, fav) = model_rows()
     for cid, name, key in (("M2", "Game margin", "margin"), ("M3", "Game total", "total")):

@@ -502,17 +502,18 @@ def report_pages(keep):
             verdict = ("The bookmakers are still more accurate, and we publish that rather than hide it."
                        if g["miss_pin"] < g["miss"] or (t_.get("miss_pin") or 99) < (t_.get("miss") or 0) else "We matched or beat them.")
             body += (f"<h2>Against the bookmakers (season)</h2><p>Over {g['n']} games our margin missed by {g['miss']:.2f} points a game,"
-                     f" Pinnacle's spread by {g['miss_pin']:.2f}"
-                     + (f"; our total missed by {t_['miss']:.2f}, Pinnacle's by {t_['miss_pin']:.2f}" if t_.get("n") else "")
+                     f" the bookmakers' spread by {g['miss_pin']:.2f}"
+                     + (f"; our total missed by {t_['miss']:.2f}, theirs by {t_['miss_pin']:.2f}" if t_.get("n") else "")
                      + f". {verdict}</p>")
-        body += '<p><a href="../../data/record.csv">Download every game prediction (CSV)</a></p>'
+        body += '<p><a href="../../data/record.csv">Download every game prediction (CSV)</a> or <a href="../../data/player_record.csv">every player projection (CSV)</a>, each with its result.</p>'
         _write(WEB / "s" / "r" / f"{mo}.html", _page(title, desc, "accuracy", f"s/r/{mo}.html", body, data={"@graph": [{
             "@type": "Article", "headline": title[:110], "description": desc, "image": [IMG], "url": f"{BASE}s/r/{mo}.html",
             "datePublished": f"{mo}-01", "dateModified": datetime.now(timezone.utc).isoformat(timespec="seconds"), "author": ORG, "publisher": ORG},
             {"@type": "Dataset", "name": "Tip-Off Numbers NBA prediction record",
-             "description": "Every NBA game prediction Tip-Off Numbers froze at tip-off, with the time it was made, our win chance and "
-                            "score, the bookmakers' numbers and the final result.",
+             "description": "Every NBA game and player prediction Tip-Off Numbers froze at tip-off: win chance and score for each game; "
+                            "points, rebounds, assists and threes for each player, with ranges; the bookmakers' numbers and the results.",
              "url": f"{BASE}#/accuracy", "creator": ORG, "isAccessibleForFree": True,
-             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{BASE}data/record.csv"}]}]}), keep)
+             "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "name": n, "contentUrl": f"{BASE}data/{f}"}
+                              for n, f in (("Games", "record.csv"), ("Players", "player_record.csv"))]}]}), keep)
         urls.append(f"{BASE}s/r/{mo}.html")
     return urls
