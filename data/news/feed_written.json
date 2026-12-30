@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-26T08:35+00:00",
-  "text": "Jared McCain has hit 47% of his threes over nine games after 31% in his first 22. We have him at 16.7 points in Houston on Sunday.",
-  "link": "#/news/2026-12-26-mccain-threes-31-to-47-percent",
-  "team": "OKC"
- },
- {
-  "at": "2026-12-26T09:05+00:00",
-  "text": "Jared McCain averages 17.6 points on the road and 13.8 at home. Sunday's game is in Houston, and we have him at 16.7.",
-  "link": "#/news/2026-12-26-mccain-road-scoring-family-christmas",
-  "team": "OKC"
- },
- {
   "at": "2026-12-26T13:43+00:00",
   "text": "Keyonte George had 17 assists in New York on Wednesday. Utah are home tonight, but we have the Pacers winning 59 times in 100.",
   "link": "#/news/2026-12-26-george-17-assists-pacers-jazz",
@@ -298,5 +286,17 @@
   "text": "LeBron James left the Draymond Green question to the Sixers' front office. Green's at 4.2 points and 5.7 assists a night; we have Philadelphia at 90% to make the playoffs without him.",
   "link": "#/news/2026-12-30-green-sixers-lebron-defers",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-30T14:05+00:00",
+  "text": "Damian Lillard came back after five weeks and scored 24 in 26 minutes. We'd projected 18.5, and we have him at 15.3 against Boston next.",
+  "link": "#/news/2026-12-30-lillard-24-return-blazers-nets",
+  "team": "POR"
+ },
+ {
+  "at": "2026-12-30T14:05+00:00",
+  "text": "Cooper Flagg hurt his right arm and still finished a 39-point triple-double. We had him at 31.2; for Houston we're at 28.9, assuming he plays.",
+  "link": "#/news/2026-12-30-flagg-arm-39-triple-double-mavs-heat",
+  "team": "DAL"
  }
 ]
