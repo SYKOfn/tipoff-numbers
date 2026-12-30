@@ -1149,7 +1149,8 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root .gp .slab h1,:root .gp .pslab:has(.phero) .pid h1{font-weight:650;letter-spacing:-.04em}
 :root body.gp h2,:root body.gp .section h2{font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em}
 :root body.gp .h2t{font:500 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--v-dim);margin:0 0 14px}
-:root body.gp .h2t .lgd{font-family:var(--text);letter-spacing:0;text-transform:none}
+:root body.gp .h2t .lgd{font:500 12px/1.4 var(--text);letter-spacing:0;text-transform:none;gap:4px 6px}
+:root body.gp .h2t .lgd i{margin-left:6px}
 :root body.gp h3,:root body.gp .panel h3{font-weight:600;font-size:17px;letter-spacing:-.01em}
 :root body.gp th,:root body.gp .ptile small,:root body.gp .tile small,:root body.gp .gc-t,:root body.gp .drop-h,:root body.gp .mm-h,:root body.gp .rs-k,:root body.gp .tk em,:root body.gp .lab,:root body.gp .k{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim)}
 :root body.gp .num,:root body.gp .big,:root body.gp b.num,:root body.gp .ptile b,:root body.gp .tile b,:root body.gp .pctb,:root body.gp .facts b,:root body.gp .rs-v b{font-family:var(--text);font-weight:600;letter-spacing:-.02em}
