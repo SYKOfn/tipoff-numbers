@@ -29,6 +29,7 @@ def test_market_prefers_pinnacle_then_espn_book():
 def test_collect_merges_into_snapshot_and_refetches_only_when_due(tmp_path, monkeypatch):
     monkeypatch.setattr(E, "STATE", tmp_path)
     monkeypatch.setattr(E, "DATA", tmp_path)
+    monkeypatch.setattr(E, "PROPS_CSV", tmp_path / "espn_lines.csv")  # never the real file
     calls = []
     monkeypatch.setattr(E, "_get", lambda gid, path="odds": (calls.append(gid) or REPLY) if path == "odds" else {})
     now = datetime(2026, 12, 9, 12, tzinfo=timezone.utc)

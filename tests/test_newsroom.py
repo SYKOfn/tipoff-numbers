@@ -113,3 +113,16 @@ def test_accounts_scoring():
     lb = A.leaders(calls, {"u": "ann"}, now)
     assert lb["month"][0] == {"handle": "ann", "calls": 20, "hits": 10, "rate": 0.5, "model_hits": 20}
     assert A.leaders(calls, {"u": "fanduel_ann"}, now)["month"] == []
+
+
+def test_a_story_without_a_picture_gets_the_player_in_its_title_or_the_nights_calls():
+    names = {"1": "Rudy Gobert", "2": "Nikola Jokic", "3": "Gary Trent Jr."}
+    a = {"kind": "recap", "date": "2026-12-29", "title": "Rudy Gobert took 20 rebounds in Denver", "players": ["2", "1"]}
+    assert newsroom.picture(a, names, [])["player"] == "1"
+    assert newsroom.picture({**a, "title": "Trent made seven threes", "players": ["1", "3"]}, names, [])["player"] == "3"
+    assert newsroom.picture({**a, "player": "9"}, names, [])["player"] == "9"  # the desk's own choice stands
+    g = lambda w, hp, ap, day="2026-12-29": {"day": day, "win_home": w, "home_pts": hp, "away_pts": ap}
+    night = {"kind": "night", "date": "2026-12-30", "title": "Two misses in three", "players": []}
+    out = newsroom.picture(night, names, [g(.6, 100, 90), g(.6, 90, 100), g(.4, 90, 99), g(.9, 1, 2, "2026-12-28")])
+    assert out["stat"] == {"n": "2/3", "of": "calls landed"}
+    assert newsroom.picture(night, names, []) == night

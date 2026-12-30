@@ -3,7 +3,7 @@
 "use strict";
 (() => {
 const css = `.nt-seg{margin:14px 0 0}
-.nt-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--v-rule);border:1px solid var(--v-rule);margin:20px 0 0;padding:0;list-style:none}
+.nt-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
 .nt-top li{position:relative;background:var(--v-panel);overflow:hidden;min-height:236px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
 .nt-top img{position:absolute;right:-6%;bottom:0;height:88%;width:auto;max-width:none;z-index:-1;-webkit-mask:linear-gradient(90deg,transparent 0,#000 46%);mask:linear-gradient(90deg,transparent 0,#000 46%)}
 .nt-top li>div{padding:16px 0 16px 18px;max-width:54%}

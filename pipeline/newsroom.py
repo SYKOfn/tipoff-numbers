@@ -15,6 +15,7 @@ import json
 import re
 import sys
 import urllib.request
+from datetime import date, timedelta
 from pathlib import Path
 
 from .store import DATA, SITE, read_json, write_json
@@ -199,9 +200,31 @@ def nobook(o):
     return re.sub(r"(^|[.!?]\s+|\n)the bookmaker", lambda m: m.group(1) + "The bookmaker", o)
 
 
+def picture(a, names, finals):
+    """A story without a player's picture gets one (2026-12-30): the player its title names, or, for a night story, how
+    many of our calls landed. names: {player id: name}; finals: the schedule's results."""
+    if a.get("player") or a.get("stat"):
+        return a
+    title = html.unescape(a.get("title") or "")
+    for i in a.get("players") or []:
+        last = re.sub(r" (Jr\.?|Sr\.?|I{2,3}|IV)$", "", names.get(str(i)) or "").split(" ")[-1]
+        if len(last) > 2 and re.search(rf"\b{re.escape(last)}\b", title):
+            return {**a, "player": str(i)}
+    if a.get("kind") == "night":
+        day = str(date.fromisoformat(a["date"]) - timedelta(days=1))
+        g = [x for x in finals if x.get("day") == day and x.get("home_pts") is not None and x.get("win_home") is not None]
+        if g:
+            hits = sum((x["win_home"] >= .5) == (x["home_pts"] > x["away_pts"]) for x in g)
+            return {**a, "stat": {"n": f"{hits}/{len(g)}", "of": "calls landed"}}
+    return a
+
+
 def publish(site=SITE):
     """Copy the approved articles to the site. Drafts never reach site/."""
     arts = nobook(read_json(APPROVED, []) or [])
+    names = {str(p["id"]): p["name"] for p in read_json(Path(site) / "players.json", []) or []}
+    finals = (read_json(Path(site) / "schedule.json", {}) or {}).get("results") or []
+    arts = [picture(a, names, finals) for a in arts]
     order = sorted(range(len(arts)), key=lambda i: (arts[i]["date"], i), reverse=True)  # newest day, latest released first
     write_json(Path(site) / "news.json", {"articles": [arts[i] for i in order][:40]})
     return len(arts)

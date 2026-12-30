@@ -106,7 +106,8 @@ ${done.length ? `<button type="button" class="ac-share" data-fshare="${h(locatio
 ${allIn ? `<p class="ac-done"><b>Done for tonight.</b> Every winner is called. Results land here after the finals.</p>` : ""}
 ${games.length ? games.map(g => `<section class="ac-g"><h2>${h(T(g.away).short)} at ${h(T(g.home).short)} <time datetime="${h(g.tip)}">${new Date(g.tip).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</time></h2>
 <div class="ac-pair">${btn(g.id, "win", "away", `${T(g.away).short} win`)}${btn(g.id, "win", "home", `${T(g.home).short} win`)}</div>
-${lines(g).map(({ p, b }) => { const mk = `${p.id}|${b.stat}|${b.line}`; return `<div class="ac-line"><span>${h(p.name)} ${b.line} ${ST_N[b.stat]}</span><div class="ac-pair">${btn(g.id, mk, "over", "Over")}${btn(g.id, mk, "under", "Under")}</div></div>`; }).join("")}</section>`).join("") : `<p class="empty">No games before tip-off right now. Check back before tonight's slate.</p>`}</div>`;
+<div class="ac-lines">${lines(g).map(({ p, b }) => { const mk = `${p.id}|${b.stat}|${b.line}`; return `<div class="ac-line"><span>${h(p.name)} ${b.line} ${ST_N[b.stat]}</span><div class="ac-pair">${btn(g.id, mk, "over", "Over")}${btn(g.id, mk, "under", "Under")}</div></div>`; }).join("")}</div></section>`).join("") : `<p class="empty">No games before tip-off right now. Check back before tonight's slate.</p>`}</div>`;
+  app.querySelectorAll(".ac-lines").forEach((l, i) => foldList(l, ".ac-line", 2, `lines, ${T(games[i].away).short} at ${T(games[i].home).short}`));
   app.querySelectorAll("[data-cg]").forEach(b => b.onclick = async () => {
     const gid = b.dataset.cg, mk = b.dataset.cm, sd = b.dataset.cs, was = M[`${gid}|${mk}`];
     try {
@@ -126,7 +127,7 @@ async function leadersPage() {
 <h2>Last 30 days</h2>${tb(d && d.month)}<h2>Season</h2>${tb(d && d.season)}</div>`;
 }
 document.addEventListener("click", async e => {
-  const b = e.target.closest(".ac-share"); if (!b || typeof fPost === "function") return;
+  const b = e.target.closest("[data-fshare]"); if (!b) return;  // every Share button of the community pages (feed, post, profile, calls)
   const d = { title: "Tip-Off Numbers", text: b.dataset.ftxt, url: b.dataset.fshare };
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(`${d.text} ${d.url}`); b.textContent = "Copied"; } } catch (err) { /* closed */ }
 });

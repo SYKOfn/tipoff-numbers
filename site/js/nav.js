@@ -190,6 +190,7 @@ else if (page === "feed") { await need("js/account.js"); await need("js/social.j
 else if (page === "post" || page === "u") { await need("js/account.js"); await need("js/social.js"); await (page === "post" ? postPage(arg) : userPage(decodeURIComponent(arg || ""))); }
 else if (page === "account" || page === "calls" || page === "leaders") { await need("js/account.js"); await ({ account: accountPage, calls: callsPage, leaders: leadersPage })[page](); }
 else if (page === "props") { await need("js/props.js"); await props(); }
+else if (page === "check" || page === "card") { await need("js/check.js"); await (page === "card" ? cardPage() : checkPage(arg, ...parts.slice(2))); }
 else if (page === "nights") { await need("js/nights.js"); await nightsPage(arg); }
 else if (page === "lab") { await need("js/lab.js"); await labPage(arg, parts.slice(2).join("/")); }
 else if (page === "ask") await askPage(decodeURIComponent(arg || ""));

@@ -12,18 +12,18 @@ function nPic(a, nba, big) {
 const ts = teamSet(a.team);
 const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} data-fb="${h(cutoutErr(id))}">`;
 /* card variety: trade = two players face to face; player/preview = a big number beside the cutout */
-const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>our number ${h(a.stat.vs)}` : ""}</small></span>` : "";
+const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>we said ${h(a.stat.vs)}` : ""}</small></span>` : "";
 /* story art (2026-12-30): four poster treatments of the same cutout, picked by the story's id so a feed is not one picture
    repeated: 0 giant outlined number, 1 black and white on the team colour, 2 stripes and a hard shadow, 3 spotlight with a white edge */
-const art = a.player && !a.player2 ? [...String(a.id)].reduce((s, c) => s + c.charCodeAt(0), 0) % 4 : "";
+const art = a.player2 ? 5 : a.player ? [...String(a.id)].reduce((s, c) => s + c.charCodeAt(0), 0) % 4 : 4;  // 4 a team story: its crest on a court grid; 5 a trade: two teams' colours
 const bign = a.stat && a.stat.n && (art === 0 || art === 2) ? `<span class="n-big num" aria-hidden="true">${h(a.stat.n)}</span>` : "";
 const img = a.player && a.player2 ? `<span class="n-duo">${cut(a.player, "n-cut")}${cut(a.player2, "n-cut n-cut2")}</span>`
   : a.player ? bign + cut(a.player, "n-cut") + st
-  : a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "";
-return `<div class="n-pic" data-art="${art}" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${T(a.team).logo && !bign ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
+  : st || (a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "");
+return `<div class="n-pic" data-art="${art}" data-bg="${h(ts.bg)}"${art === 5 ? ` data-bg2="${h(teamSet((a.teams || []).find(t => t !== a.team) || a.team).bg)}"` : ""} data-num="${h(ts.num)}">${T(a.team).logo && !bign ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
 }
 const nMeta = a => `<p class="n-meta">${NKIND(a.kind)} · ${ndate(a.date)} · AI-assisted</p>`;
-function nPaint(root) { root.querySelectorAll("[data-bg]").forEach(e => { e.style.setProperty("--rbg", e.dataset.bg); e.style.setProperty("--rnum", e.dataset.num); }); }
+function nPaint(root) { root.querySelectorAll("[data-bg]").forEach(e => { e.style.setProperty("--rbg", e.dataset.bg); if (e.dataset.bg2) e.style.setProperty("--rbg2", e.dataset.bg2); e.style.setProperty("--rnum", e.dataset.num); }); }
 const nCard = (a, nba) => `<a class="n-card" href="#/news/${h(a.id)}">${nPic(a, nba)}<div>${nMeta(a)}<h3>${h(a.title)}</h3><p class="n-dek">${h(a.dek)}</p></div></a>`;
 /* stories about a team or a player, for their pages and the home page */
 async function newsFor(f) { const { arts, nba } = await newsArt(); return { list: arts.filter(f), nba }; }

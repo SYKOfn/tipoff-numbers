@@ -1,7 +1,9 @@
 """Design and product card (plan of 2026-12-30). Every bar was written before any fix; each one is pass or fail.
 
     python -m tools.design_check                          every part, side by side; one line per bar, then a JSON line
-    python -m tools.design_check --part=look --size=phone  one part: look, shift, weight, func, empty
+    python -m tools.design_check --part=look --size=phone  one part: look, shift, weight, func, signed, empty
+
+The accounts service is always the local stand-in (tests/standin/accounts.py): no request of these checks reaches it.
 
 D1 layout shift, D2 text sizes (text meant to be read: decoration marked aria-hidden is not counted), D3 shapes, D4 page length, D5 first-load code, D7 controls and links, D8 empty states,
 D9 story pictures, D10 feature list. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
@@ -11,10 +13,12 @@ import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent))
+sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).resolve().parents[1] / "tests" / "standin")]
 from playwright.sync_api import sync_playwright  # noqa: E402
+from accounts import Accounts  # noqa: E402
 from site_check import SITE, SIZES, serve, pages  # noqa: E402
 
 SIZES = {k: SIZES[k] for k in ("phone", "desktop")}  # the plan's bars are for phone and desktop
@@ -22,7 +26,8 @@ SIZES = {k: SIZES[k] for k in ("phone", "desktop")}  # the plan's bars are for p
 # The bars. Do not move one after seeing a result.
 SHIFT_MAX, SIZES_MAX, MIN_PX, SCREENS_MAX, BYTES_MAX, PICS_MIN = 0.05, 10, 12, 8, 200_000, 3
 MAIN = ["#/", "#/games", "#/players", "#/props", "#/news", "#/player/5104157"]
-EXTRA = ["#/feed", "#/about", "#/account", "#/calls", "#/leaders"]
+EXTRA = ["#/feed", "#/about", "#/account", "#/calls", "#/leaders", "#/check", "#/card"]
+SIGNED = ["#/account", "#/feed", "#/calls", "#/leaders", "#/u/test_fan", "#/post/1"]  # opened again by a made-up person who is signed in
 FEATURES = [  # the rival prop tools' list, minus what needs paid data: (name, pages to look on, words that prove it)
     ("projections", ["#/player/5104157"], r"points[\s\S]{0,14}\d+\.\d[\s\S]{0,14}season"),
     ("chance over a line", ["#/player/5104157"], r"chance of at least"),
@@ -45,16 +50,18 @@ LOOK = """(minpx) => {
   while (n = w.nextNode()) { const t = n.nodeValue.trim(), e = n.parentElement; if (!t || !e || e.closest('svg,script,style,noscript,[aria-hidden="true"]')) continue;
     const c = getComputedStyle(e), r = e.getBoundingClientRect(); if (!r.width || c.visibility === 'hidden') continue;
     const k = Math.round(parseFloat(c.fontSize) * 2) / 2; o.sizes[k] = (o.sizes[k] || 0) + t.length; if (k < minpx) o.small += t.length; }
-  const clipped = e => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const c = getComputedStyle(p);
-    if ((parseFloat(c.borderTopLeftRadius) || 0) > 0 && c.overflow !== 'visible') return true; } return false; };
+  const clipped = e => { const r = e.getBoundingClientRect(); for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const c = getComputedStyle(p);
+    if ((parseFloat(c.borderTopLeftRadius) || 0) > 0 && c.overflow !== 'visible') { const q = p.getBoundingClientRect();  // a round parent only rounds what reaches its edge
+      return r.left <= q.left + 3 || r.right >= q.right - 3; } } return false; };
   for (const e of document.querySelectorAll('#app *, .top *, .nav, .nav *')) {
     if (e.closest('svg') || ['TD', 'TH', 'TR', 'SPAN', 'I', 'B', 'IMG', 'CANVAS', 'IFRAME', 'VIDEO'].includes(e.tagName)) continue;
     if (e.tagName === 'INPUT' && ['checkbox', 'radio', 'range'].includes(e.type)) continue;
     const r = e.getBoundingClientRect(); if (r.width < 60 || r.height < 28) continue;
     const c = getComputedStyle(e); if (c.position === 'sticky' || c.position === 'fixed') continue;
-    const bw = ['Top', 'Right', 'Bottom', 'Left'].filter(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none').length;
+    const [bT, bR, bB, bL] = ['Top', 'Right', 'Bottom', 'Left'].map(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none');
+    const corner = (bT || bB) && (bL || bR);  // tiles of a hairline grid share their borders, so each has two or three
     const filled = c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'transparent';
-    if (!(bw === 4 || (filled && bw === 0 && r.width < innerWidth - 4))) continue;
+    if (!(corner || (filled && r.width < innerWidth - 4))) continue;  // until 2026-12-30 evening a filled box with one to three borders slipped through
     const raw = c.borderTopLeftRadius, rad = parseFloat(raw) || 0, round = raw.includes('%') || rad >= 100;
     if (round ? Math.min(r.width, r.height) > 62 && !raw.includes('%') : !(rad === 16 || rad === 10) && !clipped(e)) o.sq[nm(e)] = (o.sq[nm(e)] || 0) + 1; }
   return o; }"""
@@ -67,10 +74,11 @@ CTRL = """() => [...document.querySelectorAll('#app button, #app [role=button], 
   return {i, tag: e.tagName, type: e.type || '', cur: !!(e.getAttribute('aria-current') || e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true'),
     vis: r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !e.disabled && !e.closest('details:not([open]) > *:not(summary)'),
     txt: (e.getAttribute('aria-label') || e.textContent || e.name || e.id || e.className || '').trim().replace(/\\s+/g, ' ').slice(0, 40)}; })"""
-SIG = """() => { let s = document.body.innerHTML, h = 0; for (let i = 0; i < s.length; i += 7) h = (h * 31 + s.charCodeAt(i)) | 0; const f = window.__fx;
+SIG = """() => { let s = document.body.innerHTML + [...document.querySelectorAll('textarea,output')].map(e => e.value).join(), h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; const f = window.__fx;
   return [location.hash, s.length, h, Math.round(scrollY), f.n, document.querySelectorAll('dialog[open],details[open],[aria-expanded=true]').length, (document.activeElement || {}).tagName]; }"""
-STUB = "window.__fx={n:0};try{navigator.clipboard.writeText=()=>{__fx.n++;return Promise.resolve()}}catch(e){}window.open=()=>{__fx.n++;return null};try{navigator.share=()=>{__fx.n++;return Promise.resolve()}}catch(e){}"
-SKIP = re.compile(r"sign in|sign out|log ?out|delete|post|follow|install|notif|alert", re.I)
+STUB = ("window.__fx={n:0};try{navigator.clipboard.writeText=()=>{__fx.n++;return Promise.resolve()}}catch(e){}window.open=()=>{__fx.n++;return null};try{navigator.share=()=>{__fx.n++;return Promise.resolve()}}catch(e){}"
+        "window.confirm=()=>{__fx.n++;return false};window.prompt=()=>{__fx.n++;return null};{const c=URL.createObjectURL;URL.createObjectURL=b=>{__fx.n++;return c.call(URL,b)}}")
+SKIP = re.compile(r"^sign out$|install|notif|alert", re.I)  # tests/test_signed_in.py signs out; the rest open a browser prompt
 
 
 def all_pages():
@@ -87,14 +95,29 @@ def open_page(page, url, h, wait=1200):
     page.wait_for_timeout(wait)
 
 
+def new_page(b, size, signed=False, stub=False):
+    """A page whose accounts service is the stand-in. Signed in, the clock stands an hour before the next game, so calls are open."""
+    cx = b.new_context(service_workers="block", reduced_motion="reduce", **SIZES[size])
+    up = json.loads((SITE / "data" / "schedule.json").read_text()).get("upcoming") or []
+    tip = [datetime.fromisoformat(g["tip"].replace("Z", "+00:00")) for g in up]
+    now = min(tip) - timedelta(hours=1) if tip else datetime.now(timezone.utc)
+    Accounts(signed_in=signed, profile=signed, games={g["id"]: g["tip"] for g in up}, now=now).install(cx)
+    if stub:
+        cx.add_init_script(STUB)
+    pg = cx.new_page()
+    if signed:
+        pg.clock.set_fixed_time(now)
+    return pg
+
+
 def part_look(pw, url, size):
     b = pw.chromium.launch(channel="chrome")
-    cx = b.new_context(service_workers="block", reduced_motion="reduce", **SIZES[size])
-    pg = cx.new_page()
+    pg, me = new_page(b, size), new_page(b, size, signed=True)
     sizes, sq, small, longest, feats, pics = {}, {}, 0, {}, {}, None
-    for h in all_pages():
-        open_page(pg, url, h)
-        r = pg.evaluate(LOOK, MIN_PX)
+    for h in all_pages() + ["me " + h for h in SIGNED]:
+        pg_ = me if h.startswith("me ") else pg
+        open_page(pg_, url, h.replace("me ", ""))
+        r = pg_.evaluate(LOOK, MIN_PX)
         print(f"look {size} {h}: {len(r['sizes'])} sizes", file=sys.stderr, flush=True)
         for k, v in r["sizes"].items():
             sizes[k] = sizes.get(k, 0) + v
@@ -104,6 +127,9 @@ def part_look(pw, url, size):
         longest[h] = r["screens"]
         if h == "#/news":
             pics = pg.evaluate(PICS)
+    # alerts are offered once someone follows a player, so the feature list is read by a visitor who follows one
+    pg.context.grant_permissions(["notifications"])
+    pg.evaluate("localStorage.setItem('tipoff-follow', '[\"5104157\"]')")
     for name, hs, rx in FEATURES:
         feats[name] = False
         for h in hs:
@@ -134,17 +160,19 @@ def part_weight(pw, url, size):
     return {"bytes": n}
 
 
-def part_func(pw, url, size, slice_=(0, 1)):
+def part_signed(pw, url, size):
+    """The same as part_func, on the pages that change once someone is signed in."""
+    return part_func(pw, url, size, signed=True)
+
+
+def part_func(pw, url, size, slice_=(0, 1), signed=False):
     """Press every visible control (up to 45 a page) and follow every internal link (3 per kind of page)."""
-    b = pw.chromium.launch(channel="chrome")
-    cx = b.new_context(service_workers="block", reduced_motion="reduce", **SIZES[size])
-    cx.add_init_script(STUB)
-    pg = cx.new_page()
+    pg = new_page(pw.chromium.launch(channel="chrome"), size, signed, stub=True)
     pg.set_default_timeout(10000)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)[:140]))
     out = {"pages": 0, "controls": 0, "dead": [], "errors": [], "links": 0, "bad_links": [], "error_pages": []}
-    mine = [h for i, h in enumerate(all_pages()) if i % slice_[1] == slice_[0]]
+    mine = SIGNED if signed else [h for i, h in enumerate(all_pages()) if i % slice_[1] == slice_[0]]
     links = set()
     for h in mine:
         errs.clear()
@@ -167,9 +195,9 @@ def part_func(pw, url, size, slice_=(0, 1)):
                 el = pg.locator(f'[data-fx="{c["i"]}"]').first
                 if not el.count() or not el.is_visible():
                     continue
-                s0 = pg.evaluate(SIG)
+                s0, was = pg.evaluate(SIG), None
                 if c["tag"] == "SELECT":
-                    opts = el.evaluate("e => [...e.options].map(o => o.value)")
+                    opts, was = el.evaluate("e => [[...e.options].map(o => o.value), e.value]")
                     if len(opts) < 2:
                         continue
                     el.select_option(opts[1] if el.evaluate("e => e.selectedIndex") == 0 else opts[0])
@@ -181,6 +209,8 @@ def part_func(pw, url, size, slice_=(0, 1)):
                 out["controls"] += 1
                 if pg.evaluate(SIG) == s0 and not c["cur"]:
                     out["dead"].append(f'{h} {c["tag"].lower()} "{c["txt"]}"')
+                if was is not None and el.count():
+                    el.select_option(was)  # filters must not pile up: the next one would have nothing left to change
                 pg.keyboard.press("Escape")
             except Exception as e:
                 out["errors"].append(f'{h} {c["tag"].lower()} "{c["txt"]}": {str(e)[:70]}')
@@ -218,7 +248,7 @@ def part_empty(pw, url, size):
     return bad
 
 
-PARTS = {"look": part_look, "shift": part_shift, "weight": part_weight, "func": part_func, "empty": part_empty}
+PARTS = {"look": part_look, "shift": part_shift, "weight": part_weight, "func": part_func, "signed": part_signed, "empty": part_empty}
 
 
 def run_part(part, size, slice_=None):
@@ -233,7 +263,7 @@ def run_part(part, size, slice_=None):
 def card():
     """All parts side by side (each its own process), then the bars. Returns {bar: (ok, text)}."""
     jobs = [("look", s, None) for s in SIZES] + [("shift", s, None) for s in SIZES] + [("weight", "desktop", None), ("empty", "phone", None)]
-    jobs += [("func", s, f"{i}/3") for s in SIZES for i in range(3)]
+    jobs += [("func", s, f"{i}/3") for s in SIZES for i in range(3)] + [("signed", s, None) for s in SIZES]
 
     def go(j):
         cmd = [sys.executable, "-m", "tools.design_check", f"--part={j[0]}", f"--size={j[1]}"] + ([f"--slice={j[2]}"] if j[2] else [])
@@ -268,12 +298,12 @@ def card():
     out["D4"] = (not over, f"{len(over)} pages over {SCREENS_MAX} phone screens" + (f" ({', '.join(over[:4])})" if over else f"; longest {scr[0][0]} {scr[0][1]}"), f"none over {SCREENS_MAX}")
     nb = got["weight"]["desktop"][0]["bytes"]
     out["D5"] = (nb <= BYTES_MAX, f"first-load code {nb} bytes", f"<= {BYTES_MAX}")
-    f = {k: sum(len(r[k]) if isinstance(r[k], list) else r[k] for rs in got["func"].values() for r in rs) for k in ("pages", "controls", "dead", "errors", "links", "bad_links", "error_pages")}
-    ex_ = [x for rs in got["func"].values() for r in rs for x in (r["dead"] + r["errors"] + r["bad_links"] + r["error_pages"])][:4]
-    signed_in = (SITE.parent / "tests" / "standin").exists()
-    out["D7"] = (not (f["dead"] or f["errors"] or f["bad_links"] or f["error_pages"]) and signed_in,
+    f = {k: sum(len(r[k]) if isinstance(r[k], list) else r[k] for part in ("func", "signed") for rs in got[part].values() for r in rs) for k in ("pages", "controls", "dead", "errors", "links", "bad_links", "error_pages")}
+    ex_ = [x for part in ("func", "signed") for rs in got[part].values() for r in rs for x in (r["dead"] + r["errors"] + r["bad_links"] + r["error_pages"])][:4]
+    mine = sum(r["controls"] for rs in got["signed"].values() for r in rs)
+    out["D7"] = (not (f["dead"] or f["errors"] or f["bad_links"] or f["error_pages"]) and mine > 0,
                  f"{f['controls']} controls pressed, {f['dead']} did nothing, {f['errors']} errors; {f['links']} links followed, {f['bad_links']} bad; "
-                 f"{f['error_pages']} error pages; signed-in pass {'run' if signed_in else 'not built yet'}" + (f" ({'; '.join(ex_)})" if ex_ else ""),
+                 f"{f['error_pages']} error pages; {mine} of the controls signed in" + (f" ({'; '.join(ex_)})" if ex_ else ""),
                  "0 dead, 0 errors, 0 bad links, phone and desktop, signed out and signed in")
     bad = got["empty"]["phone"][0]
     out["D8"] = (not bad, f"{len(bad)} of 6 community pages fail without their data" + (f" ({', '.join(f'{h} {w}' for h, w in bad.items())})" if bad else ""), "0")

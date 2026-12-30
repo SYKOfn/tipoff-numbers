@@ -79,10 +79,10 @@ const m = t.mind;
 const inj = t.injuries.length ? `<ul class="spots">${t.injuries.map(i => `<li><div class="sh"><b>${h(i.name)}</b><span class="pill ${i.weight >= 1 ? "weak" : "none"}">${h(i.status)}</span></div>${i.detail ? `<p>${h(i.detail)}</p>` : ""}</li>`).join("")}</ul>` : `<p class="sub">Nobody listed.</p>`;
 const roster = t.roster.length ? `<div class="tscroll"><table><tr><th>Player</th><th class="n">GP</th><th class="n">Min</th><th class="n">Pts</th><th class="n">Reb</th><th class="n">Ast</th><th>Share of production</th></tr>
 ${t.roster.map(p => `<tr><td>${h(p.name)}</td><td class="n">${p.gp}</td><td class="n">${fx(p.mpg)}</td><td class="n">${fx(p.ppg)}</td><td class="n">${fx(p.rpg)}</td><td class="n">${fx(p.apg)}</td><td>${p.share ? `<span class="share"><span data-s="width:${Math.min(100, p.share * 300)}%"></span></span>${pct(p.share)}` : `<span class="sub">not a current regular</span>`}</td></tr>`).join("")}</table></div>` : `<p class="sub">No box scores yet.</p>`;
-app.innerHTML = `<section class="thero" data-s="--tc:${col}"><div class="wrap">${disc(t.abbr, "lg")}
-<div><h1>${h(t.name)}</h1><p class="meta">${h(t.conf)}ern Conference · ${h(t.div)}</p>
+app.innerHTML = `<div class="wrap"><section class="thero" data-s="--rbg:${teamSet(t.abbr).bg}">${T(t.abbr).logo ? `<img class="th-c" src="${h(logoDark(T(t.abbr)))}" alt="" decoding="async">` : ""}
+<h1>${h(t.name)}</h1><p class="meta">${h(t.conf)}ern Conference · ${h(t.div)}</p>
 <div class="facts"><div><b>${h(t.record)}</b>record</div><div><b>${t.seed ?? "–"}</b>seed</div><div><b>${sgn(t.net)}</b>net rating (#${t.net_rank})</div>
-<div><b>#${t.off_rank}</b>offence</div><div><b>#${t.def_rank}</b>defence</div><div><b>${t.streak ? (t.streak > 0 ? "W" : "L") + Math.abs(t.streak) : "–"}</b>streak</div></div></div></div></section>
+<div><b>#${t.off_rank}</b>offence</div><div><b>#${t.def_rank}</b>defence</div><div><b>${t.streak ? (t.streak > 0 ? "W" : "L") + Math.abs(t.streak) : "–"}</b>streak</div></div></section></div>
 <div class="wrap">${demoBanner()}
 ${(() => { const ps = [...(t.players || [])].sort((a, b) => (b.mpg || 0) - (a.mpg || 0)), ts = teamSet(t.abbr);
 if (!ps.length) return "";
@@ -109,7 +109,7 @@ ${rotChart(t)}
 <section class="section" data-shut data-head="Season averages"><h2>Players <span class="sub">this season</span></h2>${teamPlayers(t)}</section>
 <section class="section grid2"><div data-shut data-head="Share of production"><h2>Rotation share</h2>${roster}</div><div data-shut data-head="${t.injuries.length ? `${t.injuries.length} listed` : "nobody"}"><h2 class="body">Injury list</h2><div class="panel">${inj}</div></div></section>
 </div>`;
-foldList(app.querySelector(".rgrid"), ".rcard", 6, "players");
+{ const g = app.querySelector(".rgrid"), c = g ? getComputedStyle(g).gridTemplateColumns.split(" ").length : 0; foldList(g, ".rcard", c > 2 ? c * 2 : 6, "players"); }  // full rows only
 app.querySelectorAll(".section > .cards").forEach((c, i) => foldList(c, ":scope > *", 3, i ? "results" : "games"));
 shut(app.querySelectorAll("[data-shut]"));
 const tp = document.getElementById("tpos"); get("dvp.json").then(d => { const o = posTable(d, ab, "attack"), f = posTable(d, ab, "teams"); if (!o && !f) return;

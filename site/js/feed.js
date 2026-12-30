@@ -31,11 +31,6 @@ function fPost(p) {
 <p class="f-txt">${txt}</p>${card}${p.video ? ytBox(p.video, p.text) : ""}
 <div class="f-act">${p.link ? `<a href="${h(p.link)}">Open</a>` : ""}<button type="button" data-fshare="${h(url)}" data-ftxt="${h(p.text)}">Share</button></div></div></li>`;
 }
-document.addEventListener("click", async e => {
-  const b = e.target.closest("[data-fshare]"); if (!b) return;
-  const d = { title: "Tip-Off Numbers", text: b.dataset.ftxt, url: b.dataset.fshare };
-  try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(`${d.text} ${d.url}`); b.textContent = "Copied"; } } catch (err) { /* closed */ }
-});
 let F_POLL = 0;
 /* News and the feed are one section since 2026-12-30 (five main tabs): the same two tabs open both pages */
 const newsTabs = on => `<nav class="sec2" aria-label="News and community"><a href="#/news"${on === "news" ? ' aria-current="page"' : ""}>Stories</a><a href="#/feed"${on === "feed" ? ' aria-current="page"' : ""}>Community</a></nav>`;

@@ -22,7 +22,8 @@ rows.sort((a, b) => ((a[PSTATE.sort] ?? -1e9) - (b[PSTATE.sort] ?? -1e9)) * PSTA
 const head = `<tr><th><span>Player</span></th><th><span>Team</span></th>${PCOLS.map(([k, l]) => `<th class="n"${PSTATE.sort === k ? ` aria-sort="${PSTATE.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${l}${PSTATE.sort === k ? (PSTATE.dir < 0 ? " ▾" : " ▴") : ""}</button></th>`).join("")}</tr>`;
 const body = rows.slice(0, PSTATE.n).map((p, i) => `<tr class="${p.out ? "out" : ""}"><td><a class="tpl" href="#/player/${h(p.id)}">${shot(p.id)}<span><b>${h(p.name)}</b><small>${h(p.pos || "")}${p.status ? ` · <em class="q">${h(p.status)}</em>` : ""}</small></span></a></td><td>${tlink(p.team)}</td>
 ${PCOLS.map(([k, , d]) => `<td class="n ${PSTATE.sort === k ? "hl" : ""}">${k === "ts" ? (p[k] == null ? "–" : (p[k] * 100).toFixed(1)) : k === "pm" ? sgn(p[k]) : fx(p[k], d)}</td>`).join("")}</tr>`).join("");
-document.getElementById("ptab").innerHTML = `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>${rows.length > PSTATE.n ? `<button type="button" class="fold" id="pall">Show all ${rows.length} players</button>` : ""}<p class="mt8 sub small">"Next game" is the projected points for his next game.</p>`;
+document.getElementById("pn").textContent = `${rows.length} player${rows.length === 1 ? "" : "s"}`;
+document.getElementById("ptab").innerHTML = !rows.length ? nothing("No player matches", "Try fewer letters, or clear a filter.", [["Tonight's players", "#/players"]]) : `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>${rows.length > PSTATE.n ? `<button type="button" class="fold" id="pall">Show all ${rows.length} players</button>` : ""}<p class="mt8 sub small">"Next game" is the projected points for his next game.</p>`;
 const pa = document.getElementById("pall"); if (pa) pa.onclick = () => { const n = PSTATE.n; PSTATE.n = 1e3; render(); document.querySelectorAll("#ptab tbody tr")[n].querySelector("a").focus({ preventScroll: true }); };
 document.querySelectorAll("#ptab th button").forEach(th => th.onclick = () => { const k = th.dataset.k; PSTATE.dir = PSTATE.sort === k ? -PSTATE.dir : -1; PSTATE.sort = k; render(); });
 };
@@ -30,7 +31,7 @@ const teams = Object.values(TEAMS).sort((a, b) => a.name.localeCompare(b.name));
 document.getElementById("pview").innerHTML = `<div class="toolbar"><input id="pq" type="search" placeholder="Search" value="${h(PSTATE.q)}">
 <label class="sr" for="pt">Team</label><select id="pt"><option value="">All teams</option>${teams.map(t => `<option value="${t.abbr}" ${PSTATE.team === t.abbr ? "selected" : ""}>${h(t.name)}</option>`).join("")}</select>
 <label class="sr" for="pp">Position</label><select id="pp"><option value="">All positions</option>${["G", "F", "C"].map(x => `<option ${PSTATE.pos === x ? "selected" : ""}>${x}</option>`).join("")}</select>
-<label class="sr" for="pm">Games played</label><select id="pm"><option value="1">1+ games</option><option value="3" selected>3+ games</option><option value="10">10+ games</option></select></div><div id="ptab"></div>`;
+<label class="sr" for="pm">Games played</label><select id="pm"><option value="1">1+ games</option><option value="3" selected>3+ games</option><option value="10">10+ games</option></select></div><p class="sub small" id="pn" role="status"></p><div id="ptab"></div>`;
 document.getElementById("pm").value = String(PSTATE.min);
 document.getElementById("pq").oninput = e => { PSTATE.q = e.target.value; render(); };
 document.getElementById("pt").onchange = e => { PSTATE.team = e.target.value; render(); };
@@ -226,39 +227,42 @@ ${rec.map(r => `<tr><td>${h(r[0])} <span class="tsub">${h(lab3(r[1]))}</span></t
 
 /* Hit rate against any line (2026-12-11): how often he cleared a line in his last 5 and 10 games, this season and
    against tonight's opponent. Starts at the books' main line when there is one, else just under our projection. */
+/* his last 15 results against a line, as bars (also used by the line check) */
+const hrVal = (g, k) => k === "pra" ? (g.pts || 0) + (g.reb || 0) + (g.ast || 0) : g[k];
+function hrBars(games, st, line, side) {
+  const g = games.slice(0, 15).reverse(), top = Math.max(line, ...g.map(x => hrVal(x, st) || 0)) * 1.15 || 1, up = y => side === "under" ? y < line : y > line;
+  return `<div class="hr-ch" role="img" aria-label="Last ${g.length} games against ${fx(line)}: ${g.filter(x => up(hrVal(x, st))).length} ${side || "over"}">
+<i class="hr-ln" data-y="${Math.round(line / top * 100)}"></i>${g.map(x => { const y = hrVal(x, st) || 0;
+    return `<div class="hr-b"><b class="num">${y}</b><i class="${up(y) ? "up" : "dn"}" data-y="${Math.max(2, Math.round(y / top * 100))}"></i><span class="tsub">${h(lab3(x.opp))}</span></div>`; }).join("")}</div>`;
+}
+const hrSize = el => { el.querySelectorAll(".hr-bar i").forEach(i => i.style.setProperty("--w", i.dataset.w + "%")); el.querySelectorAll(".hr-ch [data-y]").forEach(i => i.style.setProperty("--y", i.dataset.y)); };
 const HR_S = [["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"], ["pra", "PRA"]];
 function hrPanel(p) {
   const el = document.getElementById("phr"); if (!el) return;
   const n = p.next || {}, bl = n.bl || {}, all = (p.log || []).filter(g => g.min > 0), season = all.slice(0, (p.current || {}).gp || all.length);
   if (!season.length) { el.remove(); return; }
-  const v = (g, k) => k === "pra" ? (g.pts || 0) + (g.reb || 0) + (g.ast || 0) : g[k];
+  const v = hrVal;
   const start = k => bl[k] ? bl[k][0] : Math.max(0.5, Math.floor(((n.proj || {})[k] ?? season.slice(0, 10).reduce((s, g) => s + (v(g, k) || 0), 0) / Math.min(10, season.length)) - 0.5) + 0.5);
   let st = HR_S.some(x => x[0] === LS.get("hrStat")) ? LS.get("hrStat") : "pts", line = start(st), mate = "all";
   const mates = (p.mates || []).map(([nm, miss]) => [nm, new Set(miss.map(String))]);
   const pool = () => { if (mate === "all") return season; const [w, i] = mate.split("-"), m = mates[+i]; return m ? season.filter(g => m[1].has(String(g.id)) === (w === "w")) : season; };
   const chip = (lab, gs) => { const c = gs.filter(g => v(g, st) > line).length, t = gs.length; return `<div class="hr-c"><span class="tsub">${lab}</span><b class="num">${t ? `${c}/${t}` : "–"}</b><span class="hr-bar"><i data-w="${t ? Math.round(c / t * 100) : 0}"></i></span><span class="tsub">${t ? pct(c / t) : "no games"}</span></div>`; };
-  const bars = () => {
-    const g = pool().slice(0, 15).reverse(), top = Math.max(line, ...g.map(x => v(x, st) || 0)) * 1.15 || 1;
-    return `<div class="hr-ch" role="img" aria-label="Last ${g.length} games against ${fx(line)}: ${g.filter(x => v(x, st) > line).length} over">
-<i class="hr-ln" data-y="${Math.round(line / top * 100)}"></i>${g.map(x => { const y = v(x, st) || 0, up = y > line;
-      return `<div class="hr-b"><b class="num">${y}</b><i class="${up ? "up" : "dn"}" data-y="${Math.max(2, Math.round(y / top * 100))}"></i><span class="tsub">${h(lab3(x.opp))}</span></div>`; }).join("")}</div>`;
-  };
+  const bars = () => hrBars(pool(), st, line);
   const draw = () => {
     const ps = pool(), vs = n.opp ? ps.filter(g => g.opp === n.opp) : [], b = bl[st];
     el.innerHTML = `<h2 class="h2t" id="phrh">Hit rate against a line</h2>
 <div class="seg" role="group" aria-label="Stat">${HR_S.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === st}">${l}</button>`).join("")}</div>
-<div class="hr-line"><button type="button" data-d="-1" aria-label="Lower the line by one">−</button><label>Over <input id="hrl" type="number" inputmode="decimal" step="0.5" min="0" value="${line}"></label><button type="button" data-d="1" aria-label="Raise the line by one">+</button>
+<div class="hr-line"><button type="button" data-d="-1" aria-label="Lower the line by one">−</button><label>Over <input id="hrl" type="text" inputmode="decimal" autocomplete="off" value="${line}"></label><button type="button" data-d="1" aria-label="Raise the line by one">+</button>
 ${b ? `<span class="tsub">Bookmaker's main line tonight: ${fx(b[0])}${b[2] != null && b[2] !== b[0] ? ` (opened ${fx(b[2])})` : ""}${line === b[0] ? ` · our chance over it <b>${pct(b[1])}</b>` : ""}</span>` : `<span class="tsub">No books' line yet for tonight</span>`}</div>
 ${mates.length ? `<label class="hr-m">Games <select id="hrm"><option value="all">All games</option>${mates.map(([nm, ms], i) => `<option value="w-${i}"${mate === `w-${i}` ? " selected" : ""}>Without ${h(nm)} (${season.filter(g => ms.has(String(g.id))).length})</option><option value="a-${i}"${mate === `a-${i}` ? " selected" : ""}>With ${h(nm)}</option>`).join("")}</select></label>` : ""}
 ${ps.length ? bars() : `<p class="empty">No games he played in this group.</p>`}<div class="hr-grid" aria-live="polite">${chip("Last 5", ps.slice(0, 5))}${chip("Last 10", ps.slice(0, 10))}${chip("Last 20", ps.slice(0, 20))}${chip("This season", ps)}${n.opp ? chip(`Against ${T(n.opp).short || n.opp}`, vs) : ""}</div>
-<p class="tsub mt8">Games he played, newest first. Past results, not a prediction; our projection already uses them.</p>`;
-    el.querySelectorAll(".hr-bar i").forEach(i => i.style.setProperty("--w", i.dataset.w + "%"));
-    el.querySelectorAll(".hr-ch [data-y]").forEach(i => i.style.setProperty("--y", i.dataset.y));
+<p class="tsub mt8">Games he played, newest first. Past results, not a prediction; our projection already uses them.${n.ge ? ` <a href="#/check/${h(p.id)}/${st}/over/${line}">Check a price for this line</a>` : ""}</p>`;
+    hrSize(el);
   };
   el.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.k) { st = b.dataset.k; LS.set("hrStat", st); line = start(st); } else if (b.dataset.d) line = Math.max(0.5, line + +b.dataset.d);
     draw(); });
-  el.addEventListener("change", e => { if (e.target.id === "hrm") { mate = e.target.value; draw(); document.getElementById("hrm").focus(); return; } if (e.target.id === "hrl") { const x = parseFloat(e.target.value); if (x >= 0) { line = x; draw(); document.getElementById("hrl").focus(); } } });
+  el.addEventListener("change", e => { if (e.target.id === "hrm") { mate = e.target.value; draw(); document.getElementById("hrm").focus(); return; } if (e.target.id === "hrl") { const x = parseFloat(e.target.value.replace(",", ".")); if (x >= 0) { line = x; draw(); document.getElementById("hrl").focus(); } } });
   draw();
 }
 
