@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-26T13:43+00:00",
-  "text": "Keyonte George had 17 assists in New York on Wednesday. Utah are home tonight, but we have the Pacers winning 59 times in 100.",
-  "link": "#/news/2026-12-26-george-17-assists-pacers-jazz",
-  "team": "IND"
- },
- {
-  "at": "2026-12-26T13:43+00:00",
-  "text": "The 76ers won by 22 hours after we doubted them. They're 4-7 since a 16-4 start, and our ratings only move them from 23rd to 20th.",
-  "link": "#/news/2026-12-26-take-76ers-half-sorry",
-  "team": "PHI"
- },
- {
   "at": "2026-12-26T21:55+00:00",
   "text": "Will Riley's best this season was 15. He scored 24 against Portland, and our 73% call on the Trail Blazers went with it.",
   "link": "#/news/2026-12-26-riley-24-wizards-blazers",
@@ -298,5 +286,17 @@
   "text": "Cooper Flagg hurt his right arm and still finished a 39-point triple-double. We had him at 31.2; for Houston we're at 28.9, assuming he plays.",
   "link": "#/news/2026-12-30-flagg-arm-39-triple-double-mavs-heat",
   "team": "DAL"
+ },
+ {
+  "at": "2026-12-30T14:35+00:00",
+  "text": "Shai Gilgeous-Alexander scored 40 on his return from a sprained ankle. We'd said 29.7, and we're still only at 29.3 for Miami.",
+  "link": "#/news/2026-12-30-gilgeous-alexander-40-ankle-thunder-bucks",
+  "team": "OKC"
+ },
+ {
+  "at": "2026-12-30T14:35+00:00",
+  "text": "Victor Wembanyama blocked seven shots in 28 minutes at Memphis, nearly double his 3.6 a game. We have the Spurs at 71% in Charlotte next.",
+  "link": "#/news/2026-12-30-wembanyama-seven-blocks-spurs-grizzlies",
+  "team": "SA"
  }
 ]
