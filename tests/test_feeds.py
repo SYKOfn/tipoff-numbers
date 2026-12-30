@@ -129,6 +129,20 @@ def test_collect_end_to_end(meta, tmp_path, monkeypatch):
     assert len(st) > 10 and set(st["game_id"]) <= set(g["game_id"].astype(str))
     co = json.loads((tmp_path / "state" / "coaches.json").read_text())
     assert len(co[str(espn.season_of(meta["today"]))]) == 30
+    # free throws in the events file add up to the box score (both makes of a trip share a clock and were once one row)
+    ev = store.load_events()
+    box_ft = [tuple(int(x) for x in dict(zip(t["statistics"][0]["labels"], a["stats"]))["FT"].split("-"))
+              for t in fx("summary_finished.json")["boxscore"]["players"] for a in t["statistics"][0]["athletes"] if a.get("stats")]
+    ft = ev[(ev["game_id"] == meta["finished_game"]) & (ev["kind"] == "ft")]
+    assert (int(ft["made"].sum()), len(ft)) == (sum(m for m, _ in box_ft), sum(n for _, n in box_ft)) == (40, 48)
+    # games stored by the old rule (no rep, one row per clock, shooter and result) are fetched again
+    f = next((tmp_path / "hist").glob("events_*.csv.gz"))
+    ev.drop(columns=["rep"]).drop_duplicates(["game_id", "t", "kind", "pid", "made", "val"]).to_csv(f, index=False, compression="gzip")
+    assert len(store.load_events()) < len(ev)
+    assert store.stale_event_games(store.load_events()) == set(ev["game_id"])
+    collect.collect(date.fromisoformat(meta["today"]))
+    again = store.load_events()
+    assert len(again) == len(ev) and again["rep"].notna().all() and not store.stale_event_games(again)
 
 
 def test_odds_feed_parsing(tmp_path, monkeypatch):

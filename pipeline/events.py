@@ -4,10 +4,11 @@ rebound and turnover, timed in game seconds so it can be matched to the lineup o
 Used for: teammate on/off effects (how a player's shots, assists and rebounds change with a given teammate on or
 off the floor) and shot quality (makes expected from shot distance and type, to tell real form from luck)."""
 import re
+from collections import Counter
 
 from .stints import _plen, _pstart, _secs
 
-COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y"]
+COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y", "rep"]
 _DIST = re.compile(r"(\d+)-foot")
 _CLOSE = ("layup", "dunk", "tip", "putback", "alley oop", "finger roll")
 
@@ -33,11 +34,13 @@ def _spot(c):
 
 
 def build(summary, game_id=None):
-    """Raw ESPN summary JSON -> list of event dicts (COLS)."""
+    """Raw ESPN summary JSON -> list of event dicts (COLS). rep counts plays that are otherwise the same row (0 = the
+    first): both free throws of a trip share the clock, the shooter and often the result, and rep is what keeps the
+    second one when the file is saved (store.EVENT_KEY)."""
     plays = summary.get("plays") or []
     comps = ((summary.get("header") or {}).get("competitions") or [{}])[0].get("competitors") or []
     side_of = {str(c.get("id") or (c.get("team") or {}).get("id")): c.get("homeAway") for c in comps}
-    out = []
+    out, seen = [], Counter()
     for p in plays:
         try:
             n = int((p.get("period") or {}).get("number") or 0)
@@ -72,5 +75,8 @@ def build(summary, game_id=None):
             row.update(kind="tov")
         else:
             continue
+        same = (row["t"], row["kind"], row["pid"], row["made"], row["val"])
+        row["rep"] = seen[same]
+        seen[same] += 1
         out.append(row)
     return out

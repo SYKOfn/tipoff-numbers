@@ -1,7 +1,8 @@
 """History backfill, one season per job (run on GitHub, several seasons in parallel).
 
   python -m tools.backfill 2024 stints   lineup stints for a stored season (play-by-play)
-  python -m tools.backfill 2025 events   player events (shots, rebounds, turnovers) for a stored season
+  python -m tools.backfill 2025 events   player events (shots, free throws, rebounds, turnovers) for a stored season;
+                                         games stored by the old save (short of free throws) are fetched again
   python -m tools.backfill 2019 full     an older season from scratch: results, quarters, box scores,
                                          referees, player lines and stints, kept in its own archive files
 
@@ -15,8 +16,8 @@ from datetime import date, timedelta
 import pandas as pd
 
 from pipeline import espn
-from pipeline.store import (BOX, GAME_COLS, HIST, PLAYER_COLS, load_events, load_games, load_stints, save_archive,
-                            save_events, save_stints)
+from pipeline.store import (BOX, GAME_COLS, HIST, PLAYER_COLS, add_events, load_events, load_games, load_stints, save_archive,
+                            save_events, save_stints, stale_event_games)
 
 BUDGET = 52 * 60  # seconds per job
 
@@ -46,7 +47,7 @@ def stints_for(season, gids, t0):
 
 def events_for(season, gids, t0):
     old = load_events(seasons={season})
-    have = set(old["game_id"].astype(str))
+    have = set(old["game_id"].astype(str)) - stale_event_games(old)
     todo = [g for g in gids if str(g) not in have]
     print(f"{season}: {len(have)} games already have events, {len(todo)} to fetch")
     new, done = [], 0
@@ -59,10 +60,10 @@ def events_for(season, gids, t0):
             new += s.get("events") or [{"game_id": str(gid), "t": -1, "side": "", "kind": "none", "pid": ""}]
         done += 1
         if done % 200 == 0 and new:
-            save_events(pd.concat([old, pd.DataFrame(new)], ignore_index=True), season)
+            save_events(add_events(old, new), season)
             print("saved", done)
     if new:
-        save_events(pd.concat([old, pd.DataFrame(new)], ignore_index=True), season)
+        save_events(add_events(old, new), season)
     return done
 
 

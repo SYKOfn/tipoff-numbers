@@ -9,8 +9,8 @@ from datetime import date, datetime, timedelta
 import pandas as pd
 
 from . import espn, fives
-from .store import (BOX, EVENT_COLS, STATE, load_events, load_games, load_players, load_stints, read_json, save_events, save_games,
-                    save_players, save_stints, write_json)
+from .store import (BOX, EVENT_COLS, STATE, add_events, load_events, load_games, load_players, load_stints, read_json, save_events, save_games,
+                    save_players, save_stints, stale_event_games, write_json)
 
 MAX_SUMMARIES = int(os.environ.get("MAX_SUMMARIES", "1000"))
 AHEAD_DAYS = 14
@@ -139,10 +139,11 @@ def collect(today=None):
         else:
             tried.add(str(gid))
     write_json(STATE / "stints_tried.json", {"ids": sorted(tried)})
-    # play-by-play events for this season's games stored before events, or shot positions, were kept (EVENT_BACKFILL per run)
+    # play-by-play events for this season's games stored before events, shot positions or repeat counts were kept
+    # (EVENT_BACKFILL per run); without repeat counts a game is short of free throws (store.stale_event_games)
     ev_old = load_events(seasons={cur}).reindex(columns=EVENT_COLS)
     no_spot = ev_old[ev_old["kind"] == "fg"].groupby("game_id")["x"].count()
-    have_ev = (set(ev_old["game_id"].astype(str)) - set(no_spot[no_spot == 0].index)) | {x["game_id"] for x in new_events}
+    have_ev = (set(ev_old["game_id"].astype(str)) - set(no_spot[no_spot == 0].index) - stale_event_games(ev_old)) | {x["game_id"] for x in new_events}
     ev_todo = [gid for gid in games.index[(games["box"].fillna(0).astype(int) == 1) & (games["season"].astype(int) == cur)]
                if str(gid) not in have_ev][:EVENT_BACKFILL]
     for gid in ev_todo:
@@ -150,9 +151,7 @@ def collect(today=None):
         if s:
             new_events += s.get("events") or [{"game_id": str(gid), "t": -1, "side": "", "kind": "none", "pid": ""}]
     if new_events:
-        again = {x["game_id"] for x in new_events if x["kind"] != "none"}  # a game fetched again replaces its old rows
-        ev_old = ev_old[~ev_old["game_id"].astype(str).isin(again)]
-        save_events(pd.concat([ev_old, pd.DataFrame(new_events)], ignore_index=True), cur)
+        save_events(add_events(ev_old, new_events), cur)  # a game fetched again replaces its old rows
     if new_stints:
         save_stints(pd.concat([st_old, pd.DataFrame(new_stints)], ignore_index=True), cur)
     games = games.reset_index()

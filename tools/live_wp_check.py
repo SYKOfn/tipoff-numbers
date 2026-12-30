@@ -7,7 +7,9 @@ P(home wins) = Phi((lead + m*r) / (sigma*sqrt(r)))
   (No stored pre-game predictions for past seasons, so this proxy is used.)
 sigma = 13.5 * K (K=1 baseline; fixed fit on the earlier season, judged on the later one).
 One point per game at the end of each minute (regular season games; OT minutes too).
-Stored events miss ~30% of free throws, so the score is corrected to the true quarter-end scores (linear between).
+Events stored before 2026-12-30 miss a third of free throws (store.save_events dropped the second make of a trip;
+fixed, and gone from a season once it is fetched again), so the score is corrected to the true quarter-end scores
+(linear between). With complete events the correction is close to zero.
 Run: python tools/live_wp_check.py [seasons...]   (default 2024 2025 2026)
 """
 import sys, math, os
@@ -49,7 +51,7 @@ def build(season, games):
         hv = np.where(e.side.values == "home", v, 0).cumsum()
         av = np.where(e.side.values == "away", v, 0).cumsum()
         end = 2880 + 300 * int(gm.ot)
-        # stored play-by-play misses ~30% of free throws: correct the score so it hits the
+        # events stored before 2026-12-30 miss a third of free throws: correct the score so it hits the
         # true cumulative score at every quarter end (and final), linear in time between knots
         kt = [0, 720, 1440, 2160, 2880] + ([end] if end > 2880 else [])
         th = np.cumsum([0] + [gm[f"h_q{i}"] for i in (1, 2, 3, 4)])

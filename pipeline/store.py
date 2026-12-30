@@ -102,7 +102,11 @@ def save_stints(df, season):
     df[STINT_COLS].to_csv(HIST / f"stints_{season}.csv", index=False)
 
 
-EVENT_COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y"]
+EVENT_COLS = ["game_id", "t", "side", "kind", "pid", "made", "val", "dist", "ast", "shot", "x", "y", "rep"]
+# One stored row per play. rep (0 for a play, 1 for the next one that is otherwise the same row; events.build) has to be
+# in the key: free throws of one trip share the clock, the shooter and usually the result, and without it the save kept
+# one of them (a third of all free throws lost).
+EVENT_KEY = ["game_id", "t", "kind", "pid", "made", "val", "rep"]
 
 
 def load_events(min_season=None, seasons=None):
@@ -116,10 +120,25 @@ def load_events(min_season=None, seasons=None):
     return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=EVENT_COLS)
 
 
+def stale_event_games(ev):
+    """Games whose stored events have no rep: saved by the old rule that dropped repeats sharing a clock, so they
+    are short of free throws and are fetched again. A game ESPN has no plays for (a "none" row) is not."""
+    ev = ev.reindex(columns=EVENT_COLS)
+    gid, real = ev["game_id"].astype(str), ev["kind"] != "none"
+    return set(gid[real]) - set(gid[real & ev["rep"].notna()]) - set(gid[~real])
+
+
+def add_events(old, new):
+    """Stored events plus newly fetched rows (list of dicts); a game fetched again replaces its old rows."""
+    again = {str(x["game_id"]) for x in new if x["kind"] != "none"}
+    return pd.concat([old[~old["game_id"].astype(str).isin(again)], pd.DataFrame(new)], ignore_index=True)
+
+
 def save_events(df, season):
     HIST.mkdir(parents=True, exist_ok=True)
-    df = df.drop_duplicates(["game_id", "t", "kind", "pid", "made", "val"], keep="last").sort_values(["game_id", "t"])
-    df = df.reindex(columns=EVENT_COLS).astype({"x": "Int64", "y": "Int64"})
+    df = df.reindex(columns=EVENT_COLS)
+    df = df.drop_duplicates(EVENT_KEY, keep="last").sort_values(["game_id", "t"])
+    df = df.astype({"x": "Int64", "y": "Int64", "rep": "Int64"})
     df.to_csv(HIST / f"events_{season}.csv.gz", index=False, compression="gzip")
 
 
