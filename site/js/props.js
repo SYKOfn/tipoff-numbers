@@ -46,7 +46,7 @@ ${(() => {
     .flatMap(p => (p.next_best || []).filter(b => ["pts", "reb", "ast", "tpm"].includes(b.stat)).map(b => ({ p, ...b }))).sort((a, b) => b.over - a.over || b.line - a.line).slice(0, 10);
   return top.length ? `<section class="pr-top" aria-labelledby="prt"><h2 id="prt" class="h2t">Most likely tonight</h2>
 ${steady.length ? `<div class="seg pr-ts" role="group" aria-label="Which list"><button type="button" data-top="" aria-pressed="${!sd}">Our strongest</button><button type="button" data-top="steady" aria-pressed="${sd}">Steady</button></div>` : ""}
-${sd ? `<p class="tsub">Cleared in at least 18 of his last 20 games, and our chance agrees within 5 points. Since 4 December, lines like these came true 94% of the time.</p>` : `<p class="tsub">The ten chances we are surest of. They come true about as often as we say, and their prices are short for the same reason.</p>`}
+${sd ? `<p class="tsub">Cleared in at least 18 of his last 20 games, and our chance agrees within 5 points. 4 to 29 December: 797 lines like these, 95% came true.</p>` : `<p class="tsub">Each player's highest step that we give at least 60%, the surest ten first. Their prices are short for the same reason.</p>`}
 <ol class="pr-tl">${top.map(t => `<li><span><a href="#/player/${h(t.p.id)}">${h(t.p.name)}</a> <span class="tsub">${h(t.p.team)} ${t.p.next_home ? "vs" : "at"} ${h(t.p.next_opp || "")}</span>${sd ? ` <span class="tsub pr-l20">${t.hits} of last 20</span>` : ""}</span><b class="num">${Math.ceil(t.line)}+ ${h((PR_S[t.stat] || t.stat).toLowerCase())}</b><span class="num pr-tp">${pct(t.over)}</span></li>`).join("")}</ol></section>` : "";
 })()}
 <div class="pr-bar">${seg("st", [["all", "All"], ...Object.entries(PR_S)], PR_F.st)}

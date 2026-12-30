@@ -367,6 +367,13 @@ def main(argv):
     add("model", "M9", "Closing-line movement", f"our way {up:.1%}, against {down:.1%}, {n} lines, {days} game days, t {t}", "t >= 2 with 300+ lines over 20+ days",
         band(t) if n >= 300 and days >= 20 else None)
 
+    # reported beside the card, never scored (added 2026-12-30)
+    es, pr = acc.get("vs_espn") or {}, [r for r in ((acc.get("vs_market") or {}).get("by_stat") or {}).values() if r.get("priced")]
+    add("model", "-", "Win chances vs ESPN's", f"Brier {es['ours']} vs {es['espn']}, t {es['t']}, {es['n']} games, both from before tip-off" if es else "ESPN's chances are stored from the next push on", "t >= 2", None)
+    if pr:
+        n_ = sum(r["priced"] for r in pr)
+        add("model", "-", "Our side of the line, after its price", f"{sum(r['priced_wins'] for r in pr) / n_:.1%} came in, the prices asked {sum(r['priced'] * r['need'] for r in pr) / n_:.1%}, {n_} lines", "more than asked", None)
+
     # ---- model craft card (plan 2026-12-30): pass or fail, only what we control
     def bar(sec, cid, name, ok, measured, b):
         add(sec, cid, name, measured, b, 10 if ok else 0)

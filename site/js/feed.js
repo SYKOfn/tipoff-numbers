@@ -52,7 +52,7 @@ async function feedPage() {
     if (up.length || me) kinds.unshift("people");
   }
   if (fteams.size || fol.size) kinds.unshift("following");
-  const one = p => p.kind === "people" ? sPost(p) : fPost(p); let max = 20;
+  const one = p => p.kind === "people" ? sPost(p) : fPost(p), first = innerWidth > 760 ? 20 : 14; let max = first;
   const list = () => ps.filter(p => k === "all" || (k === "following" ? (p.kind === "people" ? fol.has(p.user_id) : fteams.has(p.team)) : p.kind === k)).slice(0, max).map(one).join("") || `<li class="empty">Nothing here yet.</li>`;
   app.innerHTML = `<div class="wrap pt40 f-wrap">${newsTabs("feed")}<h1>Community</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
 ${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : x === "people" ? "People" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
@@ -62,7 +62,7 @@ ${ps.length ? `<ol class="f-list">${list()}</ol><button type="button" class="fol
   const ol = app.querySelector(".f-list"), pill = app.querySelector(".f-new");
   app.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => {
     k = b.dataset.fk; app.querySelectorAll("[data-fk]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    if (ol) { max = 20; ol.innerHTML = list(); left(); }
+    if (ol) { max = first; ol.innerHTML = list(); left(); }
   });
   const fb = app.querySelector(".fold"), left = () => { if (fb) fb.hidden = ol.children.length < max; };
   if (fb) fb.onclick = () => { const n = ol.children.length; max += 40; ol.innerHTML = list(); left(); const a = ol.children[n]?.querySelector("a"); if (a) a.focus({ preventScroll: true }); };

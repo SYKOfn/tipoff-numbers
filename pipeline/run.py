@@ -23,7 +23,7 @@ from model.style import MARGIN_F, TOTAL_F
 from . import player_pages
 from . import depth, nights, pplay_map
 from . import health, ladder, player_record
-from . import espn, espn_odds
+from . import espn, espn_odds, espn_wp
 from .store import (OVR, PRED, ROOT, SITE, STATE, archived_seasons, load_events, load_games, load_players, load_stints, read_json, write_json)
 from .teams import TEAMS, info
 
@@ -610,10 +610,16 @@ def main(demo=False, now=None, collect_data=True):
         payload["odds_books"] = g.get("odds_books")
         odds_first = (old or {}).get("odds_first") or g.get("odds")
         books_first = (old or {}).get("books_first") or g.get("odds_books")
+        wp_ = (old or {}).get("espn_wp")
+        if collect_data and not demo:  # ESPN's own chance, kept from before tip-off for a fair comparison
+            try:
+                wp_ = espn_wp.latest(gid, tip, wp_, now)
+            except Exception as e:  # noqa: BLE001
+                health.note("espn win chance", str(e))
         write_json(path, {"game_id": gid, "tip": g["date"], "made_at": now.isoformat(), "frozen": False,
                           "home": g["home"], "away": g["away"], "season": int(g["season"]), "payload": payload,
                           "odds_first": odds_first, "odds_last": g.get("odds"),
-                          "books_first": books_first, "books_last": g.get("odds_books"),
+                          "books_first": books_first, "books_last": g.get("odds_books"), "espn_wp": wp_,
                           "first_made_at": (old or {}).get("first_made_at") or now.isoformat()})
         upcoming_payloads[gid] = (g, payload, g.get("state"))
 
@@ -864,7 +870,7 @@ def main(demo=False, now=None, collect_data=True):
         "backtest": read_json(ROOT / "backtest" / "results.json"), "factors": eff_table,
         "upgrade": engine.lineup_test(c, cur), "market_blend": {**(blend_stats or {}), "on": market_blend_on},
         "vs_market": vs_market, "player_file": player_file, "player_live": player_live,
-        "games_vs_pin": _games_vs_pin(live_scored),
+        "games_vs_pin": _games_vs_pin(live_scored), "vs_espn": espn_wp.compare(live_scored),
         "vs_books": _vs_books(players, cur),
         "top3": _top3("score", _nights(live_scored, cur), players, STATE / "top3_scored.json"),
         "players": {"track": ptrack, "factors": PM.effects_table(pe), "dispersion": {k: round(v, 2) for k, v in pdisp.items()},
