@@ -93,5 +93,5 @@ if __name__ == "__main__":
     bad = asyncio.run(main())
     if not bad and os.environ.get("GITHUB_ACTIONS"):  # the published copy only: a checkout keeps its plain index.html
         from tools import draw_home
-        draw_home.main([str(SITE)])
+        print(draw_home.apart(SITE), flush=True)
     sys.exit(bad)

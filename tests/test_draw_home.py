@@ -25,7 +25,7 @@ def world(tmp_path_factory):
         except Exception:
             pytest.skip("no browser on this machine")
     plain = (site / "index.html").read_text()
-    said = D.draw(site)
+    said = D.apart(site)  # as the update runs it
     assert said.startswith("home drawn")
     srv, url = D.serve(site)
     with sync_playwright() as pw:
@@ -92,3 +92,11 @@ def test_a_changed_shell_is_refused_and_left_as_it_was(tmp_path):
         D.with_home("<html><body><div id='app'></div></body></html>", "<p>x</p>", "2026-12-30T20:00Z")
     (tmp_path / "index.html").write_text("<html></html>")
     assert D.main([str(tmp_path)]) == 0 and (tmp_path / "index.html").read_text() == "<html></html>"
+
+
+def test_a_hung_or_broken_browser_gives_the_plain_page_back_in_time(tmp_path):
+    page, py = tmp_path / "index.html", lambda code: [sys.executable, "-c", f"from pathlib import Path; import sys, time; p = Path({str(tmp_path / 'index.html')!r}); " + code]
+    page.write_text("plain")
+    assert "within 1 s" in D.apart(tmp_path, limit=1, cmd=py("p.write_text('half done'); time.sleep(30)")) and page.read_text() == "plain"
+    assert "not drawn" in D.apart(tmp_path, cmd=py("p.write_text('half done'); sys.exit(1)")) and page.read_text() == "plain"
+    assert D.apart(tmp_path, cmd=py("p.write_text('drawn'); print('home drawn into index.html')")).startswith("home drawn") and page.read_text() == "drawn"

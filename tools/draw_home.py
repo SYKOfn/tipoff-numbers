@@ -9,7 +9,9 @@ is over 3 hours old, and its clock times stay hidden, because they are in the pu
 the script in the head). It is only kept if the page still works with it: no script error and nothing moves."""
 import functools
 import http.server
+import os
 import re
+import subprocess
 import sys
 import threading
 from datetime import datetime, timezone
@@ -61,34 +63,49 @@ def draw(site):
     srv, url = serve(site)
     kept = False
     try:
-        with sync_playwright() as pw:
-            b = launch(pw)
+        b = launch(sync_playwright().start())  # left open: closing it can hang for minutes, and this process ends right after
 
-            def visit(w, h):
-                cx = b.new_context(viewport={"width": w, "height": h}, is_mobile=w < 700, has_touch=w < 700, service_workers="block", reduced_motion="reduce", locale="en-US")
-                pg = cx.new_page()
-                errs = []
-                pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
-                pg.goto(url)
-                pg.wait_for_selector("#app:not([data-drawn]) h1", state="attached", timeout=20000)
-                pg.wait_for_timeout(1200)
-                return pg, errs
-            pg, errs = visit(390, 844)
-            html = pg.evaluate(COPY)
-            if errs or len(html) < 5000 or "Couldn't load" in html:
-                raise ValueError(f"home not fit to copy: {errs[:1] or len(html)}")
-            page.write_text(with_home(shell, html, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
-            for w, h in ((390, 844), (1280, 900)):
-                pg, errs = visit(w, h)
-                v = pg.evaluate(SHIFT)
-                if errs or v > SHIFT_MAX:
-                    raise ValueError(f"at {w} px: moved {v}, errors {errs[:1]}")
-            kept = True
-            return f"home drawn into index.html: {len(html)} characters"
+        def visit(w, h):
+            cx = b.new_context(viewport={"width": w, "height": h}, is_mobile=w < 700, has_touch=w < 700, service_workers="block", reduced_motion="reduce", locale="en-US")
+            pg = cx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)[:160]))
+            pg.goto(url)
+            pg.wait_for_selector("#app:not([data-drawn]) h1", state="attached", timeout=20000)
+            pg.wait_for_timeout(1200)
+            return pg, errs
+        pg, errs = visit(390, 844)
+        html = pg.evaluate(COPY)
+        if errs or len(html) < 5000 or "Couldn't load" in html:
+            raise ValueError(f"home not fit to copy: {errs[:1] or len(html)}")
+        page.write_text(with_home(shell, html, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")))
+        for w, h in ((390, 844), (1280, 900)):
+            pg, errs = visit(w, h)
+            v = pg.evaluate(SHIFT)
+            if errs or v > SHIFT_MAX:
+                raise ValueError(f"at {w} px: moved {v}, errors {errs[:1]}")
+        kept = True
+        return f"home drawn into index.html: {len(html)} characters"
     finally:
         if not kept:
             page.write_text(shell)
         srv.shutdown()
+
+
+def apart(site, limit=180, cmd=None):
+    """draw() in a process of its own with a time limit, for the update: a browser that hangs must never hold a publish back.
+    The page as it was comes back unless the drawn one was tried and found sound."""
+    site = Path(site).resolve()
+    page = site / "index.html"
+    plain = page.read_text()
+    try:
+        said = subprocess.run(cmd or [sys.executable, "-m", "tools.draw_home", str(site)], cwd=Path(__file__).resolve().parents[1],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, timeout=limit).stdout.strip() or "home not drawn, the plain page is published"
+    except subprocess.TimeoutExpired:
+        said = f"home not drawn within {limit} s, the plain page is published"
+    if not said.startswith("home drawn"):
+        page.write_text(plain)
+    return said
 
 
 def main(argv):
@@ -100,4 +117,4 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    os._exit(main(sys.argv[1:]))

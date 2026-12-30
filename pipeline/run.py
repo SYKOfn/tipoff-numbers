@@ -38,6 +38,7 @@ def season_label(s):
     return f"{s - 1}-{str(s)[2:]}"
 
 
+MODEL_V = "2027-01"  # stamped on every prediction: change it whenever a rule that moves the numbers ships, so each version is judged on its own games
 BLEND_W = 0.4  # model weight in the Pinnacle blend (log-odds), from the 1,368-game test
 # Game totals: the model's total blended with Pinnacle's main total, same weight as win chances. Our totals barely
 # beat a plain baseline and ran 2.4 points high this season; the market's total is the better anchor (Nov 2026).
@@ -616,7 +617,7 @@ def main(demo=False, now=None, collect_data=True):
                 wp_ = espn_wp.latest(gid, tip, wp_, now)
             except Exception as e:  # noqa: BLE001
                 health.note("espn win chance", str(e))
-        write_json(path, {"game_id": gid, "tip": g["date"], "made_at": now.isoformat(), "frozen": False,
+        write_json(path, {"game_id": gid, "tip": g["date"], "made_at": now.isoformat(), "frozen": False, "model_v": MODEL_V,
                           "home": g["home"], "away": g["away"], "season": int(g["season"]), "payload": payload,
                           "odds_first": odds_first, "odds_last": g.get("odds"),
                           "books_first": books_first, "books_last": g.get("odds_books"), "espn_wp": wp_,

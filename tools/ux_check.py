@@ -1,6 +1,8 @@
 """UX gate from the plan's "Definition of 10". Prints PASS/FAIL per item, exits 1 on any FAIL.
 Run: ~/.venvs/tipoff/bin/python tools/ux_check.py [--ci]"""
+import os
 import sys
+from contextlib import nullcontext
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
 from playwright.sync_api import sync_playwright  # noqa: E402
 from site_check import SITE, SIZES, QUIET, serve, json  # noqa: E402
@@ -68,7 +70,7 @@ def main(argv):
     pages = ["#/", f"#/game/{gid}", "#/accuracy", "#/players"]
     res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "lcp", "jargon", "inline", "shift"]}
     httpd, url = serve()
-    with sync_playwright() as p:
+    with nullcontext(sync_playwright().start()) as p:  # never closed: closing Chrome hung for minutes twice on 2026-12-30
         browser = p.chromium.launch(**({} if "--ci" in argv else {"channel": "chrome"}))
         for size, opts in SIZES.items():
             ctx = browser.new_context(service_workers="block", **opts)
@@ -144,7 +146,6 @@ def main(argv):
         ready = pg.evaluate("window.__ready ?? -1")
         if not 0 <= ready <= 1000:
             res["content"].append(f"{ready:.0f}ms > 1000")
-        ctx.close(); browser.close()
     httpd.shutdown()
     # no style attributes in markup (2026-12-05 terminal plan: style=" <= 5; the CSS size target was dropped by the owner)
     import glob
@@ -161,4 +162,6 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    code = main(sys.argv[1:])
+    sys.stdout.flush()
+    os._exit(code)

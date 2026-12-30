@@ -206,6 +206,7 @@ def model_rows():
     L = L[L.book == "pinnacle"]
     E = pd.read_csv(ROOT / "data/props/espn_lines.csv", dtype={"game_id": str})
     pg, gm, mins, rng = {}, {"margin": [], "total": []}, [], [0, 0]
+    ver = set()  # games predicted by the newest version (the stamp "model_v")
     cal, fav = [[0.0, 0, 0] for _ in range(10)], [0.0, 0, 0]  # K3: stated chance, times it happened, results
     for f in glob.glob(str(ROOT / "data/predictions/2027/*.json")):
         g = json.load(open(f))
@@ -213,6 +214,8 @@ def model_rows():
         if not g.get("frozen") or tip < "2026-11-26" or gid not in G.index or pd.isna(G.loc[gid].home_pts):
             continue
         r, e = G.loc[gid], g["payload"]["est"]
+        if g.get("model_v"):
+            ver.add((g["model_v"], gid))
         if tip >= "2026-12-05" and e.get("win_home") is not None and r.home_pts != r.away_pts:
             fav[0] += max(e["win_home"], 1 - e["win_home"]); fav[1] += (e["win_home"] >= 0.5) == (r.home_pts > r.away_pts); fav[2] += 1
         pin = (g.get("books_last") or {}).get("pinnacle") or {}
@@ -251,7 +254,10 @@ def model_rows():
                     if ln is not None and p.get(st) is not None:
                         pg.setdefault(st, {}).setdefault(gid, []).append(abs(ln - y) - abs(p[st] - y))
     per = {st: tstat([sum(x) / len(x) for x in v.values()]) for st, v in pg.items()}
-    return per, {k: tstat(v) for k, v in gm.items()}, (sum(mins) / len(mins) if mins else None, len(mins)), rng, (cal, fav)
+    last = max((v for v, _ in ver), default=None)
+    now = {gid for v, gid in ver if v == last}
+    own = {st: tstat([sum(x) / len(x) for k, x in v.items() if k in now]) for st, v in pg.items()}
+    return per, {k: tstat(v) for k, v in gm.items()}, (sum(mins) / len(mins) if mins else None, len(mins)), rng, (cal, fav), (last, len(now), own)
 
 
 def plan_covers_model_changes():
@@ -349,7 +355,7 @@ def main(argv):
     mb = acc.get("market_blend") or {}
     add("model", "M1", "Win chances vs market", f"our own Brier {mb.get('brier_model')} vs the line {mb.get('brier_market')} (t {mb.get('t')}, {mb.get('need')} games to prove); mixed {mb.get('brier_blend')}",
         "t >= 2", band(mb.get("t")))
-    per, gm, (mb_, mn), (rin, rn), (cal, fav) = model_rows()
+    per, gm, (mb_, mn), (rin, rn), (cal, fav), (ver, vn, own) = model_rows()
     for cid, name, key in (("M2", "Game margin", "margin"), ("M3", "Game total", "total")):
         t, n = gm[key]
         add("model", cid, name, f"t {t} over {n} games", "t >= 2", band(t))
@@ -373,6 +379,9 @@ def main(argv):
     if pr:
         n_ = sum(r["priced"] for r in pr)
         add("model", "-", "Our side of the line, after its price", f"{sum(r['priced_wins'] for r in pr) / n_:.1%} came in, the prices asked {sum(r['priced'] * r['need'] for r in pr) / n_:.1%}, {n_} lines", "more than asked", None)
+
+    add("model", "-", "Newest version alone against the line", f"version {ver}: " + (", ".join(f"{k} t {v[0]}" for k, v in own.items()) if vn >= 100 else "first read at 100 games") + f" ({vn} games)"
+        if ver else "predictions carry a version stamp from the next push on; first read at 100 games", "t >= 2", None)
 
     # ---- model craft card (plan 2026-12-30): pass or fail, only what we control
     def bar(sec, cid, name, ok, measured, b):
