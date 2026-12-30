@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-27T08:30+00:00",
-  "text": "Naz Reid scored 31 and Charlotte beat an Atlanta side we had at 69%. The Hawks had won the first two meetings by 47 and 14.",
-  "link": "#/news/2026-12-27-reid-31-hornets-hawks",
-  "team": "CHA"
- },
- {
-  "at": "2026-12-27T08:32+00:00",
-  "text": "Onyeka Okongwu scored 29 where we'd expected 14.4, and Atlanta still lost. He's averaging 19.7 in the nine games Jalen Johnson has missed.",
-  "link": "#/news/2026-12-27-okongwu-29-without-johnson",
-  "team": "ATL"
- },
- {
   "at": "2026-12-27T08:32+00:00",
   "text": "Cooper Flagg had 41 points and 15 assists without making a three. We expect 30.8 and nine assists when Miami visit on Tuesday.",
   "link": "#/news/2026-12-27-flagg-41-15-no-threes",
@@ -298,5 +286,17 @@
   "text": "LeBron James turns 42 on the second night of a back-to-back. The Suns had Tuesday off, and we make them 61% to beat the Sixers.",
   "link": "#/news/2026-12-30-sixers-suns-third-game-four-nights",
   "team": "PHX"
+ },
+ {
+  "at": "2026-12-30T19:35+00:00",
+  "text": "Mikal Bridges' last three games: 27 points, 0, 27. The Knicks lost to Utah by 13 a week ago, and we still make them 61% to win there tonight.",
+  "link": "#/news/2026-12-30-knicks-jazz-bridges-27-0-27",
+  "team": "NY"
+ },
+ {
+  "at": "2026-12-30T19:35+00:00",
+  "text": "LeBron James turns 42 with 20 or more points in 12 of his 25 games. We've got him at 14.6 in Phoenix, because we don't expect his usual minutes.",
+  "link": "#/news/2026-12-30-lebron-42-birthday-clip-numbers",
+  "team": "PHI"
  }
 ]
