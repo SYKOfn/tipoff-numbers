@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-26T21:55+00:00",
-  "text": "Will Riley's best this season was 15. He scored 24 against Portland, and our 73% call on the Trail Blazers went with it.",
-  "link": "#/news/2026-12-26-riley-24-wizards-blazers",
-  "team": "WSH"
- },
- {
-  "at": "2026-12-26T21:55+00:00",
-  "text": "Ja Morant scored 35 five days after breaking his nose, and we'd projected 18.9. Portland lost again: they're 7-8 with him and 10-6 without.",
-  "link": "#/news/2026-12-26-morant-35-blazers-record",
-  "team": "POR"
- },
- {
   "at": "2026-12-26T22:05+00:00",
   "text": "Will Riley averaged under nine minutes through 19 games and nearly 25 over the last ten. After his 24 against Portland, we project 12.3 points in Cleveland on Sunday.",
   "link": "#/news/2026-12-26-riley-one-minute-to-42",
@@ -298,5 +286,17 @@
   "text": "Victor Wembanyama blocked seven shots in 28 minutes at Memphis, nearly double his 3.6 a game. We have the Spurs at 71% in Charlotte next.",
   "link": "#/news/2026-12-30-wembanyama-seven-blocks-spurs-grizzlies",
   "team": "SA"
+ },
+ {
+  "at": "2026-12-30T15:06+00:00",
+  "text": "We had the Rockets at 56% in Los Angeles and they lost 131-113. Reed Sheppard's 23 points against our 8.5 was the one thing Houston got right.",
+  "link": "#/news/2026-12-30-rockets-lakers-sheppard-23-upset",
+  "team": "HOU"
+ },
+ {
+  "at": "2026-12-30T15:06+00:00",
+  "text": "Sixers by 43 in Sacramento: our 69% call landed, but Dominick Barlow's 22 points blew past the 8.4 we projected.",
+  "link": "#/news/2026-12-30-sixers-kings-barlow-22-lebron-triple-double",
+  "team": "PHI"
  }
 ]
