@@ -8,6 +8,8 @@ from site_check import SITE, SIZES, QUIET, serve, json  # noqa: E402
 # JS+CSS bytes on home, measured 2026-11-29 at BUDGET_BASE; budget is 80% of it.
 BASE_BYTES = 303305  # raw JS+CSS bytes of site/js/*.js + styles.css
 BUDGET = int(BASE_BYTES * 0.8)
+SHIFT_MAX = 0.05  # same bar as tools/design_check.py D1
+SHIFT_PAGES = ["#/", "#/games", "#/players", "#/props", "#/news", "#/player/5104157"]
 
 TEXT = """() => {
   const fams = {}, small = [], wide = new Set();
@@ -64,7 +66,7 @@ def main(argv):
     sched = json.loads((SITE / "data" / "schedule.json").read_text())
     gid = (sched.get("upcoming") or sched.get("recent") or [{}])[0].get("id")
     pages = ["#/", f"#/game/{gid}", "#/accuracy", "#/players"]
-    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "lcp", "jargon", "inline"]}
+    res = {k: [] for k in ["fonts", "min text", "sections", "first screen", "tap targets", "console", "bytes", "fcp", "content", "lcp", "jargon", "inline", "shift"]}
     httpd, url = serve()
     with sync_playwright() as p:
         browser = p.chromium.launch(**({} if "--ci" in argv else {"channel": "chrome"}))
@@ -115,6 +117,17 @@ def main(argv):
         total = [pg.evaluate("performance.getEntriesByType('resource').filter(r => /\\.(js|css)(\\?|$)/.test(r.name) && r.name.startsWith(location.origin)).reduce((a, r) => a + r.decodedBodySize, 0)")]
         res["bytes"] = [] if total[0] <= BUDGET else [f"{total[0]} > budget {BUDGET}"]
         bytes_now = total[0]; ctx.close()
+        # layout shift on a first visit (plan 2026-12-30, bar D1): nothing may jump while a main page loads
+        worst = 0
+        for size, opts in SIZES.items():
+            for h in SHIFT_PAGES:
+                ctx = browser.new_context(service_workers="block", **opts)
+                pg = ctx.new_page(); pg.goto(url + h); pg.wait_for_load_state("networkidle"); pg.wait_for_timeout(1500)
+                s = pg.evaluate("new Promise(r => { let s = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) s += e.value; }).observe({type: 'layout-shift', buffered: true}); setTimeout(() => r(s), 300); })")
+                worst = max(worst, s)
+                if s > SHIFT_MAX:
+                    res["shift"].append(f"{size} {h}: {s:.3f}")
+                ctx.close()
         # FCP, phone, 4x CPU throttle
         ctx = browser.new_context(service_workers="block", **SIZES["phone"])
         pg = ctx.new_page()
@@ -139,7 +152,7 @@ def main(argv):
     if n_inl > 5:
         res["inline"].append(f"{n_inl} style attributes in site/js")
     names = {"fonts": "fonts", "min text": "min text >=12px", "sections": "game open sections <=5", "first screen": "phone first screen",
-             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "content": f"content ({ready:.0f}ms)", "lcp": f"largest paint ({lcp:.0f}ms)", "jargon": "jargon", "inline": f"inline styles ({n_inl})"}
+             "tap targets": "tap targets", "console": "console errors", "bytes": f"bytes ({bytes_now})", "fcp": f"fcp ({fcp:.0f}ms)", "content": f"content ({ready:.0f}ms)", "lcp": f"largest paint ({lcp:.0f}ms)", "jargon": "jargon", "shift": f"layout shift ({worst:.3f})", "inline": f"inline styles ({n_inl})"}
     fail = 0
     for k, v in res.items():
         fail += bool(v)

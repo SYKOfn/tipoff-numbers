@@ -16,8 +16,8 @@ const css = `.ct-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(22
 .ct-svg .dots{pointer-events:none}.ct-svg .dots circle{stroke-width:2.5;stroke:var(--v-ink)}.ct-svg .dots .in{fill:var(--v-ink)}.ct-svg .dots .no{fill:none;opacity:.75}
 @media (prefers-reduced-motion:no-preference){.ct-svg .dots circle{animation:ctin .22s both}@keyframes ctin{from{opacity:0;transform:scale(.2)}}}
 .ct-svg .dots circle{transform-box:fill-box;transform-origin:center}
-:root body.gp .ct-r h4{margin:0 0 2px;font:600 17px/1.3 var(--text)}
-:root body.gp .ct-r .big{font:600 52px/1.05 var(--display,var(--text));letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
+:root body.gp .ct-r h4{margin:0 0 2px;font:600 16px/1.3 var(--text)}
+:root body.gp .ct-r .big{font:600 56px/1.05 var(--display,var(--text));letter-spacing:-.03em;margin:0;font-variant-numeric:tabular-nums}
 :root body.gp .ct-r .big small{font:500 15px var(--text);letter-spacing:0;color:var(--v-mid);margin-left:10px}
 :root body.gp .ct-r dl{display:grid;grid-template-columns:1fr auto;gap:0;margin:12px 0 0;font-size:14px}
 :root body.gp .ct-r :is(dt,dd){margin:0;padding:8px 0;border-top:1px solid var(--v-rule)}.ct-r dt{color:var(--v-mid)}

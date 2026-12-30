@@ -3,7 +3,7 @@
 (() => {
 const css = `.em{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px 48px;margin:24px 0 60px;align-items:start}
 .em label{display:block;font-size:14px;font-weight:600;margin:0 0 6px}.em select,.em textarea{width:100%;min-height:46px;padding:10px 12px;font:400 15px var(--text);color:var(--v-ink);background:var(--v-panel);border:1px solid var(--v-rule)}
-.em textarea{font:400 13px/1.5 var(--mono);min-height:120px;resize:vertical}.em .f{margin:0 0 18px}.em iframe{display:block;width:100%;height:232px;border:0}
+.em textarea{font:400 13px/1.5 var(--mono);min-height:120px;resize:vertical}.em .f{margin:0 0 18px}.em .btn{font-size:14px}.em iframe{display:block;width:100%;height:232px;border:0}
 @media (max-width:760px){.em{grid-template-columns:minmax(0,1fr)}.em-v{order:-1}}`;
 window.embedPage = async (kind, id) => {
   if (!document.getElementById("em-css")) document.head.insertAdjacentHTML("beforeend", `<style id="em-css">${css}</style>`);

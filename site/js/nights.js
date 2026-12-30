@@ -8,15 +8,15 @@ const css = `.nt-seg{margin:14px 0 0}
 .nt-top img{position:absolute;right:-6%;bottom:0;height:88%;width:auto;max-width:none;z-index:-1;-webkit-mask:linear-gradient(90deg,transparent 0,#000 46%);mask:linear-gradient(90deg,transparent 0,#000 46%)}
 .nt-top li>div{padding:16px 0 16px 18px;max-width:54%}
 :root body.gp .nt-h h1+.sub{margin-top:8px}
-:root body.gp .nt-top .p{font:600 clamp(48px,6vw,76px)/.95 var(--display,var(--text));letter-spacing:-.045em;margin:0 0 10px;font-variant-numeric:tabular-nums}
+:root body.gp .nt-top .p{font:600 56px/.95 var(--display,var(--text));letter-spacing:-.045em;margin:0 0 10px;font-variant-numeric:tabular-nums}
 :root body.gp .nt-top li:first-child .p{color:var(--v-hot)}
-:root body.gp .nt-top a{font:600 17px/1.25 var(--text)}.nt-top small{display:block;color:var(--v-mid);font-size:13px;line-height:1.45;margin-top:4px}
+:root body.gp .nt-top a{font:600 16px/1.25 var(--text)}.nt-top small{display:block;color:var(--v-mid);font-size:13px;line-height:1.45;margin-top:4px}
 .nt-l{list-style:none;margin:8px 0 0;padding:0}
 .nt-l li{display:grid;grid-template-columns:46px minmax(0,1.3fr) minmax(150px,1fr) 118px 64px;gap:14px;align-items:center;min-height:58px;border-bottom:1px solid var(--v-rule)}
 .nt-l .hs{width:46px;height:34px;object-fit:cover;object-position:top}.nt-l small{display:block;color:var(--v-mid);font-size:13px}
 :root body.gp .nt-l a{font-weight:600}.nt-l b{font:600 22px var(--text);text-align:right;font-variant-numeric:tabular-nums}
 .nt-g{border-top:1px solid var(--v-rule);margin-top:26px;padding-top:14px}
-:root body.gp .nt-g h2{margin:0;font-size:20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.nt-g h2 small{font:500 13px var(--text);color:var(--v-mid);letter-spacing:0}
+:root body.gp .nt-g h2{margin:0;font-size:18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.nt-g h2 small{font:500 13px var(--text);color:var(--v-mid);letter-spacing:0}
 .nt-b{display:grid;grid-template-columns:1fr 1fr;gap:0 2px;margin-top:10px}
 .nt-b ol{list-style:none;margin:0;padding:0}.nt-b li{display:grid;align-items:center;gap:12px;min-height:46px}
 .nt-b .a li{grid-template-columns:minmax(0,1fr) 46% }.nt-b .h li{grid-template-columns:46% minmax(0,1fr)}
@@ -28,7 +28,7 @@ const css = `.nt-seg{margin:14px 0 0}
 .nt-t{margin-top:30px;max-width:720px}
 @media (max-width:760px){
 .nt-top{grid-template-columns:minmax(0,1fr)}.nt-top li{min-height:148px}.nt-top li>div{max-width:62%;padding:14px 16px}.nt-top img{height:100%;right:-2%}
-:root body.gp .nt-top .p{font-size:46px;margin-bottom:6px}
+:root body.gp .nt-top .p{font-size:36px;margin-bottom:6px}
 .nt-l li{grid-template-columns:46px minmax(0,1fr) auto;gap:0 12px;padding:8px 0}.nt-l .dots{display:none}.nt-l .s{display:none}
 .nt-b .a li,.nt-b .h li{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0}.nt-b .h .nt-bar{order:2}
 .nt-b .nm{display:flex;gap:8px;align-items:baseline;padding:0 8px}.nt-b .a .nm{flex-direction:row-reverse}.nt-b .nm small{white-space:nowrap}.nt-bar{height:22px}}`;

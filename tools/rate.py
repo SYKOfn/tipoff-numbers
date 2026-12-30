@@ -3,6 +3,10 @@
     python -m tools.rate              full card (runs ux_check, site_check and pytest; about 6 minutes)
     python -m tools.rate --quick      skips the browser checks and pytest (marked "skipped", left out of the average)
 
+Added 2026-12-30 (plan "Road to a strict 10"), without touching any S or M bar: a model craft card K1-K6 (only what we
+control), a design and product card D1-D10 (tools/design_check.py, tools/rivals.py) and the rival table. K and D bars
+are pass or fail, written before any fix; a bar that is not measured yet counts as not met.
+
 Website: S1-S10. Model: M1-M9, where 10 means proven ahead of the market (t >= 2 over games), 8 ahead (t 0.5-2),
 5 level (|t| < 0.5), 3 behind (t -0.5 to -2), 1 proven behind; internal targets score 10 when met. Categories that
 cannot be measured are shown as pending or not measured and left out of the averages, never guessed.
@@ -199,12 +203,15 @@ def model_rows():
     L = L[L.book == "pinnacle"]
     E = pd.read_csv(ROOT / "data/props/espn_lines.csv", dtype={"game_id": str})
     pg, gm, mins, rng = {}, {"margin": [], "total": []}, [], [0, 0]
+    cal, fav = [[0.0, 0, 0] for _ in range(10)], [0.0, 0, 0]  # K3: stated chance, times it happened, results
     for f in glob.glob(str(ROOT / "data/predictions/2027/*.json")):
         g = json.load(open(f))
         gid, tip = str(g["game_id"]), g["tip"]
         if not g.get("frozen") or tip < "2026-11-26" or gid not in G.index or pd.isna(G.loc[gid].home_pts):
             continue
         r, e = G.loc[gid], g["payload"]["est"]
+        if tip >= "2026-12-05" and e.get("win_home") is not None and r.home_pts != r.away_pts:
+            fav[0] += max(e["win_home"], 1 - e["win_home"]); fav[1] += (e["win_home"] >= 0.5) == (r.home_pts > r.away_pts); fav[2] += 1
         pin = (g.get("books_last") or {}).get("pinnacle") or {}
         mk = pin if pin.get("total") else (g.get("odds_last") or {})
         if mk.get("total") is not None and mk.get("spread_home") is not None:
@@ -232,11 +239,39 @@ def model_rows():
                     if band_ and not pd.isna(y) and tip >= "2026-12-05":  # current range rule since 12-05 (model_plan, M7 check)
                         rng[0] += band_[0] <= y <= band_[1]
                         rng[1] += 1
+                    if tip >= "2026-12-05" and not pd.isna(y) and (p.get("p_play") or 1) >= 0.99:  # K3: the chances we published
+                        for it in ((p.get("lines") or {}).get(st) or []):
+                            if it.get("over") is not None:
+                                c = cal[min(9, int(it["over"] * 10))]
+                                c[0] += it["over"]; c[1] += y > it["line"]; c[2] += 1
                     ln = pl.get((norm_name(p["name"]), st))
                     if ln is not None and p.get(st) is not None:
                         pg.setdefault(st, {}).setdefault(gid, []).append(abs(ln - y) - abs(p[st] - y))
     per = {st: tstat([sum(x) / len(x) for x in v.values()]) for st, v in pg.items()}
-    return per, {k: tstat(v) for k, v in gm.items()}, (sum(mins) / len(mins) if mins else None, len(mins)), rng
+    return per, {k: tstat(v) for k, v in gm.items()}, (sum(mins) / len(mins) if mins else None, len(mins)), rng, (cal, fav)
+
+
+def plan_covers_model_changes():
+    """K6: every day since 2026-12-19 with a commit under model/ is written up in research/model_plan.md."""
+    import os
+    repo = Path(os.environ.get("TIPOFF_REPO", ROOT))
+    plan = repo / "research" / "model_plan.md"
+    if not (repo / ".git").exists() or not plan.exists():
+        return None, "not measured here (needs the git repo and research/model_plan.md; set TIPOFF_REPO)"
+    days = sorted(set(subprocess.run(["git", "-C", str(repo), "log", "--all", "--since=2026-12-19", "--format=%ad", "--date=short", "--", "model"],
+                                     capture_output=True, text=True).stdout.split()))
+    text = plan.read_text()
+    miss = [d for d in days if d not in text]
+    return not miss, f"{len(days) - len(miss)} of {len(days)} days with model commits are written up" + (f" (missing: {', '.join(miss)})" if miss else "")
+
+
+def side_card(mod):
+    """Run tools.design_check or tools.rivals and return its last JSON line (None if it broke)."""
+    r = subprocess.run([PY, "-m", mod], capture_output=True, text=True, cwd=ROOT, timeout=2400)
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1]), r.stdout
+    except Exception:
+        return None, (r.stderr or r.stdout)[-400:]
 
 
 def clv():
@@ -274,7 +309,7 @@ def main(argv):
     lh = ps[0]
     ux = "" if quick else run([PY, "-m", "tools.ux_check"])
     sc, tests = ("", "") if quick else site_and_tests()  # after ux_check, which times the page and must run alone
-    fails = [l for l in ux.splitlines() if l.startswith("FAIL")]
+    fails = [l for l in ux.splitlines() if l.startswith("FAIL") and "layout shift" not in l]  # S4 stays the 12 gates of 12-19; the shift gate added 12-30 is D1
     probs = [l for l in sc.splitlines() if l.strip() and not l.startswith(("OK", "screenshots"))]
     a11y = [l for l in probs if re.search(r"axe|contrast|aria|label|focus|keyboard", l, re.I)]
     speed = [l for l in fails if re.search(r"fcp|content|paint|bytes", l)]
@@ -311,7 +346,7 @@ def main(argv):
     mb = acc.get("market_blend") or {}
     add("model", "M1", "Win chances vs market", f"Brier {mb.get('brier_blend')} vs {mb.get('brier_market')}, t {mb.get('t')}, {mb.get('need')} more games to prove",
         "t >= 2", band(mb.get("t")))
-    per, gm, (mb_, mn), (rin, rn) = model_rows()
+    per, gm, (mb_, mn), (rin, rn), (cal, fav) = model_rows()
     for cid, name, key in (("M2", "Game margin", "margin"), ("M3", "Game total", "total")):
         t, n = gm[key]
         add("model", cid, name, f"t {t} over {n} games", "t >= 2", band(t))
@@ -329,13 +364,50 @@ def main(argv):
     add("model", "M9", "Closing-line movement", f"our way {up:.1%}, against {down:.1%}, {n} lines, {days} game days, t {t}", "t >= 2 with 300+ lines over 20+ days",
         band(t) if n >= 300 and days >= 20 else None)
 
-    for sec in ("site", "model"):
+    # ---- model craft card (plan 2026-12-30): pass or fail, only what we control
+    def bar(sec, cid, name, ok, measured, b):
+        add(sec, cid, name, measured, b, 10 if ok else 0)
+    bar("craft", "K1", "Minutes bias", mb_ is not None and abs(mb_) <= 0.3, f"{mb_:+.2f} min over {mn} player-games" if mb_ is not None else "no data", "|bias| <= 0.3")
+    bar("craft", "K2", "Ranges", bool(rn) and rin / rn >= 0.9, f"{rin / rn:.1%} of {rn} inside" if rn else "no data", ">= 90%")
+    bands = [(i, s / n, h / n, n) for i, (s, h, n) in enumerate(cal) if n >= 300] + ([("win", fav[0] / fav[2], fav[1] / fav[2], fav[2])] if fav[2] >= 300 else [])
+    off = [f"{'favourites' if i == 'win' else f'{i * 10}-{i * 10 + 10}%'}: said {p:.1%}, happened {h:.1%} ({n})" for i, p, h, n in bands if abs(p - h) > 0.03]
+    bar("craft", "K3", "Stated chances come true", bool(bands) and not off, f"{len(bands) - len(off)} of {len(bands)} bands within 3 points, {sum(b[3] for b in bands)} results since 12-05"
+        + (f" (off: {'; '.join(off)})" if off else ""), "every band with 300+ results within 3 points")
+    ts = {"margin": gm["margin"][0], "total": gm["total"][0], **{k: v[0] for k, v in per.items()}}
+    behind = [f"{k} t {v}" for k, v in ts.items() if v is not None and v <= -0.5]
+    bar("craft", "K4", "Never behind the line", not behind, f"{len(behind)} of {len(ts)} stats behind" + (f" ({', '.join(behind)})" if behind else ""), "no stat with t <= -0.5")
+    par = (ROOT / "tests" / "test_live_replay.py").exists()
+    bar("craft", "K5", "Live path equals replay", par and not quick and pt_ok, "parity test passes" if par and pt_ok else "parity test not built yet" if not par else "tests skipped",
+        "same inputs, same projection, on 200 sampled player-games")
+    k6, k6t = plan_covers_model_changes()
+    bar("craft", "K6", "Every change written up", bool(k6), k6t, "rule, replay and verdict in research/model_plan.md for every model change since 12-19")
+
+    # ---- design and product card
+    names = {"D1": "Layout stays still", "D2": "One type scale", "D3": "One shape system", "D4": "Page length", "D5": "First-load code", "D6": "Speed next to rivals",
+             "D7": "Everything works", "D8": "Empty states", "D9": "Story pictures", "D10": "Rival feature list"}
+    rivals_out = ""
+    if not quick:
+        dc, dc_out = side_card("tools.design_check")
+        rv, rivals_out = side_card("tools.rivals") if "--no-rivals" not in argv else (None, "")
+        dc = dict(dc or {}, **({"D6": rv["D6"]} if rv else {}))
+        for cid in sorted(names, key=lambda k: int(k[1:])):
+            if cid in dc:
+                bar("design", cid, names[cid], dc[cid][0], dc[cid][1], dc[cid][2])
+            else:
+                bar("design", cid, names[cid], False, "not measured in this run" if cid == "D6" else f"check broke: {dc_out[-120:]}", "-")
+
+    heads = {"site": "WEBSITE", "model": "MODEL (edge: against the market)", "craft": "MODEL CRAFT (only what we control; pass or fail)", "design": "DESIGN AND PRODUCT (pass or fail)"}
+    for sec in ("site", "model", "craft", "design"):
         rows = [r for r in card if r[0] == sec]
-        print(f"\n{'WEBSITE' if sec == 'site' else 'MODEL'}")
+        if not rows:
+            continue
+        print(f"\n{heads[sec]}")
         for _, cid, name, meas, bar, score in rows:
             print(f"  {cid:<3} {name:<34} {('-' if score is None else score):>3}  {meas}  [bar: {bar}]")
         sc_ = [r[5] for r in rows if r[5] is not None]
         print(f"  average of {len(sc_)} measured: {sum(sc_) / len(sc_):.1f}" if sc_ else "  nothing measured")
+    if rivals_out:
+        print("\nNEXT TO RIVALS (same test, same hour)\n" + "\n".join("  " + l for l in rivals_out.splitlines() if l and not l.startswith(("{", "D6"))))
     return 0
 
 

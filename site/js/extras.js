@@ -3,12 +3,12 @@
 "use strict";
 (() => {
 const css = `.xact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.xact button,.xact a{font:600 .9rem/1 Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
+.xact button,.xact a{font:600 14px/1 Inter,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;text-decoration:none;min-height:40px;display:inline-flex;align-items:center;cursor:pointer}
 .xact button[aria-pressed="true"]{background:#e2b676;color:#1b1209;border-color:#e2b676}
 .xw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .xw a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none}
-.xw a:hover{border-color:var(--ink)}.xw b{display:block;font-size:1.02rem}.xw .sub{font-size:.85rem}
-.xw .xf{display:block;margin-top:8px}.xw .xn{display:flex;gap:14px;margin-top:8px}.xw .xn span{font-size:.8rem;color:var(--muted)}.xw .xn b{font:700 1.3rem/1.1 Oswald,sans-serif}
+.xw a:hover{border-color:var(--ink)}.xw b{display:block;font-size:16px}.xw .sub{font-size:14px}
+.xw .xf{display:block;margin-top:8px}.xw .xn{display:flex;gap:14px;margin-top:8px}.xw .xn span{font-size:13px;color:var(--muted)}.xw .xn b{font:700 22px/1.1 Oswald,sans-serif}
 .xhc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 .xhc td.up{color:var(--pos);font-weight:700}.xhc td.dn{color:var(--neg);font-weight:700}
 .xcmp-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
@@ -16,7 +16,7 @@ const css = `.xact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .xcmp th:not(:first-child),.xcmp td:not(:first-child){text-align:right;width:32%}.xcmp td.w{font-weight:700;color:var(--pos)}
 .xcmp tr.sec td{font-weight:700;padding-top:14px;border-bottom:2px solid var(--line)}
 .xhc .tscroll,.tscroll:has(.xcmp){border:0;background:none;padding:0;box-shadow:none;margin:0}
-.xcmp th{font:700 1.05rem/1.25 Oswald,sans-serif}.xcmp th a{color:var(--ink)}
+.xcmp th{font:700 16px/1.25 Oswald,sans-serif}.xcmp th a{color:var(--ink)}
 @media (max-width:640px){.xcmp-pick{grid-template-columns:1fr}}`;
 if (!document.getElementById("xcss")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "xcss", textContent: css }));
 
