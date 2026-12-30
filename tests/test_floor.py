@@ -34,13 +34,15 @@ def test_floor_factor_rises_when_the_teammate_he_assists_more_without_sits():
     assert _floor(pair_secs=3000.0).factors("T", {"a": 32.0}) == {}          # too few shared minutes to say
 
 
-def test_floor_switch_is_off_by_default_and_scales_only_the_named_stat(monkeypatch):
+def test_floor_is_live_for_assists_only_and_scales_only_the_named_stat(monkeypatch):
     from model import player_engine as PE
 
     class PT:
         floor = _floor()
     p = {"min": 32.0, "pts": 20.0, "reb": 6.0, "ast": 5.0, "pra": 31.0}
-    assert PE.FLOOR == {} and PE.floor_apply(PT, "T", [("a", p)]) == {} and p["ast"] == 5.0
+    assert PE.FLOOR == {"ast": 0.37}                                          # the approved setting: assists only
+    monkeypatch.setattr(PE, "FLOOR", {})
+    assert PE.floor_apply(PT, "T", [("a", p)]) == {} and p["ast"] == 5.0      # switched off: nothing moves
     monkeypatch.setattr(PE, "FLOOR", {"ast": 0.37})
     PE.floor_apply(PT, "T", [("a", p)])
     assert p["ast"] > 5.0 and p["pts"] == 20.0 and abs(p["pra"] - (26.0 + p["ast"])) < 1e-9

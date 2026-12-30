@@ -13,9 +13,12 @@ STORY = {
 }
 
 
-# Teammates on the floor (research/model_plan.md 2026-12-30): {stat: weight}; empty = off. Set by FLOOR="ast:0.37,pts:0.27".
+# Teammates on the floor (research/model_plan.md 2026-12-30): {stat: weight}. Assists live since 2026-12-30 (owner approved;
+# full replay t +4.8 on 2025-26, better in all four seasons). Points failed its bar (t +2.1) and stays off.
+# FLOOR="" switches it off for a comparison run; FLOOR="ast:0.37,pts:0.27" tries other weights.
 import os as _os
-FLOOR = {k: float(v) for k, v in (x.split(":") for x in _os.environ.get("FLOOR", "").split(",") if x)}
+_FL = _os.environ.get("FLOOR")
+FLOOR = {"ast": 0.37} if _FL is None else {k: float(v) for k, v in (x.split(":") for x in _FL.split(",") if x)}
 
 
 def floor_apply(pt, team, items):

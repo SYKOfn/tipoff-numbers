@@ -78,10 +78,10 @@ class Floor:
     """The same factor, kept game by game inside the engine's walk (live and replay share it)."""
 
     def __init__(self, stints, events=None):
-        if events is None:
+        self.g_tot, self.g_pair = {}, {}
+        if events is None and stints is not None and len(stints):  # no stints (tests, demo): nothing to build
             from pipeline.store import load_events
             events = load_events()
-        self.g_tot, self.g_pair = {}, {}
         if stints is not None and len(stints) and events is not None and len(events):
             tot, mt = game_tables(stints, events)
             for gid, pid, *v in tot[["game_id", "pid", "dur", *ST]].itertuples(index=False, name=None):
