@@ -58,4 +58,4 @@ def test_props_main_line_is_the_balanced_pair_and_skips_one_sided_lines():
     it = lambda line, dec, t="Total Points": {"type": {"name": t}, "athlete": ref,
                                              "odds": {"total": {"value": str(line)}, "decimal": {"value": str(dec)}}}
     reply = {"items": [it(24.5, 1.87), it(24.5, 1.95), it(22.5, 1.4), it(22.5, 3.0), it(30, 4.5), it(5.5, 1.9, "Total Assists")]}
-    assert E.props(reply, {"42": "A Player"}) == [("A Player", "pts", 24.5)]
+    assert E.props(reply, {"42": "A Player"}) == [("A Player", "pts", 24.5, 1.87, 1.95)]

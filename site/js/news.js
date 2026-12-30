@@ -38,10 +38,11 @@ app.innerHTML = `<div class="gp news"><div class="wrap">${newsTabs("news")}</div
 <a class="n-lead" href="#/news/${h(lead.id)}">${nPic(lead, nba, true)}<div class="n-lead-t wrap">${nMeta(lead)}<h1>${h(lead.title)}</h1><p class="n-dek">${h(lead.dek)}</p></div></a>
 <div class="wrap"><div class="n-sh"><h2>Latest</h2><span class="n-meta">Previews, recaps and streaks, written with AI from our numbers and linked sources</span></div>
 <div class="n-grid">${rest.map(a => nCard(a, nba)).join("")}</div></div></div>`;
+foldList(app.querySelector(".n-grid"), ".n-card", 12, "stories");
 nPaint(app);
 }
 function newsOne(a, arts, nba) {
-if (!a) { app.innerHTML = `<div class="wrap pt40"><p class="empty">This story is not available.</p><p><a href="#/news">All news</a></p></div>`; return; }
+if (!a) { app.innerHTML = `<div class="wrap pt40">${nothing("This story is gone", "Stories stay up for the season; older ones are removed.", [["All stories", "#/news"], ["Tonight's games", "#/"]])}</div>`; return; }
 setTitle(a.title);
 const more = arts.filter(x => x.id !== a.id).slice(0, 3);
 app.innerHTML = `<div class="gp news"><article>

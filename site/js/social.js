@@ -69,7 +69,7 @@ async function postPage(id) {
   setTitle("Post"); await sMe();
   const [p] = await sPosts(`&id=eq.${+id}`), rs = p ? (await sb(`/rest/v1/posts?select=${S_SEL}&parent_id=eq.${+id}&order=created.asc&limit=200`).catch(() => [])) : [];
   await sCounts(rs);
-  app.innerHTML = `<div class="wrap pt40 f-wrap"><p><a href="#/feed">Back to the feed</a></p>${p ? `<ol class="f-list s-main">${sPost(p)}</ol>${sComposer(p.id)}<ol class="f-list">${rs.map(sPost).join("")}</ol>` : `<p class="empty">This post was deleted or hidden.</p>`}</div>`;
+  app.innerHTML = `<div class="wrap pt40 f-wrap"><p><a href="#/feed">Back to the feed</a></p>${p ? `<ol class="f-list s-main">${sPost(p)}</ol>${sComposer(p.id)}<ol class="f-list">${rs.map(sPost).join("")}</ol>` : nothing("This post is gone", "Its author deleted it, or it broke the house rules.", [["Community", "#/feed"], ["Stories", "#/news"]])}</div>`;
 }
 async function sUserBody(pr) { // header block shared by your profile and other people's
   const [fr, fg, ps] = await Promise.all([sb(`/rest/v1/follows?select=follower&followee=eq.${pr.id}&limit=5000`).catch(() => []), sb(`/rest/v1/follows?select=followee&follower=eq.${pr.id}&limit=5000`).catch(() => []), sPosts(`&user_id=eq.${pr.id}`)]);
@@ -82,7 +82,7 @@ async function sUserBody(pr) { // header block shared by your profile and other 
 async function userPage(handle) {
   setTitle(`@${handle}`); await sMe();
   const pr = (await sb(`/rest/v1/profiles?select=id,handle,name,bio,avatar,created&handle=eq.${encodeURIComponent(handle)}`).catch(() => []))[0];
-  if (!pr) { app.innerHTML = `<div class="wrap pt40 f-wrap"><p class="empty">No one has the handle @${h(handle)}.</p></div>`; return; }
+  if (!pr) { app.innerHTML = `<div class="wrap pt40 f-wrap">${nothing(`No one is called @${h(handle)}`, "Check the spelling, or the account was deleted.", [["Community", "#/feed"], ["Leaderboard", "#/leaders"]])}</div>`; return; }
   if (S_ME && S_ME.id === pr.id) { location.hash = "#/account"; return; }
   const { head, ps } = await sUserBody(pr);
   app.innerHTML = `<div class="wrap pt40 f-wrap ac px">${head}<div class="f-tabs" role="group" aria-label="Show"><button type="button" aria-pressed="true">Posts</button></div>${ps.length ? `<ol class="f-list">${ps.map(sPost).join("")}</ol>` : `<p class="empty">No posts yet.</p>`}</div>`;

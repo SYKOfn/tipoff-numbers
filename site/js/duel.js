@@ -17,9 +17,6 @@ const css = `.pxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280p
 .ph .ph-pic b.num{position:absolute;right:10px;top:-4px;font:700 104px/1 "Oswald",sans-serif;color:#fff6}
 .ph-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .ph-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
-.pxf{display:flex;flex-wrap:wrap;gap:16px 56px;margin-top:14px}.pxf .k{margin:0 0 6px;font-size:14px;color:var(--muted)}.pxf .v{margin:0 0 4px;font:700 36px/1 "Oswald",sans-serif}
-.pxf .px5 span{font-size:18px;font-weight:700;min-width:2.6em;text-align:center;padding:6px 8px}
-.pxf .px5 .up{color:var(--pos);border-color:currentColor;background:color-mix(in srgb,var(--pos) 12%,transparent)}.pxf .px5 .down{color:var(--neg);border-color:currentColor;background:color-mix(in srgb,var(--neg) 12%,transparent)}
 .pxw .tscroll{border:0;background:none;padding:0;box-shadow:none;margin:0}.pxw th,.pxw td{white-space:nowrap}#px .px5 .up{color:var(--pos)}#px .px5 .down{color:var(--neg)}
 @media (max-width:640px){.ph-tiles .v{font-size:28px}.ph-pic{width:150px;height:110px}.ph .ph-pic b.num{font-size:56px}.ph-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}`;
 if (!document.getElementById("pxcss")) { const s = document.createElement("style"); s.id = "pxcss"; s.textContent = css; document.head.appendChild(s); }
@@ -27,17 +24,6 @@ const POS = { G: "guards", F: "forwards", C: "centres" }, ST = { pts: "Points", 
 const ZN = { rim: "Rim, 0-4 ft", short: "5-14 ft", mid: "Mid-range", three: "Three" };
 const ord = n => { const v = n % 100; return n + ((v >= 11 && v <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th")); };
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
-
-function bars(p, k) {
-  const g = p.log.filter(r => r.proj && r.proj[k] != null && r[k] != null).slice(0, 10).reverse();
-  if (!g.length) return `<p class="sub">No projected games yet.</p>`;
-  const mx = Math.max(...g.map(r => Math.max(r[k], r.proj[k])), 1);
-  const beat = g.filter(r => r[k] > r.proj[k]).length;
-  const v = p.log.map(r => r[k]).filter(x => x != null), l5 = avg(v.slice(0, 5)), pr = avg(v.slice(5, 30));
-  return `<div class="pxb" role="img" aria-label="${ST[k]} in his last ${g.length} games against our projection">${g.map(r => `<div class="${r[k] > r.proj[k] ? "up" : "dn"}" data-s="height:${r[k] / mx * 100}%" title="${day(r.day)} vs ${h(lab3(r.opp))}: ${r[k]} (we said ${fx(r.proj[k])})"><span class="num">${r[k]}</span><i data-s="bottom:${r.proj[k] / mx * 120}px"></i></div>`).join("")}</div>
-<p class="sub small">Oldest on the left. Line: our projection before the game. Green: he beat it (${beat} of ${g.length}).</p>
-${l5 != null && pr != null && v.length > 6 ? `<p>${fx(l5)} ${ST[k].toLowerCase()} a game in his last 5, ${l5 >= pr ? "above" : "below"} the ${fx(pr)} of the ${Math.min(v.length - 5, 25)} before.</p>` : ""}`;
-}
 
 function oppHtml(p) {
   const o = p.opp; if (!o) return "";
@@ -69,13 +55,10 @@ window.pxHtml = p => {
   ].filter(Boolean);
   return `<section class="section"><h2>Close-up <span class="sub">this season</span></h2>
 ${glance.length ? `<ul class="pxl">${glance.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
-<div class="pxg"><div class="panel"><h3>Last 10 games against our projection</h3><div class="pxt" id="pxt">${Object.keys(ST).map((k, i) => `<button data-k="${k}" aria-pressed="${i === 0}">${ST[k]}</button>`).join("")}</div><div id="pxbars">${bars(p, "pts")}</div></div>
-${oppHtml(p)}${zonesHtml(p)}</div></section>`;
+<div class="pxg">${oppHtml(p)}${zonesHtml(p)}</div></section>`;
 };
 window.pxWire = p => {
   const ct = document.getElementById("ctp");
   if (ct) need("js/court.js").then(() => courtPanel(ct, p)).catch(() => { ct.outerHTML = zonesHtml({ ...p, court: null }); });
-  const t = document.getElementById("pxt");
-  if (t) t.onclick = e => { const b = e.target.closest("button"); if (!b) return; t.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); document.getElementById("pxbars").innerHTML = bars(p, b.dataset.k); };
 };
 })();

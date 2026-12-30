@@ -60,9 +60,9 @@ ${p.next_pts != null && !p.out ? `<span class="xn">${[["pts", p.next_pts, "point
 window.xHotCold = (el, list) => {
   const ok = list.filter(p => p.f10 && p.f10[0] >= 8 && (p.mpg || 0) >= 20 && p.f10[1] != null);
   if (ok.length < 10) return;
-  const tbl = (rows, cls) => `<div class="tscroll"><table><tr><th>Player</th><th class="n">Last 10</th><th class="n">Points a game vs ours</th></tr>${rows.map(p => `<tr><td><a href="#/player/${h(p.id)}">${h(p.name)}</a> <span class="sub">${h(lab3(p.team))}</span></td><td class="n">${p.fl ? formBars(p.fl) : `${p.f10[3]} of ${p.f10[0]}`}</td><td class="n ${cls}">${sgn(p.f10[1])}</td></tr>`).join("")}</table></div>`;
+  const tbl = (rows, cls) => `<div class="tscroll"><table><tr><th>Player</th><th class="n">Last 10</th><th class="n">Vs ours</th></tr>${rows.map(p => `<tr><td><a href="#/player/${h(p.id)}">${h(p.name)}</a> <span class="sub">${h(lab3(p.team))}</span></td><td class="n">${p.fl ? formBars(p.fl) : `${p.f10[3]} of ${p.f10[0]}`}</td><td class="n ${cls}">${sgn(p.f10[1])}</td></tr>`).join("")}</table></div>`;
   const hot = [...ok].sort((a, b) => b.f10[1] - a.f10[1]).slice(0, 6), cold = [...ok].sort((a, b) => a.f10[1] - b.f10[1]).slice(0, 6);
-  el.innerHTML = `<section class="tn-sec"><h2>Beating and missing our numbers <span class="sub">last 10 games</span></h2>
+  el.innerHTML = `<section class="tn-sec"><h2>Beating and missing our numbers <span class="sub">points a game, last 10</span></h2>
 <div class="xhc"><div class="panel"><h3>Above our projection</h3>${tbl(hot, "up")}</div><div class="panel"><h3>Below our projection</h3>${tbl(cold, "dn")}</div></div>
 <p class="sub small">Form, not a prediction: recent games are already in our projections, and weighting them more did not help in our tests. Players with 20+ minutes a game.</p></section>`;
 };

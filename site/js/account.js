@@ -50,7 +50,7 @@ async function accountPage() {
     app.innerHTML = `<div class="wrap pt40 ac"><h1>Sign in</h1><p class="sub">Free, no password. Your calls get scored against the results and against our model.</p>
 <p class="ac-g" hidden><a class="ac-gb" href="${SB.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin + location.pathname)}">Continue with Google</a></p><p class="ac-or" hidden>or get a sign-in link by email</p>
 <form class="ac-f" id="ac-mail"><label for="ac-em">Email</label><input id="ac-em" type="email" required autocomplete="email"><button type="submit">Email me a sign-in link</button></form><p class="ac-msg" role="status"></p>
-<p class="ac-small">18+ only. No prizes, no money, predictions only. We store your email, handle and calls in the EU (Supabase). With Google, Google also shares your name and picture with our sign-in records. See <a href="#/about">privacy</a>.</p></div>`;
+<p class="ac-small">18+ only. No prizes, no money, predictions only. We store your email, handle and calls in the EU (Supabase). With Google, Google also shares your name and picture with our sign-in records. See <a href="#/about/privacy">privacy</a>.</p></div>`;
     fetch(`${SB.url}/auth/v1/settings`, { headers: { apikey: SB.key } }).then(r => r.json()).then(c => { if (c.external && c.external.google) app.querySelectorAll(".ac-g,.ac-or").forEach(x => x.hidden = false); }).catch(() => {});
     app.querySelector("#ac-mail").onsubmit = async e => {
       e.preventDefault(); const m = app.querySelector(".ac-msg");
@@ -119,8 +119,9 @@ ${lines(g).map(({ p, b }) => { const mk = `${p.id}|${b.stat}|${b.line}`; return 
 }
 async function leadersPage() {
   setTitle("Leaderboard");
-  const d = await get("leaders.json").catch(() => null), span = (d && (d.month || []).length) ? "month" : "season";
-  const tb = rows => rows && rows.length ? `<table class="ac-t"><thead><tr><th>#</th><th>Handle</th><th>Right</th><th>Calls</th><th>Our model</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>@${h(r.handle)}</td><td>${Math.round(r.rate * 100)}%</td><td>${r.calls}</td><td>${Math.round(100 * r.model_hits / r.calls)}%</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nobody has 20 scored calls yet. <a href="#/calls">Make yours</a>.</p>`;
+  const [d, a] = await Promise.all([get("leaders.json").catch(() => null), get("accuracy.json").catch(() => ({}))]), L = a.live;
+  const tb = rows => rows && rows.length ? `<table class="ac-t"><thead><tr><th>#</th><th>Handle</th><th>Right</th><th>Calls</th><th>Our model</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${i + 1}</td><td>@${h(r.handle)}</td><td>${Math.round(r.rate * 100)}%</td><td>${r.calls}</td><td>${Math.round(100 * r.model_hits / r.calls)}%</td></tr>`).join("")}</tbody></table>` : `<p class="empty">Nobody has 20 scored calls yet.</p>`;
+  if (!(d && ((d.month || []).length || (d.season || []).length))) { app.innerHTML = `<div class="wrap pt40 ac">${nothing("The number to beat", `Our model has called ${Math.round(L ? L.hit * L.n : 0)} of ${L ? L.n : 0} winners this season. The board opens when the first person has 20 scored calls. No prizes, just the record.`, [["Make your calls", "#/calls"], ["Our track record", "#/accuracy"]], L ? pct(L.hit) : "")}</div>`; return; }
   app.innerHTML = `<div class="wrap pt40 ac"><h1>Leaderboard</h1><p class="sub">Share of calls that came true, from 20 calls up, next to how our model did on the same calls. No prizes, just the record.</p>
 <h2>Last 30 days</h2>${tb(d && d.month)}<h2>Season</h2>${tb(d && d.season)}</div>`;
 }

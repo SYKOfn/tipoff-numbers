@@ -61,15 +61,28 @@ def test_a_failed_load_can_be_tried_again(page):
     page.route("**/data/standings.json*", lambda r: r.abort())
     page.evaluate("delete cache['standings.json']; location.hash = '#/standings'")
     page.wait_for_selector("[data-again]")
-    txt = page.inner_text("#app .empty")
+    txt = page.inner_text("#app .none")
     assert "no connection" in txt.lower() and "fetch" not in txt.lower()
     page.unroute("**/data/standings.json*")
     page.click("[data-again]")
     page.wait_for_selector("#app table")
     # an address with nothing behind it offers a way on, not a retry
     page.evaluate("location.hash = '#/player/0'")
-    page.wait_for_function("() => /nothing at this address/.test(document.querySelector('#app').innerText)")
+    page.wait_for_function("() => /nothing at this address/i.test(document.querySelector('#app').innerText)")
     assert page.query_selector("[data-again]") is None
+
+
+def test_one_dropped_request_does_not_break_a_page(page):
+    # found 2026-12-30: when the small file with the update time failed once, the record page showed an error instead
+    n = []
+    page.route("**/data/standings.json*", lambda r: (n.append(1), r.abort() if len(n) == 1 else r.continue_()))
+    page.evaluate("delete cache['standings.json']; location.hash = '#/standings'")
+    page.wait_for_selector("#app table")
+    assert len(n) == 2 and page.query_selector("[data-again]") is None
+    page.unroute("**/data/standings.json*")
+    page.evaluate("() => { window._m = META; META = {}; location.hash = '#/accuracy'; }")
+    page.wait_for_function("() => /Track record/.test(document.querySelector('#app').innerText)")
+    page.evaluate("() => { META = window._m; }")
 
 
 def test_pressing_a_link_starts_the_load(page):

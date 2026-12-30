@@ -439,7 +439,7 @@ svg.gapb{border-radius:5px;overflow:hidden}
 :root body.gp .thero{background:transparent;padding-top:40px;padding-bottom:28px}
 :root .ltabs button[aria-pressed="true"]{color:var(--v-bg)}
 :root body.gp .dt td.hl{background:var(--v-panel)}
-:root body.gp .pc-grid{gap:0;border-top:1px solid var(--v-rule);border-left:1px solid var(--v-rule)}
+:root body.gp .pc-grid{gap:12px}
 :root body.gp .pc-leg{background:transparent;border:0;border-top:1px solid var(--v-rule)}
 :root body.gp #app .pslab .pid h1{font-size:clamp(36px,4.6vw,56px)}
 :root body.gp .tm-div{margin-top:22px}
@@ -666,3 +666,17 @@ img.px-av{object-fit:cover;padding:0}
 :root body.gp .sec2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--v-rule);color:var(--v-mid);font:500 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
 :root body.gp .sec2 a[aria-current]{background:var(--v-ink);color:var(--v-bg);border-color:var(--v-ink)}
 :root body.gp .f-wrap.pt40:has(.sec2){padding-top:8px}
+/* sections that start closed on a phone (2026-12-30, core.js shut): title, headline number, plus sign */
+:root body.gp #app :is(.section,.tn-sec,.mt,#px,#tpos,[data-shut]):is(:has(>details.shut),:has(>[data-shut]>details.shut)){margin-top:8px;padding:0;border:0;background:none;gap:8px}
+:root body.gp #app [data-shut]>details.shut,:root body.gp #app details.shut{margin:0;background:var(--v-panel);border:0}
+:root body.gp details.shut>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;cursor:pointer;list-style:none}
+:root body.gp details.shut>summary::-webkit-details-marker{display:none}
+:root body.gp details.shut>summary::after{content:"+";font:400 22px/1 var(--text);color:var(--v-mid)}
+:root body.gp details.shut[open]>summary::after{content:"\2212"}
+:root body.gp details.shut>summary :is(h2,h3){flex:1 0 auto;margin:0;padding:0;border:0;font:600 16px/1.25 var(--text)!important}
+:root body.gp details.shut>summary :is(h2,h3) :is(.sub,.nx){display:none}
+:root body.gp details.shut>summary .tsub{margin:0;font-size:13px;text-align:right}
+:root body.gp #app .grid2>[data-shut]:has(>details.shut){margin-top:0}
+.fold+*{margin-top:12px}
+:root body.gp details.shut>:not(summary){margin-left:16px;margin-right:16px}
+:root body.gp details.shut>:last-child:not(summary){margin-bottom:16px}

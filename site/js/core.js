@@ -9,7 +9,8 @@ let TEAMS = {};
 let META = {};
 function get(path) {
 if (!cache[path]) {
-cache[path] = fetch(`data/${path}?v=${encodeURIComponent(version)}`).then(r => {
+const ask = () => fetch(`data/${path}?v=${encodeURIComponent(version)}`);
+cache[path] = ask().catch(e => navigator.onLine ? new Promise(r => setTimeout(r, 500)).then(ask) : Promise.reject(e)).then(r => {  // a dropped connection gets one more try
 if (!r.ok) throw new Error(`${r.status} ${path}`);
 return r.json();
 }).catch(e => { delete cache[path]; throw e; });  // a failed load is not remembered, so "Try again" can work
@@ -69,6 +70,31 @@ const load = (src, tag, o) => NEED[src] || (NEED[src] = new Promise(r => documen
 function need(src) {
 return Promise.all([src !== "js/news.js" && load("more.css", "link", { rel: "stylesheet", href: "more.css" }), load(src, "script", { src })]);
 }
+/* Long pages open short (2026-12-30). foldList: a list shows its first n and one button for the rest. shut: on a phone the lower
+   sections start closed, with their headline number beside the title. What was opened stays open while the page is up. */
+const OPENED = new Set();
+function foldList(box, sel, n, what) {
+if (!box) return;
+const all = [...box.querySelectorAll(sel)], k = location.hash + what, old = box.nextElementSibling;
+if (old && old.matches(".fold")) old.remove();
+if (all.length < n + 3 || OPENED.has(k)) return;
+all.slice(n).forEach(e => { e.hidden = true; });
+const b = Object.assign(document.createElement("button"), { type: "button", className: "fold", textContent: `Show all ${all.length} ${what}` });
+b.onclick = () => { OPENED.add(k); all.forEach(e => { e.hidden = false; }); b.remove(); const t = (all[n].matches("a,button") && all[n]) || all[n].querySelector("a,button") || Object.assign(all[n], { tabIndex: -1 }); t.focus({ preventScroll: true }); };
+box.after(b);
+}
+/* a page with nothing to show says why, and where to go next */
+const nothing = (title, why, links, big) => `<div class="none">${big ? `<p class="none-n num">${big}</p>` : ""}<h1>${title}</h1><p>${why}</p><p class="none-a">${links.map(([t, u]) => u ? `<a href="${u}">${t}</a>` : `<button type="button" data-again>${t}</button>`).join("")}</p></div>`;
+function shut(list) {
+if (innerWidth > 760) return;
+for (const s of list) {
+const t = s.querySelector("h2,h3"); if (!t || s.closest("details")) continue;
+const d = document.createElement("details"), m = document.createElement("summary"), k = location.hash + t.textContent;
+d.className = "shut"; d.open = OPENED.has(k); d.ontoggle = () => OPENED[d.open ? "add" : "delete"](k);
+m.append(t); if (s.dataset.head) m.insertAdjacentHTML("beforeend", `<span class="tsub">${h(s.dataset.head)}</span>`);
+d.append(...s.childNodes); d.prepend(m); s.append(d);
+}
+}
 /* ---------------------------------------------------------------- helpers */
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const STATS_SHORT = { pts: "PTS", reb: "REB", ast: "AST", pra: "PRA" };
@@ -91,6 +117,7 @@ const longDay = d => (d ? longDayFmt.format(asDay(d)) : "");
 const lab3 = ab => ({ UTAH: "UTA", GS: "GSW", SA: "SAS", NO: "NOP", NY: "NYK", WSH: "WAS" })[ab] || ab;
 const T = ab => TEAMS[ab] || { abbr: ab, short: ab, name: ab, color: "#555", alt: "#999" };
 function ago(iso) {
+if (!iso) return "at an unknown time";  // the small file with the update time did not load
 const m = Math.round((Date.now() - new Date(iso)) / 60000);
 if (m < 60) return `${Math.max(m, 1)} min ago`;
 if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;

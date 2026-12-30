@@ -133,7 +133,7 @@ function jumpBar(page, again) {
   if (JUMP_OFF) { JUMP_OFF(); JUMP_OFF = null; }
   app.querySelector(".jump")?.remove();
   if (!["player", "accuracy", "team", "game"].includes(page)) return;
-  const hs = [...app.querySelectorAll("h2")].filter(e => e.offsetParent && !e.closest("a,article,details:not([open])"));
+  const hs = [...app.querySelectorAll("h2")].filter(e => e.offsetParent && !e.closest("a,article") && (e.closest("summary") || !e.closest("details:not([open])")));
   if (!again) { const here = location.hash, n0 = app.querySelectorAll("h2").length; setTimeout(() => { if (location.hash === here && app.querySelectorAll("h2").length !== n0) jumpBar(page, true); }, 1800); }
   if (hs.length < 5) return;
   let anc = hs[0].parentElement;
@@ -146,7 +146,7 @@ function jumpBar(page, again) {
   anc.insertBefore(nav, first);
   if (nav.getBoundingClientRect().left < 8) nav.classList.add("wrap");  // full-width parent: line the chips up with the page's text
   const bs = [...nav.children], off = () => top + nav.offsetHeight + 10;
-  nav.onclick = e => { const b = e.target.closest("button"); if (b) window.scrollTo({ top: hs[+b.dataset.i].getBoundingClientRect().top + window.scrollY - off(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  nav.onclick = e => { const b = e.target.closest("button"), d = b && hs[+b.dataset.i].closest(".shut"); if (d) d.open = true; if (b) window.scrollTo({ top: hs[+b.dataset.i].getBoundingClientRect().top + window.scrollY - off(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   let cur = -1, tick = 0;
   const mark = () => { tick = 0; let i = -1; hs.forEach((e, j) => { if (e.getBoundingClientRect().top < off() + 24) i = j; }); if (i === cur) return; cur = i;
     bs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
@@ -196,14 +196,14 @@ else if (page === "ask") await askPage(decodeURIComponent(arg || ""));
 else if (page === "accuracy") await accuracy();
 else if (page === "misses") { await need("js/fan.js"); await missesPage(); }
 else if (page === "embed") { await need("js/embed-make.js"); await embedPage(parts[1], parts[2]); }
-else if (page === "about") await about();
+else if (page === "about") { await about(); const s = arg && document.getElementById(arg); if (s) { s.querySelectorAll("details.shut").forEach(d => { d.open = true; }); SCROLL[HERE] = SCROLL[HERE] || s.getBoundingClientRect().top + scrollY - 70; } }
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
 jumpBar(page);
 } catch (err) {
 const gone = /^404 /.test(err.message), net = !navigator.onLine || /fetch|network|load failed/i.test(err.message);
 if (!gone && !net) console.error(err);
-app.innerHTML = `<div class="pt40 wrap"><p class="empty">Couldn't load this page. ${gone ? "We have nothing at this address: the game may be old, or the player may have left the league." : net ? "There is no connection right now." : "Something went wrong on our side."}</p><p class="err-go">${gone ? "" : `<button type="button" class="pill-btn" data-again>Try again</button>`}<a class="pill-btn" href="#/">Tonight's games</a></p></div>`;
+app.innerHTML = `<div class="pt40 wrap">${nothing(gone ? "Nothing at this address" : "Couldn't load this page", gone ? "The game may be old, or the player may have left the league." : net ? "There is no connection right now." : "Something went wrong on our side.", [...(gone ? [] : [["Try again"]]), ["Tonight's games", "#/"], ["All players", "#/players/all"]])}</div>`;
 const again = app.querySelector("[data-again]"); if (again) again.onclick = () => route();
 }
 if (MINE !== ROUTE) {  // a slow page finished after the visitor had moved on: put back the one they chose

@@ -2,7 +2,7 @@
 Plain scripts loaded in order (index.html); they share one global scope, no build step. */
 "use strict";
 const PCOLS = [["gp", "GP", 0], ["mpg", "MIN", 1], ["ppg", "PTS", 1], ["rpg", "REB", 1], ["apg", "AST", 1], ["tpm", "3PM", 1], ["spg", "STL", 1], ["bpg", "BLK", 1], ["ts", "TS%", 3], ["usg", "USG%", 1], ["pm", "+/-", 1], ["next_min", "Proj MIN", 1], ["l5", "Last 5", 1], ["next_pts", "Next game", 1]];
-const PSTATE = { sort: "ppg", dir: -1, q: "", team: "", pos: "", min: 3 };
+const PSTATE = { sort: "ppg", dir: -1, q: "", team: "", pos: "", min: 3, n: 40 };
 const plink = (id, name) => `<a href="#/player/${h(id)}">${h(name)}</a>`;
 function newsTag(n) {
 if (!n) return "";
@@ -20,9 +20,10 @@ const q = PSTATE.q.toLowerCase();
 let rows = list.filter(p => (p.gp || 0) >= PSTATE.min && (!PSTATE.team || p.team === PSTATE.team) && (!PSTATE.pos || (p.pos || "").includes(PSTATE.pos)) && (!q || p.name.toLowerCase().includes(q)));
 rows.sort((a, b) => ((a[PSTATE.sort] ?? -1e9) - (b[PSTATE.sort] ?? -1e9)) * PSTATE.dir || a.name.localeCompare(b.name));
 const head = `<tr><th><span>Player</span></th><th><span>Team</span></th>${PCOLS.map(([k, l]) => `<th class="n"${PSTATE.sort === k ? ` aria-sort="${PSTATE.dir < 0 ? "descending" : "ascending"}"` : ""}><button type="button" data-k="${k}">${l}${PSTATE.sort === k ? (PSTATE.dir < 0 ? " ▾" : " ▴") : ""}</button></th>`).join("")}</tr>`;
-const body = rows.slice(0, 400).map((p, i) => `<tr class="${p.out ? "out" : ""}"><td><a class="tpl" href="#/player/${h(p.id)}">${shot(p.id)}<span><b>${h(p.name)}</b><small>${h(p.pos || "")}${p.status ? ` · <em class="q">${h(p.status)}</em>` : ""}</small></span></a></td><td>${tlink(p.team)}</td>
+const body = rows.slice(0, PSTATE.n).map((p, i) => `<tr class="${p.out ? "out" : ""}"><td><a class="tpl" href="#/player/${h(p.id)}">${shot(p.id)}<span><b>${h(p.name)}</b><small>${h(p.pos || "")}${p.status ? ` · <em class="q">${h(p.status)}</em>` : ""}</small></span></a></td><td>${tlink(p.team)}</td>
 ${PCOLS.map(([k, , d]) => `<td class="n ${PSTATE.sort === k ? "hl" : ""}">${k === "ts" ? (p[k] == null ? "–" : (p[k] * 100).toFixed(1)) : k === "pm" ? sgn(p[k]) : fx(p[k], d)}</td>`).join("")}</tr>`).join("");
-document.getElementById("ptab").innerHTML = `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div><p class="mt8 sub small">${rows.length} players${rows.length > 400 ? " (first 400 shown)" : ""}. "Next game" is the projected points for his next game.</p>`;
+document.getElementById("ptab").innerHTML = `<div class="tw"><table class="dt"><caption class="sr">Every player this season</caption><thead>${head}</thead><tbody>${body}</tbody></table></div>${rows.length > PSTATE.n ? `<button type="button" class="fold" id="pall">Show all ${rows.length} players</button>` : ""}<p class="mt8 sub small">"Next game" is the projected points for his next game.</p>`;
+const pa = document.getElementById("pall"); if (pa) pa.onclick = () => { const n = PSTATE.n; PSTATE.n = 1e3; render(); document.querySelectorAll("#ptab tbody tr")[n].querySelector("a").focus({ preventScroll: true }); };
 document.querySelectorAll("#ptab th button").forEach(th => th.onclick = () => { const k = th.dataset.k; PSTATE.dir = PSTATE.sort === k ? -PSTATE.dir : -1; PSTATE.sort = k; render(); });
 };
 const teams = Object.values(TEAMS).sort((a, b) => a.name.localeCompare(b.name));
@@ -50,7 +51,7 @@ ${(p.next_best || []).length ? `<div class="pc-legs">${p.next_best.map(b => `<di
 ${(p.next_spots || []).length ? `<p class="pc-spots">${p.next_spots.map(h).join(" · ")}</p>` : ""}
 </article>`;
 }
-const TSTATE = { q: "", team: "", sort: "next_pts", n: 48 };
+const TSTATE = { q: "", team: "", sort: "next_pts", n: innerWidth > 760 ? 18 : 10 };
 async function playersPage() {
 const list = await get("players.json");
 setTitle("Players");
@@ -74,17 +75,17 @@ document.querySelectorAll("#ts button").forEach(b => b.setAttribute("aria-presse
 document.getElementById("pcards").innerHTML = rows.slice(0, TSTATE.n).map(playerCard).join("") || `<p class="empty">No player matches.</p>`;
 const more = document.getElementById("pmore");
 more.hidden = rows.length <= TSTATE.n;
-more.textContent = `Show more (${rows.length - TSTATE.n} more)`;
+more.textContent = `Show ${Math.min(40, rows.length - TSTATE.n)} more of ${rows.length} players`;
 enhance(document.getElementById("pcards"));
 };
 document.getElementById("pview").innerHTML = `<div class="toolbar"><label class="sr" for="tq">Search tonight's players</label><input id="tq" type="search" placeholder="Search" value="${h(TSTATE.q)}">
 <label class="sr" for="tt">Team</label><select id="tt"><option value="">All teams tonight</option>${teamsTonight.map(a => `<option value="${a}" ${TSTATE.team === a ? "selected" : ""}>${h(T(a).name)}</option>`).join("")}</select>
 </div><div class="fpills" id="ts" role="group" aria-label="Sort by">${[["next_pts", "Points"], ["next_reb", "Rebounds"], ["next_ast", "Assists"], ["next_tpm", "Threes"], ["form", "Form, last 10"]].map(([k, l]) => `<button type="button" data-sort="${k}" aria-pressed="${TSTATE.sort === k}">${l}</button>`).join("")}</div>
-<div class="pc-grid" id="pcards"></div><button type="button" class="vb-more pc-more" id="pmore" hidden></button>`;
+<div class="pc-grid" id="pcards"></div><button type="button" class="fold" id="pmore" hidden></button>`;
 document.getElementById("tq").oninput = e => { TSTATE.q = e.target.value; render(); };
 document.getElementById("tt").onchange = e => { TSTATE.team = e.target.value; render(); };
 document.getElementById("ts").onclick = e => { const b = e.target.closest("button"); if (b) { TSTATE.sort = b.dataset.sort; render(); } };
-document.getElementById("pmore").onclick = () => { TSTATE.n += 48; render(); };
+document.getElementById("pmore").onclick = () => { const n = TSTATE.n; TSTATE.n += 40; render(); document.querySelectorAll("#pcards .pc-name")[n]?.focus({ preventScroll: true }); };
 render();
 }
 function linesBlock(lines, which) {
@@ -93,7 +94,7 @@ return `<div class="plines">${keys.filter(k => lines[k]).map(k => `<div><h4>${h(
 }
 const RATING_CATS = [["threes", "Three-point shooting", "threes per 36 and 3P%"], ["inside", "Two-point scoring", "twos per 36 and 2P%"], ["ft", "Free throws", "trips per 36 and FT%"], ["reb", "Rebounding", "per 36"], ["play", "Playmaking", "assists per 36 and per turnover"], ["def", "Steals and blocks", "per 36"]];
 function ratingsHtml(r) {
-return r ? `<section class="section"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i data-s="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
+return r ? `<section class="section" data-shut data-head="${(([n, v]) => `${n} ${v}`)(RATING_CATS.map(([k, n]) => [n, r[k]]).sort((a, b) => b[1] - a[1])[0])}"><h2>Ratings <span class="sub">last 3 seasons, 25-99</span></h2><p class="sub small">${r.ranked ? "Like 2K: 70 is typical, 90+ is elite" : `Rough: only ${r.min} minutes so far`}.</p><div class="rt">${RATING_CATS.map(([k, n, w]) => `<div><span>${n}<span class="sub">${w}</span></span><i data-s="--w:${r[k]}%"></i><b class="num">${r[k]}</b></div>`).join("")}</div></section>` : "";
 }
 async function player(id) {
 const [p, phs, pnews] = await Promise.all([get(`player/${id}.json`), get("photos.json").catch(() => ({})), need("js/news.js").then(() => newsFor(a => a.player === id || (a.players || []).includes(id))).catch(() => null), window.pxHtml || new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src: "js/duel.js", onload: r, onerror: r })))]);
@@ -101,7 +102,7 @@ setTitle(p.name);
 const t = T(p.team), col = readable(t.color), c = p.current || {};
 const n = p.next;
 const ltabs = ["pts", "reb", "ast", "tpm", "pra"];
-const nextHtml = n ? `<div class="panel"><h3>Next game: ${n.home ? "vs" : "at"} <a href="#/team/${n.opp}">${h(T(n.opp).short)}</a> · <a href="#/game/${n.game}">${tip(n.tip)}</a></h3>
+const nextHtml = n ? `<div class="panel"><h3>Next game<span class="nx">: ${n.home ? "vs" : "at"} <a href="#/team/${n.opp}">${h(T(n.opp).short)}</a> · <a href="#/game/${n.game}">${tip(n.tip)}</a></span></h3>
 ${n.out ? `<p class="call"><b>${h(n.status || "Out")}</b>${n.detail ? ` — ${h(n.detail)}` : ""}. Not projected to play.</p>` : `
 ${n.status ? `<p class="call"><b>${h(n.status)}</b>${n.detail ? ` — ${h(n.detail)}` : ""}. ${n.play != null && n.play < 1 ? `Chance he plays: <b>${pct(n.play)}</b>. ` : ""}Projection assumes he plays.</p>` : ""}
 <div class="projgrid">${[["min", "Minutes"], ["pts", "Points"], ["reb", "Rebounds"], ["ast", "Assists"], ["tpm", "Threes"], ["pra", "Pts+Reb+Ast"], ["stl", "Steals"], ["blk", "Blocks"], ["tov", "Turnovers"]].map(([k, l]) => `<div><b>${fx(n.proj[k])}</b>${l}</div>`).join("")}</div>
@@ -126,18 +127,18 @@ ${p.jersey != null ? `<span class="pjn" aria-hidden="true">${h(p.jersey)}</span>
 ${n ? `<p class="pnx">Next: ${n.home ? "vs" : "at"} <a href="#/team/${n.opp}">${h(T(n.opp).short)}</a> · <a href="#/game/${n.game}">${tip(n.tip)}</a>${n.status ? ` · <em class="q">${h(n.status)}</em>` : ""}</p>` : ""}<div id="xact"></div></div>
 <div class="ptiles">${tiles}</div></section>
 <div class="tabs2" role="tablist" aria-label="Stat" id="ptabs">${SW.map(([k, l], i) => `<button type="button" role="tab" data-k="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div>
-<div class="tgrid tg2p"><section class="panel2"><h2 class="h2t">Last games against our projection <span class="lgd"><i class="u"></i>beat it <i class="d"></i>missed <i class="pj"></i>our number</span></h2><div id="pbars"></div><h3 class="h2t mt8">This season, game by game</h3><p class="tsub">Green dot: beat our number. Red: missed. Dashed line: our number. Solid line: his 5-game average. Hover or tap a game.</p><div id="pseason" class="plotbox"></div></section>
+<div class="tgrid tg2p"><section class="panel2"><h2 class="h2t">Last games against our projection <span class="lgd"><i class="u"></i>beat it <i class="d"></i>missed <i class="pj"></i>our number</span></h2><div id="pbars"></div>${p.acc && p.acc.n ? `<p class="tsub">Over ${p.acc.n} games our points number missed him by ${fx(p.acc.pts_mae, 1)} on average${p.acc.rng_hit != null ? `; ${Math.round(p.acc.rng_hit * 100)}% landed in our range` : ""}.</p>` : ""}<h3 class="h2t mt8">This season, game by game</h3><p class="tsub">Green dot: beat our number. Red: missed. Dashed line: our number. Solid line: his 5-game average. Hover or tap a game.</p><div id="pseason" class="plotbox"></div></section>
 <section class="panel2"><h2 class="h2t" id="plh">Chance of at least, next game</h2><div id="pladder"></div>${n && n.big && !n.out ? `<p class="mt8 pr-chips">${[["dd", "Double-double"], ["td", "Triple-double"], ["p40", "40+ points"], ["a10", "10+ assists"], ["t5", "5+ threes"], ["fb", "First basket"]].filter(([k]) => n.big[k] >= .02).sort((a, b) => n.big[b[0]] - n.big[a[0]]).map(([k, l]) => `<a class="pr-chip" href="#/nights/${k}">${l} <b class="num">${pct(n.big[k])}</b></a>`).join("")}</p>` : ""}${np ? `<p class="tsub" id="prng"></p>` : ""}<p class="tsub">Predictions, not advice. 18+. ${HELP}</p></section></div><section class="panel2 mt16" id="phr" aria-labelledby="phrh"></section>${n && !n.out ? `<section class="panel2 mt16" id="pmu"></section>` : ""}${floorHtml(p)}${pnews ? newsSection(pnews.list.slice(0, 3), pnews.nba, "Stories about him") : ""}</div></div>
 <div class="wrap">${demoBanner()}
-${(() => { const x = p.ctx || {}, l = x.l5 || [], a = p.acc || {}; return l.length || a.n ? `<div class="panel pxf">${l.length ? `<div><p class="k">Points, last ${l.length} games</p><div class="px5">${l.map(v => `<span class="num ${v >= x.szn ? "up" : "down"}">${v}</span>`).join("")}</div><p class="sub small">Newest on the right. Season average ${fx(x.szn, 1)}${x.vs && p.next_opp ? `; ${fx(x.vs[0], 0)} against ${h(T(p.next_opp).short)} (${x.vs[1]} games)` : ""}</p></div>` : ""}${a.n ? `<div><p class="k">Our points projections miss him by</p><p class="v num">${fx(a.pts_mae, 1)}</p><p class="sub small">on average over ${a.n} games${a.rng_hit != null ? `; ${Math.round(a.rng_hit * 100)}% landed in our range` : ""}</p></div>` : ""}</div>` : ""; })()}
-<div id="px"></div>
-${p.story.length ? `<p class="call"><b>Storylines:</b> ${p.story.map(h).join(" ")}</p>` : ""}
-<section class="mt">${nextHtml}</section>
+<div id="px" data-head="${p.pos_rank && p.pos_rank.pts ? `${ordn(p.pos_rank.pts[0])} in points among ${MU_N[MU_G(p.pos)] || "players"}` : ""}"></div>
+${p.story.length ? `<section class="panel2"><h2 class="h2t">Storylines</h2><p>${p.story.map(h).join(" ")}</p></section>` : ""}
+<section class="mt" data-shut data-head="${n ? `${n.home ? "vs" : "at"} ${T(n.opp).short}, ${tip(n.tip)}` : ""}">${nextHtml}</section>
 ${ratingsHtml(p.ratings)}
-${adv ? `<section class="section"><h2>Advanced <span class="sub">this season</span></h2>${adv}</section>` : ""}
-${splits ? `<section class="section grid2"><div><h2>Splits</h2>${splits}</div><div><h2>Against each opponent <span class="sub">this season and last</span></h2>${vs}</div></section>` : ""}
-<section class="section"><h2>Season by season</h2><div class="tscroll"><table><tr><th>Season</th><th>Team</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">FG%</th><th class="n">3P%</th><th class="n">FT%</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">Pts/36</th><th class="n">+/-</th></tr>${seasonRows}</table></div></section>
-<section class="section"><h2>Game log</h2>${glog}</section></div>`;
+${adv ? `<section class="section" data-shut data-head="${c.ts == null ? "" : `${(c.ts * 100).toFixed(1)}% true shooting`}"><h2>Advanced <span class="sub">this season</span></h2>${adv}</section>` : ""}
+${splits ? `<section class="section grid2"><div data-shut data-head="Home, away, rest"><h2>Splits</h2>${splits}</div><div data-shut data-head="${p.vs.length} teams"><h2>Against each opponent <span class="sub">this season and last</span></h2>${vs}</div></section>` : ""}
+<section class="section" data-shut data-head="${p.seasons.length} season${p.seasons.length === 1 ? "" : "s"}"><h2>Season by season</h2><div class="tscroll"><table><tr><th>Season</th><th>Team</th><th class="n">GP</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">3PM</th><th class="n">STL</th><th class="n">BLK</th><th class="n">FG%</th><th class="n">3P%</th><th class="n">FT%</th><th class="n">TS%</th><th class="n">USG%</th><th class="n">Pts/36</th><th class="n">+/-</th></tr>${seasonRows}</table></div></section>
+<section class="section" data-shut data-head="${p.log.length} games"><h2>Game log</h2>${glog}</section></div>`;
+shut(app.querySelectorAll("[data-shut]"));
 if (window.nPaint) nPaint(app);
 hrPanel(p);
 { const sl = document.getElementById("pslab"); sl.style.setProperty("--a", sl.dataset.a); sl.style.setProperty("--h", sl.dataset.h); { const ts = teamSet(p.team); sl.style.setProperty("--rbg", ts.bg); sl.style.setProperty("--rnum", ts.num); }
@@ -146,7 +147,7 @@ document.getElementById("pladder").innerHTML = ladderHtml(n && n.lines && n.line
 const r = np && n.rng && n.rng[k], pr = document.getElementById("prng"); if (pr) pr.textContent = r ? `Likely range ${r[0]}–${r[1]}: about 9 in 10 games land inside.` : ""; };
 const tb = document.getElementById("ptabs"); tb.onclick = e => { const b = e.target.closest("[role=tab]"); if (!b) return; tb.querySelectorAll("[role=tab]").forEach(x => x.setAttribute("aria-selected", x === b)); show(b.dataset.k); }; show("pts"); }
 { const mu = document.getElementById("pmu"); if (mu) get("dvp.json").then(d => { const x = muHtml(d, p, n); if (x) { mu.innerHTML = x; sizeBars(mu); } else mu.remove(); }).catch(() => mu.remove()); }
-const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); pxWire(p); };
+const px = document.getElementById("px"), go = () => { px.innerHTML = pxHtml(p); shut([px]); pxWire(p); };
 if (px && window.pxHtml) go();
 need("js/extras.js").then(() => { const x = document.getElementById("xact"); if (x && window.xActions) xActions(x, p); });
 const ptl = app.querySelector(".ptiles");

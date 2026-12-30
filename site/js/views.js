@@ -93,11 +93,11 @@ return `<article class="rcard"><span class="rnum" aria-hidden="true">${h(p.jerse
 ${tnews ? newsSection(tnews.list.slice(0, 3), tnews.nba, `${t.short || t.name} news`) : ""}
 <p class="tsub mt16"><a href="s/t/${h(ab)}.html">${h(t.name || ab)} playoff chances and projected wins, as a shareable page</a></p>
 <section class="grid2">
-<div class="panel mind"><h3>How they respond</h3><p class="sub small">Average points versus what the ratings expected, in each situation over the stored seasons. Descriptive only — small samples are noisy, and the estimates use league-wide effects, not these.</p>
+<div class="panel mind" data-shut data-head="${sgn(m.after_loss && m.after_loss.avg != null ? m.after_loss.avg : 0)} after a loss"><h3>How they respond</h3><p class="sub small">Average points versus what the ratings expected, in each situation over the stored seasons. Descriptive only — small samples are noisy, and the estimates use league-wide effects, not these.</p>
 <ul class="resp">${respRow("After a loss", m.after_loss, "next game")}${respRow("After a 20+ point loss", m.after_blowout, "next game")}${respRow("After a win", m.after_win, "next game")}
 ${respRow("On a back-to-back", m.b2b, "second night")}${respRow("Revenge games", m.revenge, "lost the last meeting")}${respRow("Long road trips", m.road_long, "4th+ straight road game")}</ul>
 <p class="sub small mt">Close games (5 points or fewer): <b>${m.close.w}-${m.close.n - m.close.w}</b></p></div>
-<div class="panel"><h3>Form</h3><p class="sub small">Last ${t.form.length} games, newest right. Confidence: ${sgn(t.confidence)} points a game versus expectation over the last five.</p>
+<div class="panel" data-shut data-head="${t.form.filter(r => r.win).length} of ${t.form.length} won"><h3>Form</h3><p class="sub small">Last ${t.form.length} games, newest right. Confidence: ${sgn(t.confidence)} points a game versus expectation over the last five.</p>
 <div class="form">${form}</div>
 <ul class="mt12 spots">${t.form.slice(-5).reverse().map(r => `<li><div class="sh"><span>${r.home ? "vs" : "at"} ${h(T(r.opp).short)} · ${day(r.day)}</span><span class="eff ${r.win ? "up" : "down"}">${r.win ? "W" : "L"} ${sgn(r.margin, 0)}</span></div>${r.vs_exp != null ? `<p>${sgn(r.vs_exp)} versus expected margin</p>` : ""}</li>`).join("")}</ul></div>
 </section>
@@ -106,11 +106,14 @@ ${t.results.length ? `<section class="section"><h2>Recent results</h2><div class
 ${teamExtras(t)}
 <section class="section" id="tpos" hidden></section>
 ${rotChart(t)}
-<section class="section"><h2>Players <span class="sub">this season</span></h2>${teamPlayers(t)}</section>
-<section class="section grid2"><div><h2>Rotation share</h2>${roster}</div><div><h2 class="body">Injury list</h2><div class="panel">${inj}</div></div></section>
+<section class="section" data-shut data-head="Season averages"><h2>Players <span class="sub">this season</span></h2>${teamPlayers(t)}</section>
+<section class="section grid2"><div data-shut data-head="Share of production"><h2>Rotation share</h2>${roster}</div><div data-shut data-head="${t.injuries.length ? `${t.injuries.length} listed` : "nobody"}"><h2 class="body">Injury list</h2><div class="panel">${inj}</div></div></section>
 </div>`;
+foldList(app.querySelector(".rgrid"), ".rcard", 6, "players");
+app.querySelectorAll(".section > .cards").forEach((c, i) => foldList(c, ":scope > *", 3, i ? "results" : "games"));
+shut(app.querySelectorAll("[data-shut]"));
 const tp = document.getElementById("tpos"); get("dvp.json").then(d => { const o = posTable(d, ab, "attack"), f = posTable(d, ab, "teams"); if (!o && !f) return;
-tp.innerHTML = `<h2>By position <span class="sub">last ${d.n} games, rank of 30</span></h2><div class="grid2"><div>${o}</div><div>${f}</div></div><p class="tsub mt8">${POS_NOTE}</p>`; tp.hidden = false; }).catch(() => {});
+tp.innerHTML = `<h2>By position <span class="sub">last ${d.n} games, rank of 30</span></h2><div class="grid2"><div>${o}</div><div>${f}</div></div><p class="tsub mt8">${POS_NOTE}</p>`; tp.dataset.head = `last ${d.n} games`; shut([tp]); tp.hidden = false; jumpBar("team", true); }).catch(() => {});
 }
 const POS_NOTE = "1st is the most. Green: among the 12 highest. Red: among the 12 lowest. Positions as ESPN lists them.";
 function posTable(d, ab, side) {  // what a team makes (side "attack") or allows (side "teams") by position
@@ -121,7 +124,7 @@ return `<h3 class="h2t">${nm} ${at ? "produce" : "allow"}, a game</h3><div class
 function rotChart(t) {
 const r = t.rot; if (!r || !(r.players || []).length || !r.grid) return "";
 const col = readable(t.color);
-return `<section class="section"><h2>Who plays when <span class="sub">last ${r.games} games</span></h2><div class="rot"><div class="rot-in">${r.players.map((p, i) => `<div class="rot-r"><span class="rot-n">${h(p.name)} <b class="num">${fx(p.min, 0)}</b></span><span class="rot-g">${(r.grid[i] || []).map((v, k) => `<i data-s="background:${col};opacity:${(0.06 + 0.94 * Math.max(0, Math.min(1, v))).toFixed(2)}"${k && k % 12 === 0 ? ' class="q"' : ""}></i>`).join("")}</span></div>`).join("")}</div></div><p class="sub small">Each cell is one minute of the game; darker means he is on the floor more often. Lines mark the quarters.</p></section>`;
+return `<section class="section" data-shut data-head="${r.players.length} players"><h2>Who plays when <span class="sub">last ${r.games} games</span></h2><div class="rot"><div class="rot-in">${r.players.map((p, i) => `<div class="rot-r"><span class="rot-n">${h(p.name)} <b class="num">${fx(p.min, 0)}</b></span><span class="rot-g">${(r.grid[i] || []).map((v, k) => `<i data-s="background:${col};opacity:${(0.06 + 0.94 * Math.max(0, Math.min(1, v))).toFixed(2)}"${k && k % 12 === 0 ? ' class="q"' : ""}></i>`).join("")}</span></div>`).join("")}</div></div><p class="sub small">Each cell is one minute of the game; darker means he is on the floor more often. Lines mark the quarters.</p></section>`;
 }
 function teamPlayers(t) {
 const ps = (t.players || []).filter(p => p.gp > 0);
@@ -137,8 +140,8 @@ const advHtml = a ? `<div class="adv">${[["Pace", a.pace, a.pace_rank, 1, 1, "po
 .map(([l, v, r, d, mu, sub]) => `<div><b>${v == null ? "–" : (v * mu).toFixed(d)}</b>${l} <span class="pill none">#${r ?? "–"}</span><br>${sub}</div>`).join("")}</div>` : `<p class="sub">No box scores yet.</p>`;
 const oddsHtml = o ? `<div class="adv">${[["Playoffs", pct(o.playoffs), "incl. play-in wins"], ["Top 6", pct(o.top6), "no play-in"], ["Play-in", pct(o.playin), "seeds 7-10"], ["#1 seed", pct(o.seed1), "in the conference"], ["Projected wins", fx(o.wins), "of 82"]].map(([l, v, sub]) => `<div><b>${v}</b>${l}<br>${sub}</div>`).join("")}</div>` : "";
 const moodHtml = m ? `<div class="panel mind"><h3>State of mind ${catTag(m.cat)} <span class="sub small">#${m.rank} of 30</span></h3><ul class="why">${(m.why.length ? m.why : ["nothing unusual"]).map(x => `<li>${h(x)}</li>`).join("")}</ul><p class="sub small">Momentum ${sgn(m.score)} · measured mind edge in the next games ${sgn(m.edge)} pts · <a href="#/mind">Mind ranking</a></p></div>` : "";
-return `<section class="section"><h2>Advanced <span class="sub">this season, league rank in each</span></h2>${advHtml}</section>
-${o ? `<section class="section grid2"><div><h2>Playoff chances <span class="sub">4,000 simulations of the rest of the season</span></h2>${oddsHtml}</div><div><h2 class="mind">Mind</h2>${moodHtml}</div></section>` : moodHtml}`;
+return `<section class="section" data-shut data-head="${a ? `attack #${a.ortg_rank}, defence #${a.drtg_rank}` : ""}"><h2>Advanced <span class="sub">this season, league rank in each</span></h2>${advHtml}</section>
+${o ? `<section class="section grid2"><div data-shut data-head="${pct(o.playoffs)}"><h2>Playoff chances <span class="sub">4,000 simulations of the rest of the season</span></h2>${oddsHtml}</div><div data-shut data-head="${m ? `#${m.rank} of 30` : ""}"><h2 class="mind">Mind</h2>${moodHtml}</div></section>` : moodHtml}`;
 }
 /* ---------------------------------------------------------------- game */
 function marginChart(e, home, away, actual) {
@@ -681,7 +684,7 @@ ${card("mind", "#B79CFF", "The mind", "Momentum, letdowns, revenge and stakes, s
 ${card("market", "#5AA9FF", "The market", "The betting market's line, blended in.",
 `<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from a major US bookmaker via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p><p>For players, a line is read together with its price. On 13,936 results this season that cut our average miss at points, rebounds and assists in both halves of the season. The chance at a line is a quarter ours and three quarters the price's, the mix that came closest to what happened. We don't beat the market's full price yet.</p>`)}
 </div></section>
-<section class="tn-sec"><div class="hd"><div><h2>The mental game</h2><p class="sub2">The psychological spots the model checks before every game. Each one's size is measured, not assumed.</p></div></div>
+<section class="tn-sec" data-shut data-head="12 spots"><div class="hd"><div><h2>The mental game</h2><p class="sub2">The psychological spots the model checks before every game. Each one's size is measured, not assumed.</p></div></div>
 <div class="hw-spots">
 ${spot("Streak", "a winning or losing run")}${spot("Confidence", "beating or missing expectations lately")}${spot("Bounce-back", "after a heavy defeat")}
 ${spot("Letdown", "after beating a top team, facing a weak one")}${spot("Revenge", "lost the last meeting")}${spot("Look-ahead", "a big game coming up next")}
@@ -690,10 +693,10 @@ ${spot("Elimination", "one more loss ends the season")}${spot("Former team", "a 
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>Proven, not assumed</h2><p class="sub2">Every change is trained on earlier seasons and scored on the next one. These are some of the results.</p></div></div>
 <div class="hw-proofs">
-${proof("68–70%", "winners called", "on full past seasons; the betting market itself sits around 68–71%")}
-${proof("4.59", "points missed per player", "on average this season, measured before each game (4.72 before today's changes)")}
+${a.live ? proof(pct(a.live.hit), "winners called this season", `${a.live.n} games, each frozen at tip-off; 68–70% on full past seasons, where the betting market sits around 68–71%`) : ""}
+${a.players && a.players.track ? proof(fx(a.players.track.mae_pts, 2), "points missed per player", `on average over ${a.players.track.n.toLocaleString("en-GB")} results this season; a plain season average misses by ${fx(a.players.track.mae_pts_base, 2)}`) : ""}
 ${proof("1.0", "calibration factor", "player-leg chances need almost no correction: 60% lands about 60% of the time")}
-${proof("20+", "ideas tested today", "about half were kept; play-style matchups, coaching and a second model type were left out")}
+${rp && rp.kept ? proof(rp.kept.length + rp.rejected.length, "ideas listed below", `${rp.kept.length} kept, ${rp.rejected.length} dropped because they did not predict better`) : ""}
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>A game day</h2><p class="sub2">The same rhythm every game day.</p></div></div>
 <ol class="hw-time">
@@ -714,9 +717,9 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 <li>${ic("clock", 18)}<span>About 3 in 10 games go against even the best estimate. That is basketball.</span></li>
 <li>${ic("clock", 18)}<span>Statistical estimates, not advice. 18+. ${HELP}</span></li></ul></div>
 </section>
-<section class="tn-sec" id="data"><div class="hd"><div><h2>Open data</h2><p class="sub2">Everything on the site is plain files you can read or reuse. Updated every 15 minutes.</p></div></div>
+<section class="tn-sec" id="data" data-shut data-head="6 files"><div class="hd"><div><h2>Open data</h2><p class="sub2">Everything on the site is plain files you can read or reuse. Updated every 15 minutes.</p></div></div>
 <ul class="od"><li><a href="data/record.csv">record.csv</a>: every game prediction frozen at tip-off, with the result</li><li><a href="data/players.json">players.json</a>: every player's next-game projection and chances</li><li><a href="data/schedule.json">schedule.json</a>: upcoming games with our win chance, and recent results</li><li><code>data/player/ID.json</code>, <code>data/game/ID.json</code>, <code>data/team/ABBR.json</code>: one file per player, game and team</li><li><a href="#/embed">Put a card on your site</a>: a game or player card that updates itself</li><li><code>cal/ABBR.ics</code> and <code>feeds/ABBR.xml</code>: a calendar and a news feed per team</li></ul><p class="tsub">Predictions, not betting advice. Please link back to Tip-Off Numbers if you use them.</p></section>
-<section class="tn-sec" id="privacy"><div class="hd"><div><h2>Privacy</h2><p class="sub2">No cookies, no tracking, no ads. Your theme and saved players stay in this browser unless you make a free account (optional, 18+): then we keep your email, handle, name, bio, picture, posts, likes, follows, saved players and calls in the EU with Supabase, our processor, and nothing else. If you sign in with Google, Google shares your email, name and picture with Supabase's sign-in records; we don't use them for anything else. Your handle, name, bio, picture and posts are public. House rules: predictions talk only, no links, bookmakers, betting advice, spam or abuse; anyone signed in can report a post and three reports hide it until we review it. Delete your account, with everything in it, from Your account at any time. Your calls are a game with no prizes and no money: predictions only.</p></div></div>
+<section class="tn-sec" id="privacy" data-shut data-head="No cookies, no tracking"><div class="hd"><div><h2>Privacy</h2><p class="sub2">No cookies, no tracking, no ads. Your theme and saved players stay in this browser unless you make a free account (optional, 18+): then we keep your email, handle, name, bio, picture, posts, likes, follows, saved players and calls in the EU with Supabase, our processor, and nothing else. If you sign in with Google, Google shares your email, name and picture with Supabase's sign-in records; we don't use them for anything else. Your handle, name, bio, picture and posts are public. House rules: predictions talk only, no links, bookmakers, betting advice, spam or abuse; anyone signed in can report a post and three reports hide it until we review it. Delete your account, with everything in it, from Your account at any time. Your calls are a game with no prizes and no money: predictions only.</p></div></div>
 <ul class="hw-checks"><li>${ic("check", 18)}<span>To show photos, logos and live scores, your browser loads them directly from ESPN (espncdn.com, espn.com), the NBA (cdn.nba.com) and, for credited photos, Wikimedia. Videos play from YouTube's no-cookie player only when you press play. Those sites see your IP address, as with any image on the web.</span></li>
 <li>${ic("check", 18)}<span>The site is hosted on GitHub Pages, which keeps standard server logs. We keep no visitor data.</span></li></ul></section>
 <details class="hw-deep"><summary>The full technical detail</summary><div class="prose">
@@ -728,14 +731,15 @@ ${proof("20+", "ideas tested today", "about half were kept; play-style matchups,
 </div></details>
 ${testedHtml(rp)}
 </div>`;
+foldList(app.querySelector(".tested-l"), "li", 6, "ideas");
+shut(app.querySelectorAll("[data-shut]"));
 }
 /* what was tried: kept and rejected ideas, with the replay result that decided each */
 function testedHtml(r) {
 if (!r || !r.rejected) return "";
 const row = (cls, [what, why]) => `<li class="${cls}"><b>${h(what)}</b><span>${h(why)}</span></li>`;
 return `<section class="tn-sec tested" aria-labelledby="tested-h"><h2 id="tested-h">What was tried, and what was kept</h2>
-<p class="sub">An idea goes live only when the replay of past seasons lands more tickets at the same chances. Most don't. The full list, as of ${h(day(r.updated))}:</p>
+<p class="sub">Each rule is written before its test. An idea goes live only when it predicts better on games it has never seen. As of ${h(day(r.updated))}, ${r.kept.length} kept and ${r.rejected.length} dropped:</p>
 <ul class="tested-l">${(r.kept || []).map(x => row("kept", x)).join("")}${r.rejected.map(x => row("rej", x)).join("")}</ul>
-${r.market ? `<p class="note small">Against the betting market (${h(r.market.source)}: ${r.market.n.toLocaleString("en-GB")} lines, ${h(r.market.period)}): model ${fx(r.market.logloss_model, 4)}, market ${fx(r.market.logloss_market, 4)}, the blend the site uses ${fx(r.market.logloss_live_blend, 4)} (log loss, lower is better). The market knows things the model doesn't and the other way round: where they disagreed by 10 points or more, the model's side won ${pct(r.market.disagree_won)} of ${r.market.disagree_n.toLocaleString("en-GB")} lines.</p>` : ""}
 </section>`;
 }
