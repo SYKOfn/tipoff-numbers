@@ -104,11 +104,15 @@ def test_referee_page_real():
 
 def test_collect_end_to_end(meta, tmp_path, monkeypatch):
     """A first run from nothing: backfill scan, box scores, injuries, coaches, referee crews, game reports."""
-    from pipeline import collect, oddsapi, store
-    for mod in (store, collect, oddsapi):
+    from pipeline import collect, espn_odds, oddsapi, photos, store
+    for mod in (store, collect, oddsapi, espn_odds):
         for name in ("HIST", "STATE", "DATA", "PROPS_CSV"):
             if hasattr(mod, name):
                 monkeypatch.setattr(mod, name, tmp_path / name.lower())
+    # the odds and photo steps fetch on their own and keep the paths they were imported with: once another test had
+    # imported them (the whole suite does), this test asked ESPN for real lines and wrote them into the real data/
+    monkeypatch.setattr(espn_odds, "_get", lambda gid, path="odds": None)
+    monkeypatch.setattr(photos, "collect", lambda ids, now=None, force=False: "fresh")
     (tmp_path / "state").mkdir()
     monkeypatch.setenv("ODDS_API_KEY", "")
     monkeypatch.setattr(refs, "today_crews", lambda: refs.parse((FX / "referees.html").read_text()))
