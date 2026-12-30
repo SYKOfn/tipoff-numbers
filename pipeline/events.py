@@ -71,7 +71,7 @@ def build(summary, game_id=None):
             row.update(kind="oreb")
         elif "Defensive Rebound" in typ:
             row.update(kind="dreb")
-        elif "Turnover" in typ:
+        elif "Turnover" in typ or typ == "Traveling":  # ESPN's one turnover type without the word
             row.update(kind="tov")
         else:
             continue

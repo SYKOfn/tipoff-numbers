@@ -209,5 +209,6 @@ def test_play_by_play_events_match_the_box_score():
             made = sum(e["made"] for e in ev if e["kind"] == "fg" and e["pid"] == pid)
             ast = sum(1 for e in ev if e["ast"] == pid)
             ok += made == int(st["FG"].split("-")[0]) and ast == int(st["AST"])
+            assert sum(1 for e in ev if e["kind"] == "tov" and e["pid"] == pid) == int(st["TO"])  # travelling included
     assert ok >= 15
     assert all(e["dist"] is not None for e in ev if e["kind"] == "fg" and e["val"] == 3)
