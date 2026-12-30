@@ -131,7 +131,10 @@ def sitemap_sample():
             try:
                 h = get(u)
                 blob = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-                ok = ("<title>" in h and 'name="description"' in h and blob and json.loads(blob.group(1)).get("@type"))
+                d = json.loads(blob.group(1)) if blob else {}
+                # measuring fix 2026-12-30 (bar unchanged): a @graph whose items all carry @type is valid JSON-LD; the sampler used to read only a top-level @type
+                typed = d.get("@type") or (bool(d.get("@graph")) and all(n.get("@type") for n in d["@graph"]))
+                ok = ("<title>" in h and 'name="description"' in h and blob and typed)
             except Exception:  # noqa: BLE001
                 ok = False
             good += bool(ok)

@@ -671,26 +671,45 @@ SHORT_NIGHT = {"pts": (0.877, 0.036, 0.164)}  # spread factor, share of nights, 
 AST_SHAPE = (0.962, 1.006)                    # mean factor, spread factor
 
 
-def _mean_at_line(stat, line, disp, extra=None):
-    """The mean whose chance of going over the line is 50%, with an optional short-night shape."""
+def _mean_at_line(stat, line, disp, extra=None, p=0.5):
+    """The mean whose chance of going over the line is p (50% without a price), with an optional short-night shape."""
     d = {stat: disp.get(stat, 1.5)}
     if extra:
         d["ch"] = {stat: (1.0, *extra)}
-    return mu_for_over(stat, line, 0.5, d)
+    return mu_for_over(stat, line, p, d)
 
 
-def chance_shape(raw, shown, lines, disp, w):
+def through_price(ch, shown, lines, over, disp, w=0.25):
+    """The curve moved, spread unchanged, so that the chance over the main line is w ours and the rest the market's price
+    (log-odds). research/model_plan.md P4 and P8, 2026-12-30: ranked probability score 1.4365 -> 1.4247 (t +3.97), no stat
+    worse, chances of 80%+ said 94.4% and happened 94.2%."""
+    lo = lambda p: math.log(p / (1 - p))
+    out = dict(ch)
+    for st, p in over.items():
+        if not p or lines.get(st) is None or not shown.get(st):
+            continue
+        own = min(max(over_prob(st, lines[st], shown[st], {**disp, "ch": ch}), 0.01), 0.99)
+        z = w * lo(own) + (1 - w) * lo(min(max(p, 0.02), 0.98))
+        shape = tuple(ch[st][1:]) if st in ch else (1, 0, 1)
+        m = mu_for_over(st, lines[st], 1 / (1 + math.exp(-z)), {st: disp.get(st, 1.5), "ch": {st: (1.0, *shape)}})
+        out[st] = [round(m / shown[st], 4), *shape]
+    return out
+
+
+def chance_shape(raw, shown, lines, disp, w, over=None):
     """{stat: [mean factor against the shown projection, spread factor, short-night share, size]} for one player.
-    raw = our own projection, shown = the published one, lines = {stat: bookmakers' main line}, w = our blend weights."""
+    raw = our own projection, shown = the published one, lines = {stat: bookmakers' main line}, w = our blend weights,
+    over = {stat: the price's no-margin chance over that line}, 50% where there is no price."""
+    over = over or {}
     out, shift = {}, 0.0
     for st, wt in w.items():
         if raw.get(st) is None or not shown.get(st):
             continue
         ln = lines.get(st)
-        m1 = raw[st] if ln is None else wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp)
+        m1 = raw[st] if ln is None else wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp, p=over.get(st) or 0.5)
         shift += m1 - raw[st]
         if st == "pts" and ln is not None:
-            m4 = wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp, SHORT_NIGHT["pts"])
+            m4 = wt * raw[st] + (1 - wt) * _mean_at_line(st, ln, disp, SHORT_NIGHT["pts"], over.get(st) or 0.5)
             out[st] = [round(m4 / shown[st], 4), *SHORT_NIGHT["pts"]]
         elif st == "ast":
             out[st] = [round(m1 * AST_SHAPE[0] / shown[st], 4), AST_SHAPE[1], 0, 1]

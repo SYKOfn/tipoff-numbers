@@ -39,3 +39,10 @@ def test_catches_fake_players(tmp_path, monkeypatch):
 def test_catches_range_miss(tmp_path, monkeypatch):
     site(tmp_path, monkeypatch, pts=40, rng=(12, 30))
     assert any("outside his range" in f for f in C.product_checks([]))
+
+
+def test_a_file_on_its_way_to_githubs_limit_is_reported(tmp_path):
+    (tmp_path / "props").mkdir()
+    (tmp_path / "props" / "big.csv").write_bytes(b"x" * 2_000_000)
+    (tmp_path / "small.csv").write_bytes(b"x")
+    assert C.big_files(tmp_path) == [] and C.big_files(tmp_path, warn_mb=1) == ["props/big.csv is 2 MB; GitHub refuses files over 100 MB"]

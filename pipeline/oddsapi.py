@@ -451,8 +451,8 @@ def _one_book(rows):
 
 
 def _espn_rows():
-    """The free ESPN (DraftKings) main lines in this file's row shape. They carry no labelled prices (see
-    espn_odds.props), so the main line is taken at even money (1.91 both sides). Phase: the first fetch of each player
+    """The free ESPN (DraftKings) main lines in this file's row shape, taken at even money here (1.91 both sides; their
+    prices, kept since 2026-12-30, are used in vsmarket.blend_market). Phase: the first fetch of each player
     and stat is the open, the last the close. Checked 2026-12-11 on 345 settled lines also in the paid feed: same line
     67%, within 1 94%, miss against the result 3.49 vs the paid feed's 3.50."""
     from .espn_odds import PROPS_CSV as ESPN_CSV

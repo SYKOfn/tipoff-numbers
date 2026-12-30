@@ -6,6 +6,7 @@
 D1 layout shift, D2 text sizes (text meant to be read: decoration marked aria-hidden is not counted), D3 shapes, D4 page length, D5 first-load code, D7 controls and links, D8 empty states,
 D9 story pictures, D10 feature list. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -110,7 +111,6 @@ def part_look(pw, url, size):
             if re.search(rx, pg.evaluate("document.querySelector('#app').innerText"), re.I):
                 feats[name] = True
                 break
-    b.close()
     return {"sizes": sizes, "small": small, "sq": sq, "screens": longest, "features": feats, "pics": pics}
 
 
@@ -123,7 +123,6 @@ def part_shift(pw, url, size):
         open_page(pg, url, h, 3000)
         out[h] = pg.evaluate(SHIFT)
         cx.close()
-    b.close()
     return out
 
 
@@ -132,7 +131,6 @@ def part_weight(pw, url, size):
     pg = b.new_context(service_workers="block", **SIZES["desktop"]).new_page()
     open_page(pg, url, "#/", 1500)
     n = pg.evaluate("performance.getEntriesByType('resource').filter(r => /\\.(js|css)(\\?|$)/.test(r.name) && r.name.startsWith(location.origin)).reduce((a, r) => a + r.decodedBodySize, 0)")
-    b.close()
     return {"bytes": n}
 
 
@@ -198,7 +196,6 @@ def part_func(pw, url, size, slice_=(0, 1)):
         t = pg.evaluate("document.querySelector('#app').innerText")
         if re.search(ERR, t) or len(t.split()) < 12 or errs:
             out["bad_links"].append(link)
-    b.close()
     return out
 
 
@@ -218,7 +215,6 @@ def part_empty(pw, url, size):
                else "shows undefined" if re.search(r"\bundefined\b|\bNaN\b|\[object ", t) else "no heading" if not pg.query_selector("#app h1, #app h2") else "")
         if why:
             bad[h] = why
-    b.close()
     return bad
 
 
@@ -226,11 +222,12 @@ PARTS = {"look": part_look, "shift": part_shift, "weight": part_weight, "func": 
 
 
 def run_part(part, size, slice_=None):
-    httpd, url = serve()
+    """Print one part's result as JSON, then leave at once: closing Chrome can hang for minutes after the work is done."""
+    _, url = serve()
     with sync_playwright() as pw:
         out = PARTS[part](pw, url, size, slice_) if slice_ else PARTS[part](pw, url, size)
-    httpd.shutdown()
-    return out
+        print(json.dumps(out), flush=True)
+        os._exit(0)
 
 
 def card():
@@ -292,8 +289,7 @@ def main(argv):
     arg = {a.split("=")[0].lstrip("-"): a.split("=")[1] for a in argv if "=" in a}
     if "part" in arg:
         sl = tuple(int(x) for x in arg["slice"].split("/")) if "slice" in arg else None
-        print(json.dumps(run_part(arg["part"], arg.get("size", "phone"), sl)))
-        return 0
+        run_part(arg["part"], arg.get("size", "phone"), sl)
     c = card()
     for k, (ok, text, bar) in c.items():
         print(f"{k:<4}{'PASS' if ok else 'FAIL'}  {text}  [bar: {bar}]")

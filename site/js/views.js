@@ -679,7 +679,7 @@ ${card("body", "#FF8A7A", "Rest and travel", "Back-to-backs, time zones, distanc
 ${card("mind", "#B79CFF", "The mind", "Momentum, letdowns, revenge and stakes, sized by what actually happened.",
 `<p>Every story basketball people tell becomes a precise condition, and its size comes from what happened in thousands of past games. A story the data doesn't support ends up worth almost nothing. See the spots below.</p>`)}
 ${card("market", "#5AA9FF", "The market", "The betting market's line, blended in.",
-`<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from a major US bookmaker via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p>`)}
+`<p>The market often prices in news the model can't see. On 1,368 past games, a 40% model / 60% Pinnacle blend of the win chances beat both on their own. Since December 2026 the line comes free from a major US bookmaker via ESPN: on 1,647 past games its closing spread and total, blended the same way, missed by as little as Pinnacle's.</p><p>For players, a line is read together with its price. On 13,936 results this season that cut our average miss at points, rebounds and assists in both halves of the season. The chance at a line is a quarter ours and three quarters the price's, the mix that came closest to what happened. We don't beat the market's full price yet.</p>`)}
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>The mental game</h2><p class="sub2">The psychological spots the model checks before every game. Each one's size is measured, not assumed.</p></div></div>
 <div class="hw-spots">

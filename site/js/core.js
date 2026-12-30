@@ -63,10 +63,11 @@ const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tip-Off Numbers//EN", 
 const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([txt], { type: "text/calendar" })), download: `${g.away.abbr}-at-${g.home.abbr}.ics` });
 document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-/* scripts loaded on demand (extras.js: follow list, compare, hot/cold) */
+/* scripts loaded on demand, and more.css with the first of them: the home page (news.js included) needs neither */
 const NEED = {};
+const load = (src, tag, o) => NEED[src] || (NEED[src] = new Promise(r => document.head.appendChild(Object.assign(document.createElement(tag), { ...o, onload: r, onerror: () => { delete NEED[src]; r(); } }))));
 function need(src) {
-return NEED[src] || (NEED[src] = new Promise(r => document.head.appendChild(Object.assign(document.createElement("script"), { src, onload: r, onerror: () => { delete NEED[src]; r(); } }))));
+return Promise.all([src !== "js/news.js" && load("more.css", "link", { rel: "stylesheet", href: "more.css" }), load(src, "script", { src })]);
 }
 /* ---------------------------------------------------------------- helpers */
 const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -217,14 +218,13 @@ if (!el) return;
 try {
 const sch = await get("schedule.json"), up = (sch.upcoming || []).slice(0, 14);
 const fin = (sch.results || []).filter(c => c.home_pts != null && c.day === (sch.results[0] || {}).day).slice(0, 8);
-if (!up.length && !fin.length) return;
+if (!up.length && !fin.length) { el.hidden = true; return; }
 const t = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
 const lg = ab => T(ab).logo ? `<img src="${h(T(ab).logo)}" alt="" width="16" height="16" loading="lazy">` : "";
 const fv = c => c.win_home >= .5 ? c.home : c.away;
 el.innerHTML = fin.map(c => `<a class="tk fin" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="Final: ${h(T(c.away).short)} ${c.away_pts}, ${h(T(c.home).short)} ${c.home_pts}. We gave ${h(T(fv(c)).short)} ${pct(Math.max(c.win_home, 1 - c.win_home))}: ${c.hit ? "called right" : "missed"}"><span>${lg(c.away)}${h(c.away)}<b class="num">${c.away_pts}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${c.home_pts}</b></span><em class="${c.hit ? "ok" : "no"}">${c.hit ? "Called" : "Missed"}</em></a>`).join("") + up.map(c => `<a class="tk" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="${h(T(c.away).short)} at ${h(T(c.home).short)}, ${pct(1 - c.win_home)} to ${pct(c.win_home)}"><span>${lg(c.away)}${h(c.away)}<b class="num">${pct(1 - c.win_home)}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${pct(c.win_home)}</b></span><em>${c.day === up[0].day ? t(c.tip) : new Date(c.tip).toLocaleDateString("en-GB", { weekday: "short" })}</em></a>`).join("");
 el.querySelectorAll(".tk").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
-el.hidden = false;
-} catch (e) { /* no ticker */ }
+} catch (e) { el.hidden = !el.innerHTML; }
 }
 const barsVsLine = (log, st, label) => {
 const g = log.filter(x => x.proj && x.proj[st] != null && x[st] != null).slice(0, 15).reverse();

@@ -8,6 +8,8 @@ Shown on the Model accuracy page. Players in the same game move together, so the
 there are about 150 games behind it (TARGET_GAMES).
 """
 import json
+import math
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -107,11 +109,18 @@ def games_vs_pinnacle(scored):
 # assists 1.949 -> 1.935), covers more players (assists 1,697 vs 811), and assists gain from a 0.5 blend
 # (1.644 -> 1.629). Threes: no gain (1.131 -> 1.129), no blend.
 BLEND_W = {"pts": 0.25, "reb": 0.5, "ast": 0.5}
+# The line is read at its price (research/model_plan.md "Prices hidden in the free feed", 2026-12-30): line + PRICE_C x
+# log-odds of the no-margin chance over it, fitted on 186,234 closing prices of 2022-25. This season's 229 frozen games, same
+# weights: points 4.7483 -> 4.7417 (t +2.55), rebounds 1.9788 -> 1.9639 (+4.22), assists 1.5867 -> 1.5743 (+3.50), both halves
+# of the days each. Threes stay unblended (t +0.47). TIPOFF_PRICES=0 switches prices off for a comparison run.
+PRICE_C = {"pts": 2.30, "reb": 1.35, "ast": 1.05}
+USE_PRICES = os.environ.get("TIPOFF_PRICES", "1") != "0"
 _PIN = {}
 
 
 def _pin_latest(now):
-    """{(game, player key, stat): consensus line} from every book's latest prices before now."""
+    """{(game, player key, stat): (consensus line, no-margin chance over it or None)} from every book's latest prices
+    before now. Threes and pts+reb+ast only come with a price: they are not blended, only their chances use it."""
     if now not in _PIN:
         _PIN.clear()
         L = pd.read_csv(LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"]) if LINES.exists() else pd.DataFrame(columns=["fetched_at", "game_id", "player", "stat", "line", "over", "under", "book"])
@@ -122,34 +131,40 @@ def _pin_latest(now):
         L["d"] = (io / (io + iu) - 0.5).abs().fillna(0.5)
         L = L.sort_values("d").drop_duplicates(k)
         med = L.groupby(["game_id", "player", "stat"]).line.median()
-        _PIN[now] = {(g, norm_name(p), s): float(v) for (g, p, s), v in med.items()}
+        _PIN[now] = {(g, norm_name(p), s): (float(v), None) for (g, p, s), v in med.items()}
         # Odds API cancelled 2026-12-11: DraftKings' main line via ESPN fills every player the books above do not.
         # Check 2026-12-15 (981 frozen lines, 12-12 to 12-15, same weights): pts 5.264 -> 5.239, reb 2.139 -> 2.104
         # (96% of day resamples), ast 1.596 -> 1.575 (100%); on rows with both, as good as the old consensus or better.
         if ESPN_LINES.exists():
-            E = pd.read_csv(ESPN_LINES, dtype={"game_id": str}, usecols=["fetched_at", "game_id", "player", "stat", "line"])
-            E = E[E.stat.isin(list(BLEND_W)) & E.line.notna() & (E.fetched_at <= now.isoformat())]
+            E = pd.read_csv(ESPN_LINES, dtype={"game_id": str}).reindex(columns=["fetched_at", "game_id", "player", "stat", "line", "over", "under"])
+            E = E[E.line.notna() & (E.fetched_at <= now.isoformat())]
             E = E.sort_values("fetched_at").drop_duplicates(["game_id", "player", "stat"], keep="last")
-            for g, p, s, v in zip(E.game_id, E.player, E.stat, E.line):
-                _PIN[now].setdefault((g, norm_name(p), s), float(v))
+            for g, p, s, v, o, u in zip(E.game_id, E.player, E.stat, E.line, E.over, E.under):
+                q = (1 / o) / (1 / o + 1 / u) if USE_PRICES and o > 1 and u > 1 else None  # False for a missing price
+                if q or s in BLEND_W:
+                    _PIN[now].setdefault((g, norm_name(p), s), (float(v), q))
     return _PIN[now]
 
 
 def blend_market(proj, gid, now):
-    """Blend points, rebounds and assists with the bookmakers' consensus line (model value kept in r["model"]); ranges
-    and X+ chances are recomputed from the blended mean. Players without a line keep our projection."""
+    """Blend points, rebounds and assists with the bookmakers' line read at its price (model value kept in r["model"]);
+    ranges and X+ chances are recomputed. Where a line has a price, the chances of all five stats go through it
+    (model/players.py through_price). Players without a line keep our projection."""
     from model import players as P
     pin = _pin_latest(now) if LINES.exists() or ESPN_LINES.exists() else {}
     for lst in proj.values():
         for r in lst:
             if r.get("out"):
                 continue
-            done = []
+            done, key = [], (str(gid), norm_name(r["name"]))
+            ln, over = {}, {}
+            for st in (*BLEND_W, "tpm", "pra"):
+                ln[st], over[st] = pin.get((*key, st), (None, None))
             for st, w in BLEND_W.items():
-                ln = pin.get((str(gid), norm_name(r["name"]), st))
-                if ln is None or r.get(st) is None:
+                if ln[st] is None or r.get(st) is None:
                     continue
-                new = round(w * r[st] + (1 - w) * ln, 1)
+                p = min(max(over[st] or 0.5, 0.02), 0.98)
+                new = round(w * r[st] + (1 - w) * (ln[st] + PRICE_C[st] * math.log(p / (1 - p))), 1)
                 r.setdefault("model", {})[st] = r[st]
                 r["model"].setdefault("pra", r["pra"])  # raw PRA, before any blend
                 r["pra"] = round(r["pra"] + new - r[st], 1)
@@ -157,10 +172,12 @@ def blend_market(proj, gid, now):
                 done.append(st)
             if isinstance(r.get("disp"), dict):  # the tested shape of the chances (model/players.py chance_shape)
                 raw = {st: (r.get("model") or {}).get(st, r.get(st)) for st in (*BLEND_W, "pra")}
-                ch = P.chance_shape(raw, r, {st: pin.get((str(gid), norm_name(r["name"]), st)) for st in BLEND_W}, r["disp"], BLEND_W)
+                ch = P.chance_shape(raw, r, ln, r["disp"], BLEND_W, over)
+                ch = P.through_price(ch, r, ln, over, r["disp"])
                 if ch:
                     r["disp"]["ch"] = ch
-            for st in set(done + (["pra"] if done else []) + [s for s in ("ast",) if r.get(s) is not None and r.get("disp")]):
+                done += [st for st in ("ast", "tpm", "pra") if r.get(st) is not None and st in ch]
+            for st in set(done + (["pra"] if done else [])):
                 r["lines"][st] = P.lines_for(st, r[st], r["disp"])
                 r["rng"][st] = P.quant_range(st, r[st], r["disp"])
     return proj

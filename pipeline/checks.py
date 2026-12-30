@@ -35,6 +35,13 @@ def _real_names():
     return names
 
 
+def big_files(folder, warn_mb=50):
+    """Data files on their way to 100 MB, the size GitHub refuses: one of them would stop every update (2026-12-30: two
+    were due to get there in February 2027; pipeline/espn_odds.py keep_changes)."""
+    out = [(p.stat().st_size / 1e6, p) for p in folder.rglob("*") if p.is_file() and "private" not in p.relative_to(folder).parts]
+    return [f"{p.relative_to(folder)} is {mb:.0f} MB; GitHub refuses files over 100 MB" for mb, p in sorted(out, reverse=True) if mb > warn_mb]
+
+
 def product_checks(warns):
     """Nov 2026 safety net: what reached the live site by mistake must never publish again (fake demo players,
     lost team colours, ranges that miss their own projection, a new field gone missing everywhere)."""
@@ -186,6 +193,7 @@ def run(compare=True):
         except ValueError:
             fails.append(f"{name}: not valid JSON")
     fails += product_checks(warns)
+    warns += big_files(ROOT / "data")
     if not (SITE / "replay.json").exists():
         warns.append("replay.json missing: the Record and How it works pages lose the replay")
     report = {"games_checked": games, "fails": fails[:50], "warnings": warns, "ok": not fails}

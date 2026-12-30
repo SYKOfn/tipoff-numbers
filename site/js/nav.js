@@ -352,7 +352,6 @@ if (pill) {
 const bad = blocked || (chk && !chk.ok) || ageMin > 200;
 pill.innerHTML = `<span class="dot ${bad ? "bad" : ""}"></span>Updated ${hm(META.updated)}<span class="pill-x"> · ${blocked ? "showing last good version" : chk ? (chk.ok ? "Safety checks passed" : "Safety checks failed") : "checks pending"}</span>`;
 pill.title = pill.textContent;
-pill.hidden = false;
 }
 }
 /* the next page starts loading on press, about a tenth of a second before the click counts */
