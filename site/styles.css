@@ -1002,7 +1002,6 @@ svg.gapb{width:100%;height:10px;background:none}
 .gapb .d{fill:var(--dn)}
 .gapb .u{fill:var(--up)}
 svg.gapb{border-radius:5px;overflow:hidden}
-.mt0{margin-top:0}
 .mt8{margin-top:8px}
 .mt12{margin-top:12px}
 .mt16{margin-top:16px}
@@ -1010,7 +1009,6 @@ svg.gapb{border-radius:5px;overflow:hidden}
 .mt36{margin-top:36px}
 .mb8{margin-bottom:8px}
 .mb12{margin-bottom:12px}
-.mb32{margin-bottom:32px}
 .pb0{padding-bottom:0}
 .pb24{padding-bottom:24px}
 .pt40{padding-top:40px}
@@ -1174,8 +1172,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .panel,:root body.gp .panel2,:root body.gp .tn-rec,:root body.gp .tile,:root body.gp .card,:root body.gp .fcard,:root body.gp .grid2>div,:root body.gp .thero{background:transparent;border:0;border-top:1px solid var(--v-rule);padding-left:0;padding-right:0}
 :root body.gp .panel,:root body.gp .panel2{padding-top:18px}
 :root body.gp .ptile,:root body.gp .gc{background:var(--v-panel);border:1px solid var(--v-rule)}
-:root body.gp .gcs{gap:0}
-:root body.gp .gc+.gc{border-top:0}
+:root body.gp .gcs{gap:8px}
 :root body.gp .gc:hover,:root body.gp .ptile:hover{border-color:var(--v-dim)}
 :root body.gp .thero{background:transparent;padding-top:40px;padding-bottom:28px}
 :root body.gp button,:root body.gp .seg button,:root body.gp .tabs2 button,:root body.gp .ltabs button,:root body.gp .chip,:root body.gp .pill,:root body.gp .tgl,:root body.gp .mm-theme button{border-radius:0;font-family:var(--text)}
@@ -1237,8 +1234,8 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .n-meta{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-dim);margin:0}
 :root body.gp .n-dek{color:var(--v-mid);margin:6px 0 0}
 :root body.gp .n-sh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:48px 0 18px}
-:root body.gp .n-grid{display:grid;border-top:1px solid var(--v-rule);border-left:1px solid var(--v-rule)}
-:root body.gp .n-card{display:grid;grid-template-rows:220px auto;color:var(--v-ink);text-decoration:none;border-right:1px solid var(--v-rule);border-bottom:1px solid var(--v-rule)}
+:root body.gp .n-grid{display:grid;gap:12px}
+:root body.gp .n-card{display:grid;grid-template-rows:220px auto;color:var(--v-ink);text-decoration:none;border:1px solid var(--v-rule)}
 :root body.gp .n-card>div:last-child{padding:16px 18px 22px}
 :root body.gp .n-card h3{font-size:22px;line-height:1.12;letter-spacing:-.02em;margin:8px 0 0;text-wrap:balance}
 :root body.gp .n-card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -1269,8 +1266,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .h-stories li a:hover b{text-decoration:underline;text-underline-offset:3px}
 :root body.gp .n-all{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--v-ink);text-decoration:none;border:1px solid var(--v-rule);padding:0 14px;min-height:44px;display:inline-flex;align-items:center;align-self:flex-start}
 :root body.gp .n-all:hover{border-color:var(--v-ink)}
-:root body.gp .h-gcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;gap:0;border-left:1px solid var(--v-rule)}
-:root body.gp .h-gcs .gc{border-left:0}
+:root body.gp .h-gcs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);overflow-x:auto;gap:8px}
 :root body.gp .h-games .n-sh,:root body.gp .h-stand .n-sh,:root body.gp .n-sec .n-sh{padding-top:40px}
 :root body.gp .h-confs{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 :root body.gp .h-confs ol{list-style:none;margin:0;padding:0}
@@ -1371,8 +1367,6 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .pr-chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--v-rule);background:var(--v-panel);color:var(--v-ink);font:inherit;font-size:14px;cursor:pointer}
 :root body.gp .pr-chip.clr{background:none;color:var(--v-hot);border-color:transparent}
 :root body.gp .pr-g{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;font-weight:700;font-size:13px;border:1px solid var(--v-rule)}
-:root body.gp .pr-g.gA{background:color-mix(in srgb,var(--pos,#3DDC97) 28%,transparent)}
-:root body.gp .pr-g.gB{background:color-mix(in srgb,var(--pos,#3DDC97) 14%,transparent)}
 :root body.gp .pr-g.gD{background:color-mix(in srgb,#FF6B6B 14%,transparent)}
 :root body.gp .pr-g.gF{background:color-mix(in srgb,#FF6B6B 28%,transparent)}
 :root body.gp .pr-h{font-variant-numeric:tabular-nums;padding:1px 5px;border-radius:4px}
@@ -1630,3 +1624,11 @@ img.px-av{object-fit:cover;padding:0}
 :root body.gp .n-pic[data-art="2"] .n-cut{filter:drop-shadow(9px 9px 0 var(--rnum))}
 :root body.gp .n-pic[data-art="3"]{background:radial-gradient(circle at 62% 30%,rgba(255,255,255,.4),transparent 58%),var(--rbg)}
 :root body.gp .n-pic[data-art="3"] .n-cut{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}
+/* soft skin (2026-12-30): pill controls, rounded filled cards, floating phone tab bar. Three radii: 999, 16, 10 */
+:root body.gp :is(button,select,.n-all,.chip,.pr-chip,.statuspill,.mm-theme,.pill,.ptag,.actual,.cat),:root body.gp :is(.more summary,.sec2 a,.hello-a a,.daytabs a,.xact a,span.up,input:not([type=checkbox],[type=range])){border-radius:999px!important}
+:root body.gp :is(.panel,.panel2,.ptile,.tile,.gc,.gm,.n-card,.f-card,.rgrid,.hello,.hero-q,.more-menu,.drop,.tw,.slab,.bn,.cmp,.lb-home,.lb-gm,.rej,.kept,.tn-rec,.h-lead,details,textarea,[class^=hw-]){border-radius:16px!important}
+:root body.gp :is(.note,.call,.verdict,.gchg,.ss-e,.yt-play),:root body.gp :is(.adv>div,.catsum>div,.hw-checks li,.more-menu a,.nav a,.nav a span){border-radius:10px!important}
+:root body.gp :is(.n-card,.f-card,.lb-home,.bn,.cmp,.h-lead){overflow:hidden}
+:root body.gp :is(.panel,.panel2){background:var(--v-panel);border:0;padding:18px 16px;margin-top:12px}
+:root body.gp .tile{padding:14px}
+@media (max-width:900px),(hover:none) and (pointer:coarse),(display-mode:standalone){:root body.gp .nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 4px;border-radius:999px!important;border:1px solid var(--v-rule)!important;background:color-mix(in srgb,var(--v-panel) 80%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}:root body.gp .nav a:not([aria-current=page]){color:var(--v-mid)!important}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}}
