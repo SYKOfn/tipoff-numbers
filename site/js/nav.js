@@ -125,6 +125,35 @@ let LAST_GAME = null;
 let LAST_PLAYER = null;  // the player page we came from (its name flies back into the list)  // the game page we came from (its card grows back on the way home)
 const SCROLL = {};
 let ROUTE = 0, SHOWN = 0;  // the newest page asked for, and the newest one drawn
+/* "On this page" (2026-12-30): long pages get a row of section links that stays under the header and marks where you are.
+   Built from the page's own headings, so a new section appears in it without more code. */
+const JUMP = { "Last games against our projection": "Last games", "Chance of at least": "Chances", "Hit rate against a line": "Hit rate", "With a teammate off the floor": "Teammates", "Stories about him": "News", "Against each opponent": "By opponent", "Season by season": "Seasons", "Live record": "Live record", "Player projections vs Pinnacle": "Against the market", "This season's model checks": "Checks", "What each factor is worth": "Factors" };
+let JUMP_OFF = null;
+function jumpBar(page, again) {
+  if (JUMP_OFF) { JUMP_OFF(); JUMP_OFF = null; }
+  app.querySelector(".jump")?.remove();
+  if (!["player", "accuracy", "team", "game"].includes(page)) return;
+  const hs = [...app.querySelectorAll("h2")].filter(e => e.offsetParent && !e.closest("a,article,details:not([open])"));
+  if (!again) { const here = location.hash, n0 = app.querySelectorAll("h2").length; setTimeout(() => { if (location.hash === here && app.querySelectorAll("h2").length !== n0) jumpBar(page, true); }, 1800); }
+  if (hs.length < 5) return;
+  let anc = hs[0].parentElement;
+  while (anc !== app && (!anc.contains(hs[hs.length - 1]) || /grid|flex/.test(getComputedStyle(anc).display))) anc = anc.parentElement;
+  let first = hs[0]; while (first.parentElement !== anc) first = first.parentElement;
+  const top = document.querySelector(".top")?.offsetHeight || 0, nav = document.createElement("nav");
+  document.documentElement.style.setProperty("--toph", top + "px");
+  nav.className = "jump"; nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = hs.map((e, i) => { const t = (e.childNodes[0]?.textContent || e.textContent).trim(), k = t.split(/[:,]/)[0].trim(); return `<button type="button" data-i="${i}">${h(JUMP[t] || JUMP[k] || k)}</button>`; }).join("");
+  anc.insertBefore(nav, first);
+  if (nav.getBoundingClientRect().left < 8) nav.classList.add("wrap");  // full-width parent: line the chips up with the page's text
+  const bs = [...nav.children], off = () => top + nav.offsetHeight + 10;
+  nav.onclick = e => { const b = e.target.closest("button"); if (b) window.scrollTo({ top: hs[+b.dataset.i].getBoundingClientRect().top + window.scrollY - off(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  let cur = -1, tick = 0;
+  const mark = () => { tick = 0; let i = -1; hs.forEach((e, j) => { if (e.getBoundingClientRect().top < off() + 24) i = j; }); if (i === cur) return; cur = i;
+    bs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+    if (i >= 0) nav.scrollLeft = Math.max(0, bs[i].offsetLeft - nav.clientWidth / 2 + bs[i].offsetWidth / 2); };
+  const on = () => { if (!tick) tick = requestAnimationFrame(mark); };
+  window.addEventListener("scroll", on, { passive: true }); JUMP_OFF = () => window.removeEventListener("scroll", on);
+}
 async function route(quiet) {
 quiet = quiet === true;  // redraw without motion (hashchange passes its event here)
 const MINE = ++ROUTE;
@@ -170,6 +199,7 @@ else if (page === "embed") { await need("js/embed-make.js"); await embedPage(par
 else if (page === "about") await about();
 else await home();
 app.querySelectorAll(".tscroll").forEach(e => { e.tabIndex = 0; e.setAttribute("role", "region"); e.setAttribute("aria-label", "Table, scrolls sideways"); });
+jumpBar(page);
 } catch (err) {
 const gone = /^404 /.test(err.message), net = !navigator.onLine || /fetch|network|load failed/i.test(err.message);
 if (!gone && !net) console.error(err);

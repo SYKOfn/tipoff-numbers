@@ -13,6 +13,26 @@ STORY = {
 }
 
 
+# Teammates on the floor (research/model_plan.md 2026-12-30): {stat: weight}; empty = off. Set by FLOOR="ast:0.37,pts:0.27".
+import os as _os
+FLOOR = {k: float(v) for k, v in (x.split(":") for x in _os.environ.get("FLOOR", "").split(",") if x)}
+
+
+def floor_apply(pt, team, items):
+    """items: [(player id, projection dict)] for one team, minutes final. Scales the FLOOR stats in place."""
+    fl = getattr(pt, "floor", None)
+    if not FLOOR or fl is None:
+        return {}
+    ff = fl.factors(team, {pid: p["min"] for pid, p in items})
+    for pid, p in items:
+        for st, b in FLOOR.items():
+            d = p[st] * b * ff.get(pid, {}).get(st, 0.0)
+            p[st] += d
+            if "pra" in p:
+                p["pra"] += d
+    return ff
+
+
 def rotation_pbp(stints):
     """Fourth-quarter (and overtime) court time from the play-by-play lineups, per (game, player):
     (seconds on court while the game was close, seconds the game was close, same two for blowouts).
@@ -235,6 +255,9 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
     if REPLACE:
         from . import replace as R
         pt.rep = R.Tracker(getattr(c, "stints", None))
+    if FLOOR or (ev is not None and "floor" in ev):
+        from . import onfloor as OF
+        pt.floor = OF.Floor(getattr(c, "stints", None), getattr(c, "events", None))
     byg = rows_by_game(players_df)
     rows_eff, logs = [], {}
     sq = defaultdict(float)
@@ -296,6 +319,10 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
                 k = team_minutes_scale(sum(t[2]["min"] for t in team_proj) + 12.0 * (len(played) - len(team_proj)))
                 fs = capped_factors([t[2]["min"] for t in team_proj], k)
                 team_proj = [(r, pid, {kk: v * f_ for kk, v in proj.items()}, x, mf) for (r, pid, proj, x, mf), f_ in zip(team_proj, fs)]
+            if getattr(pt, "floor", None) is not None:
+                ff_ = floor_apply(pt, team, [(t[1], t[2]) for t in team_proj]) if FLOOR else pt.floor.factors(team, {t[1]: t[2]["min"] for t in team_proj})
+                if ev is not None and "floor" in ev:
+                    ev["floor"].update({(gid, k): v for k, v in ff_.items()})
             keys_out = pt.key_absent(team, absent)
             for r, pid, proj, x, mf in team_proj:
                 mrows.append((mf, r["min"]))
@@ -340,6 +367,8 @@ def walk(c, players_df, notes, cur, use_mm=True, ev=None, opp_mode="team", norm=
                     s = season_sum[(int(g["season"]), r["player_id"])]
                     s[0] += r["pts"]
                     s[1] += 1
+        if getattr(pt, "floor", None) is not None:
+            pt.floor.note(gid, int(g["season"]), {t: [r["player_id"] for r in rows.get(t, [])] for t in (g["home"], g["away"])})
         pt.post_game(g, rows)
         for pid, a, prj in dsp_upd:
             P.note_disp(pt.p[pid], a, prj)
@@ -497,6 +526,11 @@ def project_game(pt, pe, disp, g, ctx, injuries, notes, news=True, exp_margin=No
                 fc = fav_cut(r["min"], exp_margin)
                 for st in ("min", "pts", "reb", "ast", "tpm", "stl", "blk", "tov", "pra", "fga", "fta"):
                     r[st] = round(r[st] * fc, 1)
+        if FLOOR:  # teammates on the floor: same function as the replay
+            floor_apply(pt, team, [(r["id"], r) for r in live])
+            for r in live:
+                for st in (*FLOOR, "pra"):
+                    r[st] = round(r[st], 1)
         for r in lst:
             if r["out"]:
                 continue

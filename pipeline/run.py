@@ -1189,6 +1189,11 @@ def main(demo=False, now=None, collect_data=True):
     try:  # player-page extras: zones, position rank, next opponent, absences (pipeline/profile.py)
         from . import profile
         profile.attach(ppages, ep_d, dvp, games, cur, next_proj)
+        try:  # "Without him": per-36 numbers with each main teammate on the floor and off it (pipeline/floor.py)
+            from . import floor
+            floor.attach(ppages, players, games, cur)
+        except Exception as e:
+            health.note("floor panel", e)
     except Exception as e:
         health.note("player extras", e)
     try:

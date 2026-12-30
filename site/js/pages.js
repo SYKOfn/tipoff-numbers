@@ -30,6 +30,14 @@ return [x, d < 120 ? (T(H).alt || "#006BB6") : y].map(safeBg);
 }
 const tipTime = iso => { if (!iso) return ""; const d = new Date(iso), t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }); return d.getHours() < 6 ? `${t} ${d.toLocaleDateString("en-GB", { weekday: "short" })}` : t; };
 /* ---------------------------------------------------------------- Tonight cards (one answer per card, details on tap) */
+/* First visits (2026-12-30): one line on what the site is and three ways in, in the top story's place on a phone so the
+   board stays on the first screen. Shown for the first 5 home views or until closed; nothing leaves the browser. */
+function helloHtml() {
+  let n = 0; try { n = +localStorage.getItem("tipoff-hello") || 0; if (n < 5) localStorage.setItem("tipoff-hello", n + 1); } catch (e) { return ""; }
+  return n >= 5 ? "" : `<div class="wrap hello-w"><aside class="hello" aria-label="New here?"><p><b>New here?</b> Predictions for every NBA game and player tonight, each one scored afterwards.</p>
+<p class="hello-a"><a href="#/players">Find a player</a><a href="#/props">Props</a><a href="#/accuracy">Track record</a></p><button type="button" data-hello aria-label="Hide this note">&times;</button></aside></div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hello]"); if (!b) return; try { localStorage.setItem("tipoff-hello", 9); } catch (x) {} b.closest(".hello-w").remove(); });
 async function home() {
 const [sch, acc, plist, hn] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("players.json").catch(() => []), need("js/news.js").then(() => newsArt()).catch(() => null)]);
 setTitle("");
@@ -75,7 +83,7 @@ const hero = lead ? `<div class="news"><section class="h-top wrap" aria-label="T
 <aside class="h-stories"><h2 class="h2t">Top stories</h2><ol>${arts.slice(1, 6).map(a => `<li><a href="#/news/${h(a.id)}"><span class="n-meta">${NKIND(a.kind)}</span><b>${h(a.title)}</b></a></li>`).join("")}</ol><a class="n-all" href="#/news">All news</a></aside></section></div>` : "";
 const conf = cf => Object.values(TEAMS).filter(t => t.conf === cf && t.seed).sort((a, b) => a.seed - b.seed).slice(0, 6);
 const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a class="n-all" href="#/standings">Full standings</a></div><div class="h-confs">${["East", "West"].map(cf => `<div><h3 class="h2t">${cf}</h3><ol>${conf(cf).map(t => `<li><a href="#/team/${h(t.abbr)}"><span class="num">${t.seed}</span>${t.logo ? `<img src="${h(t.logo)}" alt="" width="24" height="24" loading="lazy">` : ""}<b>${h(t.short || t.name)}</b><span class="num">${h(t.record || "")}</span></a></li>`).join("")}</ol></div>`).join("")}</div></section>`;
-app.innerHTML = `<div class="gp">${hero}<div class="wrap tn">${demoBanner()}
+app.innerHTML = `<div class="gp">${helloHtml()}${hero}<div class="wrap tn">${demoBanner()}
 <section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
 <button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
 <div id="close-now"></div><div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${tonight.length ? `${h(longDay(d1))}: our win chance for ${tonight.length} game${tonight.length === 1 ? "" : "s"} and the numbers we expect from every player. Fixed at tip-off, scored after.` : "Our win chances and player stats return with the next games."}</p></div><div id="xfollow" hidden></div><div id="board"></div>${tonight.length ? `<p class="cl-cue"><a href="#/calls">Make your calls on tonight's games</a>: free, no money, scored against our model.</p>` : ""}</section>
