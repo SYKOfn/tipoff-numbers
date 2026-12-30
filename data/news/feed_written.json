@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-27T08:28+00:00",
-  "text": "John Collins lasted one minute in Chicago before his ankle went. We've cut him from 13.4 points to 8.9 for Sunday, and still make Detroit 57% against Portland.",
-  "link": "#/news/2026-12-27-john-collins-ankle-pistons",
-  "team": "DET"
- },
- {
-  "at": "2026-12-27T08:30+00:00",
-  "text": "Isaiah Joe made seven threes in Chicago and the Bulls made five between them. He scored 28 where we'd expected 15.3, and Detroit won 115-106.",
-  "link": "#/news/2026-12-27-joe-seven-threes-pistons-bulls",
-  "team": "DET"
- },
- {
   "at": "2026-12-27T08:30+00:00",
   "text": "Naz Reid scored 31 and Charlotte beat an Atlanta side we had at 69%. The Hawks had won the first two meetings by 47 and 14.",
   "link": "#/news/2026-12-27-reid-31-hornets-hawks",
@@ -298,5 +286,17 @@
   "text": "Reed Sheppard made one shot on Sunday and seven threes on Tuesday. Tonight at Golden State we've got him at 9.4 points.",
   "link": "#/news/2026-12-30-sheppard-seven-threes-warriors-next",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-30T19:05+00:00",
+  "text": "Dominick Barlow scored 22 in Sacramento, his best of the season. We've got him at 8.3 tonight in Phoenix, because 15 shots isn't his normal night.",
+  "link": "#/news/2026-12-30-barlow-22-next-phoenix",
+  "team": "PHI"
+ },
+ {
+  "at": "2026-12-30T19:05+00:00",
+  "text": "LeBron James turns 42 on the second night of a back-to-back. The Suns had Tuesday off, and we make them 61% to beat the Sixers.",
+  "link": "#/news/2026-12-30-sixers-suns-third-game-four-nights",
+  "team": "PHX"
  }
 ]
