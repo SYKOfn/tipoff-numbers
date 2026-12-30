@@ -1612,3 +1612,21 @@ img.px-av{object-fit:cover;padding:0}
 :root body.gp .hello-a a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--v-rule);color:var(--v-ink);font:500 13px/1 var(--text);text-decoration:none}
 :root body.gp .hello [data-hello]{position:absolute;top:0;right:0;width:44px;height:44px;border:0;background:none;color:var(--v-mid);font-size:20px;line-height:1;cursor:pointer}
 @media (max-width:860px){:root body.gp .hello{margin-top:12px}:root body.gp .hello .hello-a{margin-left:0}:root body.gp .hello-w+.news .h-lead{display:none}}
+/* More menu in five groups (2026-12-30): scrolls on a phone, two columns on a wide screen */
+.more-menu{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+:root body.gp .more-menu a{align-items:flex-start;text-align:left}
+@media (max-width:900px),(hover:none) and (pointer:coarse),(display-mode:standalone){.more-menu{max-height:calc(100dvh - 150px)}}
+@media (min-width:901px) and (hover:hover){.more-menu{display:block;columns:2;column-gap:8px;min-width:620px;left:auto;right:0}.more-menu a{break-inside:avoid}.more-menu .mm-h{break-after:avoid;margin-top:10px}.more-menu .mm-h:first-child{margin-top:4px}.more-menu .mm-c2{break-before:column;margin-top:4px}.more-menu .mm-theme{column-span:all}}
+/* Stories | Community: the two halves of the News tab (2026-12-30) */
+:root body.gp .sec2{display:flex;gap:6px;margin:14px 0}
+:root body.gp .sec2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--v-rule);color:var(--v-mid);font:500 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
+:root body.gp .sec2 a[aria-current]{background:var(--v-ink);color:var(--v-bg);border-color:var(--v-ink)}
+:root body.gp .f-wrap.pt40:has(.sec2){padding-top:8px}
+/* story art: poster treatments of the cutout (news.js nPic) */
+:root body.gp .n-pic .n-big{position:absolute;right:-3%;top:-6%;font:800 clamp(150px,30vw,400px)/.8 var(--text);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.3)}
+:root body.gp .n-card .n-big{font-size:190px;right:auto;left:8px;top:-4%}
+:root body.gp .n-pic[data-art="1"] .n-cut{filter:grayscale(1) contrast(1.3)}
+:root body.gp .n-pic[data-art="2"]{background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.08) 22px 25px),var(--rbg)}
+:root body.gp .n-pic[data-art="2"] .n-cut{filter:drop-shadow(9px 9px 0 var(--rnum))}
+:root body.gp .n-pic[data-art="3"]{background:radial-gradient(circle at 62% 30%,rgba(255,255,255,.4),transparent 58%),var(--rbg)}
+:root body.gp .n-pic[data-art="3"] .n-cut{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff)}

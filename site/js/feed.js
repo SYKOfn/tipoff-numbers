@@ -37,8 +37,10 @@ document.addEventListener("click", async e => {
   try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(`${d.text} ${d.url}`); b.textContent = "Copied"; } } catch (err) { /* closed */ }
 });
 let F_POLL = 0;
+/* News and the feed are one section since 2026-12-30 (five main tabs): the same two tabs open both pages */
+const newsTabs = on => `<nav class="sec2" aria-label="News and community"><a href="#/news"${on === "news" ? ' aria-current="page"' : ""}>Stories</a><a href="#/feed"${on === "feed" ? ' aria-current="page"' : ""}>Community</a></nav>`;
 async function feedPage() {
-  setTitle("Feed");
+  setTitle("Community");
   const [d, nw] = await Promise.all([get("feed.json").catch(() => ({ posts: [] })), get("news.json").catch(() => ({ articles: [] }))]);
   F_NEWS = Object.fromEntries((nw.articles || []).map(a => [a.id, a]));
   let ps = d.posts || [], k = "all";
@@ -57,7 +59,7 @@ async function feedPage() {
   if (fteams.size || fol.size) kinds.unshift("following");
   const one = p => p.kind === "people" ? sPost(p) : fPost(p);
   const list = () => ps.filter(p => k === "all" || (k === "following" ? (p.kind === "people" ? fol.has(p.user_id) : fteams.has(p.team)) : p.kind === k)).map(one).join("") || `<li class="empty">Nothing here yet.</li>`;
-  app.innerHTML = `<div class="wrap pt40 f-wrap"><h1>Feed</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
+  app.innerHTML = `<div class="wrap pt40 f-wrap">${newsTabs("feed")}<h1>Community</h1><p class="sub">What changed, as it happens. Updated every 15 minutes.</p>
 ${kinds.length > 1 ? `<div class="f-tabs" role="group" aria-label="Show">${["all", ...kinds].map(x => `<button type="button" data-fk="${x}" aria-pressed="${x === "all"}">${x === "all" ? "For you" : x === "following" ? "Following" : x === "people" ? "People" : FKIND[x] || x}</button>`).join("")}</div>` : ""}
 ${typeof sComposer === "function" && sbOn() ? sComposer() : ""}<button type="button" class="f-new" hidden></button>
 ${ps.length ? `<ol class="f-list">${list()}</ol>` : `<p class="empty">The first posts appear after the next update.</p>`}</div>`;

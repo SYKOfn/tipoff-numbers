@@ -13,10 +13,14 @@ const ts = teamSet(a.team);
 const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} data-fb="${h(cutoutErr(id))}">`;
 /* card variety: trade = two players face to face; player/preview = a big number beside the cutout */
 const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>our number ${h(a.stat.vs)}` : ""}</small></span>` : "";
+/* story art (2026-12-30): four poster treatments of the same cutout, picked by the story's id so a feed is not one picture
+   repeated: 0 giant outlined number, 1 black and white on the team colour, 2 stripes and a hard shadow, 3 spotlight with a white edge */
+const art = a.player && !a.player2 ? [...String(a.id)].reduce((s, c) => s + c.charCodeAt(0), 0) % 4 : "";
+const bign = a.stat && a.stat.n && (art === 0 || art === 2) ? `<span class="n-big num" aria-hidden="true">${h(a.stat.n)}</span>` : "";
 const img = a.player && a.player2 ? `<span class="n-duo">${cut(a.player, "n-cut")}${cut(a.player2, "n-cut n-cut2")}</span>`
-  : a.player ? cut(a.player, "n-cut") + st
+  : a.player ? bign + cut(a.player, "n-cut") + st
   : a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "";
-return `<div class="n-pic" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${T(a.team).logo ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
+return `<div class="n-pic" data-art="${art}" data-bg="${h(ts.bg)}" data-num="${h(ts.num)}">${T(a.team).logo && !bign ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
 }
 const nMeta = a => `<p class="n-meta">${NKIND(a.kind)} · ${ndate(a.date)} · AI-assisted</p>`;
 function nPaint(root) { root.querySelectorAll("[data-bg]").forEach(e => { e.style.setProperty("--rbg", e.dataset.bg); e.style.setProperty("--rnum", e.dataset.num); }); }
@@ -28,9 +32,9 @@ async function news(id) {
 const { arts, nba } = await newsArt();
 if (id) return newsOne(arts.find(a => a.id === id), arts, nba);
 setTitle("News");
-if (!arts.length) { app.innerHTML = `<div class="wrap pt40"><h1>News</h1><p class="sub">The first stories appear here after tonight's games.</p></div>`; return; }
+if (!arts.length) { app.innerHTML = `<div class="wrap pt40">${newsTabs("news")}<h1>News</h1><p class="sub">The first stories appear here after tonight's games.</p></div>`; return; }
 const [lead, ...rest] = arts;
-app.innerHTML = `<div class="gp news">
+app.innerHTML = `<div class="gp news"><div class="wrap">${newsTabs("news")}</div>
 <a class="n-lead" href="#/news/${h(lead.id)}">${nPic(lead, nba, true)}<div class="n-lead-t wrap">${nMeta(lead)}<h1>${h(lead.title)}</h1><p class="n-dek">${h(lead.dek)}</p></div></a>
 <div class="wrap"><div class="n-sh"><h2>Latest</h2><span class="n-meta">Previews, recaps and streaks, written with AI from our numbers and linked sources</span></div>
 <div class="n-grid">${rest.map(a => nCard(a, nba)).join("")}</div></div></div>`;

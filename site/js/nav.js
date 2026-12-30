@@ -164,7 +164,7 @@ LAST_HASH = HERE;
 app.oninput = app.onchange = app.onclick = null;
 const parts = location.hash.replace(/^#\/?/, "").split("/");
 const [page, arg] = parts;
-document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === (page || "home") || (page === "game" && a.dataset.nav === "games") || (page === "team" && a.dataset.nav === "teams") || ((page === "player" || page === "compare") && a.dataset.nav === "players") || ((page === "you" || page === "misses") && a.dataset.nav === "accuracy") ? "page" : "false"));
+document.querySelectorAll("[data-nav]").forEach(a => a.setAttribute("aria-current", a.dataset.nav === (page || "home") || (page === "game" && a.dataset.nav === "games") || (page === "team" && a.dataset.nav === "teams") || ((page === "player" || page === "compare") && a.dataset.nav === "players") || ((page === "you" || page === "misses") && a.dataset.nav === "accuracy") || (["feed", "post", "u"].includes(page) && a.dataset.nav === "news") ? "page" : "false"));
 const more = document.querySelector("[data-nav-more]");
 if (more) {
 more.setAttribute("aria-current", document.querySelector(".more-menu [aria-current='page']") && !document.querySelector(".nav > a[aria-current='page']") ? "page" : "false");
