@@ -146,12 +146,15 @@ function jumpBar(page, again) {
   anc.insertBefore(nav, first);
   if (nav.getBoundingClientRect().left < 8) nav.classList.add("wrap");  // full-width parent: line the chips up with the page's text
   const bs = [...nav.children], off = () => top + nav.offsetHeight + 10;
-  nav.onclick = e => { const b = e.target.closest("button"), d = b && hs[+b.dataset.i].closest(".shut"); if (d) d.open = true; if (b) window.scrollTo({ top: hs[+b.dataset.i].getBoundingClientRect().top + window.scrollY - off(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
-  let cur = -1, tick = 0;
-  const mark = () => { tick = 0; let i = -1; hs.forEach((e, j) => { if (e.getBoundingClientRect().top < off() + 24) i = j; }); if (i === cur) return; cur = i;
+  let cur = -1, tick = 0, held = -1;  // held: the chip pressed last; it stays marked while its section is in the row on top (two can sit side by side)
+  const mark = () => { tick = 0; let i = -1; const y = hs.map(e => e.getBoundingClientRect().top); y.forEach((t, j) => { if (t < off() + 24) i = j; });
+    if (i >= 0) i = held >= 0 && (Math.abs(y[held] - y[i]) < 5 || (held > i && innerHeight + scrollY > document.documentElement.scrollHeight - 3)) ? held : y.findIndex(t => Math.abs(t - y[i]) < 5);
+    if (i === cur) return; cur = i;
     bs.forEach((b, j) => j === i ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
     if (i >= 0) nav.scrollLeft = Math.max(0, bs[i].offsetLeft - nav.clientWidth / 2 + bs[i].offsetWidth / 2); };
   const on = () => { if (!tick) tick = requestAnimationFrame(mark); };
+  nav.onclick = e => { const b = e.target.closest("button"); if (!b) return; const t = hs[held = +b.dataset.i], d = t.closest(".shut"); if (d) d.open = true;
+    window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - off(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); on(); t.classList.add("hit"); setTimeout(() => t.classList.remove("hit"), 1400); };
   window.addEventListener("scroll", on, { passive: true }); JUMP_OFF = () => window.removeEventListener("scroll", on);
 }
 async function route(quiet) {

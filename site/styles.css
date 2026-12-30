@@ -947,6 +947,7 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 .bn li:first-child b{color:var(--v-hot)}.bn small{font-size:13px;font-weight:600;margin-top:auto;max-width:62%;line-height:1.25}:root body.gp .bn .hs{position:absolute;right:-8px;bottom:0;width:72px;height:auto}
 @media (max-width:900px){.bn{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.bn{grid-template-columns:repeat(2,minmax(0,1fr))}:root body.gp .bn a{min-height:112px}.bn small{max-width:58%}}
 /* "On this page" row and the first-visit note (2026-12-30) */
+:root body.gp h2{transition:color .6s}:root body.gp h2.hit{color:var(--v-hot);transition:none}
 :root body.gp .jump{position:sticky;top:var(--toph,57px);z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-block:4px;background:var(--v-bg);box-shadow:0 0 0 100vmax var(--v-bg);clip-path:inset(0 -100vmax)}
 :root body.gp .jump::-webkit-scrollbar{display:none}
 :root body.gp .jump button{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--v-rule);border-radius:0;background:none;color:var(--v-mid);font:500 13px/1 var(--text);cursor:pointer}

@@ -5,18 +5,21 @@
 
 Each site gets LOADS plain phone-size page loads in a fresh browser: nothing is clicked, no consent is given and nothing
 is disguised. A site that refuses the automated browser is shown as refused and left out, never worked around.
-D6 bar (written before any fix): main content shown on our live home in LCP_MAX_MS or less, median of LOADS loads."""
+D6 bar (written before any fix): main content shown on our live home in LCP_MAX_MS or less, median of LOADS loads.
+LOADS went from 5 to 9 on 2026-12-30, bar unchanged: with 5 the same page gave 1.84 s and 0.57 s on one day, with 9 it gave 0.83 s.
+The slowest and fastest load are printed too."""
 import json
 import os
 import re
 import statistics
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
-LOADS, LCP_MAX_MS = 5, 1200
+LOADS, LCP_MAX_MS = 9, 1200
 SITES = [("us (live)", "https://sykofn.github.io/tipoff-numbers/", "us"),
          ("BettingPros", "https://www.bettingpros.com/nba/props/", "prop tool"), ("Outlier", "https://outlier.bet/", "prop tool"),
          ("Linemate", "https://www.linemate.io/nba", "prop tool"), ("Props.cash", "https://www.props.cash/", "prop tool"),
@@ -33,6 +36,15 @@ def one(url):
     from playwright.sync_api import sync_playwright
     host = (urlparse(url).hostname or "").replace("www.", "")
     out = {"lcp": [], "cls": [], "refused": False}
+
+    def done():
+        if out["lcp"]:
+            out.update(lcp_ms=int(statistics.median(out["lcp"])), shift=round(statistics.median(out["cls"]), 3))
+        print(json.dumps(out), flush=True)
+        os._exit(0)
+    t = threading.Timer(170, done)  # a browser that hangs while closing must not take the measurements with it
+    t.daemon = True
+    t.start()
     with sync_playwright() as pw:
         b = pw.chromium.launch(channel="chrome")
         for i in range(LOADS):
@@ -58,10 +70,9 @@ def one(url):
                 pg.wait_for_timeout(3500)
                 m = pg.evaluate(MEASURE)
                 st = resp.status if resp else 0
-                if st in (401, 403, 429, 503) or any(k in m["title"].lower() for k in ("just a moment", "access denied", "attention required", "captcha")):
+                if st in (401, 403, 429, 503) or re.search(ROBOT, (m["title"] + " " + pg.evaluate("document.body.innerText.slice(0, 900)")).lower()):
                     out["refused"] = True
-                    cx.close()
-                    break
+                    done()
                 out["lcp"].append(m["lcp"])
                 out["cls"].append(m["cls"])
                 if i == 0:
@@ -69,10 +80,7 @@ def one(url):
             except Exception as e:
                 out.setdefault("errors", []).append(str(e)[:80])
             cx.close()
-        b.close()
-    if out["lcp"]:
-        out.update(lcp_ms=int(statistics.median(out["lcp"])), shift=round(statistics.median(out["cls"]), 3))
-    return out
+        done()
 
 
 READ_PAGES = {  # E3, written before any site was measured: the home page and the page with the numbers, where the site has both in the open
@@ -166,8 +174,7 @@ def table():
 def main(argv):
     one_url = next((a.split("=", 1)[1] for a in argv if a.startswith("--one=")), None)
     if one_url:
-        print(json.dumps(one(one_url)))
-        return 0
+        one(one_url)  # prints and exits by itself
     one_read = next((a.split("=", 1)[1] for a in argv if a.startswith("--read-one=")), None)
     if one_read:
         print(json.dumps(read_one(one_read)), flush=True)
@@ -176,12 +183,12 @@ def main(argv):
         return read_table(next((a.split("=", 1)[1] for a in argv if a.startswith("--us=")), SITES[0][1]))
     rows = table()
     us = rows[0]
-    print(f"{'site':<16}{'kind':<18}{'weight':>9}{'code':>9}{'other hosts':>13}{'content shown':>15}{'shift':>8}")
+    print(f"{'site':<16}{'kind':<18}{'weight':>9}{'code':>9}{'other hosts':>13}{'content shown':>15}{'fastest, slowest':>19}{'shift':>8}")
     for r in sorted(rows, key=lambda r: (r.get("lcp_ms") is None, r.get("lcp_ms") or 0)):
         if r.get("lcp_ms") is None:
             print(f"{r['name']:<16}{r['kind']:<18}{'refused the automated browser' if r.get('refused') else 'failed to load':>54}")
         else:
-            print(f"{r['name']:<16}{r['kind']:<18}{r['kb'] / 1024:>7.1f}MB{r['code_kb']:>7}KB{r['hosts']:>13}{r['lcp_ms'] / 1000:>13.2f} s{r['shift']:>8}")
+            print(f"{r['name']:<16}{r['kind']:<18}{r['kb'] / 1024:>7.1f}MB{r['code_kb']:>7}KB{r['hosts']:>13}{r['lcp_ms'] / 1000:>13.2f} s{min(r['lcp']) / 1000:>11.2f}, {max(r['lcp']) / 1000:.2f} s{r['shift']:>8}")
     ok = us.get("lcp_ms") is not None and us["lcp_ms"] <= LCP_MAX_MS
     rest = sorted(r["lcp_ms"] for r in rows[1:] if r.get("lcp_ms") is not None)
     text = (f"our content shown in {us['lcp_ms'] / 1000:.2f} s (median of {LOADS}); faster than {sum(us['lcp_ms'] < x for x in rest)} of {len(rest)} measured sites, fastest {rest[0] / 1000:.2f} s"

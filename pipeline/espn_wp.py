@@ -25,7 +25,7 @@ def latest(gid, tip, old, now, fetch=espn.fetch):
     """The stored {"home", "at"}; a fresh one when the game is near and the stored one is an hour old. Never after tip-off."""
     if not 0 < (tip - now).total_seconds() <= AHEAD or (old and (now - datetime.fromisoformat(old["at"])).total_seconds() < EVERY):
         return old
-    p = read(fetch(URL.format(gid), retries=1, timeout=8) or {})
+    p = read(fetch(URL.format(gid), retries=2, timeout=8) or {})
     return old if p is None else {"home": p, "at": now.isoformat()}
 
 
