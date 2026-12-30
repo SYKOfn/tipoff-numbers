@@ -9,6 +9,7 @@ import asyncio
 import functools
 import http.server
 import json
+import os
 import sys
 import threading
 from pathlib import Path
@@ -89,4 +90,8 @@ async def main():
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    bad = asyncio.run(main())
+    if not bad and os.environ.get("GITHUB_ACTIONS"):  # the published copy only: a checkout keeps its plain index.html
+        from tools import draw_home
+        draw_home.main([str(SITE)])
+    sys.exit(bad)

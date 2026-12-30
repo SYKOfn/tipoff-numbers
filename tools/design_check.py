@@ -82,8 +82,13 @@ LOOK = """(minpx) => {
     const raw = c.borderTopLeftRadius, rad = parseFloat(raw) || 0, round = raw.includes('%') || rad >= 100;
     if (round ? Math.min(r.width, r.height) > 62 && !raw.includes('%') : !(rad === 16 || rad === 10) && !clipped(e)) o.sq[nm(e)] = (o.sq[nm(e)] || 0) + 1; }
   return o; }"""
-PICS = """() => { const p = [...document.querySelectorAll('.n-pic')], d = e => !!(e.dataset.art && e.dataset.art !== '');
-  return {n: p.length, designed: p.filter(d).length, first: new Set(p.filter(e => e.getBoundingClientRect().top < innerHeight && d(e)).map(e => e.dataset.art)).size}; }"""
+# a designed frame is not enough: each one is scrolled to and its picture must arrive (until 2026-12-30 a frame whose photo never loaded passed)
+PICS = """async () => { const p = [...document.querySelectorAll('.n-pic')].filter(e => e.offsetParent), d = e => !!(e.dataset.art && e.dataset.art !== '');
+  const o = {n: p.length, designed: p.filter(d).length, first: new Set(p.filter(e => e.getBoundingClientRect().top < innerHeight && d(e)).map(e => e.dataset.art)).size, bare: []};
+  const lacks = e => { const im = [...e.querySelectorAll('img')], q = e.getBoundingClientRect(); return (+e.dataset.art !== 4 && !e.querySelector('.n-cut')) || im.some(i => { const r = i.getBoundingClientRect();
+    return i.offsetParent && (!i.naturalWidth || Math.min(r.right, q.right) - Math.max(r.left, q.left) < 20); }); };
+  for (const e of p) { e.scrollIntoView({block: 'center'}); for (let i = 0; i < 60 && lacks(e); i++) await new Promise(r => setTimeout(r, 100)); if (lacks(e)) o.bare.push((e.closest('a,article') || e).innerText.slice(0, 40)); }
+  return o; }"""
 SHIFT = """() => new Promise(r => { let s = 0; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) s += e.value; })
   .observe({type: 'layout-shift', buffered: true}); setTimeout(() => r(+s.toFixed(3)), 300); })"""
 CTRL = """() => [...document.querySelectorAll('#app button, #app [role=button], #app select, #app summary, #app input[type=checkbox], #app input[type=range]')].map((e, i) => {
@@ -395,8 +400,9 @@ def card():
                  "0 dead, 0 errors, 0 bad links, phone and desktop, signed out and signed in")
     bad = got["empty"]["phone"][0]
     out["D8"] = (not bad, f"{len(bad)} of 6 community pages fail without their data" + (f" ({', '.join(f'{h} {w}' for h, w in bad.items())})" if bad else ""), "0")
-    p = look["desktop"]["pics"] or {"n": 0, "designed": 0, "first": 0}
-    out["D9"] = (p["n"] > 0 and p["designed"] == p["n"] and p["first"] >= PICS_MIN, f"{p['designed']} of {p['n']} story pictures designed; {p['first']} kinds on the first News screen", f"all, and {PICS_MIN}+ kinds")
+    p, bare = look["desktop"]["pics"] or {"n": 0, "designed": 0, "first": 0}, [f"{s} {x}" for s, d in look.items() for x in (d["pics"] or {}).get("bare", ["no pictures"])]
+    out["D9"] = (p["n"] > 0 and p["designed"] == p["n"] and p["first"] >= PICS_MIN and not bare, f"{p['designed']} of {p['n']} story pictures designed; {p['first']} kinds on the first News screen; "
+                 f"{len(bare)} photos missing" + (f" ({'; '.join(bare[:3])})" if bare else ""), f"all, {PICS_MIN}+ kinds, none missing on phone or desktop")
     ft = look["phone"]["features"]
     miss = [k for k, v in ft.items() if not v]
     out["D10"] = (not miss, f"{len(ft) - len(miss)} of {len(ft)} features" + (f" (missing: {', '.join(miss)})" if miss else ""), f"all {len(ft)}")

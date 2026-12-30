@@ -156,6 +156,9 @@ function jumpBar(page, again) {
 }
 async function route(quiet) {
 quiet = quiet === true;  // redraw without motion (hashchange passes its event here)
+if (app.dataset.drawn != null) {  // the home page came drawn (tools/draw_home.py): live data goes in place, without motion
+if (document.documentElement.classList.contains("nodrawn")) { app.innerHTML = ""; delete app.dataset.drawn; } else quiet = true;
+}
 const MINE = ++ROUTE;
 if (/^#(access_token|error)=/.test(location.hash)) { await need("js/account.js"); return authCallback(); }
 if (LAST_HASH !== null) SCROLL[LAST_HASH] = window.scrollY;
@@ -207,6 +210,7 @@ if (!gone && !net) console.error(err);
 app.innerHTML = `<div class="pt40 wrap">${nothing(gone ? "Nothing at this address" : "Couldn't load this page", gone ? "The game may be old, or the player may have left the league." : net ? "There is no connection right now." : "Something went wrong on our side.", [...(gone ? [] : [["Try again"]]), ["Tonight's games", "#/"], ["All players", "#/players/all"]])}</div>`;
 const again = app.querySelector("[data-again]"); if (again) again.onclick = () => route();
 }
+delete app.dataset.drawn;
 if (MINE !== ROUTE) {  // a slow page finished after the visitor had moved on: put back the one they chose
 if (SHOWN === ROUTE) await route(true);
 return;

@@ -133,7 +133,7 @@ return y > 200 ? "#3a3f4a" : hex;
 }
 function disc(ab, size = "sm") {
 const t = T(ab);
-if (t.logo) return `<span class="disc logo ${size}" data-s="--tc:${teamInk(ab)}"><img src="${h(logoDark(t))}" alt="" loading="lazy" decoding="async"></span>`;
+if (t.logo) return `<span class="disc logo ${size}" data-s="--tc:${teamInk(ab)}"><img ${crest(logoDark(t))} alt="" loading="lazy" decoding="async"></span>`;
 return `<span class="disc ${size}" data-s="background:${readable(t.color)}">${h(ab)}</span>`;
 }
 const tlink = ab => `<a class="tlink" href="#/team/${h(ab)}">${disc(ab, "xs")}<span>${h(T(ab).short)}</span></a>`;
@@ -247,7 +247,7 @@ const sch = await get("schedule.json"), up = (sch.upcoming || []).slice(0, 14);
 const fin = (sch.results || []).filter(c => c.home_pts != null && c.day === (sch.results[0] || {}).day).slice(0, 8);
 if (!up.length && !fin.length) { el.hidden = true; return; }
 const t = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
-const lg = ab => T(ab).logo ? `<img src="${h(T(ab).logo)}" alt="" width="16" height="16" loading="lazy">` : "";
+const lg = ab => T(ab).logo ? `<img ${crest(T(ab).logo)} alt="" width="16" height="16" loading="lazy">` : "";
 const fv = c => c.win_home >= .5 ? c.home : c.away;
 el.innerHTML = fin.map(c => `<a class="tk fin" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="Final: ${h(T(c.away).short)} ${c.away_pts}, ${h(T(c.home).short)} ${c.home_pts}. We gave ${h(T(fv(c)).short)} ${pct(Math.max(c.win_home, 1 - c.win_home))}: ${c.hit ? "called right" : "missed"}"><span>${lg(c.away)}${h(c.away)}<b class="num">${c.away_pts}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${c.home_pts}</b></span><em class="${c.hit ? "ok" : "no"}">${c.hit ? "Called" : "Missed"}</em></a>`).join("") + up.map(c => `<a class="tk" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}" aria-label="${h(T(c.away).short)} at ${h(T(c.home).short)}, ${pct(1 - c.win_home)} to ${pct(c.win_home)}"><span>${lg(c.away)}${h(c.away)}<b class="num">${pct(1 - c.win_home)}</b></span><span>${lg(c.home)}${h(c.home)}<b class="num">${pct(c.win_home)}</b></span><em>${c.day === up[0].day ? t(c.tip) : new Date(c.tip).toLocaleDateString("en-GB", { weekday: "short" })}</em></a>`).join("");
 el.querySelectorAll(".tk").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
@@ -266,11 +266,13 @@ const ladderHtml = (lines, st) => (lines || []).length ? lines.map(l => `<div cl
 const LIVEWP = {};
 /* free Wikimedia Commons photos (pipeline/photos.py): always shown with author and licence */
 /* official cutout in the current team kit: NBA.com 1040x760 when we know the NBA id, else ESPN 600x436 */
-const cutout = (id, nba, big) => nba ? `https://cdn.nba.com/headshots/nba/latest/${big ? "1040x760" : "520x380"}/${encodeURIComponent(nba)}.png` : `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
+const cutoutErr = (id, big) => { const f = `/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`; return "https://a.espncdn.com" + (big ? f : `/combiner/i?img=${f}&w=350&h=254`); };
+const cutout = (id, nba, big) => nba ? `https://cdn.nba.com/headshots/nba/latest/${big && innerWidth > 700 ? "1040x760" : "520x380"}/${encodeURIComponent(nba)}.png` : cutoutErr(id, big);
+/* run fn when el is about to come on screen: a chart further down brings its 158 KB of code only then */
+const near = (el, fn) => { if (!el) return; if (el._io) el._io.disconnect(); el._io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { el._io.disconnect(); fn(); } }, { rootMargin: "300px" }); el._io.observe(el); };
 // Image fallbacks without inline handlers (the CSP blocks those): data-fb = second source, then removed; data-rm = removed.
 // Responsible-gambling help line (plan W2): neutral, shown where player chances are listed.
 const HELP = `If betting stops being fun, free help: <a href="https://www.jugarbien.es" rel="noopener">jugarbien.es</a> (Spain), <a href="https://www.ncpgambling.org/help-treatment/" rel="noopener">1-800-GAMBLER</a> (US).`;
-const cutoutErr = id => `https://a.espncdn.com/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`;
 document.addEventListener("error", e => {
   const t = e.target;
   if (!(t instanceof HTMLImageElement)) return;
@@ -288,8 +290,11 @@ return { bg, num: k >= 1.6 ? a : "rgba(255,255,255,.22)" };
 const shot = id => id ? `<img class="hs" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/${h(id)}.png&w=96&h=70" alt="" loading="lazy" data-rm>` : "";
 
 const logoDark = t => t.logo ? t.logo.replace("/500/", "/500-dark/") : null;
+/* a crest at the size it is shown, from ESPN's own resizer (6 KB, the full file is 60); the full file steps in if that fails */
+const logoAt = (u, n = 96) => u ? u.replace("/i/team", "/combiner/i?img=/i/team") + `&w=${n}&h=${n}` : "";
+const crest = (u, n) => `src="${h(logoAt(u, n))}" data-fb="${h(u)}"`;
 const monoText = bg => { const n = parseInt(bg.slice(1), 16), f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 const L = 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? "#0A0B0F" : "#fff"; };
 const mono = (ab, cls = "") => { const t = T(ab), bg = teamInk(ab), lg = logoDark(t);
-return lg ? `<span class="mono lg ${cls}" data-s="--tc:${bg}" title="${h(t.name || t.abbr)}"><img src="${h(lg)}" alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
+return lg ? `<span class="mono lg ${cls}" data-s="--tc:${bg}" title="${h(t.name || t.abbr)}"><img ${crest(lg)} alt="${h(t.abbr)}" loading="lazy" decoding="async"></span>`
 : `<span class="mono ${cls}" data-s="background:${bg};color:${monoText(bg)}">${h(t.abbr)}</span>`; };

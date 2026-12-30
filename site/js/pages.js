@@ -38,6 +38,15 @@ function helloHtml() {
 <p class="hello-a"><a href="#/players">Find a player</a><a href="#/props">Props</a><a href="#/accuracy">Track record</a></p><button type="button" data-hello aria-label="Hide this note">&times;</button></aside></div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-hello]"); if (!b) return; try { localStorage.setItem("tipoff-hello", 9); } catch (x) {} b.closest(".hello-w").remove(); });
+/* put new markup in the place of old, touching only what changed: nothing already on the screen is drawn twice */
+function patchIn(a, b) {
+if (a.isEqualNode(b)) return;
+if (a.nodeType !== 1 || a.nodeName !== b.nodeName || a.childNodes.length !== b.childNodes.length) { a.replaceWith(b); return; }
+for (const x of [...a.attributes]) if (!b.hasAttribute(x.name) && x.name !== "style") a.removeAttribute(x.name);
+for (const x of [...b.attributes]) if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value);
+if (b.dataset.s) a.style.cssText = b.dataset.s; if (b.dataset.w) a.style.width = b.dataset.w + "%";
+const B = [...b.childNodes]; [...a.childNodes].forEach((c, i) => patchIn(c, B[i]));
+}
 async function home() {
 const [sch, acc, plist, hn] = await Promise.all([get("schedule.json"), get("accuracy.json"), get("players.json").catch(() => []), need("js/news.js").then(() => newsArt()).catch(() => null)]);
 setTitle("");
@@ -76,19 +85,20 @@ const lastHtml = last.length ? `<section class="panel2"><h2 class="h2t">Last nig
 const rows = [];
 tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"].forEach(sd => (g.players[sd] || []).filter(p => !p.out && p.pts != null).forEach(p => rows.push({ ...p, team: g[sd].abbr, opp: (sd === "home" ? "vs " : "@ ") + (sd === "home" ? c.away : c.home), gid: c.id }))); });
 const gcards = tonight.map(c => { const done = c.home_pts != null, lw = LIVEWP[c.id], ph = lw && lw.length ? lw[lw.length - 1][1] : c.win_home, isLive = !done && (c.live || Date.parse(c.tip) <= now);
-const row = sd => `<div class="gc-r">${T(c[sd]).logo ? `<img src="${h(T(c[sd]).logo)}" alt="" loading="lazy">` : "<span></span>"}<b>${h(c[sd])}</b><small>${h(T(c[sd]).record || "")}</small><span class="num">${done ? c[sd + "_pts"] : isLive && c.live && c.live[sd + "_pts"] != null ? c.live[sd + "_pts"] : fx(c[sd + "_pts_proj"] ?? (sd === "home" ? (c.total + c.margin) / 2 : (c.total - c.margin) / 2), 0)}</span></div>`;
+const row = sd => `<div class="gc-r">${T(c[sd]).logo ? `<img ${crest(T(c[sd]).logo)} alt="" loading="lazy">` : "<span></span>"}<b>${h(c[sd])}</b><small>${h(T(c[sd]).record || "")}</small><span class="num">${done ? c[sd + "_pts"] : isLive && c.live && c.live[sd + "_pts"] != null ? c.live[sd + "_pts"] : fx(c[sd + "_pts_proj"] ?? (sd === "home" ? (c.total + c.margin) / 2 : (c.total - c.margin) / 2), 0)}</span></div>`;
 return `<a class="gc" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}"><div class="gc-t"><span>${done ? "Final" : isLive ? '<b class="live-badge">LIVE</b>' : tipTime(c.tip)}</span><span>${c.tv ? "National TV" : done ? "" : "projected"}</span></div>${row("away")}${row("home")}${winBar(1 - ph)}<div class="gc-p"><span>${pct(1 - ph)}</span><span>${pct(ph)}</span></div></a>`; }).join("");
 const arts = hn ? hn.arts : [], lead = arts[0];
 const hero = lead ? `<div class="news"><section class="h-top wrap" aria-label="Top stories"><a class="n-lead h-lead" href="#/news/${h(lead.id)}">${nPic(lead, hn.nba, true)}<div class="n-lead-t">${nMeta(lead)}<h2 class="h-h">${h(lead.title)}</h2><p class="n-dek">${h(lead.dek)}</p></div></a>
 <aside class="h-stories"><h2 class="h2t">Top stories</h2><ol>${arts.slice(1, 6).map(a => `<li><a href="#/news/${h(a.id)}"><span class="n-meta">${NKIND(a.kind)}</span><b>${h(a.title)}</b></a></li>`).join("")}</ol><a class="n-all" href="#/news">All news</a></aside></section></div>` : "";
 const conf = cf => Object.values(TEAMS).filter(t => t.conf === cf && t.seed).sort((a, b) => a.seed - b.seed).slice(0, 6);
-const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a class="n-all" href="#/standings">Full standings</a></div><div class="h-confs">${["East", "West"].map(cf => `<div><h3 class="h2t">${cf}</h3><ol>${conf(cf).map(t => `<li><a href="#/team/${h(t.abbr)}"><span class="num">${t.seed}</span>${t.logo ? `<img src="${h(t.logo)}" alt="" width="24" height="24" loading="lazy">` : ""}<b>${h(t.short || t.name)}</b><span class="num">${h(t.record || "")}</span></a></li>`).join("")}</ol></div>`).join("")}</div></section>`;
-app.innerHTML = `<div class="gp">${helloHtml()}${hero}<div class="wrap tn">${demoBanner()}
+const stand = `<section class="h-stand"><div class="n-sh"><h2>Standings</h2><a class="n-all" href="#/standings">Full standings</a></div><div class="h-confs">${["East", "West"].map(cf => `<div><h3 class="h2t">${cf}</h3><ol>${conf(cf).map(t => `<li><a href="#/team/${h(t.abbr)}"><span class="num">${t.seed}</span>${t.logo ? `<img ${crest(t.logo)} alt="" width="24" height="24" loading="lazy">` : ""}<b>${h(t.short || t.name)}</b><span class="num">${h(t.record || "")}</span></a></li>`).join("")}</ol></div>`).join("")}</div></section>`;
+const html = `<div class="gp">${helloHtml()}${hero}<div class="wrap tn">${demoBanner()}
 <section class="h-games" aria-labelledby="hgh"><div class="n-sh"><h2 id="hgh">${tonight.length ? "Tonight's games" : "Games"}</h2><a class="n-all" href="#/games">All games</a></div><div class="gcs h-gcs">${gcards || '<p class="tsub">No games scheduled.</p>'}</div></section>
 <button type="button" class="hero-q" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Look up a player</span><small>Search any player, team or game</small></button>
 <div id="close-now"></div><div class="tgrid tg2"><section aria-labelledby="tnh"><div class="tph"><h1 id="tnh">Tonight</h1><p>${tonight.length ? `${h(longDay(d1))}: our win chance for ${tonight.length} game${tonight.length === 1 ? "" : "s"} and the numbers we expect from every player. Fixed at tip-off, scored after.` : "Our win chances and player stats return with the next games."}</p></div><div id="xfollow" hidden></div><div id="board"></div>${tonight.length ? `<p class="cl-cue"><a href="#/calls">Make your calls on tonight's games</a>: free, no money, scored against our model.</p>` : ""}</section>
 <aside class="rail" aria-label="Props, record and storylines">${propsStrip(plist)}${rec}${story ? `<section class="panel2"><h2 class="h2t">Storylines</h2>${story}</section>` : ""}${lastHtml}</aside></div>${(sch.big || []).length > 3 ? `<section class="bn-s" aria-labelledby="bnh"><div class="n-sh"><h2 id="bnh">Big nights</h2><a class="n-all" href="#/nights">Every player's chance</a></div><ul class="bn">${sch.big.map(b => `<li><a href="#/nights/${h(b.k)}"><span>${h(b.n)}</span><b>${b.p < .095 ? `${(b.p * 100).toFixed(1)}%` : pct(b.p)}</b><small>${h(b.name)}</small>${shot(b.id)}</a></li>`).join("")}</ul></section>` : ""}
 ${stand}</div></div>`;
+if (app.dataset.drawn != null && app.firstElementChild) { const t = document.createElement("div"); t.innerHTML = html; patchIn(app.firstElementChild, t.firstElementChild); } else app.innerHTML = html;
 if (window.nPaint) nPaint(app);
 app.querySelectorAll(".gc").forEach(a => { a.style.setProperty("--a", a.dataset.a); a.style.setProperty("--h", a.dataset.h); });
 sizeBars(app);

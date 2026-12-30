@@ -61,7 +61,7 @@ setTitle("Teams");
 const div = (cf, dv) => list.filter(t => t.conf === cf && t.div === dv).sort((a, b) => a.name.localeCompare(b.name));
 const D = { East: ["Atlantic", "Central", "Southeast"], West: ["Northwest", "Pacific", "Southwest"] };
 app.innerHTML = `<div class="wrap tm-page">${demoBanner()}<h1>Teams</h1><p class="sub">Open a team for its roster, form, next games and stories.</p>
-<div class="tm-confs">${["East", "West"].map(cf => `<section><h2>${cf}ern Conference</h2>${D[cf].map(dv => `<div class="tm-div"><h3 class="h2t">${dv}</h3><ul>${div(cf, dv).map(t => `<li><a class="tm-row" href="#/team/${t.abbr}">${t.logo ? `<img src="${h(t.logo)}" alt="" width="44" height="44" loading="lazy">` : disc(t.abbr, "sm")}<span><b>${h(t.name)}</b><small>${h(t.record)}${t.seed ? ` · ${t.seed}${["th", "st", "nd", "rd"][t.seed % 10 > 3 || [11, 12, 13].includes(t.seed % 100) ? 0 : t.seed % 10]} in the ${cf}` : ""}</small></span><span class="tm-go">Roster, games, news</span></a></li>`).join("")}</ul></div>`).join("")}</section>`).join("")}</div></div>`;
+<div class="tm-confs">${["East", "West"].map(cf => `<section><h2>${cf}ern Conference</h2>${D[cf].map(dv => `<div class="tm-div"><h3 class="h2t">${dv}</h3><ul>${div(cf, dv).map(t => `<li><a class="tm-row" href="#/team/${t.abbr}">${t.logo ? `<img ${crest(t.logo)} alt="" width="44" height="44" loading="lazy">` : disc(t.abbr, "sm")}<span><b>${h(t.name)}</b><small>${h(t.record)}${t.seed ? ` · ${t.seed}${["th", "st", "nd", "rd"][t.seed % 10 > 3 || [11, 12, 13].includes(t.seed % 100) ? 0 : t.seed % 10]} in the ${cf}` : ""}</small></span><span class="tm-go">Roster, games, news</span></a></li>`).join("")}</ul></div>`).join("")}</section>`).join("")}</div></div>`;
 }
 function respRow(label, p, help) {
 if (!p || !p.n) return `<li><span>${label}<br><small>${help}</small></span><span class="sub">no games</span><span></span></li>`;
@@ -327,7 +327,7 @@ const big = res ? `<div class="gh-score num">${res.away_pts}<span>–</span>${re
 : `<div class="gh-score num">${tipTime(g.tip)}</div><p class="gh-sub">${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(g.tip)) : day(g.day)}</p>`;
 const pa = 1 - e.win_home;
 const [cA, cH] = teamCols(A, H);
-const lg = ab => T(ab).logo ? `<img src="${h(T(ab).logo)}" alt="">` : "";
+const lg = ab => T(ab).logo ? `<img ${crest(T(ab).logo)} alt="">` : "";
 const mid = res ? `<span class="sc num">${res.away_pts} – ${res.home_pts}</span><small>Final${res.ot ? ` · ${res.ot > 1 ? res.ot : ""}OT` : ""} · we said ${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</small>`
 : g.live ? `<span class="sc num">${g.live.away_pts ?? 0} – ${g.live.home_pts ?? 0}</span><small class="live">${h(g.live.detail || "Live")}</small>`
 : `<span class="sc num">${fx(e.away_pts, 0)} – ${fx(e.home_pts, 0)}</span><small>projected · ${g.tip ? new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(new Date(g.tip)) + " " + tipTime(g.tip) : day(g.day)}</small>`;
@@ -634,7 +634,7 @@ ${a.recent && a.recent.length ? `<section class="section"><h2>Latest scored</h2>
 </details></section>
 </div>`;
 need("js/fan.js").then(() => { const x = document.getElementById("fanrec"); if (x && window.fanRecord) fanRecord(x); }).catch(() => {});
-if (document.getElementById("mplot")) need("js/charts.js").then(() => marginPlot(document.getElementById("mplot"), a.recent)).catch(() => {});
+{ const e = document.getElementById("mplot"); near(e, () => need("js/charts.js").then(() => marginPlot(e, a.recent)).catch(() => {})); }
 }
 /* ---------------------------------------------------------------- about */
 const ICON = {

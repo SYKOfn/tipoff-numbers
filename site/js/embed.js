@@ -23,7 +23,7 @@ async function game(id) {
   const g = (s.upcoming || []).find(x => String(x.id) === id), T = a => (Array.isArray(teams) ? teams.find(t => t.abbr === a) : teams[a]) || { short: a, logo: "" };
   if (!g || g.win_home == null) { el.innerHTML = `<h1>This game has been played</h1><p class="x"><a href="./#/game/${h(id)}" target="_blank" rel="noopener">See what we said and what happened</a></p>${foot(`game/${id}`, meta.updated)}`; return; }
   const ph = Math.round(g.win_home * 100), sh = Math.round((g.total + g.margin) / 2), sa = Math.round((g.total - g.margin) / 2);
-  const row = (a, p, sc) => `<img src="${h(T(a).logo)}" alt=""><b>${h(T(a).short)}</b><span class="s">${sc}</span><span class="w${p >= 50 ? " f" : ""}">${p}%</span>`;
+  const row = (a, p, sc) => `<img src="${h(T(a).logo.replace("/i/team", "/combiner/i?img=/i/team"))}&w=96&h=96" alt=""><b>${h(T(a).short)}</b><span class="s">${sc}</span><span class="w${p >= 50 ? " f" : ""}">${p}%</span>`;
   el.innerHTML = `<h1><a href="./#/game/${h(id)}" target="_blank" rel="noopener">${h(T(g.away).short)} at ${h(T(g.home).short)}</a></h1><p class="m">${h(when(g.tip))}, projected score and win chance</p><div class="g">${row(g.away, 100 - ph, sa)}${row(g.home, ph, sh)}</div><div class="b" aria-hidden="true"><i class="${ph < 50 ? "f" : ""}"></i><i class="${ph >= 50 ? "f" : ""}"></i></div>${foot(`game/${id}`, meta.updated)}`;
   const [a, b] = el.querySelectorAll(".b i"); a.style.width = `${100 - ph}%`; b.style.width = `${ph}%`;
 }

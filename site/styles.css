@@ -981,7 +981,7 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 :root body.gp h3.h2t{font:600 14px/1.35 var(--text)!important;letter-spacing:0;text-transform:none;color:var(--v-ink);align-items:baseline;flex-wrap:wrap}
 :root body.gp :is(.panel,.panel2){background:var(--v-panel);border:0;padding:18px 16px;margin-top:12px}
 :root body.gp .tile{padding:14px}
-@media (max-width:900px),(hover:none) and (pointer:coarse),(display-mode:standalone){:root body.gp .nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 4px;border-radius:999px!important;border:1px solid var(--v-rule)!important;background:color-mix(in srgb,var(--v-panel) 80%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}:root body.gp .nav a:not([aria-current=page]){color:var(--v-mid)!important}:root body.gp .nav a[aria-current=page]{color:var(--br)!important}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}}
+@media (max-width:900px),(hover:none) and (pointer:coarse),(display-mode:standalone){:root body.gp .nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px 4px;border-radius:999px!important;border:1px solid var(--v-rule)!important;background:color-mix(in srgb,var(--v-panel) 95%,transparent)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}:root body.gp .nav a:not([aria-current=page]){color:var(--v-mid)!important}:root body.gp .nav a[aria-current=page]{color:var(--br)!important}body{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}}
 :root body.gp .h-stories{border:0;background:var(--v-panel)}
 @media (max-width:700px){:root body.gp .dt :is(td,th):first-child,:root body.gp .dt th:first-child button{padding-left:0}:root body.gp .dt .tpl{gap:8px}}
 /* the board beside the side panels: eleven columns need 1,261 px; below that the panels go under it */
@@ -1013,6 +1013,8 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 @media (max-width:700px){:root body.gp .news .n-lead::after{background:linear-gradient(0deg,rgba(0,0,0,.84) 0,rgba(0,0,0,.66) 46%,transparent 76%)}}
 :root body.gp .form i{color:var(--v-bg)}:root body.gp .ptag{color:var(--v-ink);background:var(--s3)}
 .bvl .bl{paint-order:stroke;stroke:var(--v-panel);stroke-width:5px;stroke-linejoin:round}
+/* the home page drawn at the last update (tools/draw_home.py): not on other pages, not when old, clock times wait for the reader's own zone */
+.nodrawn #app[data-drawn]>*,.nohello #app[data-drawn] .hello-w{display:none}#app[data-drawn] .hh{visibility:hidden}
 /* footer: where to go next, then when the numbers were last checked */
 :root body.gp .foot{padding:28px 0 40px}:root body.gp .foot p{color:var(--v-dim);max-width:76ch}:root body.gp .foot :is(p span,p a){color:inherit}
 .ft-l{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 14px}:root body.gp .ft-l a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--v-ink);text-decoration:none}:root body.gp .ft-l a:hover{text-decoration:underline}

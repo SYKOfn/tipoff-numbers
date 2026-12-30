@@ -1,5 +1,6 @@
 """Newsroom: only approved stories reach the site; the reporter reads our own data."""
 import json
+from pathlib import Path
 
 from pipeline import newsroom
 
@@ -126,3 +127,10 @@ def test_a_story_without_a_picture_gets_the_player_in_its_title_or_the_nights_ca
     out = newsroom.picture(night, names, [g(.6, 100, 90), g(.6, 90, 100), g(.4, 90, 99), g(.9, 1, 2, "2026-12-28")])
     assert out["stat"] == {"n": "2/3", "of": "calls landed"}
     assert newsroom.picture(night, names, []) == night
+
+
+def test_a_story_photo_has_a_size_before_it_loads():
+    """Without one it is 0 px wide and sits outside its frame, so a phone never fetches it (8 of 14 cards on 2026-12-30)."""
+    js = (Path(__file__).resolve().parents[1] / "site" / "js" / "news.js").read_text()
+    cut = next(line for line in js.splitlines() if line.startswith("const cut = "))
+    assert 'loading="lazy"' in cut and 'width="520" height="380"' in cut

@@ -10,7 +10,7 @@ return { arts: n.articles || [], nba: phs.nba || {} };
 /* the picture: the player's cutout on his team colour, or the final score for a team story */
 function nPic(a, nba, big) {
 const ts = teamSet(a.team);
-const cut = (id, cls) => `<img class="${cls}" src="${h(cutout(id, nba[id], big))}" alt="" ${big ? "" : 'loading="lazy"'} data-fb="${h(cutoutErr(id))}">`;
+const cut = (id, cls) => `<img class="${cls}" width="520" height="380" src="${h(cutout(id, nba[id], big))}" alt="" ${big && innerWidth > 700 ? "" : 'loading="lazy"'} data-fb="${h(cutoutErr(id, big))}">`;
 /* card variety: trade = two players face to face; player/preview = a big number beside the cutout */
 const st = a.stat && a.stat.n ? `<span class="n-stat"><b class="num">${h(a.stat.n)}</b><small>${h(a.stat.of || "")}${a.stat.vs ? `<br>we said ${h(a.stat.vs)}` : ""}</small></span>` : "";
 /* story art (2026-12-30): four poster treatments of the same cutout, picked by the story's id so a feed is not one picture
@@ -20,7 +20,7 @@ const bign = a.stat && a.stat.n && (art === 0 || art === 2) ? `<span class="n-bi
 const img = a.player && a.player2 ? `<span class="n-duo">${cut(a.player, "n-cut")}${cut(a.player2, "n-cut n-cut2")}</span>`
   : a.player ? bign + cut(a.player, "n-cut") + st
   : st || (a.score ? `<span class="n-score num" aria-hidden="true">${h(a.score.replace("-", "–"))}</span>` : "");
-return `<div class="n-pic" data-art="${art}" data-bg="${h(ts.bg)}"${art === 5 ? ` data-bg2="${h(teamSet((a.teams || []).find(t => t !== a.team) || a.team).bg)}"` : ""} data-num="${h(ts.num)}">${T(a.team).logo && !bign ? `<img class="n-logo" src="${h(T(a.team).logo)}" alt="" loading="lazy">` : ""}${img}</div>`;
+return `<div class="n-pic" data-art="${art}" data-bg="${h(ts.bg)}"${art === 5 ? ` data-bg2="${h(teamSet((a.teams || []).find(t => t !== a.team) || a.team).bg)}"` : ""} data-num="${h(ts.num)}">${T(a.team).logo && !bign ? `<img class="n-logo" ${crest(T(a.team).logo, 300)} alt="" loading="lazy">` : ""}${img}</div>`;
 }
 const nMeta = a => `<p class="n-meta">${NKIND(a.kind)} · ${ndate(a.date)} · AI-assisted</p>`;
 function nPaint(root) { root.querySelectorAll("[data-bg]").forEach(e => { e.style.setProperty("--rbg", e.dataset.bg); if (e.dataset.bg2) e.style.setProperty("--rbg2", e.dataset.bg2); e.style.setProperty("--rnum", e.dataset.num); }); }

@@ -137,7 +137,7 @@ async function labTeams(el, q) {
 <h2>Form over the season</h2><div class="lb-bar">${labSel("t", "Team", labTeamsOpt("Choose").slice(1), S.t)}${labSel("u", "Against", labTeamsOpt("Nobody"), S.u)}</div><div id="tl"></div><h2>All 30 teams</h2><div class="lb-bar">${labSeg("set", "Columns", Object.entries(SETS).map(([k, v]) => [k, v[0]]), S.set)}</div><div id="tt"></div>`;
   const $ = id => el.querySelector("#" + id), D = t => core.teams[t][S.w] || {}, PC = k => /^(d_)?(efg|tpar|tpp|orb)$|^ast$/.test(k) ? "%" : "", ff = k => v => v == null ? "–" : (k === "net" ? sgn(v) : fx(v)) + PC(k);
   function map() {
-    const nr = S.x === "ortg" && S.y === "drtg", img = t => (isDark() && logoDark(T(t))) || T(t).logo;
+    const nr = S.x === "ortg" && S.y === "drtg", img = t => logoAt((isDark() && logoDark(T(t))) || T(t).logo);
     labScatter($("tx"), { pts: ids.filter(t => D(t)[S.x] != null && D(t)[S.y] != null).map(t => ({ id: t, x: D(t)[S.x], y: D(t)[S.y], label: T(t).short, name: T(t).name, img: img(t), tip: [[ff(S.x)(D(t)[S.x]), TT[S.x][0]], [ff(S.y)(D(t)[S.y]), TT[S.y][0]], [`${D(t).w}–${D(t).l}`, WN[S.w].toLowerCase()]] })), xl: TT[S.x][0], yl: TT[S.y][0], invY: TT[S.y][3] === -1, f: v => +v.toFixed(1), noNames: 1, alt: `${TT[S.y][0]} against ${TT[S.x][0]} for the 30 teams. The table below holds every value.`, pick: t => { location.hash = `#/team/${t}`; },
       iso: nr ? isoLines(ids.map(t => D(t)).filter(d => d.ortg != null)) : null });
     $("tn").textContent = `${TT[S.y][3] === -1 ? "Up is better: the scale is turned over because low is good. " : ""}${nr ? "Slanted lines join teams with the same net rating. " : ""}Dashed lines: the middle team. Garbage time included.`;
