@@ -704,11 +704,11 @@ ${spot("Letdown", "after beating a top team, facing a weak one")}${spot("Revenge
 ${spot("Homecoming", "first game home after a long trip")}${spot("Long road trip", "fourth straight game away")}${spot("Stakes", "a race for a playoff place, or nothing left to play for")}
 ${spot("Elimination", "one more loss ends the season")}${spot("Former team", "a player facing his old club")}${spot("Hot or cold streak", "a player beating his projection lately")}
 </div></section>
-<section class="tn-sec"><div class="hd"><div><h2>Proven, not assumed</h2><p class="sub2">Every change is trained on earlier seasons and scored on the next one. These are some of the results.</p></div></div>
+<section class="tn-sec"><div class="hd"><div><h2>Proven, not assumed</h2><p class="sub2">Every change is fitted on earlier games and scored on later ones. These are some of the results.</p></div></div>
 <div class="hw-proofs">
 ${a.live ? proof(pct(a.live.hit), "winners called this season", `${a.live.n} games, each frozen at tip-off; 68–70% on full past seasons, where the betting market sits around 68–71%`) : ""}
-${a.players && a.players.track ? proof(fx(a.players.track.mae_pts, 2), "points missed per player", `on average over ${a.players.track.n.toLocaleString("en-GB")} results this season; a plain season average misses by ${fx(a.players.track.mae_pts_base, 2)}`) : ""}
-${proof("1.0", "calibration factor", "player-leg chances need almost no correction: 60% lands about 60% of the time")}
+${(p => p ? proof(fx(p.ours, 2), "points missed per player", `on average over ${p.n.toLocaleString("en-GB")} results, each frozen at tip-off; his plain season average misses by ${fx(p.season, 2)}`) : "")(a.player_live && a.player_live.points)}
+${(c => c ? proof(fx(100 * Math.max(...c.bands.map(b => Math.abs(b.p - b.hit))), 1), "points off at most", `${c.n.toLocaleString("en-GB")} player chances since 5 December, in ten groups: what we said against how often it came true`) : "")(a.player_live && a.player_live.chances)}
 ${rp && rp.kept ? proof(rp.kept.length + rp.rejected.length, "ideas listed below", `${rp.kept.length} kept, ${rp.rejected.length} dropped because they did not predict better`) : ""}
 </div></section>
 <section class="tn-sec"><div class="hd"><div><h2>A game day</h2><p class="sub2">The same rhythm every game day.</p></div></div>

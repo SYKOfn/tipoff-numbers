@@ -2,8 +2,20 @@
  "updated": "2026-12-30",
  "kept": [
   [
+   "The market's line back in the win chances",
+   "It had dropped out on 13 December without us noticing. With it the win-chance error goes from 0.2208 to 0.2188 over 344 games"
+  ],
+  [
    "Lines read together with their price",
    "Average miss at points, rebounds and assists 3.19 to 3.18 on 13,936 results, better in both halves of the season"
+  ],
+  [
+   "Points+rebounds+assists read from its own line",
+   "Average miss 6.21 to 6.17 on 229 games. The three parts keep their own numbers, so they may not add up exactly"
+  ],
+  [
+   "Form, past games against this team, missing teammates, back-to-backs and returns",
+   "3,130 games of three seasons: minutes, points, rebounds and assists all miss by less with them"
   ],
   [
    "Which teammates are on the floor, for assists",
@@ -47,6 +59,18 @@
   ]
  ],
  "rejected": [
+  [
+   "A bonus for players in a contract year",
+   "922 games by 36 players: points miss 4.76 to 4.78, worse. It was live until this version"
+  ],
+  [
+   "A different rule for the Most likely tonight list",
+   "Said 86%, came 90% over 24 nights: further off than we allow"
+  ],
+  [
+   "Correcting for overs priced a little high",
+   "The prices said 49.4% go over, 48.8% did: noise. Every correction did worse"
+  ],
   [
    "Two players' history against each other",
    "34,750 pairs: the first half of their shared minutes says almost nothing about the second (correlation 0.04)"
@@ -102,10 +126,6 @@
   [
    "Chances of 25+ and 30+ points and 10+ rebounds",
    "Said 39%, landed 43% at 25+: not shown"
-  ],
-  [
-   "Points+rebounds+assists from its own line",
-   "No proven gain, and the parts would no longer add up"
   ],
   [
    "Spreading a combined line's price over its parts",

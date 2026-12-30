@@ -412,8 +412,10 @@ def main(argv):
         for cid in sorted(names, key=lambda k: int(k[1:])):
             if cid in dc:
                 bar("design", cid, names[cid], dc[cid][0], dc[cid][1], dc[cid][2])
+            elif cid == "D6" and "--no-rivals" in argv:
+                add("design", cid, names[cid], "not measured in this run", "-", None)
             else:
-                bar("design", cid, names[cid], False, "not measured in this run" if cid == "D6" else f"check broke: {dc_out[-120:]}", "-")
+                bar("design", cid, names[cid], False, f"check broke: {(rivals_out if cid == 'D6' else dc_out)[-120:]}", "-")
 
     heads = {"site": "WEBSITE", "model": "MODEL (edge: against the market)", "craft": "MODEL CRAFT (only what we control; pass or fail)", "design": "DESIGN AND PRODUCT (pass or fail)"}
     for sec in ("site", "model", "craft", "design"):
