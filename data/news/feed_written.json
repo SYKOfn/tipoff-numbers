@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-28T00:42+00:00",
-  "text": "Nikola Topic had made two threes all season. He went 5 for 5 in Houston, and the Thunder won 119-102 in a game we gave the Rockets a 93% chance to win.",
-  "link": "#/news/2026-12-28-topic-five-threes-thunder-rockets",
-  "team": "OKC"
- },
- {
-  "at": "2026-12-28T00:42+00:00",
   "text": "Gary Trent Jr. went 0 for 7 on his Blazers return, days after making 13 threes in his last four Bucks games. We have him at 6.7 points on Tuesday.",
   "link": "#/news/2026-12-28-trent-jenkins-bucks-decision",
   "team": "MIL"
@@ -298,5 +292,11 @@
   "text": "Jalen Duren is back for Detroit after six games out, but we had him for only 17 minutes and 11.3 points against New Orleans. Paul Reed was down for 19 minutes behind him.",
   "link": "#/news/2026-12-31-duren-returns-pistons-pelicans-17-minutes",
   "team": "DET"
+ },
+ {
+  "at": "2026-12-31T02:22+00:00",
+  "text": "AJ Dybantsa made two of 14 threes over five games and still averaged 17.6 points, thanks to 32 free throws. We have him at 16.5 against the Spurs on New Year's Day.",
+  "link": "#/news/2026-12-31-dybantsa-jumper-clip-spurs-new-year",
+  "team": "WSH"
  }
 ]
