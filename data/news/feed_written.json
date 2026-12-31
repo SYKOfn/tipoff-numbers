@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T10:05+00:00",
-  "text": "The Heat's last three collapses add up to 161-53 in 42 minutes. The latest let Charlotte back from 22 down and beat our 76% call.",
-  "link": "#/news/2026-12-28-heat-42-minutes-161-53-hornets",
-  "team": "MIA"
- },
- {
-  "at": "2026-12-28T10:05+00:00",
-  "text": "Alperen Sengun had 36 and 18, almost 16 points above our forecast. The other Rockets shot 20 of 54 and Houston lost by 17.",
-  "link": "#/news/2026-12-28-sengun-36-18-rockets-thunder",
-  "team": "HOU"
- },
- {
   "at": "2026-12-28T10:32+00:00",
   "text": "Austin Reaves scored 40 to beat our Memphis pick, but Houston hurt more: we had them at 93% to win by about 18, and they lost by 17.",
   "link": "#/news/2026-12-28-reaves-40-houston-93-sunday",
@@ -298,5 +286,17 @@
   "text": "Jaylen Brown shot 26 of 71 in his five games before Phoenix, then scored a season-high 36 there. We're staying at 22.5 for him in Milwaukee on Friday.",
   "link": "#/news/2026-12-31-jaylen-brown-36-season-high-phoenix",
   "team": "PHI"
+ },
+ {
+  "at": "2026-12-31T06:05+00:00",
+  "text": "Houston went 18 of 27 at the free-throw line and lost 106-105 to the Warriors. We had the Rockets at 64%.",
+  "link": "#/news/2026-12-31-warriors-rockets-106-105-nine-missed-free-throws",
+  "team": "GS"
+ },
+ {
+  "at": "2026-12-31T06:05+00:00",
+  "text": "Svi Mykhailiuk made seven of nine threes for 23 points, against our 7.7. The Knicks blew a 20-point lead, lost their coach and still won 115-111.",
+  "link": "#/news/2026-12-31-mykhailiuk-23-knicks-jazz-115-111-brown-ejected",
+  "team": "NY"
  }
 ]
