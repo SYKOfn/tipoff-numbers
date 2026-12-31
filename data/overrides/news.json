@@ -1,4 +1,19 @@
 {
   "_about": "Written each morning by the analyst task. Facts about tonight's players stated by a reputable source, nothing else: rest (sits tonight), min_cap (minutes limit), start / bench (lineup change), returning (back from an absence). Each entry applies only to games on its 'day' (US date). See pipeline/news.py.",
-  "players": {}
+  "players": {
+    "Darius Garland": {
+      "day": "2026-12-31",
+      "team": "LAC",
+      "returning": true,
+      "quote": "Available Thursday at Cleveland after missing three straight games with a left ankle sprain.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/darius-garland-ankle-available-thursday-vs-cle"
+    },
+    "Keegan Murray": {
+      "day": "2026-12-31",
+      "team": "SAC",
+      "returning": true,
+      "quote": "Available Thursday vs Nets, returning from a six-game absence with a left ankle injury.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-31/keegan-murray-ankle-good-to-go-thursday"
+    }
+  }
 }
