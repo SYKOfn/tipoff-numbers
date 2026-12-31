@@ -18885,3 +18885,55 @@ fetched_at,game_id,player,stat,line,book,over,under
 2026-12-31T01:31:51.168330+00:00,401910225,Brandon Williams,ast,2.5,draftkings,,
 2026-12-31T01:31:51.168330+00:00,401910225,Yaxel Lendeborg,ast,5.5,draftkings,,
 2026-12-31T01:31:51.168330+00:00,401910225,Brandin Podziemski,pra,26.5,draftkings,,
+2026-12-31T02:16:59+00:00,401910225,Georges Niang,pts,6.5,draftkings,1.76,2.02
+2026-12-31T02:16:59+00:00,401910225,Marcus Smart,pts,10.5,draftkings,1.93,1.84
+2026-12-31T02:16:59+00:00,401910225,Brandon Williams,pts,13.5,draftkings,1.84,1.93
+2026-12-31T02:16:59+00:00,401910225,Charles Bassey,pts,11.5,draftkings,1.95,1.81
+2026-12-31T02:16:59+00:00,401910225,Jabari Smith Jr.,pts,16.5,draftkings,1.93,1.84
+2026-12-31T02:16:59+00:00,401910225,Amen Thompson,pts,17.5,draftkings,1.8,1.98
+2026-12-31T02:16:59+00:00,401910225,Brandin Podziemski,pts,16.5,draftkings,1.82,1.95
+2026-12-31T02:16:59+00:00,401910225,Reed Sheppard,pts,13.5,draftkings,1.96,1.81
+2026-12-31T02:16:59+00:00,401910225,Alperen Sengun,pts,22.5,draftkings,1.84,1.92
+2026-12-31T02:16:59+00:00,401910225,Will Richard,pts,6.5,draftkings,1.86,1.9
+2026-12-31T02:16:59+00:00,401910225,Gui Santos,pts,10.5,draftkings,1.86,1.9
+2026-12-31T02:16:59+00:00,401910225,Yaxel Lendeborg,pts,18.5,draftkings,1.89,1.88
+2026-12-31T02:16:59+00:00,401910225,Marcus Smart,ast,4.5,draftkings,2.2,1.63
+2026-12-31T02:16:59+00:00,401910225,Brandon Williams,ast,2.5,draftkings,1.59,2.26
+2026-12-31T02:16:59+00:00,401910225,Amen Thompson,ast,4.5,draftkings,1.78,1.97
+2026-12-31T02:16:59+00:00,401910225,Brandin Podziemski,ast,4.5,draftkings,1.96,1.79
+2026-12-31T02:16:59+00:00,401910225,Reed Sheppard,ast,3.5,draftkings,2.05,1.72
+2026-12-31T02:16:59+00:00,401910225,Alperen Sengun,ast,6.5,draftkings,1.76,1.99
+2026-12-31T02:16:59+00:00,401910225,Will Richard,ast,1.5,draftkings,2.03,1.73
+2026-12-31T02:16:59+00:00,401910225,Gui Santos,ast,2.5,draftkings,1.65,2.15
+2026-12-31T02:16:59+00:00,401910225,Yaxel Lendeborg,ast,5.5,draftkings,2.16,1.64
+2026-12-31T02:16:59+00:00,401910225,Georges Niang,reb,2.5,draftkings,2.02,1.74
+2026-12-31T02:16:59+00:00,401910225,Marcus Smart,reb,2.5,draftkings,1.69,2.09
+2026-12-31T02:16:59+00:00,401910225,Brandon Williams,reb,2.5,draftkings,1.93,1.81
+2026-12-31T02:16:59+00:00,401910225,Charles Bassey,reb,8.5,draftkings,1.84,1.89
+2026-12-31T02:16:59+00:00,401910225,Jabari Smith Jr.,reb,6.5,draftkings,1.76,1.98
+2026-12-31T02:16:59+00:00,401910225,Amen Thompson,reb,7.5,draftkings,1.83,1.91
+2026-12-31T02:16:59+00:00,401910225,Brandin Podziemski,reb,4.5,draftkings,1.9,1.84
+2026-12-31T02:16:59+00:00,401910225,Reed Sheppard,reb,2.5,draftkings,1.64,2.18
+2026-12-31T02:16:59+00:00,401910225,Alperen Sengun,reb,9.5,draftkings,1.96,1.78
+2026-12-31T02:16:59+00:00,401910225,Will Richard,reb,2.5,draftkings,1.88,1.85
+2026-12-31T02:16:59+00:00,401910225,Gui Santos,reb,4.5,draftkings,2.04,1.72
+2026-12-31T02:16:59+00:00,401910225,Yaxel Lendeborg,reb,6.5,draftkings,1.86,1.87
+2026-12-31T02:16:59+00:00,401910225,Georges Niang,tpm,1.5,draftkings,2.38,1.54
+2026-12-31T02:16:59+00:00,401910225,Marcus Smart,tpm,1.5,draftkings,1.73,2.03
+2026-12-31T02:16:59+00:00,401910225,Brandon Williams,tpm,0.5,draftkings,1.49,2.54
+2026-12-31T02:16:59+00:00,401910225,Jabari Smith Jr.,tpm,2.5,draftkings,2.29,1.58
+2026-12-31T02:16:59+00:00,401910225,Brandin Podziemski,tpm,2.5,draftkings,1.84,1.89
+2026-12-31T02:16:59+00:00,401910225,Reed Sheppard,tpm,2.5,draftkings,1.78,1.96
+2026-12-31T02:16:59+00:00,401910225,Will Richard,tpm,0.5,draftkings,1.47,2.57
+2026-12-31T02:16:59+00:00,401910225,Gui Santos,tpm,1.5,draftkings,2.41,1.53
+2026-12-31T02:16:59+00:00,401910225,Yaxel Lendeborg,tpm,1.5,draftkings,1.87,1.86
+2026-12-31T02:16:59+00:00,401910225,Marcus Smart,pra,17.5,draftkings,1.84,1.9
+2026-12-31T02:16:59+00:00,401910225,Brandon Williams,pra,19.5,draftkings,1.86,1.87
+2026-12-31T02:16:59+00:00,401910225,Jabari Smith Jr.,pra,25.5,draftkings,1.88,1.85
+2026-12-31T02:16:59+00:00,401910225,Amen Thompson,pra,30.5,draftkings,1.84,1.9
+2026-12-31T02:16:59+00:00,401910225,Brandin Podziemski,pra,26.5,draftkings,1.96,1.79
+2026-12-31T02:16:59+00:00,401910225,Reed Sheppard,pra,19.5,draftkings,1.86,1.88
+2026-12-31T02:16:59+00:00,401910225,Alperen Sengun,pra,39.5,draftkings,1.86,1.87
+2026-12-31T02:16:59+00:00,401910225,Will Richard,pra,10.5,draftkings,1.79,1.96
+2026-12-31T02:16:59+00:00,401910225,Gui Santos,pra,18.5,draftkings,1.91,1.82
+2026-12-31T02:16:59+00:00,401910225,Yaxel Lendeborg,pra,30.5,draftkings,1.86,1.87
