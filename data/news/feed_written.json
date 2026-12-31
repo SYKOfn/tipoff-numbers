@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-28T00:23+00:00",
-  "text": "Tyler Herro is back for the Bucks. Ryan Rollins averaged 21 points in the four games he missed, up from 12.9 for the season. We have Herro at 18.4 on Tuesday.",
-  "link": "#/news/2026-12-28-herro-back-rollins-21",
-  "team": "MIL"
- },
- {
   "at": "2026-12-28T00:42+00:00",
   "text": "Nikola Topic had made two threes all season. He went 5 for 5 in Houston, and the Thunder won 119-102 in a game we gave the Rockets a 93% chance to win.",
   "link": "#/news/2026-12-28-topic-five-threes-thunder-rockets",
@@ -298,5 +292,11 @@
   "text": "With Durant and VanVleet out, Houston are down from 68% to 61% at Golden State. We have Alperen Sengun at 23.6 points and Yaxel Lendeborg at 18.4.",
   "link": "#/news/2026-12-30-sengun-lendeborg-rockets-warriors-61",
   "team": "HOU"
+ },
+ {
+  "at": "2026-12-31T00:53+00:00",
+  "text": "Jalen Duren is back for Detroit after six games out, but we had him for only 17 minutes and 11.3 points against New Orleans. Paul Reed was down for 19 minutes behind him.",
+  "link": "#/news/2026-12-31-duren-returns-pistons-pelicans-17-minutes",
+  "team": "DET"
  }
 ]
