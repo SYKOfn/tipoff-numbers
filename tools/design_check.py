@@ -6,7 +6,7 @@
 The accounts service is always the local stand-in (tests/standin/accounts.py): no request of these checks reaches it.
 
 D1 layout shift, D2 text sizes (text meant to be read: decoration marked aria-hidden is not counted), D3 shapes, D4 page length, D5 first-load code, D7 controls and links, D8 empty states,
-D9 story pictures, D10 feature list, D11 every word readable against what is really painted behind it, and none drawn over another. D6 (speed on the live site, next to rivals) is tools/rivals.py."""
+D9 story pictures, D10 feature list, D11 every word readable against what is really painted behind it, and none drawn over another or hidden behind something (hidden: added 2026-12-31, with live games). D6 (speed on the live site, next to rivals) is tools/rivals.py."""
 import io
 import json
 import os
@@ -29,6 +29,7 @@ SHIFT_MAX, SIZES_MAX, MIN_PX, SCREENS_MAX, BYTES_MAX, PICS_MIN = 0.05, 10, 12, 8
 MAIN = ["#/", "#/games", "#/players", "#/props", "#/news", "#/player/5104157"]
 EXTRA = ["#/feed", "#/about", "#/account", "#/calls", "#/leaders", "#/check", "#/card"]
 SIGNED = ["#/account", "#/feed", "#/calls", "#/leaders", "#/u/test_fan", "#/post/1"]  # opened again by a made-up person who is signed in
+LIVE = ["#/", "#/games", "#/game/{}"]  # opened again with two games in play (tests/standin/live.py): the hour most visitors come, unseen by any check until 2026-12-31
 FEATURES = [  # the rival prop tools' list, minus what needs paid data: (name, pages to look on, words that prove it)
     ("projections", ["#/player/5104157"], r"points[\s\S]{0,14}\d+\.\d[\s\S]{0,14}season"),
     ("chance over a line", ["#/player/5104157"], r"chance of at least"),
@@ -49,12 +50,21 @@ READ = """() => { const o = [], w = document.createTreeWalker(document.body, Nod
     let a = 1; for (let q = p; q; q = q.parentElement) a *= +getComputedStyle(q).opacity;
     const r = document.createRange(); r.selectNodeContents(n);
     for (const b of r.getClientRects()) { let x0 = b.left, y0 = b.top, x1 = b.right, y1 = b.bottom;
-      for (let q = p; q && q !== document.body; q = q.parentElement) { const s = getComputedStyle(q); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const g = q.getBoundingClientRect(); x0 = Math.max(x0, g.left); x1 = Math.min(x1, g.right); y0 = Math.max(y0, g.top); y1 = Math.min(y1, g.bottom); }
+      for (let q = p; q && q !== document.body; q = getComputedStyle(q).position === 'absolute' ? q.offsetParent : q.parentElement) { const s = getComputedStyle(q); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const g = q.getBoundingClientRect(); x0 = Math.max(x0, g.left); x1 = Math.min(x1, g.right); y0 = Math.max(y0, g.top); y1 = Math.min(y1, g.bottom); }
       x0 = Math.max(x0, 0); x1 = Math.min(x1, innerWidth); y0 = Math.max(y0, 0); y1 = Math.min(y1, innerHeight);
       if (x1 - x0 < 4 || y1 - y0 < 4 || (x1 - x0) * (y1 - y0) < .6 * b.width * b.height) continue;
       const m = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (!m || !(m === p || m.contains(p) || p.contains(m))) continue;
       o.push([x0, y0, x1, y1].map(Math.round).concat([p.closest('svg') ? c.fill : c.color, a, parseFloat(c.fontSize), +c.fontWeight, t.slice(0, 36), n1(p)])); } }
   return o; function n1(e) { const k = e.closest('[class]'); return k ? '.' + String(k.className.baseVal ?? k.className).trim().split(/\\s+/).slice(0, 2).join('.') : e.tagName.toLowerCase(); } }"""
+BEHIND = """() => { const o = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while (n = w.nextNode()) { const t = n.nodeValue.trim(), p = n.parentElement; if (!t || p.closest('script,style,noscript,option,svg,[aria-hidden="true"],.sr')) continue;
+    if (getComputedStyle(p).visibility !== 'visible' || !p.checkVisibility({checkOpacity: true})) continue;
+    const r = document.createRange(); r.selectNodeContents(n); const b = r.getClientRects()[0]; if (!b) continue; let x0 = b.left, y0 = b.top, x1 = b.right, y1 = b.bottom;
+    for (let q = p; q && q !== document.body; q = getComputedStyle(q).position === 'absolute' ? q.offsetParent : q.parentElement) { const s = getComputedStyle(q); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const g = q.getBoundingClientRect(); x0 = Math.max(x0, g.left); x1 = Math.min(x1, g.right); y0 = Math.max(y0, g.top); y1 = Math.min(y1, g.bottom); }
+    x0 = Math.max(x0, 0); x1 = Math.min(x1, innerWidth); y0 = Math.max(y0, 0); y1 = Math.min(y1, innerHeight); if (x1 - x0 < 4 || y1 - y0 < 4) continue;
+    const m = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2), f = m && m.closest('[data-fx]'); if (f && f.getBoundingClientRect().top > 100) continue;  // the tab bar at the bottom covers what scrolls under it
+    if (m && !(m === p || m.contains(p) || p.contains(m))) o.push(`'${t.slice(0, 36)}' behind ${m.className.baseVal ?? (m.className || m.tagName)}`); }
+  return o; }"""
 NOTEXT = ("*,*::before,*::after,*::placeholder{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;"
           "text-decoration-color:transparent!important;transition:none!important}svg text,svg tspan{fill:transparent!important}")
 ERR = r"Couldn't load this page|nothing at this address|Something went wrong"
@@ -117,6 +127,19 @@ def open_page(page, url, h, wait=1200):
     page.wait_for_timeout(wait)
 
 
+def live_page(b, size, **more):
+    """A page while the first two games of the schedule are on."""
+    from tests.standin.live import Live
+    cx = b.new_context(service_workers="block", reduced_motion="reduce", **{**SIZES[size], **more})
+    Accounts(signed_in=False).install(cx)
+    return cx.new_page(), Live().install(cx).ids
+
+
+def live_pages():
+    up = json.loads((SITE / "data" / "schedule.json").read_text()).get("upcoming") or []
+    return ["live " + h.format(up[0]["id"]) for h in LIVE] if up else []
+
+
 def new_page(b, size, signed=False, stub=False, **more):
     """A page whose accounts service is the stand-in. Signed in, the clock stands an hour before the next game, so calls are open."""
     cx = b.new_context(service_workers="block", reduced_motion="reduce", **{**SIZES[size], **more})
@@ -134,11 +157,11 @@ def new_page(b, size, signed=False, stub=False, **more):
 
 def part_look(pw, url, size):
     b = pw.chromium.launch(channel="chrome")
-    pg, me = new_page(b, size), new_page(b, size, signed=True)
+    pg, me, on = new_page(b, size), new_page(b, size, signed=True), live_page(b, size)[0]
     sizes, sq, small, longest, feats, pics = {}, {}, 0, {}, {}, None
-    for h in all_pages() + ["me " + h for h in SIGNED]:
-        pg_ = me if h.startswith("me ") else pg
-        open_page(pg_, url, h.replace("me ", ""))
+    for h in all_pages() + ["me " + h for h in SIGNED] + live_pages():
+        pg_ = me if h.startswith("me ") else on if h.startswith("live ") else pg
+        open_page(pg_, url, h.split(" ")[-1])
         r = pg_.evaluate(LOOK, MIN_PX)
         print(f"look {size} {h}: {len(r['sizes'])} sizes", file=sys.stderr, flush=True)
         for k, v in r["sizes"].items():
@@ -324,12 +347,14 @@ def part_read(pw, url, size, slice_=(0, 1), only=None):
     b = pw.chromium.launch(channel="chrome")
     n, bad, over = 0, [], []
     for theme in ("dark", "light"):
-        pg = new_page(b, size, device_scale_factor=1)
-        pg.context.add_init_script(f"localStorage.setItem('tipoff-theme', '{theme}')")
+        calm, game = new_page(b, size, device_scale_factor=1), live_page(b, size, device_scale_factor=1)[0]
+        for p in (calm, game):
+            p.context.add_init_script(f"localStorage.setItem('tipoff-theme', '{theme}')")
         vw = SIZES[size]["viewport"]
-        for h in (only or all_pages())[slice_[0]::slice_[1]]:
+        for h in (only or all_pages() + live_pages())[slice_[0]::slice_[1]]:
+            pg = game if h.startswith("live ") else calm
             pg.set_viewport_size(vw)
-            open_page(pg, url, h, 500)
+            open_page(pg, url, h.split(" ")[-1], 1000 if pg is game else 500)
             for fixed in (True, False):
                 if fixed and h not in MAIN:
                     continue
@@ -340,6 +365,9 @@ def part_read(pw, url, size, slice_=(0, 1), only=None):
                 else:
                     pg.set_viewport_size({"width": vw["width"], "height": min(9000, pg.evaluate("document.documentElement.scrollHeight"))})
                     pg.evaluate("scrollTo(0, 0)")
+                    if theme == "dark":
+                        pg.wait_for_timeout(200)
+                        over += [f"{size} {h} {x}" for x in pg.evaluate(BEHIND)]  # with the top bar in place: READ skips what it cannot see
                 on = pg.add_style_tag(content=css) if css else None
                 pg.wait_for_timeout(350)
                 t = pg.evaluate(READ)
@@ -352,7 +380,8 @@ def part_read(pw, url, size, slice_=(0, 1), only=None):
                 over += [f"{size} {h} {x}" for x in on_top(t)] if theme == "dark" and not fixed else []
                 bad += [[size, theme, h, *x] for x in hard_to_read(im, t)]
             print(f"read {size} {theme} {h}: {len(bad)} so far", file=sys.stderr, flush=True)
-        pg.context.close()
+        calm.context.close()
+        game.context.close()
     return {"lines": n, "bad": bad, "over": over}
 
 
@@ -424,7 +453,7 @@ def card():
     rd = [r for rs in got["read"].values() for r in rs]
     hard, over_ = [x for r in rd for x in r["bad"]], [x for r in rd for x in r["over"]]
     out["D11"] = (not hard and not over_, f"{len(hard)} of {sum(r['lines'] for r in rd)} lines of text hard to read" + (f" ({'; '.join(f'{x[0]} {x[1]} {x[2]} {x[4]}' for x in hard[:4])})" if hard else "")
-                  + f", {len(over_)} drawn over another" + (f" ({'; '.join(over_[:3])})" if over_ else ""),
+                  + f", {len(over_)} drawn over another or hidden behind something" + (f" ({'; '.join(over_[:3])})" if over_ else ""),
                   "0: 95% of the pixels behind every line at 4.5:1, or 3:1 for large text, dark and light; none over another")
     return out
 

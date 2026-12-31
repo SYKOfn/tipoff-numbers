@@ -484,7 +484,6 @@ summary{min-height:44px;display:flex;align-items:center;padding-block:var(--sp-2
 *,*::before,*::after{font-stretch:normal !important;font-synthesis:none}
 .gp details.howto{border:1px solid var(--k116) !important;border-radius:14px !important;overflow:hidden;background:var(--k115)}
 .gp .hw-card,.gp .hw-deep{border-radius:14px;overflow:hidden;border-left:1px solid var(--k116)}
-.live-badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--k117);color:var(--k2);font:700 12px/1 "Oswald",sans-serif;letter-spacing:.1em;padding:5px 8px;border-radius:4px}
 .tn-rec{display:block !important;line-height:1.45}
 .tn-rec b{margin:0 .1em}
 .tn-rec{flex-wrap:wrap;align-items:baseline;row-gap:2px;width:100%;max-width:640px;margin-top:18px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--k6);color:inherit}
@@ -590,7 +589,7 @@ body .brand{display:flex;align-items:center;gap:8px;color:var(--tx);font:600 18p
 .gc-r{display:grid;grid-template-columns:20px 48px 1fr auto;align-items:center;gap:8px;padding:2px 0}
 .gc-r img{width:20px;height:20px}
 .gc-r .num{font-size:18px}
-.gc-r small{color:var(--mu)}
+.gc small{color:var(--mu);font-weight:400}
 .wbar{display:block;height:5px;border-radius:3px;background:var(--h,var(--s3));margin-top:8px;overflow:hidden}
 .wbar i{display:block;height:100%;background:var(--a,var(--br));border-right:2px solid var(--s1)}
 .gc-p{display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-top:4px}
@@ -775,7 +774,7 @@ body{color:var(--v-ink);font-family:var(--text);font-variant-numeric:tabular-num
 :root body.gp .pc{background:var(--v-panel);border:0;padding:18px 16px}
 :root body.gp #app h1{font-family:var(--display);font-weight:600;font-size:clamp(36px,4.4vw,56px);line-height:1;letter-spacing:-.04em;text-transform:none}
 :root body.gp #app .slab h1,:root body.gp #app .sl-t h1{font-size:clamp(18px,2vw,22px);letter-spacing:-.02em}
-:root body.gp h1,:root body.gp h2,:root body.gp h3,:root body.gp td.n,:root body.gp .num,:root body.gp .v,:root body.gp .stat-big,:root body.gp .projgrid b,:root body.gp .brand,:root body.gp .live-badge{font-family:var(--text)}
+:root body.gp h1,:root body.gp h2,:root body.gp h3,:root body.gp td.n,:root body.gp .num,:root body.gp .v,:root body.gp .stat-big,:root body.gp .projgrid b,:root body.gp .brand{font-family:var(--text)}
 :root body.gp th,:root body.gp th.n,:root body.gp .nav a,:root body.gp .more summary{font-family:var(--mono)}
 :root body.gp #app button,:root body.gp #app .daytabs a,:root body.gp #app [role=tab],:root body.gp .seg button,:root body.gp .tabs2 button{min-height:44px}
 :root body.gp .lb{background:var(--v-rule)}
@@ -937,7 +936,7 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 @media (prefers-reduced-motion:no-preference){form.cmd{animation:cmd-in .18s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes cmd-in{from{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.98)}}
 .dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px;max-width:160px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}.ask-c{position:static;display:block;max-width:560px}
-.cn{margin:8px 0 14px}.cn-l{display:flex;flex-wrap:wrap;gap:8px}.cn-l a{display:flex;align-items:baseline;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:inherit}
+.cn{margin:8px 0 14px}.cn-l{display:flex;flex-wrap:wrap;gap:8px}.cn-l a{display:flex;align-items:baseline;gap:6px;min-height:44px;padding:8px 12px;border:1px solid var(--v-rule);background:var(--v-panel);text-decoration:none;color:inherit}
 .cl-cue{margin:12px 0 0;font-size:14px;color:var(--muted)}
 :root body.gp em.q{color:var(--v-ink);font-weight:600}
 :root body.gp .err-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}:root body.gp .err-go>*{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;margin:0;border:1px solid var(--v-rule);background:none;color:var(--v-ink);font:500 15px var(--text);text-decoration:none;cursor:pointer}:root body.gp .err-go>:first-child{border-color:var(--v-ink)}
@@ -979,7 +978,7 @@ form.cmd .drop{position:static;max-height:60vh;overflow:auto;width:100%}
 @media (max-width:700px){:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)){grid-template:auto/116px 1fr}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6))>div:last-child{padding:14px 12px}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) h3{font-size:16px;line-height:1.25}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) .n-meta{letter-spacing:0}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) :is(.n-dek,.n-stat,.n-cut2){display:none}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) .n-pic .n-cut{inset:auto 50% 0 auto!important;height:100%!important;transform:translateX(50%)!important}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) .n-big{font-size:100px}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) .n-pic .n-score{font-size:22px;left:12px;bottom:12px}:root body.gp :is(.n-sec .n-card,.news .n-card:nth-child(n+6)) .n-pic .n-logo{width:92px;height:92px;right:12px;top:12%}}
 /* soft skin (2026-12-30): pill controls, rounded filled cards, floating phone tab bar. Three radii: 999, 16, 10 */
 :root body.gp :is(button,select,.n-all,.chip,.pr-chip,.statuspill,.mm-theme,.pill,.ptag,.actual,.cat),:root body.gp :is(.more summary,.sec2 a,.hello-a a,.daytabs a,.xact a,.n-links a,span.up:not(.px5 *),input:not([type=checkbox],[type=range])){border-radius:999px!important}
-:root body.gp :is(.panel,.panel2,.ptile,.tile,.pc,.gc,.gm,.n-card,.f-card,.rcard,.hello,.hero-q,.more-menu,.drop,.tw,.slab,.bn a,.cmp,.lb-card,.lb-gm>div,.rej,.kept,.tn-rec,.tn-story a,.nt-top li,.h-lead,.h-stories,details,textarea,[class^=hw-]){border-radius:16px!important}
+:root body.gp :is(.panel,.panel2,.ptile,.tile,.pc,.gc,.gm,.n-card,.f-card,.rcard,.hello,.hero-q,.more-menu,.drop,.tw,.slab,.bn a,.cn-l a,.cmp,.lb-card,.lb-gm>div,.rej,.kept,.tn-rec,.tn-story a,.nt-top li,.h-lead,.h-stories,details,textarea,[class^=hw-]){border-radius:16px!important}
 :root body.gp :is(.note,.call,.verdict,.gchg,.ss-e,.yt-play,.px5 span),:root body.gp :is(.adv>div,.catsum>div,.hw-checks li,.more-menu a,.nav a,.nav a span){border-radius:10px!important}
 :root body.gp :is(.n-card,.f-card,.lb-card,.cmp,.h-lead){overflow:hidden}
 :root body.gp h3.h2t{font:600 14px/1.35 var(--text)!important;letter-spacing:0;text-transform:none;color:var(--v-ink);align-items:baseline;flex-wrap:wrap}

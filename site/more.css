@@ -696,3 +696,5 @@ img.px-av{object-fit:cover;padding:0}
 @media (max-width:700px){:root body.gp .dt .nm{white-space:normal;min-width:150px}}
 :root body.gp .bands :is(td,th){padding:4px 8px}
 :root body.gp .pc-top .star{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:-10px -10px -10px 0;padding:0;border:0;background:none;color:var(--accent);font-size:22px;line-height:1;cursor:pointer}
+/* live projections on a phone: now, on pace, ours and the chance fit without a sideways swipe (2026-12-31) */
+@media (max-width:760px){#livepj .wd{display:none}:root body.gp #livepj :is(th,td){padding-left:4px;padding-right:4px}:root body.gp #livepj td{font-size:14px}}

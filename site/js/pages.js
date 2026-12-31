@@ -84,9 +84,9 @@ const last = sch.results.filter(c => c.day === lastDay);
 const lastHtml = last.length ? `<section class="panel2"><h2 class="h2t">Last night</h2>${last.map(c => `<a class="kv" href="#/game/${h(c.id)}"><span>${h(c.away)} ${c.away_pts} at ${h(c.home)} ${c.home_pts}</span><b class="${c.hit ? "ok-t" : "bad-t"}" aria-label="${c.hit ? "called right" : "called wrong"}">${c.hit ? "✓" : "✗"}</b></a>`).join("")}</section>` : "";
 const rows = [];
 tonight.forEach((c, i) => { const g = gj[i]; if (g && g.players) ["home", "away"].forEach(sd => (g.players[sd] || []).filter(p => !p.out && p.pts != null).forEach(p => rows.push({ ...p, team: g[sd].abbr, opp: (sd === "home" ? "vs " : "@ ") + (sd === "home" ? c.away : c.home), gid: c.id }))); });
-const gcards = tonight.map(c => { const done = c.home_pts != null, lw = LIVEWP[c.id], ph = lw && lw.length ? lw[lw.length - 1][1] : c.win_home, isLive = !done && (c.live || Date.parse(c.tip) <= now);
-const row = sd => `<div class="gc-r">${T(c[sd]).logo ? `<img ${crest(T(c[sd]).logo)} alt="" loading="lazy">` : "<span></span>"}<b>${h(c[sd])}</b><small>${h(T(c[sd]).record || "")}</small><span class="num">${done ? c[sd + "_pts"] : isLive && c.live && c.live[sd + "_pts"] != null ? c.live[sd + "_pts"] : fx(c[sd + "_pts_proj"] ?? (sd === "home" ? (c.total + c.margin) / 2 : (c.total - c.margin) / 2), 0)}</span></div>`;
-return `<a class="gc" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}"><div class="gc-t"><span>${done ? "Final" : isLive ? '<b class="live-badge">LIVE</b>' : tipTime(c.tip)}</span><span>${c.tv ? "National TV" : done ? "" : "projected"}</span></div>${row("away")}${row("home")}${winBar(1 - ph)}<div class="gc-p"><span>${pct(1 - ph)}</span><span>${pct(ph)}</span></div></a>`; }).join("");
+const gcards = tonight.map(c => { const done = c.home_pts != null, ph = c.win_home, isLive = !done && (c.live || Date.parse(c.tip) <= now), ls = isLive && c.live && c.live.home_pts != null && c.live;
+const row = sd => `<div class="gc-r">${T(c[sd]).logo ? `<img ${crest(T(c[sd]).logo)} alt="" loading="lazy">` : "<span></span>"}<b>${h(c[sd])}</b><small>${h(T(c[sd]).record || "")}</small><span class="num">${done ? c[sd + "_pts"] : ls ? ls[sd + "_pts"] : fx(c[sd + "_pts_proj"] ?? (sd === "home" ? (c.total + c.margin) / 2 : (c.total - c.margin) / 2), 0)}</span></div>`;
+return `<a class="gc" href="#/game/${h(c.id)}" data-a="${h(T(c.away).color)}" data-h="${h(T(c.home).color)}"><div class="gc-t"><span>${done ? "Final" : isLive ? '<b class="live">Live</b>' : tipTime(c.tip)}</span><span>${done ? "" : ls ? h(ls.detail || "") : c.tv ? "TV · projected" : "projected"}</span></div>${row("away")}${row("home")}${winBar(1 - ph)}<div class="gc-p"><span>${pct(1 - ph)}</span>${done || isLive ? "<small>before tip-off</small>" : ""}<span>${pct(ph)}</span></div></a>`; }).join("");
 const arts = hn ? hn.arts : [], lead = arts[0];
 const hero = lead ? `<div class="news"><section class="h-top wrap" aria-label="Top stories"><a class="n-lead h-lead" href="#/news/${h(lead.id)}">${nPic(lead, hn.nba, true)}<div class="n-lead-t">${nMeta(lead)}<h2 class="h-h">${h(lead.title)}</h2><p class="n-dek">${h(lead.dek)}</p></div></a>
 <aside class="h-stories"><h2 class="h2t">Top stories</h2><ol>${arts.slice(1, 6).map(a => `<li><a href="#/news/${h(a.id)}"><span class="n-meta">${NKIND(a.kind)}</span><b>${h(a.title)}</b></a></li>`).join("")}</ol><a class="n-all" href="#/news">All news</a></aside></section></div>` : "";
@@ -123,8 +123,14 @@ function paceBoard(rows, tonight) {
 BOARD_ROWS = rows;
 const ids = liveIds(tonight);
 if (!ids.length) return;
-const tick = async () => { await Promise.all(ids.map(id => liveGame(id).then(lg => { PACE[id] = lg; }).catch(() => {}))); paceFill(); closeFill(tonight); };
-tick(); liveTimer = setInterval(tick, 60000);
+const tick = async () => { await Promise.all(ids.map(id => liveGame(id).then(lg => { PACE[id] = lg; }).catch(() => {}))); paceFill(); closeFill(tonight); cardFill(); };
+cardFill(); tick(); liveTimer = setInterval(tick, 60000);
+}
+/* live games' cards: the score now and the clock it belongs to */
+function cardFill() {
+for (const id in PACE) { const g = PACE[id], a = document.querySelector(`.gc[href="#/game/${id}"]`); if (!a || g.state === "pre") continue;
+const [l, r] = a.querySelectorAll(".gc-t span"), [x, y] = a.querySelectorAll(".gc-r .num");
+if (g.final) l.textContent = "Final"; r.textContent = g.final ? "" : g.clock; x.textContent = g.away.pts; y.textContent = g.home.pts; }
 }
 /* "Closest right now" (research 2026-12-19): live games by score gap, from the same one-a-minute requests */
 function closeFill(tonight) {
@@ -132,7 +138,7 @@ const el = document.getElementById("close-now"); if (!el) return;
 const ls = tonight.map(g => ({ g, lg: PACE[String(g.id)] })).filter(x => x.lg && x.lg.state === "in" && x.lg.home && x.lg.away)
 .sort((x, y) => Math.abs(x.lg.home.pts - x.lg.away.pts) - Math.abs(y.lg.home.pts - y.lg.away.pts));
 const t = ls.length < 2 ? "" : `<section class="cn" aria-labelledby="cnh"><h2 class="h2t" id="cnh">Closest right now</h2><div class="cn-l">${ls.slice(0, 4).map(({ g, lg }) =>
-`<a href="#/game/${h(g.id)}"><b class="num">${lg.away.pts}-${lg.home.pts}</b> ${h(T(g.away).short || g.away)} at ${h(T(g.home).short || g.home)} <span class="tsub">${lg.period > 4 ? "OT" : "Q" + lg.period} ${h(lg.dclock || "")}</span></a>`).join("")}</div></section>`;
+`<a href="#/game/${h(g.id)}"><b class="num">${lg.away.pts}-${lg.home.pts}</b> ${h(T(g.away).short || g.away)} at ${h(T(g.home).short || g.home)} <span class="tsub">${h(lg.clock || "")}</span></a>`).join("")}</div></section>`;
 if (el.innerHTML !== t) el.innerHTML = t;
 }
 function board(el, rows, tonight) {

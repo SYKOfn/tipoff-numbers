@@ -231,19 +231,23 @@ return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.
 const Phi = z => 0.5 * (1 + erf(z / Math.SQRT2));
 console.assert(Math.abs(Phi(0) - 0.5) < 1e-6 && Math.abs(Phi(1.96) - 0.975) < 1e-3, "Phi check");
 function wpNow(m, lead, secs) { const r = secs / 2880; return r <= 0 ? (lead > 0 ? 1 : lead < 0 ? 0 : 0.5) : Phi((lead + m * r) / (18.2 * Math.sqrt(r))); }
-function wpRecord(g, lg) {
-const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), c = (mm || 0) * 60 + (ss || 0);
-const ot = lg.period > 4, secs = lg.final ? 0 : ot ? c : (4 - lg.period) * 720 + c, el = ot ? 2880 + 300 - c : lg.period * 720 - c;
-const p = wpNow((g.est || {}).margin || 0, lg.home.pts - lg.away.pts, secs), a = LIVEWP[g.id] = LIVEWP[g.id] || [];
-if (!a.length || a[a.length - 1][0] !== el) a.push([Math.max(0, el), p]);
-return p;
+const LIVEWP = {};
+/* one moment of a game: seconds played, and the home team's chance then. Never 0% or 100% while it is still on */
+function wpAt(g, q, clock, lead, final) {
+const c = secLeft(clock), ot = q > 4, p = wpNow((g.est || {}).margin || 0, lead, final ? 0 : ot ? c : (4 - q) * 720 + c);
+return [ot ? 2880 + 300 * (q - 4) - c : q * 720 - c, final ? p : Math.min(.999, Math.max(.001, p))];
 }
-function wpChart(g) {
+/* the game so far from the play-by-play, so the line starts at tip-off on the first look */
+function wpRecord(g, lg) {
+const now = wpAt(g, lg.period, lg.dclock, lg.home.pts - lg.away.pts, lg.final);
+LIVEWP[g.id] = lg.plays.filter(p => p.period && p.clock).map(p => wpAt(g, p.period.number, p.clock.displayValue, p.homeScore - p.awayScore)).filter(x => x[0] <= now[0]).sort((x, y) => x[0] - y[0]).concat([now]);
+}
+function wpChart(g, final) {
 const a = LIVEWP[g.id] || []; if (!a.length) return "";
 const W = 520, H = 120, mx = Math.max(2880, a[a.length - 1][0]), X = t => 8 + t / mx * (W - 16), Y = p => 8 + (1 - p) * (H - 16), last = a[a.length - 1][1];
-const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5;
+const [ca, ch] = teamCols(g.away.abbr, g.home.abbr), lead = last >= 0.5, q = lead ? last : 1 - last;
 const pts = a.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ");
-return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color:${lead ? ch : ca}">${pct(lead ? last : 1 - last)}</span> <span>Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win</span>${(g.est || {}).win_home != null ? ` <span class="tsub">before tip-off ${pct(lead ? g.est.win_home : 1 - g.est.win_home)}</span>` : ""}</div>
+return `<div class="wp"><div class="wp-n"><span class="num wp-big" data-s="color:${lead ? ch : ca}">${final ? h(lead ? g.home.abbr : g.away.abbr) : q > .99 ? "&gt;99%" : pct(q)}</span> <span>${final ? "won" : `Live: ${h(lead ? g.home.abbr : g.away.abbr)} chance to win`}</span>${(g.est || {}).win_home != null ? ` <span class="tsub">before tip-off ${pct(lead ? g.est.win_home : 1 - g.est.win_home)}</span>` : ""}</div>
 <svg viewBox="0 0 ${W} ${H}" class="wp-svg" role="img" aria-label="Live home win chance"><line x1="8" x2="${W - 8}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/>${(g.est || {}).win_home != null ? `<line x1="8" x2="${W - 8}" y1="${Y(g.est.win_home).toFixed(1)}" y2="${Y(g.est.win_home).toFixed(1)}" stroke="currentColor" opacity=".55" stroke-dasharray="1 3"><title>Before tip-off</title></line>` : ""}<polyline points="${pts}" fill="none" stroke="${ch}" stroke-width="3"/><text x="10" y="20" font-size="14" fill="${ch}">${h(g.home.abbr)}</text><text x="10" y="${H - 8}" font-size="14" fill="${ca}">${h(g.away.abbr)}</text></svg><p class="sub small">Score, time left and our pre-game margin. Checked on every 2025-26 game: each 10-point band of this chance came true within 3 points.</p></div>`;
 }
 function livePanel(g, lg) {
@@ -256,10 +260,11 @@ const c = lg.players[String(p.id)] || { pts: 0, reb: 0, ast: 0 }, rem = p.min * 
 const f = s => c[s] + (p[s] / Math.max(p.min, 1)) * rem;
 const tgt = Math.max(5 * Math.ceil((c.pts + 1) / 5), 5 * Math.round(f("pts") / 5));
 const pr = nbAtLeast(tgt - c.pts, (p.pts / Math.max(p.min, 1)) * rem, (p.disp || {}).pts);
-return `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td><td class="n hl">${fx(f("pts"), 0)}</td><td class="n">${fx(p.pts)}</td><td class="n">${fx(f("reb"), 0)}</td><td class="n">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
+const now = `<tr><td>${h(p.name)}</td><td class="n">${c.pts}-${c.reb}-${c.ast}</td>`, ours = `<td class="n">${fx(p.pts)}</td>`;
+return lg.final ? `${now}${ours}</tr>` : `${now}<td class="n hl">${fx(f("pts"), 0)}</td>${ours}<td class="n wd">${fx(f("reb"), 0)}</td><td class="n wd">${fx(f("ast"), 0)}</td><td class="n">${tgt}+: <b>${pct(pr)}</b></td></tr>`;
 }).join("");
-return `${wpChart(g)}<div class="hd"><div><h2>Live projections</h2><p class="sub2">${h(lg.clock || "")} · now, then what he is on pace for: his points so far plus our pre-game rate for the minutes left. Ours: our number before tip-off. Updates every 45 seconds.</p></div></div>
-<div class="tscroll"><table><tr><th>Player</th><th class="n">Now (P-R-A)</th><th class="n">Pts on pace</th><th class="n">Ours</th><th class="n">Reb</th><th class="n">Ast</th><th class="n">Chance</th></tr>${rows}</table></div>`;
+return `${wpChart(g, lg.final)}<div class="hd"><div><h2>${lg.final ? "How it went" : "Live projections"}</h2><p class="sub2">${lg.final ? "Points-rebounds-assists, and the points we expected before tip-off." : `${h(lg.clock || "")} · Now: points-rebounds-assists. On pace: points so far plus our rate for the minutes left. Ours: points before tip-off.`}</p></div></div>
+<div class="tscroll"><table><tr><th>Player</th><th class="n">${lg.final ? "Final" : `Now</th><th class="n">On pace`}</th><th class="n">Ours</th>${lg.final ? "" : `<th class="n wd">Reb on pace</th><th class="n wd">Ast on pace</th><th class="n">Chance</th>`}</tr>${rows}</table></div>`;
 }
 async function liveTickGame(g) {
 const box = document.getElementById("livepj");
@@ -268,6 +273,8 @@ try {
 const lg = await liveGame(String(g.id));
 if (lg.state === "pre") return;
 liveSwap(box, livePanel(g, lg));
+const sc = document.querySelector("#gslab .sc");  // the score at the top is as old as the last data update until now
+if (sc) { sc.textContent = `${lg.away.pts} – ${lg.home.pts}`; const s = sc.nextElementSibling; s.textContent = lg.clock; s.classList.toggle("live", !lg.final); }
 if (lg.final) stopLive();
 } catch (e) { /* the live feed is optional */ }
 }
@@ -284,7 +291,7 @@ const H = g.home.abbr, A = g.away.abbr;
 setTitle(`${T(A).short} at ${T(H).short}`);
 const e = g.est, res = g.result;
 const hc = readable(g.home.color), ac = readable(g.away.color);
-const kind = { estimate: "Estimate · updates until tip-off", frozen: "Estimate frozen at tip-off", check: "Model check · made after the fact, not in the track record" }[g.kind] || "";
+const kind = { estimate: Date.parse(g.tip) <= Date.now() ? "Estimate frozen at tip-off" : "Estimate · updates until tip-off", frozen: "Estimate frozen at tip-off", check: "Model check · made after the fact, not in the track record" }[g.kind] || "";
 const series = g.stype === 3 && g.home.series ? ` · series ${h(g.home.abbr)} ${h(g.home.series)}` : "";
 const sides = g.sides;
 const am = res ? res.home_pts - res.away_pts : null, at = res ? res.home_pts + res.away_pts : null;

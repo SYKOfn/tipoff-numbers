@@ -210,8 +210,10 @@ set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* s
 let liveTimer = null;
 /* our chance as 20 dots ("about 13 in 20"): counted outcomes read better than a bare percentage */
 const dots = (p, n = 20) => { const k = Math.max(0, Math.min(n, Math.round(p * n))); return `<span class="dots" role="img" aria-label="About ${k} in ${n}">${"<i class=on></i>".repeat(k)}${"<i></i>".repeat(n - k)}</span>`; };
+/* seconds on ESPN's clock: "5:48", but "45.2" in the last minute */
+const secLeft = c => String(c || 0).split(":").reduce((t, x) => t * 60 + +x, 0);
 /* share of the game still to play, from ESPN's period and clock (overtime counts its own 5 minutes) */
-const paceLeft = lg => { if (lg.final) return 0; const [mm, ss] = String(lg.dclock || "0:00").split(":").map(Number), clk = (mm || 0) + (ss || 0) / 60;
+const paceLeft = lg => { if (lg.final) return 0; const clk = secLeft(lg.dclock) / 60;
 return lg.period <= 4 ? Math.max(0, 48 - ((lg.period - 1) * 12 + (12 - clk))) / 48 : Math.max(0, clk) / 48; };
 /* on pace for (design 2026-12-19): what he has now plus our pre-game rate for the share of his minutes still to come */
 const paceFor = (p, st, lg) => { const c = (lg.players || {})[String(p.id)] || {}; return (c[st] || 0) + (p[st] || 0) * paceLeft(lg); };
@@ -220,7 +222,7 @@ async function liveGame(gid) {
 const j = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${encodeURIComponent(gid)}`).then(r => r.json());
 const comp = j.header.competitions[0], st = comp.status.type;
 const side = k => comp.competitors.find(c => c.homeAway === k) || {};
-const g = { state: st.state, final: st.completed, clock: st.shortDetail, period: comp.status.period || 1, dclock: comp.status.displayClock || "12:00", players: {},
+const g = { state: st.state, final: st.completed, clock: st.shortDetail, period: comp.status.period || 1, dclock: comp.status.displayClock || "12:00", plays: j.plays || [], players: {},
 home: { abbr: side("home").team.abbreviation, pts: +side("home").score || 0 }, away: { abbr: side("away").team.abbreviation, pts: +side("away").score || 0 } };
 for (const tm of (j.boxscore && j.boxscore.players) || []) for (const blk of tm.statistics || []) for (const a of blk.athletes || []) {
 const v = a.stats || [];
@@ -263,7 +265,6 @@ return `<rect class="${v > pj ? "u" : "d"}" x="${(X + 4).toFixed(0)}" y="${sy(v)
 };
 const ladderHtml = (lines, st) => (lines || []).length ? lines.map(l => `<div class="ldr"><span>${Math.ceil(l.line)}+</span><span class="lb"><i data-w="${Math.round(l.over * 100)}"></i></span><b class="num">${pct(l.over)}</b></div>`).join("") : `<p class="tsub">No projection for the next game.</p>`;
 
-const LIVEWP = {};
 /* free Wikimedia Commons photos (pipeline/photos.py): always shown with author and licence */
 /* official cutout in the current team kit: NBA.com 1040x760 when we know the NBA id, else ESPN 600x436 */
 const cutoutErr = (id, big) => { const f = `/i/headshots/nba/players/full/${encodeURIComponent(id)}.png`; return "https://a.espncdn.com" + (big ? f : `/combiner/i?img=${f}&w=350&h=254`); };
