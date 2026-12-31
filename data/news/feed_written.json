@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T09:48+00:00",
-  "text": "Carter Bryant scored 21 when we'd expected 6.4, and the Spurs beat Atlanta by 36 with Wembanyama out. We'd had it at four.",
-  "link": "#/news/2026-12-28-bryant-21-spurs-without-wembanyama",
-  "team": "SA"
- },
- {
-  "at": "2026-12-28T09:48+00:00",
-  "text": "Mikal Bridges' last three games: 27, 0, 27. We'd said 12.6 for the latest one, and it helped the Knicks end a four-game skid.",
-  "link": "#/news/2026-12-28-bridges-27-0-27-knicks-nets",
-  "team": "NY"
- },
- {
   "at": "2026-12-28T10:05+00:00",
   "text": "The Heat's last three collapses add up to 161-53 in 42 minutes. The latest let Charlotte back from 22 down and beat our 76% call.",
   "link": "#/news/2026-12-28-heat-42-minutes-161-53-hornets",
@@ -298,5 +286,17 @@
   "text": "Anthony Davis is expected to make his Warriors debut on Saturday against Brooklyn, ESPN reports. Our 54% for Golden State assumes he and Stephen Curry both sit, so it'll move if they're cleared.",
   "link": "#/news/2026-12-31-davis-warriors-debut-nets-saturday",
   "team": "GS"
+ },
+ {
+  "at": "2026-12-31T05:35+00:00",
+  "text": "Miles Bridges averaged 29 minutes before Dillon Brooks got hurt. In the seven games since 18 December it's 36, with 20.9 points a night. We have him at 16.5 against the Knicks.",
+  "link": "#/news/2026-12-31-bridges-minutes-36-since-brooks-injury",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-31T05:35+00:00",
+  "text": "Jaylen Brown shot 26 of 71 in his five games before Phoenix, then scored a season-high 36 there. We're staying at 22.5 for him in Milwaukee on Friday.",
+  "link": "#/news/2026-12-31-jaylen-brown-36-season-high-phoenix",
+  "team": "PHI"
  }
 ]
