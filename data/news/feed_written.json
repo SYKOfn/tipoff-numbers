@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-28T10:32+00:00",
-  "text": "Kevin Porter Jr. has made 13 of 22 threes in Orlando and none of seven away. Charlotte is next, and we have him at 11.1 points.",
-  "link": "#/news/2026-12-28-porter-threes-home-away",
-  "team": "ORL"
- },
- {
   "at": "2026-12-28T11:05+00:00",
   "text": "Alperen Sengun has gone past our points forecast in 17 of 28 games. After Sunday's 36 we've moved him up to 22.4 for the Lakers.",
   "link": "#/news/2026-12-28-sengun-beats-forecast-17-of-28",
@@ -298,5 +292,11 @@
   "text": "Svi Mykhailiuk has 62 of his 216 points this season from two nights, and Utah lost both. We expect 8.7 from him against Boston on Friday.",
   "link": "#/news/2026-12-31-mykhailiuk-two-big-nights-jazz-celtics",
   "team": "UTAH"
+ },
+ {
+  "at": "2026-12-31T11:05+00:00",
+  "text": "Nikola Jokic took 26 shots and had two assists in Monday's loss to Minnesota. Both teams have had two days off since, and we make Denver 54% to win the rematch.",
+  "link": "#/news/2026-12-31-nuggets-wolves-rested-rematch",
+  "team": "DEN"
  }
 ]
