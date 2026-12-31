@@ -152,7 +152,8 @@ ${n.games.length ? `<h3 class="fn-h3">Games</h3><ul class="fn-gl">${n.games.map(
 ${n.players.length ? `<h3 class="fn-h3">Players, points</h3><div class="tw" tabindex="0" role="region" aria-label="Player misses ${h(n.day)}"><table class="dt"><thead><tr><th><span>Player</span></th>${["Ours", "Actual", "Miss"].map(x => `<th class="n"><span>${x}</span></th>`).join("")}<th><span>Cause</span></th></tr></thead><tbody>
 ${n.players.map(p => `<tr><td class="nm"><a href="#/player/${h(p.id)}">${h(p.name)}</a> <span class="tsub">${h(p.team)}</span></td><td class="n">${fx(p.proj)}</td><td class="n">${p.pts}</td><td class="n ${p.err > 0 ? "up" : "dn"}">${sgn(p.err)}</td><td><b>${h(CAUSE[p.cause] || p.cause)}</b> <span class="tsub">${h(p.why)}</span></td></tr>`).join("")}</tbody></table></div>` : ""}</section>`;
   app.innerHTML = `<div class="wrap tn pt40"><div class="tph"><h1>Our biggest misses</h1><p>Every night, the games and players we got most wrong, and what the box score says happened. The misses count in full in every score. <a href="#/accuracy">Full record</a></p></div>
-${nights.length ? why + nights.map(night).join("") : `<p class="empty">The first nights appear after the next data update.</p>`}</div>`;
+${nights.length ? `${why}<div class="fn-ns">${nights.map(night).join("")}</div>` : `<p class="empty">The first nights appear after the next data update.</p>`}</div>`;
   app.querySelectorAll(".fn-czr").forEach(x => x.style.setProperty("--pw", x.dataset.pw + "%"));
+  if (innerWidth <= 760) foldList(app.querySelector(".fn-ns"), ":scope > section", 3, "nights");
 };
 })();
