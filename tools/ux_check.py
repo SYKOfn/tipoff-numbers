@@ -5,7 +5,7 @@ import sys
 from contextlib import nullcontext
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
 from playwright.sync_api import sync_playwright  # noqa: E402
-from site_check import SITE, SIZES, QUIET, serve, json  # noqa: E402
+from site_check import SITE, SIZES, QUIET, outside, serve, json  # noqa: E402
 
 # JS+CSS bytes on home, measured 2026-11-29 at BUDGET_BASE; budget is 80% of it.
 BASE_BYTES = 303305  # raw JS+CSS bytes of site/js/*.js + styles.css
@@ -76,7 +76,7 @@ def main(argv):
             ctx = browser.new_context(service_workers="block", **opts)
             page = ctx.new_page()
             errs = []
-            page.on("console", lambda m: m.type == "error" and "404" not in m.text and not (m.location or {}).get("url", "").startswith("https://cdn.nba.com/") and errs.append(m.text[:80]))
+            page.on("console", lambda m: m.type == "error" and not outside(m.text, (m.location or {}).get("url", "")) and errs.append(m.text[:80]))
             page.on("pageerror", lambda e: errs.append(str(e)[:80]))
             for h in pages:
                 load(page, url, h)
