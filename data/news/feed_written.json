@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T00:42+00:00",
-  "text": "Gary Trent Jr. went 0 for 7 on his Blazers return, days after making 13 threes in his last four Bucks games. We have him at 6.7 points on Tuesday.",
-  "link": "#/news/2026-12-28-trent-jenkins-bucks-decision",
-  "team": "MIL"
- },
- {
-  "at": "2026-12-28T01:47+00:00",
-  "text": "LeBron James is out against the Clippers with his lower back. The 76ers are 5-2 without him this season, and we make them 69% to win this one.",
-  "link": "#/news/2026-12-28-lebron-back-clippers-five-two",
-  "team": "PHI"
- },
- {
   "at": "2026-12-28T02:05+00:00",
   "text": "Domantas Sabonis went 10 for 10 and Darius Acuff Jr. scored 37. The Kings still lost 122-117 to Utah, in a game we had at 50-50.",
   "link": "#/news/2026-12-28-sabonis-perfect-kings-jazz",
@@ -298,5 +286,17 @@
   "text": "AJ Dybantsa made two of 14 threes over five games and still averaged 17.6 points, thanks to 32 free throws. We have him at 16.5 against the Spurs on New Year's Day.",
   "link": "#/news/2026-12-31-dybantsa-jumper-clip-spurs-new-year",
   "team": "WSH"
+ },
+ {
+  "at": "2026-12-31T03:05+00:00",
+  "text": "Detroit trailed by three at half-time, won the third quarter 34-14 and beat New Orleans 115-97. We had the Pistons at 83%. The threes finished 15 to 4.",
+  "link": "#/news/2026-12-31-pistons-pelicans-third-quarter-duren-16-minutes",
+  "team": "DET"
+ },
+ {
+  "at": "2026-12-31T03:05+00:00",
+  "text": "Bennedict Mathurin scored 20 in Detroit against our projection of 5.2, with 13 free throws after taking 18 in his first 14 games. We have him at 8.1 against the Lakers.",
+  "link": "#/news/2026-12-31-mathurin-20-points-13-free-throws-pistons",
+  "team": "NO"
  }
 ]
