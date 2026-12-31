@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T09:28+00:00",
-  "text": "Stephen Curry is out in Phoenix and having an MRI on his knee. Golden State have lost nine of the 13 games he's missed. We give them 25%.",
-  "link": "#/news/2026-12-28-curry-knee-mri-warriors-suns",
-  "team": "GS"
- },
- {
-  "at": "2026-12-28T09:28+00:00",
-  "text": "Tyrese Maxey scored 39 when we'd expected about 25. The 76ers needed it: they beat the six-win Clippers by two.",
-  "link": "#/news/2026-12-28-maxey-39-sixers-clippers",
-  "team": "PHI"
- },
- {
   "at": "2026-12-28T09:48+00:00",
   "text": "Carter Bryant scored 21 when we'd expected 6.4, and the Spurs beat Atlanta by 36 with Wembanyama out. We'd had it at four.",
   "link": "#/news/2026-12-28-bryant-21-spurs-without-wembanyama",
@@ -298,5 +286,17 @@
   "text": "RJ Barrett's 35 against Washington beat our 23.5 and makes it 90 points in three games. Toronto still haven't won three in a row this season; we give them 75% against the Clippers.",
   "link": "#/news/2026-12-31-barrett-35-raptors-wizards-sarr-24",
   "team": "TOR"
+ },
+ {
+  "at": "2026-12-31T05:05+00:00",
+  "text": "Miles Bridges went 11 for 14 and scored 33 against the 76ers. We'd had him at 17. Phoenix were 17 better with him on the floor and won by six.",
+  "link": "#/news/2026-12-31-bridges-33-suns-76ers-lebron-out",
+  "team": "PHX"
+ },
+ {
+  "at": "2026-12-31T05:05+00:00",
+  "text": "Anthony Davis is expected to make his Warriors debut on Saturday against Brooklyn, ESPN reports. Our 54% for Golden State assumes he and Stephen Curry both sit, so it'll move if they're cleared.",
+  "link": "#/news/2026-12-31-davis-warriors-debut-nets-saturday",
+  "team": "GS"
  }
 ]
