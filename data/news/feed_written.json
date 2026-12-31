@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-28T11:34+00:00",
-  "text": "Austin Reaves averages 30.9 points in seven games without Luka Doncic this season, and 23.8 in the rest. We have him at 24.6 against Houston on Tuesday.",
-  "link": "#/news/2026-12-28-reaves-40-clip-without-doncic",
-  "team": "LAL"
- },
- {
   "at": "2026-12-28T12:05+00:00",
   "text": "Golden State are 0-7 on the road without Stephen Curry this season, losing by 23 on average. He's out in Phoenix tonight, and we give them a 29% chance.",
   "link": "#/news/2026-12-28-take-warriors-road-without-curry",
@@ -298,5 +292,11 @@
   "text": "Miami are 20-13 but rank 21st on net rating, and they've lost four straight by a combined 101 points. We have Oklahoma City at 55% tonight. We think that's too low.",
   "link": "#/news/2026-12-31-take-heat-record-flatters-thunder",
   "team": "MIA"
+ },
+ {
+  "at": "2026-12-31T15:05+00:00",
+  "text": "Bam Adebayo had 24 points, 15 rebounds and 12 assists when Miami beat the Thunder in November. Shai Gilgeous-Alexander missed that one. He's expected tonight, and we have Oklahoma City at 55%.",
+  "link": "#/news/2026-12-31-adebayo-hartenstein-heat-thunder",
+  "team": "OKC"
  }
 ]
