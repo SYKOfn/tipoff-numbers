@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T11:05+00:00",
-  "text": "Alperen Sengun has gone past our points forecast in 17 of 28 games. After Sunday's 36 we've moved him up to 22.4 for the Lakers.",
-  "link": "#/news/2026-12-28-sengun-beats-forecast-17-of-28",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-28T11:05+00:00",
-  "text": "Jay Huff averages 15.5 points when he plays 20 minutes or more, and 3.9 when he doesn't. He got 23 in Denver and scored 21.",
-  "link": "#/news/2026-12-28-huff-21-pacers-minutes",
-  "team": "IND"
- },
- {
   "at": "2026-12-28T11:34+00:00",
   "text": "Austin Reaves averages 30.9 points in seven games without Luka Doncic this season, and 23.8 in the rest. We have him at 24.6 against Houston on Tuesday.",
   "link": "#/news/2026-12-28-reaves-40-clip-without-doncic",
@@ -298,5 +286,17 @@
   "text": "Nikola Jokic took 26 shots and had two assists in Monday's loss to Minnesota. Both teams have had two days off since, and we make Denver 54% to win the rematch.",
   "link": "#/news/2026-12-31-nuggets-wolves-rested-rematch",
   "team": "DEN"
+ },
+ {
+  "at": "2026-12-31T14:05+00:00",
+  "text": "Kevin Durant is using 24.7% of Houston's possessions, down from 27.3% last season and the lowest we have on file. His true shooting has barely moved: 63.7%, against 64.1%.",
+  "link": "#/news/2026-12-31-durant-usage-lowest-rockets-trends",
+  "team": "HOU"
+ },
+ {
+  "at": "2026-12-31T14:05+00:00",
+  "text": "Miami are 20-13 but rank 21st on net rating, and they've lost four straight by a combined 101 points. We have Oklahoma City at 55% tonight. We think that's too low.",
+  "link": "#/news/2026-12-31-take-heat-record-flatters-thunder",
+  "team": "MIA"
  }
 ]
