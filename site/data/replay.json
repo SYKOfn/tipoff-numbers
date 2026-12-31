@@ -1,177 +1,171 @@
 {
- "updated": "2026-11-24",
- "note": "The current model and build rules replayed over two past seasons, with every input as it was before each game: who plays comes from the NBA's official injury report at the 16:00 ET lock, not from the box score. Payouts assume 1 unit on every ticket.",
- "seasons": [
-  {
-   "season": "2024-25",
-   "tickets": 1189,
-   "landed": 439,
-   "expected": 444.5,
-   "legs": 5845,
-   "legs_landed": 4766,
-   "legs_expected": 4782.5,
-   "fair": -3.6,
-   "winamax": -376.9
-  },
-  {
-   "season": "2025-26",
-   "tickets": 1187,
-   "landed": 411,
-   "expected": 439.6,
-   "legs": 5867,
-   "legs_landed": 4708,
-   "legs_expected": 4791.6,
-   "fair": -68.5,
-   "winamax": -422.3
-  }
- ],
- "market": {
-  "source": "ESPN BET closing player lines, 2024-25",
-  "n": 34111,
-  "period": "February to April 2025, weights fitted on October to January",
-  "logloss_model": 0.6895,
-  "logloss_market": 0.6862,
-  "logloss_blend": 0.6853,
-  "logloss_live_blend": 0.6857,
-  "disagree_n": 12157,
-  "disagree_won": 0.535,
-  "tickets_without": 446,
-  "tickets_with_close": 445,
-  "tickets_with_open": 439
- },
- "rejected": [
-  [
-   "Minutes calibration and refitted game-script weights",
-   "fewer tickets landed in the replay"
-  ],
-  [
-   "18 extra leg factors and a gradient-boosted leg model",
-   "never beat the stated chance on an unseen season"
-  ],
-  [
-   "Market spreads and totals, referee tendencies",
-   "no gain in the replay"
-  ],
-  [
-   "Confirmed-lineup role changes",
-   "no gain in the replay"
-  ],
-  [
-   "Rotation habits from play-by-play (fourth quarter in close games and blowouts)",
-   "minutes slightly better, tickets not (450/450, 429/420)"
-  ],
-  [
-   "Player-specific blowout minutes in the simulation",
-   "0.05-0.1% better minutes, too small to matter"
-  ],
-  [
-   "Trade-deadline roster changes",
-   "no projection bias found after trades"
-  ],
-  [
-   "Game after a blowout, game after a big night",
-   "projections slightly better, tickets not"
-  ],
-  [
-   "National TV, opponent strength, tanking, 3 games in 4 nights, road trips, time zones, altitude, early tips, streaks",
-   "change minutes, not production"
-  ],
-  [
-   "Shooting-luck split for points",
-   "lucky shooters' legs already land as stated"
-  ],
-  [
-   "Real market lines in ticket building, line movement",
-   "no more tickets (445/439 vs 446); movement adds nothing beyond the close"
-  ],
-  [
-   "Locking tickets closer to tip-off",
-   "chances just before tip were no more accurate (3 nights so far)"
-  ],
-  [
-   "Teaching the model to copy the market (distillation), situational model-market blends",
-   "closes a quarter of the gap at best; the flat 50/50 blend is already optimal"
-  ],
-  [
-   "Lifting legs the books rate higher",
-   "pushed the books' favourites out of the tickets' 86% window: 438 vs 440"
-  ],
-  [
-   "Separate model-books weights per stat",
-   "scored worse month to month (0.4943 vs 0.4937): one set for every stat"
-  ],
-  [
-   "Lower market weight on moneyline legs (the live double blend)",
-   "with real moneyline prices in the replay (REPLAY_ML=1, ML_MKT_W), live 0.5 landed 467 and 434 tickets; 0.25 landed 464 and 434, 0.0 landed 462 and 435: keep 0.5"
-  ],
-  [
-   "Reserving bench minutes before scaling the rotation to 240 (BENCH_RESERVE)",
-   "players outside the pre-game rotation get only 1.7 min per team-game (2019-24); reserving them cut the ticket-leg minutes bias only from +2.00 to +1.84. The bias comes from p_play undercounting who plays; capping the scale at 1.02 removes it (see the backlog)"
-  ],
-  [
-   "Minutes scale cap 1.02",
-   "more tickets in all 9 seasons (+978/-718 flips) and a better priced Ladder, but the live lineup-time minutes for 24+ minute players come out 0.9 min too low, failing the rule fixed in advance"
-  ],
-  [
-   "Ticket chance calibration at the 1.05 minutes cap",
-   "with the 1.05 cap tickets already land as stated (3,325 vs 3,314 over 9 seasons; 1,414 vs 1,397.5 on the held-out seasons) and no calibration lowers the log loss; kept only as a switch, off"
-  ],
-  [
-   "Ladder: more weight on the bookmaker's main line (MARKET_W 0.05 and 0.0 vs 0.5)",
-   "2022-24 priced at real main lines: units -15.0/-13.2 at 0.5, -11.5/-7.4 at 0.05, -14.5/-9.6 at 0.0, but only because the Ladder stops betting 2.00-2.10 (most picks below 1.80); no proven Ladder edge at real main-line prices"
-  ],
-  [
-   "Conviction levels Low/Medium/High (Ladder and 3-leg game tickets, pre-registered)",
-   "tickets 2023-27: High 84/79.0 stated (1.06) but z vs Low 0.94 (<2) and ordered in 2 of 4 seasons; Ladder (b) -24.0 vs -23.3 units, beats (a) 1 of 3 seasons; (c) no High day ever in the replay (L3 impossible without real Winamax prices)"
-  ],
-  [
-   "p_play from a measured lock status x recent participation table (2c)",
-   "judged 2023-27 flips +118 -133 (p 0.38), 2024-25 -8 and 2025-26 -7 tickets; pooled 9 seasons +380 -357 (p 0.42)"
-  ],
-  [
-   "who replaces whom: measured replacement shares from play-by-play lineups (backlog 10, REPLACE)",
-   "pre-registered, walk-forward, 9 seasons vs _n3: flips +545 -571 (p 0.45); 2022-23 -13, 2024-25 -12 tickets; landed/stated 1.005; rebound legs 0.981 vs 0.987"
-  ]
- ],
+ "updated": "2026-12-30",
  "kept": [
   [
-   "Bookmakers' \"X+\" ladder prices: legs they rate below us are lowered (chosen on the cautious chance, stated at the calibrated blend)",
-   "tickets 440 -> 460 on 2024-25 (Feb-Apr 205 -> 219+), stated 453 vs 460 landed; legs the books rated 6+ points lower landed 70-75%"
+   "The market's line back in the win chances",
+   "It had dropped out on 13 December without us noticing. With it the win-chance error goes from 0.2208 to 0.2188 over 344 games"
   ],
   [
-   "Key players on the second night of a back-to-back",
-   "legs +13 and +15, tickets 450→446 and 429→439"
+   "Lines read together with their price",
+   "Average miss at points, rebounds and assists 3.19 to 3.18 on 13,936 results, better in both halves of the season"
   ],
   [
-   "Honest ticket chance (leg chance with game script)",
-   "tickets 408→429 and 413→450"
+   "Points+rebounds+assists read from its own line",
+   "Average miss 6.21 to 6.17 on 229 games. The three parts keep their own numbers, so they may not add up exactly"
   ],
   [
-   "Leak-free replay: who plays comes from the NBA injury report at the lock (a measurement fix, not a model change)",
-   "the old replay knew who actually played: 467 and 434 tickets; with the lock report 439 (444.5 stated) and 411 (439.6 stated), legs 4,766/5,845 and 4,708/5,867"
+   "Form, past games against this team, missing teammates, back-to-backs and returns",
+   "3,130 games of three seasons: minutes, points, rebounds and assists all miss by less with them"
   ],
   [
-   "Minutes scale cap 1.05 (passed its final rule; live only once the skeptic agrees)",
-   "tickets 3,158 -> 3,325 over 9 leak-free seasons (+703/-534 flips, p = 2e-6), up in every season; Ladder on seasons with real prices +8 hits, +7.1 units; live minutes bias for 24+ minute players -0.15"
+   "Which teammates are on the floor, for assists",
+   "Assist miss 1.408 to 1.405 last season and 1.391 to 1.389 this season"
   ],
   [
-   "Ticket size 3/4/5 legs and pure-chance cross-game tickets (measurement, owner's choice, not live)",
-   "9 leak-free seasons: game tickets land 56.2% (3 legs, stated 57.9%), 44.8% (4, 46.8%), 35.5% (5, 37.1%); cross-game tickets with EDGE_W 0: 2,024 vs 2,034 landed (stated 2,167), flips +52/-62, p = 0.40, no measurable cost"
+   "The role change when the starting five is known",
+   "Minutes miss 6.1 to 4.7 for players whose role changed (486 this season)"
   ],
   [
-   "Live settings together: minutes cap 1.05, 3-leg game tickets, chance-only picking",
-   "9 leak-free seasons: game tickets 5,205/8,893 landed vs 5,162 stated (5,002 at 1.15, flips +887/-684); cross-game Value 2/Core 3/daily 6 1,813 vs 1,857 stated (within noise)"
+   "Reading a line as the middle, not the average",
+   "Chances over the line said 44.5% and landed 49.1%; now they say 49.2%"
+  ],
+  [
+   "Points, rebounds and assists that rise together",
+   "Double-doubles, triple-doubles, 40 points, 10 assists and five threes: said and landed within 3 points in every group, 304 games"
+  ],
+  [
+   "First basket",
+   "Beats a 1 in 10 guess in two seasons, but only just: our top name scores first in 14% of games"
+  ],
+  [
+   "Minutes that add up to a real game",
+   "Regulars were given a minute too many; now within 0.3. Points miss 4.53 to 4.48"
+  ],
+  [
+   "The league's official injury report as a second source",
+   "Absences known before tip-off 74% to 81%"
+  ],
+  [
+   "Chance that a regular plays",
+   "We said 80% and 87% played. Corrected with a map fitted on earlier days only"
+  ],
+  [
+   "Game totals from the market alone",
+   "Our own total added nothing: average miss 13.4 to 13.1 without it, on 48 later games"
+  ],
+  [
+   "Player numbers blended with the market's line",
+   "On 981 lines: points miss 5.26 to 5.24, rebounds 2.14 to 2.10, assists 1.60 to 1.58"
   ]
  ],
- "ladder": {
-  "season": "2024-25 replay",
-  "bets": 164,
-  "won": 87,
-  "expected": 85.9,
-  "best": 7,
-  "restarts": 37,
-  "profit": 12.9,
-  "note": "164 nights, one bet each, priced from the books' real X+ rung prices (ESPN BET closing lines, margin removed) and turned into the odds Winamax is expected to pay; players chosen from the injury report at the lock.",
-  "verdict": "The bets landed 87 of 164 (53%) against 85.9 stated: honest chances, +12.9 units at 1 unit a night, best climb 7 levels. On nights with nothing at 2.00-2.10 it takes the best-value bet near 2.0, never just the closest odds."
- }
+ "rejected": [
+  [
+   "A bonus for players in a contract year",
+   "922 games by 36 players: points miss 4.76 to 4.78, worse. It was live until this version"
+  ],
+  [
+   "A different rule for the Most likely tonight list",
+   "Said 86%, came 90% over 24 nights: further off than we allow"
+  ],
+  [
+   "Correcting for overs priced a little high",
+   "The prices said 49.4% go over, 48.8% did: noise. Every correction did worse"
+  ],
+  [
+   "Two players' history against each other",
+   "34,750 pairs: the first half of their shared minutes says almost nothing about the second (correlation 0.04)"
+  ],
+  [
+   "His record against tonight's team, beyond what we already use",
+   "Nothing left over in two seasons"
+  ],
+  [
+   "Who will guard him",
+   "Even knowing the real defenders in advance cuts the points miss by only 0.02"
+  ],
+  [
+   "How a team attacks by position",
+   "No gain in six tests: a player's own numbers already hold it. Shown on the site as context"
+  ],
+  [
+   "How a team defends each position",
+   "No effect on points, assists or threes; rebounds failed the replay"
+  ],
+  [
+   "Where he shoots against where they defend",
+   "Points miss 4.868 to 4.869"
+  ],
+  [
+   "Play types",
+   "Points miss 4.93 to 5.01, worse"
+  ],
+  [
+   "Points by shot type, rebounds by end of the floor, assists by how teammates shot",
+   "Six ideas on 211,381 projections, none better"
+  ],
+  [
+   "A special rule for big rebounders",
+   "The weak spot was noise: we beat a last-10 average in 10 of 10 seasons"
+  ],
+  [
+   "Rewriting the minutes after an overtime game or an early exit",
+   "The miss is real, but every correction made it no better or worse"
+  ],
+  [
+   "Rookies from January, early tip-offs, first meetings",
+   "No steady miss in 242,723 projections"
+  ],
+  [
+   "A machine-learned correction on top",
+   "The gain came from knowing who had played. With only what is known before tip-off there was none"
+  ],
+  [
+   "Points+rebounds, points+assists and rebounds+assists chances",
+   "Off by more than 2 points in most groups, so not shown"
+  ],
+  [
+   "Chances of 25+ and 30+ points and 10+ rebounds",
+   "Said 39%, landed 43% at 25+: not shown"
+  ],
+  [
+   "Spreading a combined line's price over its parts",
+   "Rebounds got worse"
+  ],
+  [
+   "Player ratings with shooting luck removed",
+   "Worse in two of three seasons"
+  ],
+  [
+   "A team's most used lineup",
+   "No gain on the margin: player ratings already hold it"
+  ],
+  [
+   "Referees",
+   "Their effect is smaller than the noise"
+  ],
+  [
+   "Hot shooting and swings in minutes",
+   "No link with the next game's miss"
+  ],
+  [
+   "Pace and missing opponents",
+   "No pattern left after the team ratings"
+  ],
+  [
+   "The kind of injury he returns from",
+   "Players come back to their usual minutes whatever the injury (85 returns)"
+  ],
+  [
+   "Facts read by hand from the news",
+   "Two usable facts in two weeks, no gain"
+  ],
+  [
+   "A correction map for win chances",
+   "Not needed: the gaps go both ways (65% said, 61% won; 75% said, 80% won), so they are noise"
+  ],
+  [
+   "Following our gaps to the line",
+   "1,232 settled lines: 43.3% landed against 43.6% needed to break even. We publish predictions, not picks"
+  ]
+ ]
 }
