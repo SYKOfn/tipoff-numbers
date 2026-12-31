@@ -20367,3 +20367,113 @@ fetched_at,game_id,player,stat,line,book,over,under
 2026-12-31T17:31:49+00:00,401910226,Stephon Castle,pra,27.5,draftkings,1.8,1.94
 2026-12-31T17:31:49+00:00,401910226,Dylan Harper,pra,29.5,draftkings,1.95,1.8
 2026-12-31T17:31:49+00:00,401910226,Victor Wembanyama,pra,42.5,draftkings,1.83,1.9
+2026-12-31T18:46:34+00:00,401910227,CJ McCollum,pts,10.5,draftkings,1.8,1.98
+2026-12-31T18:46:34+00:00,401910227,Tyler Herro,pts,21.5,draftkings,1.86,1.9
+2026-12-31T18:46:34+00:00,401910227,Luguentz Dort,pts,11.5,draftkings,1.89,1.87
+2026-12-31T18:46:34+00:00,401910227,AJ Green,pts,9.5,draftkings,1.86,1.9
+2026-12-31T18:46:34+00:00,401910227,Dyson Daniels,pts,11.5,draftkings,1.86,1.9
+2026-12-31T18:46:34+00:00,401910227,Ousmane Dieng,pts,7.5,draftkings,1.78,2.01
+2026-12-31T18:46:34+00:00,401910227,Brayden Burries,pts,17.5,draftkings,1.86,1.9
+2026-12-31T18:46:34+00:00,401910227,Kel'el Ware,pts,16.5,draftkings,1.95,1.81
+2026-12-31T18:46:34+00:00,401910227,Zuby Ejiofor,pts,9.5,draftkings,2.03,1.76
+2026-12-31T18:46:34+00:00,401910227,Kasparas Jakucionis,pts,9.5,draftkings,1.96,1.81
+2026-12-31T18:46:34+00:00,401910227,Tyler Herro,ast,4.5,draftkings,1.81,1.93
+2026-12-31T18:46:34+00:00,401910227,AJ Green,ast,1.5,draftkings,1.51,2.46
+2026-12-31T18:46:34+00:00,401910227,Ousmane Dieng,ast,3.5,draftkings,1.74,2.02
+2026-12-31T18:46:34+00:00,401910227,Brayden Burries,ast,3.5,draftkings,1.6,2.24
+2026-12-31T18:46:34+00:00,401910227,Kel'el Ware,ast,1.5,draftkings,1.76,1.99
+2026-12-31T18:46:34+00:00,401910227,Kingston Flemings,ast,6.5,draftkings,2.16,1.65
+2026-12-31T18:46:34+00:00,401910227,Kasparas Jakucionis,ast,3.5,draftkings,2.26,1.59
+2026-12-31T18:46:34+00:00,401910227,Tyler Herro,reb,4.5,draftkings,2.2,1.63
+2026-12-31T18:46:34+00:00,401910227,Luguentz Dort,reb,3.5,draftkings,1.78,1.97
+2026-12-31T18:46:34+00:00,401910227,AJ Green,reb,2.5,draftkings,1.86,1.87
+2026-12-31T18:46:34+00:00,401910227,Onyeka Okongwu,reb,7.5,draftkings,1.72,2.05
+2026-12-31T18:46:34+00:00,401910227,Ousmane Dieng,reb,3.5,draftkings,1.84,1.9
+2026-12-31T18:46:34+00:00,401910227,Brayden Burries,reb,6.5,draftkings,2.05,1.72
+2026-12-31T18:46:34+00:00,401910227,Kel'el Ware,reb,10.5,draftkings,1.82,1.91
+2026-12-31T18:46:34+00:00,401910227,Zuby Ejiofor,reb,5.5,draftkings,2.14,1.66
+2026-12-31T18:46:34+00:00,401910227,Nate Ament,reb,4.5,draftkings,2.15,1.65
+2026-12-31T18:46:34+00:00,401910227,Kasparas Jakucionis,reb,2.5,draftkings,1.71,2.07
+2026-12-31T18:46:34+00:00,401910227,Tyler Herro,tpm,2.5,draftkings,1.59,2.27
+2026-12-31T18:46:34+00:00,401910227,Luguentz Dort,tpm,1.5,draftkings,1.55,2.36
+2026-12-31T18:46:34+00:00,401910227,AJ Green,tpm,2.5,draftkings,1.64,2.18
+2026-12-31T18:46:34+00:00,401910227,Onyeka Okongwu,tpm,2.5,draftkings,2.47,1.51
+2026-12-31T18:46:34+00:00,401910227,Dyson Daniels,tpm,0.5,draftkings,2.35,1.55
+2026-12-31T18:46:34+00:00,401910227,Ousmane Dieng,tpm,1.5,draftkings,2.68,1.44
+2026-12-31T18:46:34+00:00,401910227,Brayden Burries,tpm,1.5,draftkings,1.81,1.92
+2026-12-31T18:46:34+00:00,401910227,Kel'el Ware,tpm,1.5,draftkings,2.6,1.46
+2026-12-31T18:46:34+00:00,401910227,Zuby Ejiofor,tpm,0.5,draftkings,1.46,2.62
+2026-12-31T18:46:34+00:00,401910227,Kingston Flemings,tpm,0.5,draftkings,1.52,2.45
+2026-12-31T18:46:34+00:00,401910227,Kasparas Jakucionis,tpm,1.5,draftkings,2.37,1.55
+2026-12-31T18:46:34+00:00,401910227,CJ McCollum,pra,16.5,draftkings,1.91,1.82
+2026-12-31T18:46:34+00:00,401910227,Tyler Herro,pra,30.5,draftkings,1.82,1.91
+2026-12-31T18:46:34+00:00,401910227,Luguentz Dort,pra,17.5,draftkings,1.94,1.8
+2026-12-31T18:46:34+00:00,401910227,AJ Green,pra,14.5,draftkings,1.79,1.96
+2026-12-31T18:46:34+00:00,401910227,Onyeka Okongwu,pra,26.5,draftkings,1.86,1.87
+2026-12-31T18:46:34+00:00,401910227,Dyson Daniels,pra,27.5,draftkings,1.9,1.84
+2026-12-31T18:46:34+00:00,401910227,Ousmane Dieng,pra,15.5,draftkings,1.84,1.9
+2026-12-31T18:46:34+00:00,401910227,Brayden Burries,pra,28.5,draftkings,1.89,1.85
+2026-12-31T18:46:34+00:00,401910227,Kel'el Ware,pra,28.5,draftkings,1.8,1.95
+2026-12-31T18:46:34+00:00,401910227,Zuby Ejiofor,pra,15.5,draftkings,1.8,1.95
+2026-12-31T18:46:34+00:00,401910227,Kasparas Jakucionis,pra,15.5,draftkings,1.86,1.86
+2026-12-31T18:46:34+00:00,401910228,James Harden,pts,19.5,draftkings,1.93,1.83
+2026-12-31T18:46:34+00:00,401910228,Aaron Gordon,pts,13.5,draftkings,1.93,1.84
+2026-12-31T18:46:34+00:00,401910228,Donovan Mitchell,pts,25.5,draftkings,1.81,1.96
+2026-12-31T18:46:34+00:00,401910228,Jarrett Allen,pts,13.5,draftkings,1.94,1.82
+2026-12-31T18:46:34+00:00,401910228,Sam Merrill,pts,9.5,draftkings,1.9,1.86
+2026-12-31T18:46:34+00:00,401910228,Evan Mobley,pts,17.5,draftkings,1.92,1.84
+2026-12-31T18:46:34+00:00,401910228,Baba Miller,pts,9.5,draftkings,1.87,1.89
+2026-12-31T18:46:34+00:00,401910228,James Harden,ast,7.5,draftkings,2.04,1.72
+2026-12-31T18:46:34+00:00,401910228,Evan Mobley,ast,3.5,draftkings,2.08,1.7
+2026-12-31T18:46:34+00:00,401910228,Craig Porter Jr.,ast,2.5,draftkings,1.72,2.04
+2026-12-31T18:46:34+00:00,401910228,Baba Miller,ast,1.5,draftkings,1.58,2.29
+2026-12-31T18:46:34+00:00,401910228,Brook Lopez,reb,4.5,draftkings,2.0,1.76
+2026-12-31T18:46:34+00:00,401910228,James Harden,reb,4.5,draftkings,1.98,1.77
+2026-12-31T18:46:34+00:00,401910228,Aaron Gordon,reb,5.5,draftkings,1.75,2.0
+2026-12-31T18:46:34+00:00,401910228,Brandon Ingram,reb,4.5,draftkings,1.77,1.98
+2026-12-31T18:46:34+00:00,401910228,Craig Porter Jr.,reb,3.5,draftkings,2.06,1.71
+2026-12-31T18:46:34+00:00,401910228,Baba Miller,reb,4.5,draftkings,1.87,1.86
+2026-12-31T18:46:34+00:00,401910228,Brook Lopez,tpm,1.5,draftkings,1.73,2.03
+2026-12-31T18:46:34+00:00,401910228,Aaron Gordon,tpm,1.5,draftkings,2.29,1.58
+2026-12-31T18:46:34+00:00,401910228,Brook Lopez,pra,17.5,draftkings,1.91,1.82
+2026-12-31T18:46:34+00:00,401910228,James Harden,pra,31.5,draftkings,1.89,1.84
+2026-12-31T18:46:34+00:00,401910228,Brandon Ingram,pra,28.5,draftkings,1.93,1.81
+2026-12-31T18:46:34+00:00,401910228,Darius Garland,pra,26.5,draftkings,1.94,1.8
+2026-12-31T18:46:34+00:00,401910228,Peyton Watson,pra,16.5,draftkings,1.89,1.84
+2026-12-31T18:46:34+00:00,401910228,Craig Porter Jr.,pra,10.5,draftkings,1.76,1.98
+2026-12-31T18:46:34+00:00,401910228,Baba Miller,pra,16.5,draftkings,1.9,1.84
+2026-12-31T18:46:34+00:00,401910229,T.J. McConnell,pts,7.5,draftkings,1.83,1.93
+2026-12-31T18:46:34+00:00,401910229,Kelly Oubre Jr.,pts,13.5,draftkings,1.9,1.87
+2026-12-31T18:46:34+00:00,401910229,Pascal Siakam,pts,20.5,draftkings,1.86,1.9
+2026-12-31T18:46:34+00:00,401910229,Ivica Zubac,pts,11.5,draftkings,1.81,1.96
+2026-12-31T18:46:34+00:00,401910229,Obi Toppin,pts,9.5,draftkings,1.81,1.96
+2026-12-31T18:46:34+00:00,401910229,Andrew Nembhard,pts,12.5,draftkings,1.94,1.82
+2026-12-31T18:46:34+00:00,401910229,Aaron Nesmith,pts,13.5,draftkings,1.81,1.97
+2026-12-31T18:46:34+00:00,401910229,Kevin Porter Jr.,pts,12.5,draftkings,1.99,1.78
+2026-12-31T18:46:34+00:00,401910229,Nikola Vucevic,ast,2.5,draftkings,2.31,1.57
+2026-12-31T18:46:34+00:00,401910229,T.J. McConnell,ast,4.5,draftkings,2.0,1.75
+2026-12-31T18:46:34+00:00,401910229,Kelly Oubre Jr.,ast,1.5,draftkings,2.58,1.47
+2026-12-31T18:46:34+00:00,401910229,Pascal Siakam,ast,3.5,draftkings,2.2,1.62
+2026-12-31T18:46:34+00:00,401910229,Desmond Bane,ast,3.5,draftkings,2.13,1.66
+2026-12-31T18:46:34+00:00,401910229,Andrew Nembhard,ast,7.5,draftkings,1.89,1.84
+2026-12-31T18:46:34+00:00,401910229,Aaron Nesmith,ast,2.5,draftkings,2.4,1.53
+2026-12-31T18:46:34+00:00,401910229,Kevin Porter Jr.,ast,3.5,draftkings,2.24,1.6
+2026-12-31T18:46:34+00:00,401910229,Kelly Oubre Jr.,reb,4.5,draftkings,2.22,1.62
+2026-12-31T18:46:34+00:00,401910229,Pascal Siakam,reb,4.5,draftkings,1.64,2.17
+2026-12-31T18:46:34+00:00,401910229,Ivica Zubac,reb,10.5,draftkings,1.9,1.84
+2026-12-31T18:46:34+00:00,401910229,Obi Toppin,reb,3.5,draftkings,1.77,1.98
+2026-12-31T18:46:34+00:00,401910229,Aaron Nesmith,reb,3.5,draftkings,1.7,2.08
+2026-12-31T18:46:34+00:00,401910229,Kevin Porter Jr.,reb,3.5,draftkings,1.87,1.86
+2026-12-31T18:46:34+00:00,401910229,Tristan da Silva,reb,3.5,draftkings,1.62,2.21
+2026-12-31T18:46:34+00:00,401910229,Obi Toppin,tpm,1.5,draftkings,1.89,1.84
+2026-12-31T18:46:34+00:00,401910229,Andrew Nembhard,tpm,1.5,draftkings,1.95,1.8
+2026-12-31T18:46:34+00:00,401910229,Aaron Nesmith,tpm,2.5,draftkings,2.32,1.57
+2026-12-31T18:46:34+00:00,401910229,Tristan da Silva,tpm,2.5,draftkings,1.68,2.11
+2026-12-31T18:46:34+00:00,401910229,Nikola Vucevic,pra,19.5,draftkings,1.96,1.78
+2026-12-31T18:46:34+00:00,401910229,T.J. McConnell,pra,14.5,draftkings,1.89,1.85
+2026-12-31T18:46:34+00:00,401910229,Kelly Oubre Jr.,pra,19.5,draftkings,1.94,1.8
+2026-12-31T18:46:34+00:00,401910229,Pascal Siakam,pra,29.5,draftkings,1.95,1.8
+2026-12-31T18:46:34+00:00,401910229,Desmond Bane,pra,26.5,draftkings,1.89,1.84
+2026-12-31T18:46:34+00:00,401910229,Aaron Nesmith,pra,20.5,draftkings,1.93,1.81
+2026-12-31T18:46:34+00:00,401910229,Kevin Porter Jr.,pra,19.5,draftkings,1.95,1.79
+2026-12-31T18:46:34+00:00,401910229,Anthony Black,pra,23.5,draftkings,1.94,1.8
