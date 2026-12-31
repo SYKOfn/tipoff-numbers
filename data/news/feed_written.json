@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-28T10:32+00:00",
-  "text": "Austin Reaves scored 40 to beat our Memphis pick, but Houston hurt more: we had them at 93% to win by about 18, and they lost by 17.",
-  "link": "#/news/2026-12-28-reaves-40-houston-93-sunday",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-28T10:32+00:00",
   "text": "Kevin Porter Jr. has made 13 of 22 threes in Orlando and none of seven away. Charlotte is next, and we have him at 11.1 points.",
   "link": "#/news/2026-12-28-porter-threes-home-away",
   "team": "ORL"
@@ -298,5 +292,11 @@
   "text": "Svi Mykhailiuk made seven of nine threes for 23 points, against our 7.7. The Knicks blew a 20-point lead, lost their coach and still won 115-111.",
   "link": "#/news/2026-12-31-mykhailiuk-23-knicks-jazz-115-111-brown-ejected",
   "team": "NY"
+ },
+ {
+  "at": "2026-12-31T06:40+00:00",
+  "text": "Svi Mykhailiuk has 62 of his 216 points this season from two nights, and Utah lost both. We expect 8.7 from him against Boston on Friday.",
+  "link": "#/news/2026-12-31-mykhailiuk-two-big-nights-jazz-celtics",
+  "team": "UTAH"
  }
 ]
