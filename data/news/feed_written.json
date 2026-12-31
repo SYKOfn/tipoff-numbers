@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T02:05+00:00",
-  "text": "Domantas Sabonis went 10 for 10 and Darius Acuff Jr. scored 37. The Kings still lost 122-117 to Utah, in a game we had at 50-50.",
-  "link": "#/news/2026-12-28-sabonis-perfect-kings-jazz",
-  "team": "SAC"
- },
- {
-  "at": "2026-12-28T02:05+00:00",
-  "text": "Kevin Porter Jr. scored 27 against the Bucks team that released him in October. We had him at 10.3. Orlando won by 21.",
-  "link": "#/news/2026-12-28-porter-27-bucks-magic",
-  "team": "ORL"
- },
- {
   "at": "2026-12-28T09:28+00:00",
   "text": "Stephen Curry is out in Phoenix and having an MRI on his knee. Golden State have lost nine of the 13 games he's missed. We give them 25%.",
   "link": "#/news/2026-12-28-curry-knee-mri-warriors-suns",
@@ -298,5 +286,17 @@
   "text": "Bennedict Mathurin scored 20 in Detroit against our projection of 5.2, with 13 free throws after taking 18 in his first 14 games. We have him at 8.1 against the Lakers.",
   "link": "#/news/2026-12-31-mathurin-20-points-13-free-throws-pistons",
   "team": "NO"
+ },
+ {
+  "at": "2026-12-31T04:05+00:00",
+  "text": "Payton Pritchard scored 27 off the bench against our projection of 15.2 as Boston beat Chicago 115-100. That's 13 straight regular-season wins, and we have them at 77% in Utah.",
+  "link": "#/news/2026-12-31-pritchard-27-bench-celtics-bulls-13-straight",
+  "team": "BOS"
+ },
+ {
+  "at": "2026-12-31T04:05+00:00",
+  "text": "RJ Barrett's 35 against Washington beat our 23.5 and makes it 90 points in three games. Toronto still haven't won three in a row this season; we give them 75% against the Clippers.",
+  "link": "#/news/2026-12-31-barrett-35-raptors-wizards-sarr-24",
+  "team": "TOR"
  }
 ]
