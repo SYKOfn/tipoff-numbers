@@ -24,3 +24,5 @@
 {"day": "2026-12-27", "game": "401910199", "player": "2991043", "name": "Caris LeVert", "signals": {"returning": true}, "min_news": 16.2, "min_without": 16.2}
 {"day": "2026-12-27", "game": "401910201", "player": "4066211", "name": "Robert Williams III", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
 {"day": "2026-12-31", "game": "401910231", "player": "4594327", "name": "Keegan Murray", "signals": {"returning": true}, "min_news": 25.2, "min_without": 25.2}
+{"day": "2027-01-01", "game": "401910235", "player": "4845367", "name": "Stephon Castle", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
+{"day": "2027-01-01", "game": "401910235", "player": "4592479", "name": "Julian Champagnie", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
