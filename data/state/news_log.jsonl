@@ -26,3 +26,5 @@
 {"day": "2026-12-31", "game": "401910231", "player": "4594327", "name": "Keegan Murray", "signals": {"returning": true}, "min_news": 25.2, "min_without": 25.2}
 {"day": "2027-01-01", "game": "401910235", "player": "4845367", "name": "Stephon Castle", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
 {"day": "2027-01-01", "game": "401910235", "player": "4592479", "name": "Julian Champagnie", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
+{"day": "2027-01-01", "game": "401910240", "player": "4065648", "name": "Jayson Tatum", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
+{"day": "2027-01-01", "game": "401910240", "player": "4351852", "name": "Mitchell Robinson", "signals": {"rest": true}, "min_news": 0.0, "min_without": 0.0}
