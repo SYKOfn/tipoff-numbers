@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-29T09:34+00:00",
-  "text": "Brandon Williams scored 34 points in 22 minutes off the Warriors' bench. We expected 12, and Phoenix, 74% to win, only got home by three.",
-  "link": "#/news/2026-12-29-brandon-williams-34-warriors-suns",
-  "team": "GS"
- },
- {
-  "at": "2026-12-29T09:34+00:00",
-  "text": "Payton Pritchard hit seven threes and scored 28, double our 14, as the Celtics made it 12 wins in a row against Cleveland.",
-  "link": "#/news/2026-12-29-pritchard-seven-threes-celtics-12",
-  "team": "BOS"
- },
- {
   "at": "2026-12-29T10:05+00:00",
   "text": "Jakob Poeltl made 10 of his 11 shots and scored 20, double our 10, as Toronto handed the Pelicans an eighth straight defeat. Zion Williamson got six shots.",
   "link": "#/news/2026-12-29-zion-six-shots-poeltl-raptors-pelicans",
@@ -298,5 +286,17 @@
   "text": "Stephon Castle had 14 assists in Charlotte; we'd projected 6.3. The Spurs have won seven in a row and we make them 85% in Washington on Friday.",
   "link": "#/news/2027-01-01-castle-14-assists-spurs-hornets",
   "team": "SA"
+ },
+ {
+  "at": "2027-01-01T12:35+00:00",
+  "text": "Seven of our nine calls landed on New Year's Eve. The Magic were one of the two misses again: 20 threes in Indiana, two days after making four in Charlotte.",
+  "link": "#/news/2027-01-01-night-magic-pacers-seven-of-nine",
+  "team": "ORL"
+ },
+ {
+  "at": "2027-01-01T12:35+00:00",
+  "text": "Cam Johnson has made 50% of his shots on the road and 34% in Denver. The Knicks visit on Saturday and we've got him down for 12 points.",
+  "link": "#/news/2027-01-01-cam-johnson-home-away-nuggets-knicks",
+  "team": "DEN"
  }
 ]
