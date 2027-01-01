@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-28T12:34+00:00",
-  "text": "ESPN's guide names five possible homes for Anthony Davis. We'd pick Portland: they've lost eight of ten, and we have them at 52% to make the playoffs. No one else on the list is so close to the line.",
-  "link": "#/news/2026-12-28-davis-trade-guide-five-teams",
-  "team": "WSH"
- },
- {
-  "at": "2026-12-28T14:34+00:00",
-  "text": "The Pelicans have lost seven straight, yet Toronto are only 58% to beat them tonight. Two weeks ago we had it at 66%. Scottie Barnes and his 28.1 points a game are still missing.",
-  "link": "#/news/2026-12-28-raptors-pelicans-58",
-  "team": "TOR"
- },
- {
   "at": "2026-12-28T15:04+00:00",
   "text": "Donovan Mitchell scored 34 on Sunday and plays again in Boston tonight. We've got him down for 23, Jayson Tatum for 27, and the Celtics at 66% to make it 13 wins in a row.",
   "link": "#/news/2026-12-28-mitchell-tatum-cavaliers-celtics",
@@ -298,5 +286,17 @@
   "text": "ESPN reports Josh Kushner and Bob Iger have signed a $12.5B agreement to buy the Lakers. Our forecast doesn't move: about 53 wins, and 79% to beat New Orleans tonight.",
   "link": "#/news/2026-12-31-lakers-sale-kushner-iger-doncic-pelicans",
   "team": "LAL"
+ },
+ {
+  "at": "2027-01-01T11:29+00:00",
+  "text": "ESPN reports Kristaps Porzingis will give up nearly $20M in a Wizards buyout. We haven't projected him once this season, and our 29-win forecast for Washington doesn't lean on him.",
+  "link": "#/news/2027-01-01-porzingis-buyout-wizards-20m",
+  "team": "WSH"
+ },
+ {
+  "at": "2027-01-01T11:29+00:00",
+  "text": "Brandin Podziemski is out at least two weeks, ESPN reports. The Warriors' next six games are all at home, where he averages 19.2 points. We have them at 55% against Brooklyn on Saturday.",
+  "link": "#/news/2027-01-01-podziemski-oblique-warriors-home-games",
+  "team": "GS"
  }
 ]
