@@ -14,6 +14,20 @@
       "rest": true,
       "quote": "Will miss Friday's game against the Wizards for rest purposes.",
       "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/julian-champagnie-rest-out-friday-vs-wizards"
+    },
+    "Jayson Tatum": {
+      "day": "2027-01-01",
+      "team": "BOS",
+      "rest": true,
+      "quote": "Out for Friday's game against the Jazz for rest; expected back Saturday.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/jayson-tatum-rest-out-friday-vs-jazz"
+    },
+    "Mitchell Robinson": {
+      "day": "2027-01-01",
+      "team": "BOS",
+      "rest": true,
+      "quote": "Will miss Friday's game at Utah for rest; should be available Saturday.",
+      "source": "https://www.nbcsports.com/fantasy/basketball/player-news/2027-01-01/mitchell-robinson-rest-out-friday-vs-jazz"
     }
   }
 }
