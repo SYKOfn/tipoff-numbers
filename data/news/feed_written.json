@@ -1,12 +1,6 @@
 [
  {
   "at": "2026-12-30T13:05+00:00",
-  "text": "Luka Doncic had 40 and 10 on his return, and the Lakers beat Houston by 18. We'd allowed for a short night and had him at 24.",
-  "link": "#/news/2026-12-30-doncic-40-return-lakers-rockets",
-  "team": "LAL"
- },
- {
-  "at": "2026-12-30T13:05+00:00",
   "text": "Anthony Davis is a Warrior and Draymond Green is a Wizard. Golden State got the better player, but we have them at 18% to make the playoffs.",
   "link": "#/news/2026-12-30-davis-green-trade-warriors-wizards",
   "team": "GS"
@@ -298,5 +292,11 @@
   "text": "Devin Booker has averaged 34.4 points over his last 10 games, with nearly 11 free throws a night. We have him at 28.6 against Sacramento on Saturday.",
   "link": "#/news/2027-01-01-booker-free-throws-suns-eight-of-ten",
   "team": "PHX"
+ },
+ {
+  "at": "2027-01-01T13:35+00:00",
+  "text": "Six favourites tonight and none below 71%, yet all six win only about one time in five. The one we trust least is Detroit, at home to a Magic side that won there in November.",
+  "link": "#/news/2027-01-01-take-pistons-magic-least-trusted-favourite",
+  "team": "DET"
  }
 ]
