@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-29T10:05+00:00",
-  "text": "Jakob Poeltl made 10 of his 11 shots and scored 20, double our 10, as Toronto handed the Pelicans an eighth straight defeat. Zion Williamson got six shots.",
-  "link": "#/news/2026-12-29-zion-six-shots-poeltl-raptors-pelicans",
-  "team": "TOR"
- },
- {
-  "at": "2026-12-29T10:05+00:00",
-  "text": "Brandon Williams scored 34 in Phoenix a night after going two for 10. We expect 13 against Houston on Wednesday, and his minutes are the reason.",
-  "link": "#/news/2026-12-29-brandon-williams-after-34-rockets",
-  "team": "GS"
- },
- {
   "at": "2026-12-30T13:05+00:00",
   "text": "Luka Doncic had 40 and 10 on his return, and the Lakers beat Houston by 18. We'd allowed for a short night and had him at 24.",
   "link": "#/news/2026-12-30-doncic-40-return-lakers-rockets",
@@ -298,5 +286,17 @@
   "text": "Cam Johnson has made 50% of his shots on the road and 34% in Denver. The Knicks visit on Saturday and we've got him down for 12 points.",
   "link": "#/news/2027-01-01-cam-johnson-home-away-nuggets-knicks",
   "team": "DEN"
+ },
+ {
+  "at": "2027-01-01T13:05+00:00",
+  "text": "The Clippers were five points better than Cleveland in Yanic Konan Niederhauser's 20 minutes and 17 worse in the other 28. He scored 21; we've got him at 7.2 in Toronto.",
+  "link": "#/news/2027-01-01-konan-niederhauser-21-clippers-raptors",
+  "team": "LAC"
+ },
+ {
+  "at": "2027-01-01T13:05+00:00",
+  "text": "Devin Booker has averaged 34.4 points over his last 10 games, with nearly 11 free throws a night. We have him at 28.6 against Sacramento on Saturday.",
+  "link": "#/news/2027-01-01-booker-free-throws-suns-eight-of-ten",
+  "team": "PHX"
  }
 ]
