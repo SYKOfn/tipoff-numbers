@@ -21180,3 +21180,129 @@ fetched_at,game_id,player,stat,line,book,over,under
 2027-01-01T01:31:46+00:00,401910234,Jalen Brunson,pra,35.5,draftkings,1.89,1.85
 2027-01-01T01:31:46+00:00,401910234,Miles Bridges,pra,25.5,draftkings,1.81,1.93
 2027-01-01T01:31:46+00:00,401910234,Collin Gillespie,pra,20.5,draftkings,1.83,1.91
+2027-01-01T06:44:22+00:00,401910235,Trae Young,pts,18.5,draftkings,1.94,1.82
+2027-01-01T06:44:22+00:00,401910235,Bub Carrington,pts,6.5,draftkings,2.06,1.73
+2027-01-01T06:44:22+00:00,401910235,Bilal Coulibaly,pts,7.5,draftkings,1.8,1.98
+2027-01-01T06:44:22+00:00,401910235,AJ Dybantsa,pts,18.5,draftkings,1.9,1.87
+2027-01-01T06:44:22+00:00,401910235,Will Riley,pts,9.5,draftkings,1.81,1.95
+2027-01-01T06:44:22+00:00,401910235,Alex Sarr,pts,13.5,draftkings,2.01,1.77
+2027-01-01T06:44:22+00:00,401910235,Tre Johnson,pts,11.5,draftkings,1.96,1.81
+2027-01-01T06:44:22+00:00,401910235,Trae Young,tpm,1.5,draftkings,1.54,2.39
+2027-01-01T06:44:22+00:00,401910235,Bub Carrington,tpm,1.5,draftkings,2.27,1.59
+2027-01-01T06:44:22+00:00,401910235,Bilal Coulibaly,tpm,0.5,draftkings,1.47,2.59
+2027-01-01T06:44:22+00:00,401910235,AJ Dybantsa,tpm,1.5,draftkings,2.68,1.44
+2027-01-01T06:44:22+00:00,401910235,Will Riley,tpm,1.5,draftkings,2.6,1.46
+2027-01-01T06:44:22+00:00,401910235,Alex Sarr,tpm,1.5,draftkings,2.1,1.68
+2027-01-01T06:44:22+00:00,401910235,Tre Johnson,tpm,1.5,draftkings,1.53,2.42
+2027-01-01T06:44:22+00:00,401910239,Kevin Durant,pts,20.5,draftkings,1.83,1.94
+2027-01-01T06:44:22+00:00,401910239,Fred VanVleet,pts,10.5,draftkings,1.86,1.9
+2027-01-01T06:44:22+00:00,401910239,Naji Marshall,pts,15.5,draftkings,1.81,1.96
+2027-01-01T06:44:22+00:00,401910239,Max Christie,pts,11.5,draftkings,1.8,1.98
+2027-01-01T06:44:22+00:00,401910239,Jabari Smith Jr.,pts,13.5,draftkings,1.89,1.87
+2027-01-01T06:44:22+00:00,401910239,Tari Eason,pts,8.5,draftkings,1.8,1.97
+2027-01-01T06:44:22+00:00,401910239,Santi Aldama,pts,15.5,draftkings,1.9,1.86
+2027-01-01T06:44:22+00:00,401910239,Amen Thompson,pts,15.5,draftkings,1.86,1.9
+2027-01-01T06:44:22+00:00,401910239,Alperen Sengun,pts,22.5,draftkings,1.97,1.81
+2027-01-01T06:44:22+00:00,401910239,Morez Johnson Jr.,pts,12.5,draftkings,1.8,1.97
+2027-01-01T06:44:22+00:00,401910239,Zaccharie Risacher,pts,13.5,draftkings,1.88,1.88
+2027-01-01T06:44:22+00:00,401910239,Kevin Durant,ast,3.5,draftkings,1.8,1.95
+2027-01-01T06:44:22+00:00,401910239,Fred VanVleet,ast,4.5,draftkings,1.79,1.95
+2027-01-01T06:44:22+00:00,401910239,Naji Marshall,ast,4.5,draftkings,1.84,1.9
+2027-01-01T06:44:22+00:00,401910239,Santi Aldama,ast,3.5,draftkings,2.14,1.66
+2027-01-01T06:44:22+00:00,401910239,Amen Thompson,ast,3.5,draftkings,1.84,1.9
+2027-01-01T06:44:22+00:00,401910239,Alperen Sengun,ast,6.5,draftkings,1.79,1.95
+2027-01-01T06:44:22+00:00,401910239,Morez Johnson Jr.,ast,2.5,draftkings,2.02,1.74
+2027-01-01T06:44:22+00:00,401910239,Kevin Durant,reb,4.5,draftkings,1.8,1.94
+2027-01-01T06:44:22+00:00,401910239,Fred VanVleet,reb,2.5,draftkings,2.0,1.76
+2027-01-01T06:44:22+00:00,401910239,Naji Marshall,reb,3.5,draftkings,1.83,1.9
+2027-01-01T06:44:22+00:00,401910239,Max Christie,reb,3.5,draftkings,1.86,1.87
+2027-01-01T06:44:22+00:00,401910239,Jabari Smith Jr.,reb,6.5,draftkings,2.11,1.68
+2027-01-01T06:44:22+00:00,401910239,Tari Eason,reb,5.5,draftkings,2.12,1.67
+2027-01-01T06:44:22+00:00,401910239,Santi Aldama,reb,6.5,draftkings,2.08,1.69
+2027-01-01T06:44:22+00:00,401910239,Amen Thompson,reb,7.5,draftkings,2.06,1.71
+2027-01-01T06:44:22+00:00,401910239,Alperen Sengun,reb,9.5,draftkings,2.0,1.76
+2027-01-01T06:44:22+00:00,401910239,Morez Johnson Jr.,reb,7.5,draftkings,1.87,1.86
+2027-01-01T06:44:22+00:00,401910239,Zaccharie Risacher,reb,4.5,draftkings,1.65,2.16
+2027-01-01T06:44:22+00:00,401910239,Kevin Durant,tpm,1.5,draftkings,1.7,2.07
+2027-01-01T06:44:22+00:00,401910239,Fred VanVleet,tpm,2.5,draftkings,2.11,1.68
+2027-01-01T06:44:22+00:00,401910239,Naji Marshall,tpm,1.5,draftkings,2.31,1.57
+2027-01-01T06:44:22+00:00,401910239,Max Christie,tpm,2.5,draftkings,1.95,1.8
+2027-01-01T06:44:22+00:00,401910239,Jabari Smith Jr.,tpm,1.5,draftkings,1.53,2.4
+2027-01-01T06:44:22+00:00,401910239,Tari Eason,tpm,1.5,draftkings,2.74,1.42
+2027-01-01T06:44:22+00:00,401910239,Santi Aldama,tpm,1.5,draftkings,1.71,2.06
+2027-01-01T06:44:22+00:00,401910239,Zaccharie Risacher,tpm,1.5,draftkings,1.9,1.84
+2027-01-01T06:44:22+00:00,401910239,Kevin Durant,pra,29.5,draftkings,1.88,1.86
+2027-01-01T06:44:22+00:00,401910239,Fred VanVleet,pra,18.5,draftkings,1.97,1.78
+2027-01-01T06:44:22+00:00,401910239,Naji Marshall,pra,24.5,draftkings,1.86,1.87
+2027-01-01T06:44:22+00:00,401910239,Santi Aldama,pra,25.5,draftkings,1.96,1.78
+2027-01-01T06:44:22+00:00,401910239,Amen Thompson,pra,26.5,draftkings,1.83,1.91
+2027-01-01T06:44:22+00:00,401910239,Alperen Sengun,pra,38.5,draftkings,1.84,1.9
+2027-01-01T06:44:22+00:00,401910239,Morez Johnson Jr.,pra,23.5,draftkings,1.88,1.86
+2027-01-01T06:44:22+00:00,401910240,Paul George,pts,21.5,draftkings,1.91,1.85
+2027-01-01T06:44:22+00:00,401910240,Derrick White,pts,16.5,draftkings,1.84,1.92
+2027-01-01T06:44:22+00:00,401910240,Svi Mykhailiuk,pts,9.5,draftkings,2.02,1.76
+2027-01-01T06:44:22+00:00,401910240,Jayson Tatum,pts,26.5,draftkings,1.83,1.93
+2027-01-01T06:44:22+00:00,401910240,Josh Okogie,pts,6.5,draftkings,2.05,1.74
+2027-01-01T06:44:22+00:00,401910240,Lauri Markkanen,pts,19.5,draftkings,1.87,1.9
+2027-01-01T06:44:22+00:00,401910240,Payton Pritchard,pts,18.5,draftkings,1.96,1.81
+2027-01-01T06:44:22+00:00,401910240,Mo Bamba,pts,5.5,draftkings,1.83,1.94
+2027-01-01T06:44:22+00:00,401910240,Jaren Jackson Jr.,pts,11.5,draftkings,1.8,1.98
+2027-01-01T06:44:22+00:00,401910240,Mitchell Robinson,pts,4.5,draftkings,1.83,1.93
+2027-01-01T06:44:22+00:00,401910240,Neemias Queta,pts,11.5,draftkings,1.81,1.96
+2027-01-01T06:44:22+00:00,401910240,Cam Thomas,pts,13.5,draftkings,1.96,1.81
+2027-01-01T06:44:22+00:00,401910240,Keyonte George,pts,17.5,draftkings,1.8,1.98
+2027-01-01T06:44:22+00:00,401910240,Brice Sensabaugh,pts,12.5,draftkings,1.81,1.96
+2027-01-01T06:44:22+00:00,401910240,Paul George,ast,4.5,draftkings,1.86,1.87
+2027-01-01T06:44:22+00:00,401910240,Derrick White,ast,5.5,draftkings,1.7,2.07
+2027-01-01T06:44:22+00:00,401910240,Svi Mykhailiuk,ast,2.5,draftkings,2.27,1.59
+2027-01-01T06:44:22+00:00,401910240,Jayson Tatum,ast,6.5,draftkings,1.65,2.15
+2027-01-01T06:44:22+00:00,401910240,Josh Okogie,ast,1.5,draftkings,1.9,1.84
+2027-01-01T06:44:22+00:00,401910240,Lauri Markkanen,ast,1.5,draftkings,1.72,2.04
+2027-01-01T06:44:22+00:00,401910240,Payton Pritchard,ast,5.5,draftkings,2.11,1.68
+2027-01-01T06:44:22+00:00,401910240,Jaren Jackson Jr.,ast,1.5,draftkings,1.96,1.78
+2027-01-01T06:44:22+00:00,401910240,Mitchell Robinson,ast,1.5,draftkings,2.75,1.42
+2027-01-01T06:44:22+00:00,401910240,Neemias Queta,ast,2.5,draftkings,2.13,1.67
+2027-01-01T06:44:22+00:00,401910240,Cam Thomas,ast,2.5,draftkings,1.58,2.3
+2027-01-01T06:44:22+00:00,401910240,Keyonte George,ast,7.5,draftkings,1.72,2.04
+2027-01-01T06:44:22+00:00,401910240,Brice Sensabaugh,ast,2.5,draftkings,2.15,1.65
+2027-01-01T06:44:22+00:00,401910240,Paul George,reb,5.5,draftkings,2.16,1.65
+2027-01-01T06:44:22+00:00,401910240,Derrick White,reb,4.5,draftkings,2.17,1.64
+2027-01-01T06:44:22+00:00,401910240,Svi Mykhailiuk,reb,2.5,draftkings,1.64,2.17
+2027-01-01T06:44:22+00:00,401910240,Jayson Tatum,reb,7.5,draftkings,1.98,1.77
+2027-01-01T06:44:22+00:00,401910240,Josh Okogie,reb,4.5,draftkings,2.15,1.65
+2027-01-01T06:44:22+00:00,401910240,Lauri Markkanen,reb,6.5,draftkings,1.68,2.11
+2027-01-01T06:44:22+00:00,401910240,Payton Pritchard,reb,3.5,draftkings,2.21,1.62
+2027-01-01T06:44:22+00:00,401910240,Mo Bamba,reb,6.5,draftkings,2.1,1.68
+2027-01-01T06:44:22+00:00,401910240,Jaren Jackson Jr.,reb,4.5,draftkings,1.95,1.8
+2027-01-01T06:44:22+00:00,401910240,Mitchell Robinson,reb,6.5,draftkings,1.99,1.76
+2027-01-01T06:44:22+00:00,401910240,Neemias Queta,reb,8.5,draftkings,1.87,1.86
+2027-01-01T06:44:22+00:00,401910240,Cam Thomas,reb,2.5,draftkings,2.16,1.65
+2027-01-01T06:44:22+00:00,401910240,Keyonte George,reb,3.5,draftkings,1.77,1.98
+2027-01-01T06:44:22+00:00,401910240,Brice Sensabaugh,reb,4.5,draftkings,1.92,1.81
+2027-01-01T06:44:22+00:00,401910240,Paul George,tpm,3.5,draftkings,2.0,1.75
+2027-01-01T06:44:22+00:00,401910240,Derrick White,tpm,2.5,draftkings,1.9,1.83
+2027-01-01T06:44:22+00:00,401910240,Svi Mykhailiuk,tpm,2.5,draftkings,2.35,1.55
+2027-01-01T06:44:22+00:00,401910240,Jayson Tatum,tpm,3.5,draftkings,2.09,1.69
+2027-01-01T06:44:22+00:00,401910240,Josh Okogie,tpm,1.5,draftkings,2.65,1.45
+2027-01-01T06:44:22+00:00,401910240,Lauri Markkanen,tpm,3.5,draftkings,2.02,1.74
+2027-01-01T06:44:22+00:00,401910240,Payton Pritchard,tpm,3.5,draftkings,2.17,1.64
+2027-01-01T06:44:22+00:00,401910240,Mo Bamba,tpm,0.5,draftkings,2.72,1.43
+2027-01-01T06:44:22+00:00,401910240,Jaren Jackson Jr.,tpm,0.5,draftkings,1.45,2.65
+2027-01-01T06:44:22+00:00,401910240,Neemias Queta,tpm,0.5,draftkings,3.51,1.28
+2027-01-01T06:44:22+00:00,401910240,Cam Thomas,tpm,1.5,draftkings,2.06,1.71
+2027-01-01T06:44:22+00:00,401910240,Keyonte George,tpm,2.5,draftkings,2.25,1.6
+2027-01-01T06:44:22+00:00,401910240,Brice Sensabaugh,tpm,2.5,draftkings,2.39,1.54
+2027-01-01T06:44:22+00:00,401910240,Paul George,pra,31.5,draftkings,1.9,1.84
+2027-01-01T06:44:22+00:00,401910240,Derrick White,pra,27.5,draftkings,1.95,1.8
+2027-01-01T06:44:22+00:00,401910240,Svi Mykhailiuk,pra,14.5,draftkings,1.85,1.88
+2027-01-01T06:44:22+00:00,401910240,Jayson Tatum,pra,41.5,draftkings,1.86,1.88
+2027-01-01T06:44:22+00:00,401910240,Josh Okogie,pra,12.5,draftkings,1.98,1.78
+2027-01-01T06:44:22+00:00,401910240,Lauri Markkanen,pra,28.5,draftkings,1.84,1.9
+2027-01-01T06:44:22+00:00,401910240,Payton Pritchard,pra,26.5,draftkings,1.82,1.92
+2027-01-01T06:44:22+00:00,401910240,Mo Bamba,pra,12.5,draftkings,1.77,1.98
+2027-01-01T06:44:22+00:00,401910240,Jaren Jackson Jr.,pra,18.5,draftkings,1.95,1.8
+2027-01-01T06:44:22+00:00,401910240,Mitchell Robinson,pra,12.5,draftkings,1.84,1.89
+2027-01-01T06:44:22+00:00,401910240,Neemias Queta,pra,22.5,draftkings,1.81,1.93
+2027-01-01T06:44:22+00:00,401910240,Cam Thomas,pra,18.5,draftkings,1.8,1.94
+2027-01-01T06:44:22+00:00,401910240,Keyonte George,pra,30.5,draftkings,1.92,1.81
+2027-01-01T06:44:22+00:00,401910240,Brice Sensabaugh,pra,19.5,draftkings,1.79,1.96
