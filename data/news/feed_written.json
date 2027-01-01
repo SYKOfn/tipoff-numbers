@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T13:05+00:00",
-  "text": "Anthony Davis is a Warrior and Draymond Green is a Wizard. Golden State got the better player, but we have them at 18% to make the playoffs.",
-  "link": "#/news/2026-12-30-davis-green-trade-warriors-wizards",
-  "team": "GS"
- },
- {
-  "at": "2026-12-30T13:35+00:00",
-  "text": "LeBron James left the Draymond Green question to the Sixers' front office. Green's at 4.2 points and 5.7 assists a night; we have Philadelphia at 90% to make the playoffs without him.",
-  "link": "#/news/2026-12-30-green-sixers-lebron-defers",
-  "team": "PHI"
- },
- {
   "at": "2026-12-30T14:05+00:00",
   "text": "Damian Lillard came back after five weeks and scored 24 in 26 minutes. We'd projected 18.5, and we have him at 15.3 against Boston next.",
   "link": "#/news/2026-12-30-lillard-24-return-blazers-nets",
@@ -298,5 +286,17 @@
   "text": "Six favourites tonight and none below 71%, yet all six win only about one time in five. The one we trust least is Detroit, at home to a Magic side that won there in November.",
   "link": "#/news/2027-01-01-take-pistons-magic-least-trusted-favourite",
   "team": "DET"
+ },
+ {
+  "at": "2027-01-01T14:35+00:00",
+  "text": "Two wins separate Detroit and Orlando in the table, but the Magic played last night and have no Wagner or Banchero. We make the Pistons 71%, and still expect Orlando to win the rebounding.",
+  "link": "#/news/2027-01-01-magic-pistons-two-wins-apart",
+  "team": "DET"
+ },
+ {
+  "at": "2027-01-01T14:35+00:00",
+  "text": "RJ Barrett's last three games: 28, 27, 35. Toronto are 14-19 without much to shout about, and we still make them 74% at home to a 6-27 Clippers side that played last night.",
+  "link": "#/news/2027-01-01-raptors-clippers-losing-record-favourites",
+  "team": "TOR"
  }
 ]
