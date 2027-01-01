@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-29T09:11+00:00",
-  "text": "ESPN reports Jonathan Kuminga is expected to miss three to four weeks with a shoulder sprain. That's at least seven Wolves games, and we have Ayo Dosunmu up to 37 minutes on Thursday.",
-  "link": "#/news/2026-12-29-kuminga-shoulder-seven-games",
-  "team": "MIN"
- },
- {
-  "at": "2026-12-29T09:11+00:00",
-  "text": "Rudy Gobert had 20 rebounds, we expected 12, and Minnesota won 113-101 in a Denver game we gave them a 22% chance in.",
-  "link": "#/news/2026-12-29-gobert-20-rebounds-wolves-nuggets",
-  "team": "MIN"
- },
- {
   "at": "2026-12-29T09:34+00:00",
   "text": "Brandon Williams scored 34 points in 22 minutes off the Warriors' bench. We expected 12, and Phoenix, 74% to win, only got home by three.",
   "link": "#/news/2026-12-29-brandon-williams-34-warriors-suns",
@@ -298,5 +286,17 @@
   "text": "Donovan Mitchell scored 42 as Cleveland beat the Clippers by 12, exactly the sort of margin we expected. We still have the Cavaliers at only 31% in Charlotte on Saturday.",
   "link": "#/news/2027-01-01-mitchell-42-cavaliers-clippers",
   "team": "CLE"
+ },
+ {
+  "at": "2027-01-01T12:10+00:00",
+  "text": "Kel'el Ware scored 29 and the Bucks still lost a 12th straight. We give them 22% against Philadelphia on Friday, then 45% at home to Charlotte on Sunday.",
+  "link": "#/news/2027-01-01-ware-29-bucks-hawks-12-straight",
+  "team": "MIL"
+ },
+ {
+  "at": "2027-01-01T12:10+00:00",
+  "text": "Stephon Castle had 14 assists in Charlotte; we'd projected 6.3. The Spurs have won seven in a row and we make them 85% in Washington on Friday.",
+  "link": "#/news/2027-01-01-castle-14-assists-spurs-hornets",
+  "team": "SA"
  }
 ]
