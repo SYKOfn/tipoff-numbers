@@ -1,60 +1,24 @@
 {
  "_about": "Optional written view per upcoming game, keyed by ESPN game id: {\"text\": \"...\", \"sources\": [urls], \"written_at\": ISO}. Shown on the game page as 'Analyst view' (locker-room news, trade rumours, a player facing his former team...). Never mixed into the numbers.",
  "games": {
-  "401910235": {
-   "text": "Washington play their first home game since trading Anthony Davis (24.2 points, 11.3 rebounds) to Golden State, and Draymond Green is not with the team for non-injury reasons. Alex Sarr scored 24 in the first game without Davis but is a game-time call with a thumb issue, as is Will Riley. San Antonio (30-6) are without De'Aaron Fox and Keldon Johnson, but a roster in flux against the reigning West champions leans San Antonio.",
+  "401910241": {
+   "text": "Charlotte are 8-2 over their last ten and won the only meeting 124-112 in November, but they are without Kon Knueppel (hamstring) and Coby White (groin), who ran that win with nine assists. Cleveland come in off Donovan Mitchell's 42 against the Clippers, with Jarrett Allen (knee) and Jaylon Tyson (ankle) questionable and Kenny Atkinson's job security questioned since the 9-12 start. Form leans Charlotte, the injury list leans Cleveland, so no strong mental edge either way.",
    "sources": [
-    "https://sports.yahoo.com/nba/articles/preview-wizards-host-spurs-day-231950643.html",
-    "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets"
+    "https://www.foxsports.com/articles/nba/charlotte-hosts-cleveland-after-mitchells-42point-game",
+    "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable",
+    "https://sports.yahoo.com/nba/articles/cavaliers-weigh-kenny-atkinson-future-192402521.html"
    ],
-   "written_at": "2027-01-01T06:45:00Z"
-  },
-  "401910236": {
-   "text": "Two depleted teams meet for the last time this season: Detroit are without Cade Cunningham (knee, estimated back around Jan 10) and John Collins, while Orlando are missing Franz Wagner and Paolo Banchero, both expected back within days. The Magic are on the second night of a back-to-back after beating Indiana 135-110, and won the last meeting in Detroit 108-101. With both stars out, no strong mental edge either way; home court and fresher legs lean slightly Detroit.",
-   "sources": [
-    "https://sports.yahoo.com/nba/articles/magic-vs-pistons-preview-tv-010033687.html"
-   ],
-   "written_at": "2027-01-01T06:45:00Z"
-  },
-  "401910237": {
-   "text": "Kawhi Leonard is still out after left knee surgery, so there is no on-court reunion with the Clippers who traded him back to Toronto in September. The Clippers (6-27, 1-16 on the road) lost in Cleveland on Thursday as Donovan Mitchell scored 42, and Darius Garland's ankle appeared to bother him in his return. Toronto are chasing their first three-game winning streak of the season with RJ Barrett on a run of three straight 25-point games; tired, losing visitors lean this Toronto's way.",
-   "sources": [
-    "https://www.ibtimes.com.au/raptors-clippers-first-three-game-winning-streak-1882623",
-    "https://www.theticket.com/2026/12/31/donovan-mitchell-cavaliers-add-to-clippers-road-woes/",
-    "https://www.foxsports.com/articles/nba/kawhi-leonards-return-to-toronto-is-official-as-raptors-and-clippers-complete-longawaited-deal"
-   ],
-   "written_at": "2027-01-01T06:45:00Z"
-  },
-  "401910238": {
-   "text": "Milwaukee have lost 12 straight (5-30) after a 128-111 loss in Atlanta on Thursday and play the second night of a back-to-back without Myles Turner, Ryan Rollins, Kyle Kuzma and Jaime Jaquez Jr. Philadelphia get LeBron James and Joel Embiid back, both off the injury report after sitting the loss in Phoenix, though VJ Edgecombe is questionable. Kel'el Ware (29 and 13 in Atlanta) against Embiid is the matchup to watch, but the mood gap leans clearly Philadelphia.",
-   "sources": [
-    "https://wtmj.com/sports/2026/12/31/bucks-fast-start-fades-in-atlanta-as-losing-streak-reaches-12-games/",
-    "https://www.ibtimes.com.au/76ers-bucks-preview-odds-injuries-january-1-1882619"
-   ],
-   "written_at": "2027-01-01T06:45:00Z"
-  },
-  "401910239": {
-   "text": "Dallas have won five straight but Cooper Flagg (arm contusion, 28 points and 8 assists a game) is doubtful, along with Daniel Gafford and Caleb Martin, while Kyrie Irving and P.J. Washington remain out. Coach Dusty May said Dallas would share the ball more without Flagg and noted the team has improved in his off minutes. A thin frontcourt in a rivalry road game leans Houston if Flagg sits.",
-   "sources": [
-    "https://dallassportsjournal.com/mavericks-rockets-injury-report-flagg-gafford-martin-doubtful/"
-   ],
-   "written_at": "2027-01-01T06:45:00Z"
-  },
-  "401910240": {
-   "text": "Boston bring a 13-game regular-season winning streak to Utah, but this is the first of a road back-to-back (Portland on Saturday) and Jayson Tatum and Mitchell Robinson are questionable for rest. Utah are without Ace Bailey, Jusuf Nurkic, Jaxson Hayes and Josh Green. Even with rest decisions pending, Boston's form leans their way, with a smaller margin if Tatum sits.",
-   "sources": [
-    "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
-   ],
-   "written_at": "2027-01-01T06:45:00Z"
+   "written_at": "2027-01-02T06:45:00Z"
   },
   "401910242": {
-   "text": "New York arrive on the second night of a back-to-back after a 121-102 loss in Phoenix, their fifth defeat in seven games, with OG Anunoby (toe) and Landry Shamet missing that game and Jalen Brunson shooting 8-of-23 while playing through a neck issue. Denver have won five of six, got a season-high 27 from Cam Johnson out of his slump and expect Rui Hachimura back this weekend. Momentum and rest lean Denver.",
+   "text": "New York arrive on the second night of a back-to-back after a 121-102 loss in Phoenix, their fifth defeat in seven games, with OG Anunoby (toe) and Landry Shamet missing that game and Jalen Brunson shooting 8-of-23 while playing through a neck issue. Denver have won five of six, got a season-high 27 from Cam Johnson out of his slump and expect Rui Hachimura back this weekend. Jordan Clarkson has since been ruled out (right foot) and Anunoby is questionable. Momentum and rest lean Denver.",
    "sources": [
     "https://www.espn.com/nba/recap?gameId=401910234",
     "https://www.espn.com/nba/recap/_/gameId/401910230",
-    "https://sports.yahoo.com/nba/articles/box-score-wont-tell-nuggets-235746402.html"
+    "https://sports.yahoo.com/nba/articles/box-score-wont-tell-nuggets-235746402.html",
+    "https://heavy.com/sports/nba/new-york-knicks/knicks-jordan-clarkson-injury-update-nuggets"
    ],
-   "written_at": "2027-01-01T06:45:00Z"
+   "written_at": "2027-01-02T06:45:00Z"
   },
   "401910243": {
    "text": "Chris Finch called Minnesota's absences an 'injury crisis' after a fifth straight home loss: Anthony Edwards (knee) is aiming for mid-to-late January, Jonathan Kuminga is out three to four weeks with a shoulder sprain, and Bones Hyland, Jaylen Clark and Joan Beringer are also out. Indiana come off a 25-point loss to Orlando. A short-handed Minnesota squad narrows what would normally be a clear edge.",
@@ -74,18 +38,43 @@
    "written_at": "2027-01-01T06:45:00Z"
   },
   "401910245": {
-   "text": "Dallas play their second game in two nights after the trip to Houston, with Cooper Flagg doubtful there and Kyrie Irving and P.J. Washington still out. Fatigue and a thin roster on the road lean Atlanta.",
+   "text": "Dallas won 114-104 in Houston on Friday with Cooper Flagg sitting out (arm), so they arrive on the second night of a back-to-back but on a six-game winning streak and full of confidence. Flagg's availability is the key question again. Fatigue and a thin roster lean Atlanta slightly, but Dallas have shown they can win short-handed.",
    "sources": [
-    "https://dallassportsjournal.com/mavericks-rockets-injury-report-flagg-gafford-martin-doubtful/"
+    "https://clutchpoints.com/nba/houston-rockets/rockets-news-houstons-losing-streak-hits-ugly-low-in-loss-to-cooper-flagg-less-mavericks"
    ],
-   "written_at": "2027-01-01T06:45:00Z"
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910246": {
+   "text": "Chicago have lost three straight, and Tiago Splitter and Caleb Wilson disagreed in public over Wilson's bench minutes after his 1-of-11 night against Boston. Jalen Smith (calf) looks likely to miss again. The Lakers have won three straight, are 14-3 on the road and got 36 from Luka Doncic and 33 from Austin Reaves on Thursday, with Walker Kessler (illness) the only doubt. Friction in Chicago against a confident road team leans Los Angeles.",
+   "sources": [
+    "https://www.yardbarker.com/nba/articles/bulls_notebook_bulls_open_2027_against_lakers_after_three_straight_losses/s1_16931_44787506"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910247": {
+   "text": "Utah are on the second night of a back-to-back after a 121-107 home loss to Boston, where Will Hardy said his team 'gave in' to pressure and Keyonte George asked for more defensive accountability; Darryn Peterson has missed eight straight games. Oklahoma City have won five straight behind Shai Gilgeous-Alexander's 40 against Miami, despite Chet Holmgren, Jalen Williams, Ajay Mitchell and Cason Wallace all being out. Leans Oklahoma City.",
+   "sources": [
+    "https://www.deseret.com/sports/2027/01/01/3-takeaways-as-jazz-late-game-slips-fuel-loss-to-celtics/",
+    "https://www.foxsports.com/articles/nba/thunder-extend-winning-streak-to-five-games-with-a-114109-win-over-the-heat",
+    "https://yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
   },
   "401910248": {
-   "text": "Anthony Davis is expected to make his Golden State debut against Brooklyn after the trade that sent Draymond Green, Kristaps Porzingis and Moses Moody to Washington; he takes Green's old locker. Steve Kerr said there is a 'possibility' Stephen Curry (knee bone bruise) returns the same night. A debut night with a new star, at home against a rebuilding side, leans Golden State, though new lineups can take time to settle.",
+   "text": "Steve Kerr expects both Anthony Davis, in his debut after the trade that sent Draymond Green, Kristaps Porzingis and Moses Moody to Washington, and Stephen Curry (knee bone bruise) to play against Brooklyn, pending final clearance. Brandin Podziemski is out for at least two weeks with a torn oblique. A debut night with a new star at home leans Golden State, though a new lineup can take time to settle.",
    "sources": [
+    "https://sports.yahoo.com/nba/articles/warriors-long-awaited-news-stephen-040654442.html",
     "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets"
    ],
-   "written_at": "2027-01-01T06:45:00Z"
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910249": {
+   "text": "Sacramento are 4-28, have lost six straight and are playing under interim coach Mike Woodson after Doug Christie was fired in December. The front office is trying to move Zach LaVine, Domantas Sabonis and Malik Monk, but The Athletic's Sam Amick describes their market as 'cold'. Phoenix have won three straight and beat the Kings 116-101 in December. A roster waiting to be broken up leans Phoenix.",
+   "sources": [
+    "https://bleacherreport.com/articles/25540994-new-nba-trade-rumors-kings-zach-lavine-domantas-sabonis-malik-monk-after-doug-christie-firing",
+    "https://sactownsports.com/nba/sacramento-kings/market-cold"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
   },
   "401910250": {
    "text": "Boston finish a road back-to-back in Portland after playing in Utah on Friday, with Jayson Tatum and Mitchell Robinson already questionable for rest in the first game, so rest decisions could spill into this one. A long win streak still leans Boston, but rotation choices on the second night are the thing to watch.",
@@ -93,6 +82,71 @@
     "https://heavy.com/sports/nba/boston-celtics/celtics-jayson-tatum-injury-update-jazz/"
    ],
    "written_at": "2027-01-01T06:45:00Z"
+  },
+  "401910251": {
+   "text": "Detroit are still without Cade Cunningham (right knee tendinopathy, out since Nov. 22, next update around Jan. 9) and John Collins, yet have won four straight. Denver play the second night of a back-to-back after hosting New York, with Rui Hachimura and Derrick Jones Jr. day-to-day, but they lost the last meeting by 13. Fatigue against Detroit's form balances Denver's revenge and Cunningham's absence, so no strong lean.",
+   "sources": [
+    "https://bleacherreport.com/articles/25549245-cade-cunningham-injury-update-latest-pistons-stars-timeline-return-amid-knee-rehab",
+    "https://statchasers.com/nba/denver-nuggets-vs-detroit-pistons/2027-01-03/"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910252": {
+   "text": "Milwaukee lost a 13th straight on Friday to Philadelphia, matching their season worst and two short of the franchise record, despite 35 from Tyler Herro. Charlotte play the second night of a back-to-back and are missing Kon Knueppel and Coby White, but they are 8-2 in their last ten. Charlotte's form leans their way, but fatigue and a home team desperate to avoid history make this closer than the records suggest.",
+   "sources": [
+    "https://www.yardbarker.com/nba/articles/76ers_pull_away_late_to_hand_bucks_13th_straight_loss/s1_17045_44788182",
+    "https://www.foxsports.com/articles/nba/charlotte-hosts-cleveland-after-mitchells-42point-game"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910253": {
+   "text": "Orlando are reported to be getting Paolo Banchero (high ankle sprain, out since Oct. 23) and Franz Wagner (ankle) back next week, though this is not official, so this is probably one of the last games without them. The Magic are 6-4 without both and play their third game in four nights. Memphis have had four days off. Rest leans Memphis, but watch for any surprise early return.",
+   "sources": [
+    "https://www.hoopsrumors.com/2027/01/magics-banchero-wagner-reportedly-expected-to-return-next-week.html"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910254": {
+   "text": "Toronto have won three straight for the first time this season, including a 130-95 rout of the Clippers with Collin Murray-Boyles' 28 points and nine steals and RJ Barrett's fourth straight 25-point game. Kawhi Leonard (knee surgery) is out and Jakob Poeltl is questionable (rib). The Lakers play the second night of a back-to-back after Chicago. Toronto's confidence and fresher legs narrow the Lakers' edge.",
+   "sources": [
+    "https://www.cbssports.com/nba/news/collin-murray-boyles-raptors-rout-clippers-for-third-straight-win/",
+    "https://www.fanduel.com/research/nba/player-news/injuries/jakob-poeltl-questionable-january-3-2027-against-lakers-rib"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910255": {
+   "text": "Washington's roster is in flux: interim coach Adam Caporn says Draymond Green has permission to stay away and that he hasn't spoken with him since the Anthony Davis trade, and Kristaps Porzingis has been out all season. The Clippers have lost five straight, are 1-17 on the road, lost by 35 in Toronto on Friday, and have rested Darius Garland's sore ankle in four of five games. The Clippers' road slump leans Washington slightly.",
+   "sources": [
+    "https://www.espn.com/nba/story/_/id/50940715/wizards-coach-spoken-draymond-green-trade",
+    "https://www.cbssports.com/nba/news/collin-murray-boyles-raptors-rout-clippers-for-third-straight-win/"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910256": {
+   "text": "Houston have lost four straight, the latest 114-104 at home to a Dallas side without Cooper Flagg. Ime Udoka called the offense 'too stagnant' and hinted at 'agendas' after a loss at Golden State. Cleveland play the second night of a back-to-back at Charlotte, with Jarrett Allen and Jaylon Tyson questionable. Travel and fatigue lean Houston, but the Rockets' frustration makes them harder to read than usual.",
+   "sources": [
+    "https://sports.yahoo.com/nba/articles/ime-udoka-calls-agendas-problem-172606942.html",
+    "https://clutchpoints.com/nba/houston-rockets/rockets-news-houstons-losing-streak-hits-ugly-low-in-loss-to-cooper-flagg-less-mavericks",
+    "https://cavaliersnation.com/2027/01/01/cavs-vs-hornets-injury-report-jarrett-allen-jaylon-tyson-questionable"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910257": {
+   "text": "Minnesota's injury crisis continues: Anthony Edwards (knee) is aiming for mid-to-late January, Jonathan Kuminga is out three to four weeks, and Terrence Shannon Jr. and Joan Beringer are also out. They are on the second night of a back-to-back after Indiana. San Antonio have won eight straight, are 17-2 on the road and beat Minnesota 121-111 in October, though De'Aaron Fox (hamstring) is still out. Leans San Antonio.",
+   "sources": [
+    "https://statchasers.com/nba/minnesota-timberwolves-vs-san-antonio-spurs/2027-01-03/",
+    "https://www.espn.com/nba/recap/_/gameId/401910230"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
+  },
+  "401910258": {
+   "text": "Sacramento are 4-28 under interim coach Mike Woodson, with their stars on the trade market and their market described as 'cold'. They play the second night of a back-to-back after Phoenix. Oklahoma City also play their second game in two nights and are missing Chet Holmgren, Jalen Williams, Ajay Mitchell and Cason Wallace, but Shai Gilgeous-Alexander has carried them to five straight wins. Leans Oklahoma City.",
+   "sources": [
+    "https://sactownsports.com/nba/sacramento-kings/market-cold",
+    "https://www.foxsports.com/articles/nba/thunder-extend-winning-streak-to-five-games-with-a-114109-win-over-the-heat",
+    "https://yardbarker.com/nba/articles/thunder_rule_out_five_players_before_thursdays_heat_game/s1_17810_44780079"
+   ],
+   "written_at": "2027-01-02T06:45:00Z"
   }
  }
 }
