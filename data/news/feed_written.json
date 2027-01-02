@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T18:47+00:00",
-  "text": "Reed Sheppard made one shot on Sunday and seven threes on Tuesday. Tonight at Golden State we've got him at 9.4 points.",
-  "link": "#/news/2026-12-30-sheppard-seven-threes-warriors-next",
-  "team": "HOU"
- },
- {
-  "at": "2026-12-30T19:05+00:00",
-  "text": "Dominick Barlow scored 22 in Sacramento, his best of the season. We've got him at 8.3 tonight in Phoenix, because 15 shots isn't his normal night.",
-  "link": "#/news/2026-12-30-barlow-22-next-phoenix",
-  "team": "PHI"
- },
- {
   "at": "2026-12-30T19:05+00:00",
   "text": "LeBron James turns 42 on the second night of a back-to-back. The Suns had Tuesday off, and we make them 61% to beat the Sixers.",
   "link": "#/news/2026-12-30-sixers-suns-third-game-four-nights",
@@ -298,5 +286,17 @@
   "text": "Collin Murray-Boyles scored 28 against the Clippers, 12 more than we expected. Toronto have won three straight, and we make them 57% at home to the Lakers on Sunday.",
   "link": "#/news/2027-01-02-murray-boyles-28-steals-raptors-clippers",
   "team": "TOR"
+ },
+ {
+  "at": "2027-01-02T10:36+00:00",
+  "text": "Daniss Jenkins hit 10 of 16 for 25 points, 11 more than we expected, and Detroit beat Orlando by 15. They've won four straight. We still make Denver 54% on Sunday.",
+  "link": "#/news/2027-01-02-jenkins-25-pistons-magic",
+  "team": "DET"
+ },
+ {
+  "at": "2027-01-02T10:36+00:00",
+  "text": "Marcus Sasser went six games without a point, then scored 20 in Houston. Give him over 20 minutes and he averages 13. Tonight we expect about 13 minutes and 5.1 points.",
+  "link": "#/news/2027-01-02-sasser-six-scoreless-games-minutes",
+  "team": "DAL"
  }
 ]
