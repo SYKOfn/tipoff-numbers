@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T19:05+00:00",
-  "text": "LeBron James turns 42 on the second night of a back-to-back. The Suns had Tuesday off, and we make them 61% to beat the Sixers.",
-  "link": "#/news/2026-12-30-sixers-suns-third-game-four-nights",
-  "team": "PHX"
- },
- {
-  "at": "2026-12-30T19:35+00:00",
-  "text": "Mikal Bridges' last three games: 27 points, 0, 27. The Knicks lost to Utah by 13 a week ago, and we still make them 61% to win there tonight.",
-  "link": "#/news/2026-12-30-knicks-jazz-bridges-27-0-27",
-  "team": "NY"
- },
- {
   "at": "2026-12-30T19:35+00:00",
   "text": "LeBron James turns 42 with 20 or more points in 12 of his 25 games. We've got him at 14.6 in Phoenix, because we don't expect his usual minutes.",
   "link": "#/news/2026-12-30-lebron-42-birthday-clip-numbers",
@@ -298,5 +286,17 @@
   "text": "Marcus Sasser went six games without a point, then scored 20 in Houston. Give him over 20 minutes and he averages 13. Tonight we expect about 13 minutes and 5.1 points.",
   "link": "#/news/2027-01-02-sasser-six-scoreless-games-minutes",
   "team": "DAL"
+ },
+ {
+  "at": "2027-01-02T11:06+00:00",
+  "text": "Tyler Herro made 34% of his twos over nine games while still hitting 39% from three. On Friday he went seven for ten inside the arc and scored 35. We have him at 21.3 on Sunday.",
+  "link": "#/news/2027-01-02-herro-two-pointers-slump",
+  "team": "MIL"
+ },
+ {
+  "at": "2027-01-02T11:06+00:00",
+  "text": "Collin Murray-Boyles averages 15.2 points without Scottie Barnes and 10.1 with him. Barnes is out again on Sunday, and our 11.9 for Murray-Boyles looks cautious.",
+  "link": "#/news/2027-01-02-murray-boyles-without-scottie-barnes",
+  "team": "TOR"
  }
 ]
