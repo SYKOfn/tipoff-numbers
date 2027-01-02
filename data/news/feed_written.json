@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T18:05+00:00",
-  "text": "Giannis Antetokounmpo made 4 of 15 shots in Dallas and finished on 12 points. We'd projected 26.5.",
-  "link": "#/news/2026-12-30-giannis-12-heat-mavericks",
-  "team": "MIA"
- },
- {
-  "at": "2026-12-30T18:47+00:00",
-  "text": "Orlando made 4 of 32 threes in Charlotte and sank our 52% call. The other favourites went 7 for 8, two of them by a combined three points.",
-  "link": "#/news/2026-12-30-night-magic-threes-hornets-seven-of-nine",
-  "team": "CHA"
- },
- {
   "at": "2026-12-30T18:47+00:00",
   "text": "Reed Sheppard made one shot on Sunday and seven threes on Tuesday. Tonight at Golden State we've got him at 9.4 points.",
   "link": "#/news/2026-12-30-sheppard-seven-threes-warriors-next",
@@ -298,5 +286,17 @@
   "text": "Paul George went seven for seven in the first half in Utah and finished with 33, eleven above our number. Boston are only 52% in Portland on Saturday.",
   "link": "#/news/2027-01-02-paul-george-33-celtics-jazz",
   "team": "BOS"
+ },
+ {
+  "at": "2027-01-02T10:05+00:00",
+  "text": "Tyler Herro has 85 points in his last two games against the 76ers, and the Bucks lost both. That's 13 defeats in a row, and we give them 41% at home to Charlotte on Sunday.",
+  "link": "#/news/2027-01-02-herro-35-bucks-13-straight",
+  "team": "MIL"
+ },
+ {
+  "at": "2027-01-02T10:05+00:00",
+  "text": "Collin Murray-Boyles scored 28 against the Clippers, 12 more than we expected. Toronto have won three straight, and we make them 57% at home to the Lakers on Sunday.",
+  "link": "#/news/2027-01-02-murray-boyles-28-steals-raptors-clippers",
+  "team": "TOR"
  }
 ]
