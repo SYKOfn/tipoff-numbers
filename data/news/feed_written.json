@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T15:06+00:00",
-  "text": "Sixers by 43 in Sacramento: our 69% call landed, but Dominick Barlow's 22 points blew past the 8.4 we projected.",
-  "link": "#/news/2026-12-30-sixers-kings-barlow-22-lebron-triple-double",
-  "team": "PHI"
- },
- {
-  "at": "2026-12-30T18:05+00:00",
-  "text": "Carter Bryant scored 18 in 21 minutes as the Spurs won 123-104 in Memphis. We had him at 5.0.",
-  "link": "#/news/2026-12-30-bryant-18-spurs-grizzlies",
-  "team": "SA"
- },
- {
   "at": "2026-12-30T18:05+00:00",
   "text": "Giannis Antetokounmpo made 4 of 15 shots in Dallas and finished on 12 points. We'd projected 26.5.",
   "link": "#/news/2026-12-30-giannis-12-heat-mavericks",
@@ -298,5 +286,17 @@
   "text": "The Wizards' coach says he hasn't spoken with Draymond Green since the trade. We have Washington at 62% against the Clippers on Sunday, with Green listed as out.",
   "link": "#/news/2027-01-02-draymond-green-wizards-coach-silence",
   "team": "WSH"
+ },
+ {
+  "at": "2027-01-02T09:35+00:00",
+  "text": "Marcus Sasser scored 20 in Houston when we'd expected 2.6, and Dallas won without any of their usual starters. We had the Rockets at 83%. That's a bad miss.",
+  "link": "#/news/2027-01-02-sasser-mavericks-bench-rockets",
+  "team": "DAL"
+ },
+ {
+  "at": "2027-01-02T09:35+00:00",
+  "text": "Paul George went seven for seven in the first half in Utah and finished with 33, eleven above our number. Boston are only 52% in Portland on Saturday.",
+  "link": "#/news/2027-01-02-paul-george-33-celtics-jazz",
+  "team": "BOS"
  }
 ]
