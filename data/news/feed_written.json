@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T14:05+00:00",
-  "text": "Cooper Flagg hurt his right arm and still finished a 39-point triple-double. We had him at 31.2; for Houston we're at 28.9, assuming he plays.",
-  "link": "#/news/2026-12-30-flagg-arm-39-triple-double-mavs-heat",
-  "team": "DAL"
- },
- {
-  "at": "2026-12-30T14:35+00:00",
-  "text": "Shai Gilgeous-Alexander scored 40 on his return from a sprained ankle. We'd said 29.7, and we're still only at 29.3 for Miami.",
-  "link": "#/news/2026-12-30-gilgeous-alexander-40-ankle-thunder-bucks",
-  "team": "OKC"
- },
- {
   "at": "2026-12-30T14:35+00:00",
   "text": "Victor Wembanyama blocked seven shots in 28 minutes at Memphis, nearly double his 3.6 a game. We have the Spurs at 71% in Charlotte next.",
   "link": "#/news/2026-12-30-wembanyama-seven-blocks-spurs-grizzlies",
@@ -298,5 +286,17 @@
   "text": "Jayson Tatum rests in Utah, so Paul George gets the shots: we have him at 21.4 points. Keyonte George has 62 assists in five games, but four teammates are out. Celtics 72%.",
   "link": "#/news/2027-01-01-george-george-celtics-jazz",
   "team": "BOS"
+ },
+ {
+  "at": "2027-01-02T08:49+00:00",
+  "text": "LeBron James, 42, has back-to-back triple-doubles after 17, 11 and 11 in Milwaukee. We give him a 12% chance of ten rebounds against Atlanta on Monday, and 9% for ten assists.",
+  "link": "#/news/2027-01-02-lebron-triple-double-42-bucks",
+  "team": "PHI"
+ },
+ {
+  "at": "2027-01-02T08:49+00:00",
+  "text": "Steph Curry says trading Draymond Green wasn't his decision. Anthony Davis is set to debut beside him tonight: we have the pair at 26.9 and 22.7 points, and the Warriors at 68% against Brooklyn.",
+  "link": "#/news/2027-01-02-curry-kerr-green-davis-trade-debut",
+  "team": "GS"
  }
 ]
