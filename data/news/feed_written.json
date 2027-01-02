@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-30T20:05+00:00",
-  "text": "Houston have lost their last two by 35 points combined. Over their last ten they're still 39 points up, and we're sticking with 68% for them at Golden State tonight.",
-  "link": "#/news/2026-12-30-take-rockets-two-defeats-still-68",
-  "team": "HOU"
- },
- {
   "at": "2026-12-30T21:35+00:00",
   "text": "LeBron James and Joel Embiid are out in Phoenix tonight. That takes our Suns chance from 61% to 68%, with Tyrese Maxey at 25.5 points for Philadelphia.",
   "link": "#/news/2026-12-30-sixers-rest-lebron-embiid-suns-68",
@@ -297,6 +291,12 @@
   "at": "2027-01-02T11:35+00:00",
   "text": "Paul George has scored 20 or more in eight of his last 12 games, and 16 or fewer in the other four. After 33 in Utah, we expect 16.6 in Portland.",
   "link": "#/news/2027-01-02-paul-george-video-hot-cold-portland",
+  "team": "BOS"
+ },
+ {
+  "at": "2027-01-02T12:05+00:00",
+  "text": "The Celtics have won 15 straight and we've still got them at just 52% in Portland tonight. If Tatum and George both play, we think that's too low.",
+  "link": "#/news/2027-01-02-take-celtics-streak-portland-too-low",
   "team": "BOS"
  }
 ]
