@@ -1,11 +1,5 @@
 [
  {
-  "at": "2026-12-30T19:35+00:00",
-  "text": "LeBron James turns 42 with 20 or more points in 12 of his 25 games. We've got him at 14.6 in Phoenix, because we don't expect his usual minutes.",
-  "link": "#/news/2026-12-30-lebron-42-birthday-clip-numbers",
-  "team": "PHI"
- },
- {
   "at": "2026-12-30T20:05+00:00",
   "text": "Houston have lost their last two by 35 points combined. Over their last ten they're still 39 points up, and we're sticking with 68% for them at Golden State tonight.",
   "link": "#/news/2026-12-30-take-rockets-two-defeats-still-68",
@@ -298,5 +292,11 @@
   "text": "Collin Murray-Boyles averages 15.2 points without Scottie Barnes and 10.1 with him. Barnes is out again on Sunday, and our 11.9 for Murray-Boyles looks cautious.",
   "link": "#/news/2027-01-02-murray-boyles-without-scottie-barnes",
   "team": "TOR"
+ },
+ {
+  "at": "2027-01-02T11:35+00:00",
+  "text": "Paul George has scored 20 or more in eight of his last 12 games, and 16 or fewer in the other four. After 33 in Utah, we expect 16.6 in Portland.",
+  "link": "#/news/2027-01-02-paul-george-video-hot-cold-portland",
+  "team": "BOS"
  }
 ]
