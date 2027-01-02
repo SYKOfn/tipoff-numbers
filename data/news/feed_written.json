@@ -1,17 +1,5 @@
 [
  {
-  "at": "2026-12-30T14:35+00:00",
-  "text": "Victor Wembanyama blocked seven shots in 28 minutes at Memphis, nearly double his 3.6 a game. We have the Spurs at 71% in Charlotte next.",
-  "link": "#/news/2026-12-30-wembanyama-seven-blocks-spurs-grizzlies",
-  "team": "SA"
- },
- {
-  "at": "2026-12-30T15:06+00:00",
-  "text": "We had the Rockets at 56% in Los Angeles and they lost 131-113. Reed Sheppard's 23 points against our 8.5 was the one thing Houston got right.",
-  "link": "#/news/2026-12-30-rockets-lakers-sheppard-23-upset",
-  "team": "HOU"
- },
- {
   "at": "2026-12-30T15:06+00:00",
   "text": "Sixers by 43 in Sacramento: our 69% call landed, but Dominick Barlow's 22 points blew past the 8.4 we projected.",
   "link": "#/news/2026-12-30-sixers-kings-barlow-22-lebron-triple-double",
@@ -298,5 +286,17 @@
   "text": "Steph Curry says trading Draymond Green wasn't his decision. Anthony Davis is set to debut beside him tonight: we have the pair at 26.9 and 22.7 points, and the Warriors at 68% against Brooklyn.",
   "link": "#/news/2027-01-02-curry-kerr-green-davis-trade-debut",
   "team": "GS"
+ },
+ {
+  "at": "2027-01-02T09:07+00:00",
+  "text": "Kris Dunn is suspended for one game. Denver lose two steals a night, more than any other Nugget gives them. We had them at 67% against the Knicks before taking him out.",
+  "link": "#/news/2027-01-02-dunn-suspended-nuggets-knicks",
+  "team": "DEN"
+ },
+ {
+  "at": "2027-01-02T09:07+00:00",
+  "text": "The Wizards' coach says he hasn't spoken with Draymond Green since the trade. We have Washington at 62% against the Clippers on Sunday, with Green listed as out.",
+  "link": "#/news/2027-01-02-draymond-green-wizards-coach-silence",
+  "team": "WSH"
  }
 ]
